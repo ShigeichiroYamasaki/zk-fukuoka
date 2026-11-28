@@ -310,11 +310,16 @@ The distinction from a simulator is useful here. A simulator generates the **ver
 
 ### 3.4 The guarantee needed for Schnorr authentication
 
-Consider authenticating a user with a registered public value $x=g^w$. At registration, the server associates the account with $x$. At login, it uses the Schnorr identification protocol from Section 2.4: after receiving commitment $t$, the server chooses a fresh challenge $c$ and accepts a response $s$ when $g^s=t\,x^c$.
+Follow the security argument step by step.
 
-Authentication must limit the probability that someone who knows only the public value can impersonate the holder of secret exponent $w$. For example, replaying an old record $(t,c,s)$ succeeds only if the fresh challenge matches the old one, which has probability $1/q$. More generally, if an attacker can cause acceptance with probability exceeding the knowledge error $1/q$ by a non-negligible amount, an extractor can efficiently obtain $w$. If the discrete logarithm problem is hard, an efficient attacker given only $x$ should not have that ability. Extraction occurs in the security proof; during an actual login, the server checks the verification equation.
+1. **What is registered:** The user has a secret exponent $w$ and registers the public value $x=g^w$. The server uses $x$ to check the user; it never receives $w$. Here, $w$ is the witness.
+2. **What happens at login:** After receiving commitment $t$, the server chooses a random challenge $c$ from $q$ possibilities. The user returns response $s$, and the server checks $g^s=t\,x^c$. If the equation holds, it accepts the interaction.
+3. **An attacker who only replays an old record:** Replaying an old transcript $(t,c,s)$ succeeds only if the new challenge matches the recorded $c$. Since there are $q$ possible challenges, this replay succeeds with probability $1/q$. This is the knowledge-error threshold for Schnorr.
+4. **Suppose an attacker can do better:** Assume an attacker can cause acceptance more often than this guessing baseline by a non-negligible amount. Knowledge soundness says that an extractor can use the attacker in the security proof to efficiently obtain the witness $w$ for public value $x$.
 
-The formal note below separates acceptance and extraction as probability experiments, explains knowledge error, and works through the Schnorr rewinding calculation.
+This last step connects extraction to security. Computing $w$ from $x=g^w$ is the discrete logarithm problem, which is assumed to be hard. Combining the attacker with the extractor would give an efficient way to solve that problem, contradicting the assumption. We therefore conclude that such an attacker cannot exist under the assumption.
+
+The extractor is a hypothetical algorithm used in the security proof; the server does not run it during an actual login. The server only checks the verification equation. The formal note below distinguishes acceptance probability from extraction success and shows how rewinding works.
 
 ::: details Formal note: random variables, knowledge error, and the Schnorr example
 
