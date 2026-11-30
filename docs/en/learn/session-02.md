@@ -19,7 +19,7 @@ import GraphIsoExample from "../../.vitepress/theme/GraphIsoExample.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: November 28, 2026
+Last updated: November 30, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 2 in the syllabus](./#session-2) · [Session 2 exercises](../exercises/session-02)
 
@@ -200,7 +200,21 @@ The following hypothetical two-bit records illustrate probability distributions;
 
 </div>
 
-Under both random variables, each bit considered individually is equally likely to be 0 or 1. But a distinguisher that outputs 1 when the two bits agree has $\Pr[D(X)=1]=1/2$ and $\Pr[D(Y)=1]=1$, a difference of $1/2$. Even when each bit has the same marginal distribution, the **joint distribution of the whole record** differs. If this gap remains as the input grows, computational indistinguishability fails. This is why zero-knowledge compares the entire view.
+Under both random variables, each bit considered individually is equally likely to be 0 or 1. A distinguisher that outputs 1 when the two bits agree can nevertheless tell the distributions apart. For this distinguisher $D$,
+
+$$\Pr[D(X)=1]=\Pr[X=00]+\Pr[X=11]=\frac14+\frac14=\frac12$$
+
+$$\Pr[D(Y)=1]=\Pr[Y=00]+\Pr[Y=11]=\frac12+\frac12=1.$$
+
+Thus its **distinguishing advantage** is
+
+$$\left|\Pr[D(X)=1]-\Pr[D(Y)=1]\right|=\left|\frac12-1\right|=\frac12.$$
+
+The total variation distance, calculated from the probability difference for each record, is
+
+$$\Delta(X,Y)=\frac12\left(\left|\frac14-\frac12\right|+\left|\frac14-0\right|+\left|\frac14-0\right|+\left|\frac14-\frac12\right|\right)=\frac12.$$
+
+Here $D$'s distinguishing advantage equals the total variation distance, so this distinguisher achieves the maximum possible advantage. Even when each bit has the same marginal distribution, the **joint distribution of the whole record** differs. If this gap remains as the input grows, computational indistinguishability fails. This is why zero-knowledge compares the entire view.
 
 The indistinguishability condition concerns the distributions of the random variable $X$, representing the real verifier view, and $Y$, representing the simulator output, for the same fixed public input. Restricting a dishonest prover's power for soundness and restricting a distinguisher's power for zero-knowledge are separate axes. Being an argument does not imply computational zero-knowledge; for example, the original paper for Groth16, a proof system studied in Session 11, proves perfect zero-knowledge.
 
