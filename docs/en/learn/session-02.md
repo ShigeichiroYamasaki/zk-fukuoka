@@ -298,37 +298,24 @@ The protocol-specific baseline for “mere luck” is called the **knowledge err
 
 ### 3.2 How an extractor expresses this guarantee
 
-The algorithm that makes this guarantee concrete is an **extractor $E$**. It is not a third participant in the ordinary protocol; it is a hypothetical algorithm in a security proof. Using the access allowed by the definition, it invokes the prover and outputs a witness satisfying $(x,w')\in R$. It does not read the prover's private memory.
+An extractor is not a device run by the prover or verifier in the ordinary protocol. It is a **hypothetical algorithm used inside a cryptographic security proof**. To prove security by contradiction, first assume that an efficient attacker can make the verifier accept more often than the baseline. Knowledge soundness guarantees an extractor $E$ for such a prover: using the access allowed by the definition, it outputs a valid witness. If that witness can be used to solve a hard problem such as discrete logarithm, then combining the attacker with the extractor gives an efficient algorithm for solving that hard problem. This contradicts the assumption that the problem cannot be solved efficiently. We can then conclude that such an attacker does not exist.
 
-Depending on the proof system, the extractor may **rewind** the prover to the same state and rerun it with a different challenge. Constructing a witness from the prover's responses this way is sometimes called black-box extraction. The access model, running time, and extraction success probability are all part of the guarantee.
+The extractor does not itself prove the hardness assumption. Knowledge soundness guarantees the extractor's existence; the hardness assumption is then used to rule out an efficient attacker by showing that the attacker and extractor would solve the hard problem. Depending on the proof system, the extractor may **rewind** the prover to the same state and rerun it with a different challenge. The access model, running time, and extraction success probability are all part of the guarantee.
 
-**How does extractability connect to security? Separate the steps using Schnorr.** First, the existence of an extractor follows from the protocol's response equations; it does not rely on the discrete logarithm assumption. If two responses $s_1,s_2$ are accepted for the same commitment $t$ and different challenges $c_1,c_2$, then $s_i=r+c_iw$, so
+**Now follow this argument in Schnorr.** Let the public value be $x=g^w$, with secret exponent $w$ as the witness. In a security proof, the extractor uses access allowed by the definition (for example, rewinding) to obtain two different challenges $c_1,c_2$ and accepting responses $s_1,s_2$ for the same commitment $t$. Dividing the two verification equations,
 
-$$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
+$$g^{s_1}=t x^{c_1},\qquad g^{s_2}=t x^{c_2},$$
 
-Taking the ratio of the two verification equations, $g^{s_1}=t x^{c_1}$ and $g^{s_2}=t x^{c_2}$, gives $g^{s_1-s_2}=x^{c_1-c_2}$. Since $c_1-c_2$ has an inverse modulo $q$, the formula above implies $g^{w'}=x$. The extractor can construct a witness because the difference between the two responses reveals the secret exponent through this algebraic calculation.
+gives $g^{s_1-s_2}=x^{c_1-c_2}$. The response equation $s_i=r+c_iw$ also gives $s_1-s_2=w(c_1-c_2)$. Since the challenges differ and $q$ is prime, $c_1-c_2$ has an inverse modulo $q$. Thus,
 
-Next, the security proof assumes that an efficient attacker, given only public value $x$, can make the verifier accept noticeably more often than the $1/q$ challenge-guessing baseline. Knowledge soundness lets an extractor use that attacker to output a corresponding witness $w'$ efficiently. This gives an efficient algorithm that solves the discrete logarithm problem by finding $w'$ such that $g^{w'}=x$. That contradicts the independent assumption that no efficient algorithm solves discrete logarithms. Thus, the argument has no circular step: derive extraction from the protocol equations, combine it with a hypothetical attacker to obtain a hard-problem solver, then apply the hardness assumption. The extractor does not run during an actual login; the server only checks the verification equation.
+$$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q$$
 
+satisfies $g^{w'}=x$, so it is a valid witness. This derivation of the extraction formula does not use the discrete logarithm hardness assumption.
+
+The security proof next assumes that an efficient attacker, given only public value $x$, can make the verifier accept noticeably more often than the $1/q$ baseline. Knowledge soundness guarantees an extractor that uses this attacker to find an exponent $w'$ such that $g^{w'}=x$. That would solve the discrete logarithm problem efficiently, contradicting the independent hardness assumption. Therefore, no attacker can exceed the baseline by a non-negligible amount. The extractor does not run during an actual login; the server only checks the verification equation.
 <StudyDiagram id="02-3" en />
 
-### 3.3 The graph-isomorphism example
-
-Suppose the public graphs $G_0,G_1$ are isomorphic. The witness is an isomorphism $\pi:G_0\to G_1$. In the protocol, the prover first sends a committed graph $H$, then responds to verifier challenge $b$ with an isomorphism from $G_b$ to $H$.
-
-The extractor saves the prover's state immediately after $H$ is sent and tries both challenges, $b=0$ and $b=1$, from that state. If it obtains two accepting responses $f_0:G_0\to H$ and $f_1:G_1\to H$, it can construct
-
-$$\pi'=f_1^{-1}\circ f_0:G_0\to G_1.$$
-
-Since $f_0$ is an isomorphism from $G_0$ to $H$, and $f_1^{-1}$ is an isomorphism from $H$ to $G_1$, their composition is a valid witness. The extractor does not look inside the prover; it builds a valid map from the two responses.
-
-<StudyDiagram id="02-4" en />
-
-Conversely, if $G_0,G_1$ are not isomorphic, no fixed $H$ can be isomorphic to both. For a fixed $H$, at most one challenge can be answered correctly, so merely guessing a random one-bit challenge gives acceptance probability at most $1/2$. This is the knowledge-error threshold in this example. Extraction above this threshold is defined in terms that also specify the extractor's running time and success probability.
-
-The distinction from a simulator is useful here. A simulator generates the **verifier's interaction record** without a witness. An extractor uses prescribed access to the prover to produce a **valid witness**. They have different goals and outputs.
-
-### 3.4 The guarantee needed for Schnorr authentication
+### 3.3 The guarantee needed for Schnorr authentication
 
 Follow the security argument step by step.
 
@@ -343,7 +330,7 @@ The extractor is a hypothetical algorithm used in the security proof; the server
 
 ::: details Formal note: random variables, knowledge error, and the Schnorr example
 
-### 3.5 Two experiments and their random variables
+### 3.4 Two experiments and their random variables
 
 **Fix public input $x$, the prover algorithm $P^*$, and its private auxiliary information.** The extractor need not receive that information; regard it as incorporated into $P^*$. Execution randomness still changes the outcome. Describe real interaction and extraction as separate experiments.
 
@@ -401,7 +388,7 @@ Knowledge soundness: when acceptance p exceeds knowledge error κ,<br>relate p �
 
 E is an algorithm in the security proof, not a third participant in normal interaction. Rewound responses share randomness and need not be independent. Section 2’s S outputs a record; E outputs a witness.
 
-### 3.6 Knowledge error and extraction time
+### 3.5 Knowledge error and extraction time
 
 Should one lucky acceptance already count as knowledge? A **knowledge error $\kappa(x)$** supplies a threshold. When $p_{P^*}(x)>\kappa(x)$, relate the gap
 
@@ -425,7 +412,7 @@ $$\frac{k(k-1)}{q^2}.$$
 
 It is zero for $k=1$, whereas $k\ge2$ allows an extractable pair. This calculation concerns one fixed state. A guarantee for general randomized provers also requires analyzing runtime and resampling initial states. This is why acceptance and extraction are treated with different random variables.
 
-### 3.7 How this differs from simulation
+### 3.6 How this differs from simulation
 
 Section 2's simulator $S$ generates a **verifier's record** without a witness. The extractor $E$ uses prescribed access to a prover capable of causing acceptance to generate a **valid witness**. Their outputs and available access differ.
 
