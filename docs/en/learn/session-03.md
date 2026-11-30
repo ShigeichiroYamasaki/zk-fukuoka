@@ -17,7 +17,7 @@ import PolynomialVisual from "../../.vitepress/theme/PolynomialVisual.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: October 18, 2026
+Last updated: November 30, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -55,7 +55,7 @@ For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. In addition
 
 ### 2.2 A brief mention of extension fields
 
-An irreducible polynomial over $\mathbb{F}_p$ defines an extension field $\mathbb{F}_{p^k}$. Extensions are useful when balancing the size of a sampling space with efficient machine arithmetic. Distinguish extensions of prime fields from extensions in characteristic two. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from a polynomial ring. When reading FRI or AIR, identify the fields used for coefficients and evaluation points.
+An irreducible polynomial over $\mathbb{F}_p$ defines an extension field $\mathbb{F}_{p^k}$. Extensions are useful when balancing the size of a sampling space with efficient machine arithmetic. Distinguish extensions of prime fields from extensions in characteristic two. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from a polynomial ring. **FRI (Fast Reed–Solomon IOP of Proximity) is a protocol for testing whether an evaluation table corresponds to a low-degree polynomial.** When reading FRI or AIR, identify the fields used for coefficients and evaluation points. Session 6 explains FRI in detail.
 
 ### 2.3 The structure of the multiplicative group
 
