@@ -519,9 +519,11 @@ Zero-knowledge and succinctness are separate properties. A system may hide the w
 
 ### 4.4 Extraction must also be designed for each proof system {#general-knowledge-extraction}
 
-This section is about **extraction methods** because specifying the form of a witness is not enough. To establish knowledge soundness for a proof system, one must give an algorithm that uses that system’s interaction or proof data to output a valid witness, then analyze its running time and success probability. The extractor does not inspect the prover’s private memory; it uses only the access allowed by the definition.
+In Section 4.1, we computed the exponent $w$ from two accepting responses to the same Schnorr commitment. This works because the response and verification equations directly connect to $w$. For a general program, the witness may contain inputs and intermediate computation values. What should an extractor output, and how can it obtain those values?
 
-Figure 02-4 distinguishes the witness representation from the procedure that actually extracts it. Schnorr has a concrete extraction formula using two accepting responses. For a general computation, the witness must be represented in a form suited to the computation model, and the extractor must still be constructed for the particular proof system.
+First, define the public input and relation $R$ to specify which values count as a witness for a correct computation. Then give an extractor that uses the proof system’s interaction or proof data to output a witness satisfying that relation. Knowledge soundness requires more than listing candidate witness values: within the access model specified by the definition, the extractor must output a valid witness within the specified running time and with the required success probability. It does not inspect the prover’s private memory; its method depends on the proof system.
+
+Figure 02-4 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
 
 <StudyDiagram id="02-4" en />
 
@@ -529,9 +531,9 @@ For example, suppose a program takes public input $u$ and secret input $v$, then
 
 $$z=u^2\quad\text{and}\quad y=z+v.$$
 
-If the extractor outputs a pair $(v,z)$ satisfying these checks, it has obtained a witness that accounts for the program's computation. The output need not match the exact values the prover used internally; it must satisfy relation $R$ together with the public values. However, listing $(v,z)$ as the witness does not show that an extractor can actually produce it. The proof-system-specific extraction method must establish that procedure and analyze its efficiency.
+If the extractor outputs a pair $(v,z)$ satisfying these checks, it has obtained a witness that accounts for the program's computation. The output need not match the exact values the prover used internally; it must satisfy relation $R$ together with the public values. Listing $(v,z)$, however, only specifies the witness; it does not show how the extractor obtains it.
 
-In an actual proof system, the witness is represented in a form suited to its computation model. In R1CS, this may be the assignment to private inputs and intermediate circuit wires; in AIR, it may be an execution trace listing the state at each computation step. Which values belong in the witness depends on the arithmetization and the statement being proved. Schnorr extracts an exponent from two accepted responses to the same commitment, but that method does not automatically apply to a general computation. As Section 3 explained, knowledge soundness includes what access the extractor is allowed and how efficiently it can obtain a valid witness.
+The witness representation also depends on the computation model. In R1CS, it may be the assignment to private inputs and intermediate circuit wires; in AIR, it may be an execution trace listing the state at each computation step. These describe what the extractor must output, not the extraction procedure itself. For a general computation, the proof system needs its own extractor, together with a proof that the output satisfies relation $R$ and that the required running time and success probability are met.
 
 The next section organizes these questions along two axes: expressiveness and efficiency.
 
