@@ -94,6 +94,45 @@ export const diagrams = {
       "This contradicts the assumption that discrete logarithms cannot be solved efficiently. Therefore, no attacker can achieve an acceptance probability that exceeds the knowledge error by a non-negligible amount.\n\nThere is no circular reasoning: derive the extraction formula from the protocol responses, combine it with a hypothetical attacker to solve the hard problem, and obtain a contradiction with an independent hardness assumption."
     ]
   },
+  "02-4": {
+    "section": "4.4",
+    "type": "flow",
+    "title": [
+      "ウィットネスの形と抽出方法は，証明方式に応じて決まる",
+      "The witness representation and extraction method depend on the proof system"
+    ],
+    "top": [
+      "抽出器の目標は，証明者の内部の値を覗くことではない．関係 R を満たす有効なウィットネスを，定義された時間とアクセスの範囲で出力すること．",
+      "The extractor does not inspect the prover’s private memory. Its goal is to output a valid witness satisfying relation R within the defined time and access model."
+    ],
+    "nodes": [
+      {
+        "title": ["1. 何を満たせばよいか定める", "1. Define what must be satisfied"],
+        "body": [
+          "公開入力と関係 R を決める．その条件を満たす値なら，証明者が内部で使った値と違っても有効なウィットネスになる．",
+          "Specify the public input and relation R. Any value satisfying it is a valid witness, even if it differs from the value used internally by the prover."
+        ]
+      },
+      {
+        "title": ["2. 計算モデルに合わせて表す", "2. Represent it for the computation model"],
+        "body": [
+          "Schnorr：指数 w．一般計算の例：秘密入力 v と中間値 z．R1CS：秘密入力と中間ワイヤの値．AIR：各時点の状態を並べた実行トレース．",
+          "Schnorr: exponent w. Example general computation: secret input v and intermediate value z. R1CS: private inputs and intermediate wire values. AIR: an execution trace of the state at each step."
+        ]
+      },
+      {
+        "title": ["3. 方式に応じた抽出手順を示す", "3. Give an extraction procedure for the system"],
+        "body": [
+          "Schnorrでは，同じコミットに対する二つの異なるチャレンジへの受理応答から指数を計算する．一般の証明方式では，その方式の暗号学的構造に応じた抽出器と成功確率・計算時間の証明が必要．",
+          "For Schnorr, compute the exponent from accepting responses to two different challenges for the same commitment. A general proof system needs an extractor and a proof of its success probability and runtime suited to that system’s cryptographic structure."
+        ]
+      }
+    ],
+    "bottom": [
+      "ウィットネスをどの値で表すかを決めるだけでは，抽出方法を示したことにならない．抽出器がその値を実際に出力できることまで示す必要がある．",
+      "Choosing which values represent a witness does not by itself specify extraction. One must also show that the extractor can actually output such a witness."
+    ]
+  },
   "02-2": {
     "section": "4.1",
     "type": "flow",

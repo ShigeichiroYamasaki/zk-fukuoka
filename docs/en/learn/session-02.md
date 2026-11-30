@@ -519,11 +519,17 @@ Zero-knowledge and succinctness are separate properties. A system may hide the w
 
 ### 4.4 Extraction must also be designed for each proof system {#general-knowledge-extraction}
 
-For a general program, what counts as a witness depends on which inputs and outputs are public and how the relation $R$ is defined. For example, suppose a program takes public input $u$ and secret input $v$, then computes $y=u^2+v$. If $u,y$ are public, a witness can be the pair consisting of the secret input $v$ and intermediate value $z=u^2$. The relation $R$ checks whether
+This section is about **extraction methods** because specifying the form of a witness is not enough. To establish knowledge soundness for a proof system, one must give an algorithm that uses that system’s interaction or proof data to output a valid witness, then analyze its running time and success probability. The extractor does not inspect the prover’s private memory; it uses only the access allowed by the definition.
+
+Figure 02-4 distinguishes the witness representation from the procedure that actually extracts it. Schnorr has a concrete extraction formula using two accepting responses. For a general computation, the witness must be represented in a form suited to the computation model, and the extractor must still be constructed for the particular proof system.
+
+<StudyDiagram id="02-4" en />
+
+For example, suppose a program takes public input $u$ and secret input $v$, then computes $y=u^2+v$. If $u,y$ are public, a witness can be the pair consisting of the secret input $v$ and intermediate value $z=u^2$. The relation $R$ checks whether
 
 $$z=u^2\quad\text{and}\quad y=z+v.$$
 
-If the extractor outputs a pair $(v,z)$ satisfying these checks, it has obtained a witness that accounts for the program's computation. The output need not match the exact values the prover used internally; it must satisfy relation $R$ together with the public values.
+If the extractor outputs a pair $(v,z)$ satisfying these checks, it has obtained a witness that accounts for the program's computation. The output need not match the exact values the prover used internally; it must satisfy relation $R$ together with the public values. However, listing $(v,z)$ as the witness does not show that an extractor can actually produce it. The proof-system-specific extraction method must establish that procedure and analyze its efficiency.
 
 In an actual proof system, the witness is represented in a form suited to its computation model. In R1CS, this may be the assignment to private inputs and intermediate circuit wires; in AIR, it may be an execution trace listing the state at each computation step. Which values belong in the witness depends on the arithmetization and the statement being proved. Schnorr extracts an exponent from two accepted responses to the same commitment, but that method does not automatically apply to a general computation. As Section 3 explained, knowledge soundness includes what access the extractor is allowed and how efficiently it can obtain a valid witness.
 
