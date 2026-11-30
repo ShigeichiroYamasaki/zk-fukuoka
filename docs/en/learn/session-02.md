@@ -300,9 +300,15 @@ The protocol-specific baseline for “mere luck” is called the **knowledge err
 
 The algorithm that makes this guarantee concrete is an **extractor $E$**. It is not a third participant in the ordinary protocol; it is a hypothetical algorithm in a security proof. Using the access allowed by the definition, it invokes the prover and outputs a witness satisfying $(x,w')\in R$. It does not read the prover's private memory.
 
-Depending on the proof system, the extractor may **rewind** the prover to the same state and rerun it with a different challenge. Constructing a witness from the prover's responses this way is sometimes called black-box extraction. The access model, running time, and extraction success probability are all part of the guarantee. Figure 02-3 distinguishes the acceptance probability $p$ in an ordinary interaction from the probability $e$ of obtaining a witness in a separate extraction experiment.
+Depending on the proof system, the extractor may **rewind** the prover to the same state and rerun it with a different challenge. Constructing a witness from the prover's responses this way is sometimes called black-box extraction. The access model, running time, and extraction success probability are all part of the guarantee.
 
-**Why does extraction imply security?** In Schnorr, the witness for public value $x=g^w$ is the secret exponent $w$. If an attacker without $w$ could convince the verifier beyond the guessing baseline, the extractor in the security proof could use that attacker to obtain $w$. That would give an efficient way to solve the discrete logarithm problem from $x$, contradicting the assumption that this problem is hard. The extractor therefore lets the proof connect the ability to convince the verifier with having a valid witness, rather than trusting the prover's claim. It does not run during an actual login.
+**How does extractability connect to security? Separate the steps using Schnorr.** First, the existence of an extractor follows from the protocol's response equations; it does not rely on the discrete logarithm assumption. If two responses $s_1,s_2$ are accepted for the same commitment $t$ and different challenges $c_1,c_2$, then $s_i=r+c_iw$, so
+
+$$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
+
+Taking the ratio of the two verification equations, $g^{s_1}=t x^{c_1}$ and $g^{s_2}=t x^{c_2}$, gives $g^{s_1-s_2}=x^{c_1-c_2}$. Since $c_1-c_2$ has an inverse modulo $q$, the formula above implies $g^{w'}=x$. The extractor can construct a witness because the difference between the two responses reveals the secret exponent through this algebraic calculation.
+
+Next, the security proof assumes that an efficient attacker, given only public value $x$, can make the verifier accept noticeably more often than the $1/q$ challenge-guessing baseline. Knowledge soundness lets an extractor use that attacker to output a corresponding witness $w'$ efficiently. This gives an efficient algorithm that solves the discrete logarithm problem by finding $w'$ such that $g^{w'}=x$. That contradicts the independent assumption that no efficient algorithm solves discrete logarithms. Thus, the argument has no circular step: derive extraction from the protocol equations, combine it with a hypothetical attacker to obtain a hard-problem solver, then apply the hardness assumption. The extractor does not run during an actual login; the server only checks the verification equation.
 
 <StudyDiagram id="02-3" en />
 

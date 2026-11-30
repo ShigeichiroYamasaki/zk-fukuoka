@@ -46,46 +46,52 @@ export const diagrams = {
   },
   "02-3": {
     "section": "3.2",
-    "type": "compare",
+    "type": "flow",
     "title": [
-      "受理と抽出：異なる実験・異なる確率変数",
-      "Acceptance and extraction: different experiments and random variables"
+      "仮想の攻撃者から困難問題の解法を作る：抽出と安全性の論理",
+      "Turn a hypothetical attacker into a solver for a hard problem: extraction and the security argument"
     ],
     "top": [
-      "固定：公開入力 x と，私的情報を含む証明者 P* の戦略\nP* がウィットネスを持つことは，あらかじめ仮定しない．",
-      "Fix public input x and prover strategy P*, including its private information.\nDo not assume that P* starts with a witness."
+      "これは安全性証明の中で組み立てる仮想的な手順．実際の認証サーバが抽出器を動かすわけではない．",
+      "This is a hypothetical construction inside a security proof. A real authentication server does not run the extractor."
     ],
     "nodes": [
       {
         "title": [
-          "実際の対話：P* ↔ V",
-          "Real interaction: P* ↔ V"
+          "1. 攻撃者がいると仮定",
+          "1. Assume an attacker exists"
         ],
         "body": [
-          "P* と V の乱数を選んで対話する．\nV が出す結果：受理または拒否．\nA_x は判定の0・1変数．",
-          "Sample prover and verifier randomness and interact.\nV outputs accept or reject.\nA_x is the binary decision variable."
+          "攻撃者 A は公開値 x = gʷ を入力され，チャレンジを当てるだけの基準 1/q を無視できる程度に上回って受理させる，と仮定する．",
+          "Attacker A receives public value x = gʷ and is assumed to cause acceptance noticeably more often than the 1/q challenge-guessing baseline."
         ],
-        "formulaMath": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>p</mi><mrow><mi>P</mi><mo>*</mo></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>Pr</mi><mo>[</mo><msub><mi>A</mi><mi>x</mi></msub><mo>=</mo><mn>1</mn><mo>]</mo></math>"
       },
       {
         "title": [
-          "抽出実験：E ↔ P*",
-          "Extraction experiment: E ↔ P*"
+          "2. 応答から w′ を抽出",
+          "2. Extract w′ from the responses"
         ],
         "body": [
-          "E が検証者の役を実行し，P* を呼び出す．\nこのモデルでは再実行・巻き戻しが可能．\nE の出力 W：有効な w′ または ⊥．\nB は (x, W) ∈ R なら1，失敗なら0．",
-          "E emulates a verifier and invokes P*.\nThis model permits reruns and rewinding.\nOutput W: valid witness w′ or failure ⊥.\nB = 1 for (x, W) ∈ R; otherwise B = 0."
+          "知識の健全性が与える抽出器 E は A を利用し，Schnorrでは同じコミットに対する異なるチャレンジの応答から w′ を計算する．",
+          "The extractor E guaranteed by knowledge soundness uses A. In Schnorr, it computes w′ from responses to different challenges for the same commitment."
         ],
-        "formulaMath": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>W</mi><mo>=</mo><msubsup><mi>E</mi><mi>T</mi><mrow><mi>P</mi><mo>*</mo></mrow></msubsup><mo>(</mo><mi>x</mi><mo>)</mo><mo>;</mo><mspace width=\"0.6em\"/><msub><mi>e</mi><mrow><mi>P</mi><mo>*</mo></mrow></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>T</mi><mo>)</mo><mo>=</mo><mi>Pr</mi><mo>[</mo><mi>B</mi><mo>=</mo><mn>1</mn><mo>]</mo></math>"
+        "formulaMath": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>2</mn></msub></mrow><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></mfrac><mspace width=\"0.3em\"/><mo>mod</mo><mspace width=\"0.3em\"/><mi>q</mi></math>"
+      },
+      {
+        "title": [
+          "3. 離散対数問題を解いてしまう",
+          "3. This solves the discrete logarithm problem"
+        ],
+        "body": [
+          "抽出結果は gʷ′ = x を満たす．つまり，公開値 x だけから秘密指数 w′ を求める効率的な解法ができる．",
+          "The extracted value satisfies gʷ′ = x. We have obtained an efficient method to find the secret exponent w′ from public value x alone."
+        ],
+        "formula": "gʷ′ = x"
       }
     ],
     "bottom": [
-      "知識の健全性：受理確率 p が知識誤差 κ を超えるとき，\n差 p − κ と抽出成功確率・計算時間を結び付ける．\np と e は，同じ確率ではない．",
-      "Knowledge soundness: when acceptance p exceeds knowledge error κ,\nrelate p − κ to extraction success and runtime.\np and e are not the same probability."
-    ],
-    "note": [
-      "E は通常の対話の第三の参加者ではなく，安全性の証明で構成するアルゴリズム．巻き戻しでは乱数を共有するため，応答は一般に独立ではない．第2節の S は記録を出すが，E はウィットネスを出す．",
-      "E is an algorithm in the security proof, not a third participant in normal interaction. Rewound responses share randomness and need not be independent. Section 2’s S outputs a record; E outputs a witness."
+      "離散対数問題は効率よく解けない，という仮定に反する．よって，知識誤差を無視できない程度に上回る受理能力を持つ攻撃者は存在しない．\n\n循環論法ではない：抽出式はプロトコルの応答式から導く．それを仮想の攻撃者と組み合わせて困難問題の解法を作り，独立した困難性仮定と矛盾させる．",
+      "This contradicts the assumption that discrete logarithms cannot be solved efficiently. Therefore, no attacker can achieve an acceptance probability that exceeds the knowledge error by a non-negligible amount.\n\nThere is no circular reasoning: derive the extraction formula from the protocol responses, combine it with a hypothetical attacker to solve the hard problem, and obtain a contradiction with an independent hardness assumption."
     ]
   },
   "02-4": {
