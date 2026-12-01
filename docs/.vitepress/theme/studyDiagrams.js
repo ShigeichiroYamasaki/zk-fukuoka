@@ -458,35 +458,30 @@ export const diagrams = {
   },
   "03-11": {
     "section": "2.2",
-    "type": "flow",
+    "type": "line-chart",
     "title": [
-      "FRIは評価表を縮めながら低次数性を検査する",
-      "FRI tests low-degree structure while reducing evaluation tables"
+      "FRIの各段階で評価表の大きさと次数上限が減る",
+      "The evaluation table and degree bound shrink at each FRI round"
     ],
-    "top": [
-      "FRIは，評価表が低次数多項式に対応するかを，表全体を読む代わりに検査するプロトコル．",
-      "FRI tests whether an evaluation table corresponds to a low-degree polynomial without reading the entire table."
+    "alt": [
+      "横軸にフォールディング回数，対数目盛の縦軸に要素数をとった折れ線グラフ．表の要素数は64から4へ，次数上限は16から1へ，各段階で半分になる．",
+      "A line chart with folding rounds on the horizontal axis and a logarithmic count scale on the vertical axis. Table size falls from 64 to 4 and the degree bound from 16 to 1, halving at each round."
     ],
-    "nodes": [
+    "xAxis": ["フォールディング回数", "Folding round"],
+    "yAxis": ["要素数（対数目盛）", "Count (logarithmic scale)"],
+    "series": [
       {
-        "title": ["1. 評価表を固定する", "1. Fix the evaluation table"],
-        "body": ["証明者は，多項式の値を並べた表を提示して固定する．", "The prover submits and fixes a table of polynomial evaluation values."],
-        "formula": "元の表・次数上限 d"
+        "label": ["評価表の要素数 N", "Evaluation-table size N"],
+        "points": [[0, 64], [1, 32], [2, 16], [3, 8], [4, 4]]
       },
       {
-        "title": ["2. ランダムな値で段階的に縮める", "2. Fold it in stages using random challenges"],
-        "body": ["検証者のランダムなチャレンジを使って，表の値を一つずつまとめる．各段階で表の大きさと次数上限をおおむね半分にする．", "Use a verifier's random challenge to combine table values. At each stage, reduce the table size and degree bound by about half."],
-        "formula": "表 → 約1/2 → 約1/4 → …"
+        "label": ["次数上限 d", "Degree bound d"],
+        "points": [[0, 16], [1, 8], [2, 4], [3, 2], [4, 1]]
       },
-      {
-        "title": ["3. 整合性と最後の次数を調べる", "3. Check consistency and the final degree"],
-        "body": ["ランダムに選んだ位置で各段階の表どうしが正しく対応するかを確認し，最後に小さくなった表の次数条件を調べる．", "At randomly selected positions, check that consecutive tables agree with the folding rule, then test the degree condition on the small final table."],
-        "formula": "少数の問い合わせ + 最終検査"
-      }
     ],
-    "bottom": [
-      "表を縮める計算だけでは低次数性は証明できない．表を先に固定し，後から選ぶランダム性と段階間の整合性検査，最後の次数検査を組み合わせる．詳しい数値例は第6回で扱う．",
-      "Folding the table alone does not prove low-degree structure. FRI combines fixed tables, later random challenges, consistency checks between stages, and a final degree test. Session 6 gives a worked numerical example."
+    "note": [
+      "例として，初期の表の要素数を64，次数上限を16とした．縦軸は対数目盛なので，折れ線が一段下がるごとに値は半分になる．グラフは有限体の値ではなく，表の大きさと次数上限の変化を描いている．各段階の整合性と最終次数を検査する詳細は第6回で扱う．",
+      "For illustration, the initial table has 64 entries and the degree bound is 16. The vertical axis is logarithmic, so each downward step halves the value. The graph plots table size and degree bound, not finite-field values. Session 6 explains the consistency checks at each stage and the final degree test."
     ]
   },
   "04-1": {
