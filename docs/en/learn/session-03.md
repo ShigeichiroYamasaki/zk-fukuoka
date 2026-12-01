@@ -17,7 +17,7 @@ import PolynomialVisual from "../../.vitepress/theme/PolynomialVisual.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: November 30, 2026
+Last updated: December 1, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -40,6 +40,10 @@ In terms of the two-axis matrix introduced in the previous session, today we beg
 Why translate computation into polynomials? In Session 2, Schnorr used the group structure of its relation to obtain a verification equation. We cannot simply reuse that equation for arbitrary computation. Instead, we represent computation in a common algebraic language and use checking methods for that language.
 
 The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. This suggests comparing values at random points instead of comparing every coefficient. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
+
+Figure 03-10 shows two polynomials of degree at most 2 whose graphs intersect at two points. In general, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Section 3.2 explains this using the root bound.
+
+<StudyDiagram id="03-10" :en="true" />
 
 We will study concrete arithmetization techniques—how to turn computation into polynomial constraints—in Session 4. Today we prepare by developing the algebra of polynomials and the testing capabilities it provides.
 

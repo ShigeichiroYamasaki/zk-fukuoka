@@ -437,6 +437,25 @@ export const diagrams = {
       "For a nonzero degree-d polynomial, the chance of evaluating to zero at a random point is at most d/|S| (next section). This diagram gives real-number intuition; the finite-field guarantee follows from the root bound. Proof systems must also authenticate evaluations."
     ]
   },
+  "03-10": {
+    "section": "1",
+    "type": "polynomial-crossings",
+    "title": [
+      "次数2以下の異なる多項式は，高々2点でしか交わらない",
+      "Distinct polynomials of degree at most 2 can intersect at no more than 2 points"
+    ],
+    "alt": [
+      "実数上の f(x)=x² と g(x)=−x²+2 のグラフが，x=−1 と x=1 の二点で交わる．",
+      "The real-valued graphs of f(x)=x² and g(x)=−x²+2 intersect at x=−1 and x=1."
+    ],
+    "curveA": ["f(x) = x²", "f(x) = x²"],
+    "curveB": ["g(x) = −x² + 2", "g(x) = −x² + 2"],
+    "samePoint": ["同じ値", "same value"],
+    "note": [
+      "例として，実数上の f(x)=x² と g(x)=−x²+2 を描いた．二つは x=−1 と x=1 の二点で同じ値をとる．一般に，異なる次数 d 以下の多項式の差は0でない次数 d 以下の多項式なので，共通する値をとる点は高々 d 個である（第3.2節）．この図は実数上の形による直感を示す．有限体では曲線ではなく，各入力に対する値を扱う．",
+      "This example plots f(x)=x² and g(x)=−x²+2 over the real numbers. They have the same value at x=−1 and x=1. In general, the difference of distinct polynomials of degree at most d is a nonzero polynomial of degree at most d, so they can agree at no more than d points (Section 3.2). The graph gives real-number intuition; over a finite field, we work with values at individual inputs rather than a continuous curve."
+    ]
+  },
   "04-1": {
     "section": "3.3",
     "type": "flow",
