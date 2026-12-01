@@ -17,19 +17,19 @@ import PolynomialVisual from "../../.vitepress/theme/PolynomialVisual.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 1, 2026
+Last updated: December 2, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
 ## Context and learning objectives
 
-Last time, we saw why general computations need translation into a form that can be checked. We now assemble the tools, starting with finite fields and polynomials. As we introduce each definition, ask which property helps reduce the burden of verification.
+Last time, we saw why general computations need translation into a form that can be checked. We now assemble the tools, starting with finite fields and polynomials. This translation is called **arithmetization**: representing a computation with polynomial or algebraic constraints over a finite field. As we introduce each definition, ask which property helps reduce the burden of verification.
 
 Today's three objectives are:
 
-1. Establish the algebraic foundations of finite fields and polynomial rings, which will provide a common language for all subsequent lectures.
-2. Understand the Schwartz–Zippel lemma as a tool that guarantees efficient probabilistic testing of polynomial identities.
-3. Understand that this lemma is a **complexity-theoretic** tool directly connected to polynomial identity testing, a core technique in PCPs and IOPs, rather than merely an isolated result in algebra.
+1. Establish the algebraic foundations of finite fields and polynomial rings (the algebraic structures whose elements are polynomials with addition and multiplication), which will provide a common language for all subsequent lectures.
+2. Understand the Schwartz–Zippel lemma, which bounds the chance that a nonzero polynomial evaluates to zero at a randomly chosen point, and how it supports probabilistic identity checks.
+3. Understand how this lemma supports polynomial identity testing (deciding whether a polynomial is identically zero—or, equivalently, whether two polynomials have identical coefficients—using evaluations) in PCPs (Probabilistically Checkable Proofs, where a verifier checks only a few randomly chosen proof locations) and IOPs (Interactive Oracle Proofs, interactive protocols where the verifier queries only a few locations in each proof message), making it a **complexity-theoretic** tool rather than merely an isolated result in algebra.
 
 In terms of the two-axis matrix introduced in the previous session, today we begin preparing the tools for arithmetization that support the expressiveness axis.
 
@@ -37,11 +37,11 @@ In terms of the two-axis matrix introduced in the previous session, today we beg
 
 ## 1. Why polynomials? — Revisiting the motivation
 
-Why translate computation into polynomials? In Session 2, Schnorr used the group structure of its relation to obtain a verification equation. We cannot simply reuse that equation for arbitrary computation. Instead, we represent computation in a common algebraic language and use checking methods for that language.
+Why translate computation into polynomials? A polynomial is a finite sum of terms formed by multiplying coefficients by nonnegative integer powers of a variable. For example, in $2X^2+3X+1$, the coefficients are $2,3,1$. In Session 2, Schnorr used the group structure of its relation to obtain a verification equation. We cannot simply reuse that equation for arbitrary computation. Instead, we represent computation in a common algebraic language and use checking methods for that language.
 
-The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. This suggests comparing values at random points instead of comparing every coefficient. An **evaluation table** lists the pairs $(x_i,f(x_i))$ obtained by evaluating a polynomial $f$ on a finite set $D=\{x_1,\ldots,x_m\}$. It represents the polynomial by its values at selected points rather than by its coefficients. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
+The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. The degree is the largest exponent with a nonzero coefficient. This suggests comparing values at random points instead of comparing every coefficient. An **evaluation table** lists the pairs $(x_i,f(x_i))$ obtained by evaluating a polynomial $f$ on a finite set $D=\{x_1,\ldots,x_m\}$. It represents the polynomial by its values at selected points rather than by its coefficients. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
 
-This property follows from the root bound in Section 3.2: distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Figure 03-1 gives an example over the real numbers.
+This property follows from the root-count theorem in Section 3.2: a root is a point where a polynomial evaluates to zero, and a nonzero polynomial of degree $d$ has at most $d$ roots. Thus, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Figure 03-1 gives an example over the real numbers.
 
 <StudyDiagram id="03-10" number="03-1" :en="true" />
 
@@ -53,51 +53,9 @@ We will study concrete arithmetization techniques—how to turn computation into
 
 ### 2.1 What is a finite field?
 
-For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. In addition to addition, subtraction, and multiplication, every nonzero element has a multiplicative inverse. In cryptography and proof systems, we generally work with finite fields $\mathbb{F}_q$ of order $p$, a prime, or $p^k$, a prime power.
+For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. Here $\mathbb{Z}/p\mathbb{Z}$ identifies integers whose difference is divisible by $p$, so the elements can be represented by remainders $0,1,\ldots,p-1$. In addition to addition, subtraction, and multiplication, every nonzero element has a multiplicative inverse. In cryptography and proof systems, we generally work with finite fields of size $q=p^k$, where $k\ge1$ and $p$ is prime.
 
 **Why use a finite field?** Ordinary floating-point arithmetic introduces rounding errors, while proof constraints require exact equalities. Finite fields support exact arithmetic on finite representations. The useful property is not merely having finitely many elements, but being able to divide by every nonzero element.
-
-### 2.2 A brief mention of extension fields
-
-An irreducible polynomial over $\mathbb{F}_p$ defines an extension field. An extension has more elements than its base field; [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from a polynomial ring.
-
-**FRI (Fast Reed–Solomon IOP of Proximity) is a protocol that uses random challenges and a small number of queries to test whether an evaluation table over a finite field corresponds to a low-degree polynomial.** Session 6 explains its construction in detail.
-
-Now consider how extension fields relate to FRI. FRI uses finite-field arithmetic for table values and challenges. Some constructions sample challenges or evaluation points from an extension field, which has more elements than the base field. Having more choices can help reduce the chance that a false relation passes by coincidence. This connects to the idea behind the Schwartz–Zippel lemma in Section 4.2: sampling from a larger set lowers the chance of hitting a root of a nonzero polynomial. An extension field is not required by FRI; the choice of field depends on the evaluation domain and the protocol's security and efficiency parameters.
-
-<StudyDiagram id="03-11" number="03-2" :en="true" />
-
-### 2.3 The structure of the multiplicative group
-
-The nonzero elements $\mathbb{F}_p^*$ form a cyclic group of order $p-1$. Powers of a generator give structured evaluation points. A desired power-of-two subgroup requires its order to divide $p-1$. This condition matters when using NTTs to accelerate evaluation and interpolation.
-
-### 2.4 Building finite-field symbols from an irreducible polynomial {#extension-field-coding}
-
-**A Reed–Solomon (RS) code** represents data with a polynomial over a finite field and evaluates that polynomial at multiple points to correct errors or missing data.
-
-Session 5 uses a finite-field element as one data **symbol**. In a Reed–Solomon code, each symbol is an element of a finite field. The relevant construction is a finite extension obtained modulo an irreducible polynomial, not the rational-function field $K(X)$.
-
-Over $\mathbb F_2$, choose $m(T)=T^3+T+1$. Both 0 and 1 give value 1, so it has no root. A reducible cubic has a linear factor; hence $m$ is irreducible. Set
-
-$$K=\mathbb F_2[T]/(T^3+T+1)=\mathbb F_8,\qquad \alpha=[T].$$
-
-Every element has a unique representation $a_0+a_1\alpha+a_2\alpha^2$ with $a_i\in\{0,1\}$. There are $2^3=8$ elements, so a symbol uses three bits. Reduce higher powers using $\alpha^3=\alpha+1$.
-
-- Addition is coefficientwise modulo 2, or bitwise XOR: $(1+\alpha)+(\alpha+\alpha^2)=1+\alpha^2$.
-- Multiply by expansion followed by reduction modulo $m$: $\alpha^2(\alpha+1)=1+\alpha+\alpha^2$.
-- Compute inverses with extended Euclid. For nonzero $a(T)$ of degree less than 3, irreducibility gives $\gcd(a,m)=1$, hence $ua+vm=1$. The residue class $[u]$ is the inverse of $[a]$. For example, $\alpha(\alpha^2+1)=1$.
-
-This is not the integer ring $\mathbb Z/8\mathbb Z$, where $2\cdot4=0$ and 2 has no inverse. The characteristic of $\mathbb F_8$ is 2, so $1+1=0$.
-
-Now form a polynomial $f(X)=b_0+b_1X+\cdots$ in a **separate indeterminate $X$**, with coefficients and evaluation points in $K$. It belongs to $K[X]$. Do not reduce powers of $X$ modulo $T^3+T+1$. After substituting $X=\alpha$, however, value computations do use $\alpha^3=\alpha+1$.
-
-For $f(X)=1+X$ and the ordered domain $D=(0,1,\alpha,\alpha+1)$,
-
-$$(f(0),f(1),f(\alpha),f(\alpha+1))=(1,0,1+\alpha,\alpha).$$
-
-Two coefficients produce four symbols. Any two distinct points allow interpolation of a degree-at-most-one polynomial because their difference is nonzero and therefore invertible. For example, the difference between $\alpha$ and $\alpha+1$ is 1. This is a codeword of a $[4,2,3]_8$ RS code; [Session 5](./session-05#rs-parameters) explains the notation and distance.
-
-In general, an irreducible polynomial of degree $s$ constructs $q=p^s$ field elements. Ordinary RS evaluation uses $n\le q$ distinct points, or $n\le q-1$ if only nonzero elements are used. Field size and the degree bound of the polynomial being encoded are separate parameters.
 
 <div class="captioned-table" id="table-03-1" role="group" aria-labelledby="table-caption-03-1">
 
@@ -111,7 +69,35 @@ In general, an irreducible polynomial of degree $s$ constructs $q=p^s$ field ele
 
 </div>
 
-Zero has no inverse. Distinguish field elements from exponents in its multiplicative group.
+### 2.2 A brief mention of extension fields
+
+An **irreducible polynomial** over a field cannot be factored into lower-degree polynomials over that field. It can be used to define an **extension field**, a larger field that contains the original field, called the base field. A **polynomial ring** consists of polynomials over a coefficient field, with addition and multiplication defined for those polynomials. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from an extension field.
+
+An **IOP (Interactive Oracle Proof)** is an interactive proof in which a prover fixes a large table and the verifier checks it by querying only a few chosen locations, rather than reading it all. **FRI (Fast Reed–Solomon IOP of Proximity)** uses this approach to test whether a finite-field evaluation table corresponds to a low-degree polynomial. A **challenge** is a random value selected by the verifier for a check; a **query** asks for the table's value at a chosen location. The Reed–Solomon code named in FRI is an error-correcting code whose codewords are evaluations of low-degree polynomials over a finite field; Section 3.3 defines it in detail. Session 6 explains the full FRI protocol.
+
+Now consider how extension fields relate to FRI. FRI uses finite-field arithmetic for table values and challenges. Some constructions sample challenges or evaluation points from an extension field, which has more elements than the base field. Having more choices can help reduce the chance that a false relation passes by coincidence. This connects to the idea behind the Schwartz–Zippel lemma in Section 4.2: sampling from a larger set lowers the chance of hitting a root of a nonzero polynomial. An extension field is not required by FRI; the choice of field depends on the evaluation domain (the set of input points where polynomials are evaluated) and the protocol's security and efficiency parameters.
+
+<StudyDiagram id="03-11" number="03-2" :en="true" />
+
+### 2.3 The structure of the multiplicative group
+
+The nonzero elements $\mathbb{F}_p^*$ form a **cyclic group** of order $p-1$: every element is a power of one generator. A subgroup is a subset closed under the group operation, and its order is its number of elements. Powers of a generator give structured evaluation points. A desired power-of-two subgroup requires its order to divide $p-1$. This condition matters when using an **NTT (number-theoretic transform)**, the finite-field analogue of a discrete Fourier transform, to accelerate multipoint evaluation and interpolation. The elements of this group are nonzero field elements; an exponent is an integer that specifies how many times to multiply a group element. Keep the two distinct.
+
+### 2.4 Constructing a finite field from an irreducible polynomial {#extension-field-construction}
+
+Here we construct a finite extension using an irreducible polynomial and work through arithmetic in it. Section 3.3 will show how polynomial evaluations can be used to recover the original polynomial.
+
+Over $\mathbb F_2$, choose $m(T)=T^3+T+1$. Both 0 and 1 give value 1, so it has no root (no field element at which the polynomial evaluates to zero). A reducible cubic has a linear factor; hence $m$ is irreducible. Set
+
+$$K=\mathbb F_2[T]/(T^3+T+1)=\mathbb F_8,\qquad \alpha=[T].$$
+
+Every element has a unique representation $a_0+a_1\alpha+a_2\alpha^2$ with $a_i\in\{0,1\}$. There are $2^3=8$ elements, so each element can be represented with three bits. Reduce higher powers using $\alpha^3=\alpha+1$.
+
+- Addition is coefficientwise modulo 2, or bitwise XOR (exclusive OR: different bits give 1, equal bits give 0): $(1+\alpha)+(\alpha+\alpha^2)=1+\alpha^2$.
+- Multiply by expansion followed by reduction modulo $m$: $\alpha^2(\alpha+1)=1+\alpha+\alpha^2$.
+- Compute inverses with the **extended Euclidean algorithm**, which extends the repeated-remainder method for finding a greatest common divisor to also find the coefficients in an identity expressing that divisor. Since nonzero $a(T)$ of degree less than 3 and irreducible $m(T)$ have no common nonconstant factor (their greatest common divisor is 1), there are polynomials $u,v$ such that $ua+vm=1$. Reducing modulo $m$ makes $[u]$ the inverse of $[a]$. For example, $\alpha(\alpha^2+1)=1$.
+
+This is not the integer ring $\mathbb Z/8\mathbb Z$, where $2\cdot4=0$ and 2 has no inverse. The **characteristic** of a field is the smallest positive number of times that 1 must be added to itself to get 0. The characteristic of $\mathbb F_8$ is 2, so $1+1=0$.
 
 ---
 
@@ -119,7 +105,7 @@ Zero has no inverse. Distinguish field elements from exponents in its multiplica
 
 ### 3.1 Definitions and basic operations
 
-$\mathbb{F}_p[X]$ is the ring of univariate polynomials with finite-field coefficients. Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ yields $f(X)=q(X)g(X)+r(X)$ with $\deg r<\deg g$. QAP will use a zero remainder to express satisfaction of constraints.
+$\mathbb{F}_p[X]$ is the ring of univariate polynomials with finite-field coefficients. Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ yields $f(X)=q(X)g(X)+r(X)$ with $\deg r<\deg g$. The QAP (Quadratic Arithmetic Program) representation used in Session 4 combines computation constraints into a polynomial divisibility condition, for which a zero remainder is essential.
 
 $$f(X) = q(X) g(X) + r(X), \qquad \deg r < \deg g.$$
 
@@ -173,17 +159,19 @@ The coefficient list, the formal polynomial, and an evaluation at a point are re
 
 The following fundamental fact holds for polynomials over a field:
 
-> **Theorem:** If $f(X) \in \mathbb{F}_p[X]$ is not identically zero and has degree $d$, then $f$ has at most $d$ roots.
+> **Theorem:** If $f(X) \in K[X]$ is not identically zero and has degree $d$, where $K$ is a field, then $f$ has at most $d$ roots.
 
 Read this theorem from the perspective of checking. For a nonzero polynomial, the number of locations where a random evaluation might be zero is bounded by its degree. The absence of zero divisors in a field supports this bound. Next, we extend the idea to several variables.
 
 ### 3.3 Lagrange interpolation
 
+**Lagrange interpolation** is a method for finding the polynomial that passes through specified points with given values.
+
 Given $d+1$ distinct points $(x_0, y_0), \dots, (x_d, y_d)$, there is a unique polynomial of degree at most $d$ passing through all of them:
 
 $$f(X) = \sum_{i=0}^{d} y_i \prod_{j \ne i} \frac{X - x_j}{x_i - x_j}.$$
 
-In this formula, each product is one at its designated point and zero at the other specified points. Weighting and adding these products gives the required values. **Given a degree bound and sufficiently many distinct points, coefficients and evaluation values specify the same polynomial.** Arithmetization will turn tables into polynomials; commitments will allow their values to be checked. Notice why both representations are useful.
+In this formula, each product is one at its designated point and zero at the other specified points. Weighting and adding these products gives the required values. **Given a degree bound and sufficiently many distinct points, coefficients and evaluation values specify the same polynomial.** Arithmetization will turn tables into polynomials; a **polynomial commitment** is a cryptographic commitment that binds its creator to a polynomial and supports proofs of selected evaluation values. Notice why both representations are useful.
 
 The same correspondence has a linear-algebra form using a **Vandermonde matrix**. Write a degree-at-most-two polynomial as $f(X)=a_0+a_1X+a_2X^2$, and collect its coefficients in $c=(a_0,a_1,a_2)^T$. Its values $y=(f(x_0),f(x_1),f(x_2))^T$ at three points are
 
@@ -191,7 +179,7 @@ $$
 y=Vc,\qquad V=\begin{pmatrix}1&x_0&x_0^2\\1&x_1&x_1^2\\1&x_2&x_2^2\end{pmatrix}.
 $$
 
-Each row of $V$ describes evaluation at one point. Its determinant is $(x_1-x_0)(x_2-x_0)(x_2-x_1)$, which is nonzero when the three points are distinct. Therefore $V$ has an inverse and the coefficients can be recovered from the values as $c=V^{-1}y$. Lagrange interpolation expresses this inverse transformation in terms of **basis polynomials**. For more on basis vectors and row reduction, see the [vectors and matrices tutorial](./linear-algebra-tutorial).
+Each row of $V$ describes evaluation at one point. Its determinant, a number used to test whether a matrix is invertible, is $(x_1-x_0)(x_2-x_0)(x_2-x_1)$. It is nonzero when the three points are distinct. Therefore $V$ has an inverse and the coefficients can be recovered from the values as $c=V^{-1}y$. Lagrange interpolation expresses this inverse transformation in terms of **basis polynomials**. For more on basis vectors and row reduction, see the [vectors and matrices tutorial](./linear-algebra-tutorial).
 
 For the same three points $(0,1),(1,2),(2,5)$,
 
@@ -201,7 +189,7 @@ V^{-1}=\begin{pmatrix}1&0&0\\-\frac32&2&-\frac12\\\frac12&-1&\frac12\end{pmatrix
 y=\begin{pmatrix}1\\2\\5\end{pmatrix}.
 $$
 
-Thus $c=V^{-1}y=(1,0,1)^T$, so $f(X)=1+X^2$. Each column of $V^{-1}$ contains the coefficients of the corresponding Lagrange basis polynomial: multiplying that column by $V$ gives the standard basis vector that is 1 at its designated point and 0 at the others. Hence $c=V^{-1}y$ is the same computation as weighting each basis polynomial by its target value $y_i$ and adding the results.
+Thus $c=V^{-1}y=(1,0,1)^T$, so $f(X)=1+X^2$. Each column of $V^{-1}$ contains the coefficients of the corresponding Lagrange basis polynomial: multiplying that column by $V$ gives a unit vector (one coordinate is 1 and all others are 0) at its designated point. Hence $c=V^{-1}y$ is the same computation as weighting each basis polynomial by its target value $y_i$ and adding the results.
 
 First view the construction as a curve over the reals. Interpolate $(0,1),(1,2),(2,5)$ with degree at most two. With $\ell_0=(X-1)(X-2)/2$, $\ell_1=-X(X-2)$ and $\ell_2=X(X-1)/2$,
 
@@ -229,19 +217,33 @@ Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod
 
 <StudyDiagram id="03-2" number="03-5" :en="true" />
 
+#### Reed–Solomon codes: using evaluation values to correct errors
+
+**A Reed–Solomon (RS) code** represents data with a polynomial over a finite field and evaluates that polynomial at multiple points to correct errors or missing data. Each finite-field element is a **symbol**, one value in the encoded data sequence; the ordered list of evaluation values is a **codeword**.
+
+Use $K=\mathbb F_8$, constructed in Section 2.4. Choose coefficients and evaluation points from $K$, and write the polynomial using a separate indeterminate $X$. For example, evaluating $f(X)=1+X$ at the ordered points $D=(0,1,\alpha,\alpha+1)$ gives
+
+$$
+(f(0),f(1),f(\alpha),f(\alpha+1))=(1,0,1+\alpha,\alpha).
+$$
+
+Here two coefficients produce four symbols, adding redundancy to the original data. Values at any two distinct points determine a degree-at-most-one polynomial by Lagrange interpolation. This is a codeword of a $[4,2,3]_8$ RS code. The notation gives its length (4), dimension (2 independent field-symbol coefficients), minimum distance (3), and alphabet $\mathbb F_8$. The minimum distance is the smallest number of positions in which two distinct codewords differ; Session 5 explains its relation to error correction.
+
+Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to construct the coefficient field $K$, while $X$ is the indeterminate in the polynomial ring $K[X]$. After substituting $X=\alpha$, however, use $\alpha^3=\alpha+1$ to calculate the value. In general, an irreducible polynomial of degree $s$ constructs a field with $q=p^s$ elements, so an ordinary RS code can use up to $q$ distinct evaluation points (or up to $q-1$ if restricted to nonzero points). The field size and the degree bound of the encoded polynomial are separate parameters.
+
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
 **Translate roots into divisibility** to connect to QAP. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
 
 $$f(a)=0\quad\Longleftrightarrow\quad (X-a)\mid f(X).$$
 
-For distinct $a_1,\ldots,a_m$, the factors $X-a_j$ are pairwise coprime: no nonconstant factor is shared. Vanishing at every point is therefore equivalent to divisibility by their product:
+For distinct $a_1,\ldots,a_m$, the factors $X-a_j$ are pairwise coprime, meaning they share no nonconstant factor. Vanishing at every point is therefore equivalent to divisibility by their product:
 
 $$D=\{a_1,\ldots,a_m\},\qquad Z_D(X)=\prod_{j=1}^{m}(X-a_j)$$
 
 $$\forall a\in D:\ F(a)=0\quad\Longleftrightarrow\quad Z_D\mid F\quad\Longleftrightarrow\quad \exists H\in K[X]:F=HZ_D.$$
 
-Call $Z_D$ the **vanishing polynomial**. Distinctness matters: listing point 1 twice does not make $F(1)=0$ imply $(X-1)^2\mid F$. A domain of $m$ distinct points also requires at least $m$ elements in the coefficient field.
+Call $Z_D$ the **vanishing polynomial**. Distinctness matters: listing point 1 twice does not make $F(1)=0$ imply $(X-1)^2\mid F$. A domain of $m$ distinct points also requires at least $m$ elements in the coefficient field. The quotient notation $K[X]/(Z_D)$ treats polynomials that differ by a multiple of $Z_D$ as equivalent.
 
 For $K=\mathbb F_7$ and $D=\{1,2\}$,
 
@@ -253,7 +255,7 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 In Session 4, constraint row $j$ corresponds to $a_j$, and $A,B,C$ incorporate the assignment. With $F=AB-C$, row conditions $A(a_j)B(a_j)=C(a_j)$ are exactly $F(a_j)=0$. Their combined form is $AB-C=HZ_D$. **The requirement is the existence of a polynomial $H$.** If rational functions in $K(X)$ were allowed, one could always write $H=F/Z_D$ for nonzero $Z_D$, which does not distinguish satisfying assignments.
 
-Two distinctions matter. First, $F\equiv0\pmod{Z_D}$ means zero remainder, not that $F$ is the zero polynomial; $F=X^3+6$ above is nonzero. For $m\ge2$, $Z_D$ factors into linear terms and $K[X]/(Z_D)$ is not a field. This quotient serves a different purpose from constructing a coefficient field using an irreducible polynomial. Second, control degrees. With ordinary interpolation, $\deg A,\deg B,\deg C<m$ and $m\ge2$. A nonzero $F$ has degree at most $2m-2$, so if divisible, its quotient satisfies $\deg H\le m-2$. When $F=0$, take $H=0$. These bounds apply to this interpolation form; modifications such as blinding require revised bounds.
+Two distinctions matter. First, $F\equiv0\pmod{Z_D}$ means zero remainder, not that $F$ is the zero polynomial; $F=X^3+6$ above is nonzero. For $m\ge2$, $Z_D$ factors into linear terms and $K[X]/(Z_D)$ is not a field. This quotient serves a different purpose from constructing a coefficient field using an irreducible polynomial. Second, control degrees. With ordinary interpolation, $\deg A,\deg B,\deg C<m$ and $m\ge2$. A nonzero $F$ has degree at most $2m-2$, so if divisible, its quotient satisfies $\deg H\le m-2$. When $F=0$, take $H=0$. These bounds apply to this interpolation form; modifications such as **blinding** (adding randomness to hide polynomials used in a proof) require revised bounds.
 
 A later random-point test checks whether $F-HZ_D$ is zero for fixed, degree-bounded $F,H$. It must not allow the quotient value to be chosen after seeing the point. Reuse this correspondence in [Session 4's QAP construction](./session-04#_4-1-from-r1cs-to-qap) and the [interpolation and divisibility guide](./terms/polynomials).
 
@@ -292,7 +294,7 @@ Choose a domain $D$ excluding zero and closed under negation. Squaring maps each
 
 **Being able to fold a table does not establish that the original table has low degree.** The formula also works on arbitrary tables. FRI fixes each table before choosing a random challenge, then checks consistency between layers and the final degree condition. See the [worked example in Session 6](./session-06.md#fri-worked-example).
 
-The field $\mathbb F_8$ in [Section 2.4](#extension-field-coding) has characteristic 2, where $x=-x$ and $2=0$, so these divisions are unavailable. This discussion concerns multiplicative folding in odd characteristic; characteristic-two constructions require a different treatment, using additive evaluation domains.
+The field $\mathbb F_8$ in [Section 2.4](#extension-field-construction) has characteristic 2, where $x=-x$ and $2=0$, so these divisions are unavailable. This discussion concerns multiplicative folding in odd characteristic; characteristic-two constructions require a different treatment, using additive evaluation domains.
 
 
 ---
@@ -317,7 +319,7 @@ The polynomials in the diagram must be fixed before the test point is chosen. Ot
 
 ### 4.2 Statement of the lemma: the multivariate version
 
-> **Schwartz–Zippel lemma:** Let $f(X_1, \dots, X_n) \in \mathbb{F}[X_1, \dots, X_n]$ be a polynomial that is not identically zero, with total degree $d$. If the values of the variables are chosen independently and uniformly from a nonempty finite set $S \subseteq \mathbb{F}$, then
+> **Schwartz–Zippel lemma:** Let $f(X_1, \dots, X_n) \in \mathbb{F}[X_1, \dots, X_n]$ be a polynomial that is not identically zero, with total degree $d$. If the values of the variables are chosen independently (each choice does not affect the others) and uniformly (each element has the same chance) from a nonempty finite set $S \subseteq \mathbb{F}$, then
 > $$\Pr[f(r_1, \dots, r_n) = 0] \le \frac{d}{|S|}.$$
 
 For one variable, $n=1$, this is exactly the fact from Section 3.2 that a polynomial has at most $d$ roots. The multivariate version extends it inductively. Sketch the proof in class by induction on $n$.
@@ -364,16 +366,16 @@ As an algorithm, choose a random point $r$ and answer “identically zero” exa
 
 Before naming the complexity classes, examine the error direction. If $h$ is the zero polynomial, every sample gives the right answer. If it is nonzero, the answer can be wrong only when the sample happens to be a root; the Schwartz–Zippel lemma bounds that probability. Thus, for the question “Is $h$ identically zero?”, the algorithm can answer Yes incorrectly only on a No instance. If we reverse the question to “Is $h$ nonzero?”, the error direction reverses: it can answer No incorrectly only on a Yes instance.
 
-Randomized polynomial-time decision algorithms with these one-sided error directions are called **coRP** (for “Is $h$ identically zero?”) and **RP** (for “Is $h$ nonzero?”), respectively. **BPP** allows bounded error on either answer, for example at most $1/3$. “Polynomial time” is measured against the input description length, not just the polynomial's degree. With an efficiently evaluable representation and a suitable sampling space, PIT for identity is in coRP, and coRP is contained in BPP. The direction of error is what connects this analysis to soundness.
+Randomized polynomial-time decision algorithms with these one-sided error directions are called **coRP** (the complement of RP; for this question, “Is $h$ identically zero?”) and **RP** (**Randomized Polynomial time**; here, “Is $h$ nonzero?”), respectively. **BPP** (**Bounded-error Probabilistic Polynomial time**) allows bounded error on either answer, for example at most $1/3$. “Polynomial time” is measured against the input description length, not just the polynomial's degree. With an efficiently evaluable representation and a suitable sampling space, PIT for identity is in coRP, and coRP is contained in BPP. The direction of error is what connects this analysis to soundness.
 
-For this course, its crucial role is as **the theoretical foundation for polynomial identity testing, a core technique in PCPs and IOPs**. In many SNARK and STARK protocols, the prover asserts that a polynomial relation holds. Rather than checking the entire relation, the verifier checks evaluations at random points, or random linear combinations. The Schwartz–Zippel lemma provides the mathematical justification for this idea of checking at a random point without examining the whole object.
+For this course, its crucial role is as **the theoretical foundation for polynomial identity testing, a core technique in PCPs and IOPs**. In many SNARKs (Succinct Non-interactive Arguments of Knowledge, proof systems with short proofs that can be checked without interaction) and STARKs (Scalable Transparent Arguments of Knowledge, proof systems designed to scale without a secret trusted setup), the prover asserts that a polynomial relation holds. Rather than checking the entire relation, the verifier checks evaluations at random points, or random linear combinations (sums formed using random coefficients). The Schwartz–Zippel lemma provides the mathematical justification for this idea of checking at a random point without examining the whole object.
 
 *(We will study concrete applications in the later sessions of Act II on FRI and PCPs/IOPs. Today we first establish why this technique supports soundness.)*
 
 ---
 
 ::: tip Connection to PLONK: finite fields, interpolation and random checks
-PLONK places gate values at points in a finite-field domain $H$ and interpolates each column as a polynomial. This $H$ represents circuit rows; it is distinct in role from the set used to sample soundness challenges. For copy constraints, the prover commits to the witness columns first, then random challenges mix values with position labels. Session 12 bounds the chance of accidental equality for a false relation using polynomial degree. See [Session 12's gate constraints](./session-12#_2-2-the-basic-constraint) and [permutation argument](./session-12#_3-2-the-idea-behind-the-permutation-argument), keeping the evaluation domain distinct from challenge points.
+PLONK (the proof system studied in Session 12) places gate values at points in a finite-field domain $H$ and interpolates each column as a polynomial. This $H$ represents circuit rows; it is distinct in role from the set used to sample soundness challenges. For copy constraints, the prover commits to the witness columns first, then random challenges mix values with position labels. Session 12 bounds the chance of accidental equality for a false relation using polynomial degree. See [Session 12's gate constraints](./session-12#_2-2-the-basic-constraint) and [permutation argument](./session-12#_3-2-the-idea-behind-the-permutation-argument), keeping the evaluation domain distinct from challenge points.
 :::
 
 ## 5. Understanding the sampling set S and its error probability {#_5-exercises-concrete-examples-of-identity-testing}
@@ -455,7 +457,7 @@ Let $h=f-g$ have $n$ variables and total degree at most $d\ge1$. Write $m=|S|>d$
 
 In the **field-operation model**, count each field addition or multiplication as one operation. If one evaluation costs $C_{\mathrm{eval}}$ operations, $k$ tests cost $O(kC_{\mathrm{eval}})$ field operations. The representation matters:
 
-- **A univariate coefficient list:** Horner's rule, $a_0+X(a_1+X(\cdots+Xa_d))$, evaluates a degree-$d$ polynomial in $O(d)$ field operations, giving $O(kd)$ for the tests. Direct coefficient comparison also takes $O(d)$ operations when the lists are already available; random testing is not automatically faster.
+- **A univariate coefficient list:** Horner's rule evaluates a polynomial by nesting additions and multiplications in the form $a_0+X(a_1+X(\cdots+Xa_d))$. It evaluates a degree-$d$ polynomial in $O(d)$ field operations, giving $O(kd)$ for the tests. Direct coefficient comparison also takes $O(d)$ operations when the lists are already available; random testing is not automatically faster.
 - **An arithmetic circuit:** With $L$ addition, subtraction, and multiplication gates, evaluating every gate once costs $O(L)$ field operations, or $O(kL)$ for $k$ points. The benefit is avoiding expansion of a compact multivariate expression into a potentially enormous list of monomials.
 - **Oracle access to values:** There are $k$ queries. This does not include the cost of computing the values or authenticating values supplied by a prover. Polynomial commitments introduce additional costs that must be counted separately.
 
@@ -496,7 +498,7 @@ Today we studied fields and polynomials as tools for later checks. Review which 
 - The Schwartz–Zippel lemma: polynomial identities can be tested probabilistically at one random point without inspecting the entire polynomial.
 - The lemma's role as the theoretical basis of polynomial identity testing, widely used in PCPs and IOPs.
 
-In Session 4, we begin concrete arithmetization techniques: R1CS, QAP, and AIR, which translate general computation into polynomial constraints. We will also connect them to circuit complexity through the Cook–Levin theorem and examine why this translation is theoretically justified from a complexity-theoretic perspective.
+In Session 4, we begin concrete arithmetization techniques: R1CS (Rank-1 Constraint System, representing computation with constraints on products of linear forms, which are sums of variables multiplied by coefficients), QAP (Quadratic Arithmetic Program, collecting constraints into polynomial divisibility), and AIR (Algebraic Intermediate Representation, representing computation as a trace table with polynomial constraints on state transitions). We will also connect them to circuit complexity through the Cook–Levin theorem and examine why this translation is theoretically justified from a complexity-theoretic perspective.
 
 ---
 
