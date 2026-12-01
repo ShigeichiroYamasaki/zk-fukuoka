@@ -452,8 +452,8 @@ export const diagrams = {
     "curveB": ["g(x) = −x² + 2", "g(x) = −x² + 2"],
     "samePoint": ["同じ値", "same value"],
     "note": [
-      "実数上の f(x)=x² と g(x)=−x²+2 を描いた．二つは x=−1 と x=1 で同じ値をとる．このグラフは実数上の形による直感を示す．有限体では連続曲線ではなく，各入力に対する値を扱う．",
-      "The graph shows f(x)=x² and g(x)=−x²+2 over the real numbers. They have the same value at x=−1 and x=1. This gives intuition from real-valued curves; over a finite field, we work with values at individual inputs rather than a continuous curve."
+      "有限体の要素は離散的なので，値を連続曲線で結ばず，各入力に対する値として扱う．",
+      "Finite-field elements are discrete, so we handle values at individual inputs rather than joining them with a continuous curve."
     ]
   },
   "04-1": {
