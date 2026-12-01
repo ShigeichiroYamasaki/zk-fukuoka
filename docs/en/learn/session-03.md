@@ -41,7 +41,7 @@ Why translate computation into polynomials? In Session 2, Schnorr used the group
 
 The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. This suggests comparing values at random points instead of comparing every coefficient. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
 
-Figure 03-1 shows two polynomials of degree at most 2 whose graphs intersect at two points. In general, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Section 3.2 explains this using the root bound.
+This property follows from the root bound in Section 3.2: distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Figure 03-1 gives an example over the real numbers.
 
 <StudyDiagram id="03-10" number="03-1" :en="true" />
 
