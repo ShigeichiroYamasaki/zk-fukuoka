@@ -61,6 +61,8 @@ For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. In addition
 
 An irreducible polynomial over $\mathbb{F}_p$ defines an extension field $\mathbb{F}_{p^k}$. Extensions are useful when balancing the size of a sampling space with efficient machine arithmetic. Distinguish extensions of prime fields from extensions in characteristic two. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from a polynomial ring. **FRI (Fast Reed–Solomon IOP of Proximity) is a protocol for testing whether an evaluation table corresponds to a low-degree polynomial.** When reading FRI or AIR, identify the fields used for coefficients and evaluation points. Session 6 explains FRI in detail.
 
+<StudyDiagram id="03-11" number="03-2" :en="true" />
+
 ### 2.3 The structure of the multiplicative group
 
 The nonzero elements $\mathbb{F}_p^*$ form a cyclic group of order $p-1$. Powers of a generator give structured evaluation points. A desired power-of-two subgroup requires its order to divide $p-1$. This condition matters when using NTTs to accelerate evaluation and interpolation.
@@ -159,7 +161,7 @@ The quotient is $X+1$ and the remainder is 2, so divisibility fails. This differ
 
 The coefficient list, the formal polynomial, and an evaluation at a point are related but distinct objects. The diagram summarizes these three stages and why a degree bound plus several points is needed to recover the original polynomial from evaluations.
 
-<StudyDiagram id="03-7" number="03-2" :en="true" />
+<StudyDiagram id="03-7" number="03-3" :en="true" />
 
 ### 3.2 The basic theorem on the number of roots
 
@@ -201,7 +203,7 @@ $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
 At each prescribed point exactly one basis is one. Toggle the weighted bases to compare the terms with their sum. Without the degree restriction, other polynomials can pass through the same three points.
 
-<PolynomialVisual kind="interpolation" number="3" :en="true" />
+<PolynomialVisual kind="interpolation" number="4" :en="true" />
 
 
 
@@ -219,7 +221,7 @@ At each prescribed point exactly one basis is one. Toggle the weighted bases to 
 
 Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod7$. Coordinates no longer describe the real curve.
 
-<StudyDiagram id="03-2" number="03-4" :en="true" />
+<StudyDiagram id="03-2" number="03-5" :en="true" />
 
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
@@ -278,7 +280,7 @@ For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{e
 
 The diagram summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" number="03-5" :en="true" />
+<StudyDiagram id="03-8" number="03-6" :en="true" />
 
 Choose a domain $D$ excluding zero and closed under negation. Squaring maps each pair $\{x,-x\}$ to one point, so $D'=\{x^2:x\in D\}$ has half as many elements. The order-eight multiplicative subgroup $\{1,2,4,8,16,15,13,9\}$ of $\mathbb F_{17}$ squares to $\{1,4,16,13\}$ and then to $\{1,16\}$.
 
@@ -303,7 +305,7 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" number="03-6" :en="true" />
+<StudyDiagram id="03-9" number="03-7" :en="true" />
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -322,7 +324,7 @@ What becomes small here is the number of points checked. Computing an evaluation
 
 Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. Intersections with the horizontal axis are precisely the test points that miss this difference. Fix the polynomials before sampling.
 
-<PolynomialVisual kind="testing" number="7" :en="true" />
+<PolynomialVisual kind="testing" number="8" :en="true" />
 
 
 
