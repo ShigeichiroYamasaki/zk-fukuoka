@@ -43,7 +43,6 @@ const chartPath = series => series.points.map(([round, count], index) => `${inde
     </svg>
    </div>
    <div class="sd-legend"><span v-for="(series, index) in d.series" :key="index">{{ index === 0 ? '●' : '■' }} {{ tx(series.label) }}</span></div>
-   <p class="sd-note">{{ tx(d.note) }}</p>
   </template>
   <template v-else-if="d.type === 'polynomial-crossings'">
    <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable polynomial graph' : '横にスクロールできる多項式のグラフ'">
@@ -61,7 +60,6 @@ const chartPath = series => series.points.map(([round, count], index) => `${inde
      <g class="sd-poly-legend"><line x1="95" y1="52" x2="125" y2="52" class="sd-poly-curve-a"/><text x="132" y="57">{{ tx(d.curveA) }}</text><line x1="300" y1="52" x2="330" y2="52" class="sd-poly-curve-b"/><text x="337" y="57">{{ tx(d.curveB) }}</text></g>
     </svg>
    </div>
-   <p class="sd-note">{{ tx(d.note) }}</p>
   </template>
   <template v-else-if="d.type === 'merkle'">
    <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable tree diagram' : '横にスクロールできる木構造図'"><svg viewBox="0 0 620 270" role="img" :aria-label="tx(d.alt)">
@@ -166,6 +164,7 @@ const chartPath = series => series.points.map(([round, count], index) => `${inde
     </div>
    </div>
   </template>
+  <!-- Keep notes in this shared location so each diagram displays its note only once. -->
   <p class="sd-note">{{ tx(d.note) }}</p>
  </figure>
 </template>
