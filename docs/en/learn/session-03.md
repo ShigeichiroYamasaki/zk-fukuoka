@@ -59,7 +59,9 @@ For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. In addition
 
 ### 2.2 A brief mention of extension fields
 
-An irreducible polynomial over $\mathbb{F}_p$ defines an extension field $\mathbb{F}_{p^k}$. Extensions are useful when balancing the size of a sampling space with efficient machine arithmetic. Distinguish extensions of prime fields from extensions in characteristic two. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from a polynomial ring. **FRI (Fast Reed–Solomon IOP of Proximity) is a protocol for testing whether an evaluation table corresponds to a low-degree polynomial.** When reading FRI or AIR, identify the fields used for coefficients and evaluation points. Session 6 explains FRI in detail.
+An irreducible polynomial over $\mathbb{F}_p$ defines an extension field. An extension has more elements than its base field; [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from a polynomial ring.
+
+The connection to FRI is that FRI works with evaluation tables over a finite field and uses random challenges in its low-degree test. In some constructions, a challenge or evaluation point is sampled from an extension field, which offers more possible values than the base field. A larger sampling space can help reduce the chance that a false relation passes by coincidence. This is related to the idea behind the Schwartz–Zippel lemma in Section 4.2: sampling from a larger set lowers the chance of hitting a root of a nonzero polynomial. An extension field is not a requirement of FRI; the field choice depends on the evaluation domain and the protocol's security and efficiency parameters. **FRI (Fast Reed–Solomon IOP of Proximity) is a protocol for testing whether an evaluation table corresponds to a low-degree polynomial.** Session 6 explains its construction in detail.
 
 <StudyDiagram id="03-11" number="03-2" :en="true" />
 
