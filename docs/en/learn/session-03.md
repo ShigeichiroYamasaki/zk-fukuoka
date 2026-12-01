@@ -39,7 +39,7 @@ In terms of the two-axis matrix introduced in the previous session, today we beg
 
 Why translate computation into polynomials? In Session 2, Schnorr used the group structure of its relation to obtain a verification equation. We cannot simply reuse that equation for arbitrary computation. Instead, we represent computation in a common algebraic language and use checking methods for that language.
 
-The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. This suggests comparing values at random points instead of comparing every coefficient. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
+The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. This suggests comparing values at random points instead of comparing every coefficient. An **evaluation table** lists the pairs $(x_i,f(x_i))$ obtained by evaluating a polynomial $f$ on a finite set $D=\{x_1,\ldots,x_m\}$. It represents the polynomial by its values at selected points rather than by its coefficients. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
 
 This property follows from the root bound in Section 3.2: distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Figure 03-1 gives an example over the real numbers.
 
