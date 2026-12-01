@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { diagrams } from './studyDiagrams';
-const props = defineProps({ id: String, en: Boolean });
+const props = defineProps({ id: String, number: String, en: Boolean });
 const d = computed(() => diagrams[props.id]);
 const tx = value => {
  if (Array.isArray(value) && value.length === 2 && value.every(item => typeof item === 'string')) return value[props.en ? 1 : 0];
@@ -11,8 +11,8 @@ const px = x => 48 + x / d.value.maxX * 520;
 const py = y => 260 - y / d.value.maxY * 220;
 </script>
 <template>
- <figure class="study-diagram" :id="`figure-${id}`" :aria-labelledby="`caption-${id}`">
-  <figcaption :id="`caption-${id}`"><span class="sd-number">{{ en ? 'Figure' : '図' }} {{ id }}</span><strong>{{ tx(d.title) }}</strong></figcaption>
+ <figure class="study-diagram" :id="`figure-${number || id}`" :aria-labelledby="`caption-${number || id}`">
+  <figcaption :id="`caption-${number || id}`"><span class="sd-number">{{ en ? 'Figure' : '図' }} {{ number || id }}</span><strong>{{ tx(d.title) }}</strong></figcaption>
   <p v-if="d.lead" class="sd-lead">{{ tx(d.lead) }}</p>
   <template v-if="d.type === 'scatter'">
    <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable graph' : '横にスクロールできるグラフ'"><svg viewBox="0 0 620 310" role="img" :aria-label="tx(d.alt)">

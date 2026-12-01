@@ -41,9 +41,9 @@ Why translate computation into polynomials? In Session 2, Schnorr used the group
 
 The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. This suggests comparing values at random points instead of comparing every coefficient. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
 
-Figure 03-10 shows two polynomials of degree at most 2 whose graphs intersect at two points. In general, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Section 3.2 explains this using the root bound.
+Figure 03-1 shows two polynomials of degree at most 2 whose graphs intersect at two points. In general, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Section 3.2 explains this using the root bound.
 
-<StudyDiagram id="03-10" :en="true" />
+<StudyDiagram id="03-10" number="03-1" :en="true" />
 
 We will study concrete arithmetization techniques—how to turn computation into polynomial constraints—in Session 4. Today we prepare by developing the algebra of polynomials and the testing capabilities it provides.
 
@@ -91,12 +91,9 @@ Two coefficients produce four symbols. Any two distinct points allow interpolati
 
 In general, an irreducible polynomial of degree $s$ constructs $q=p^s$ field elements. Ordinary RS evaluation uses $n\le q$ distinct points, or $n\le q-1$ if only nonzero elements are used. Field size and the degree bound of the polynomial being encoded are separate parameters.
 
-<span id="figure-03-1"></span>
-<span id="caption-03-1"></span>
+<div class="captioned-table" id="table-03-1" role="group" aria-labelledby="table-caption-03-1">
 
-<div class="captioned-table" id="table-03-4" role="group" aria-labelledby="table-caption-03-4">
-
-<p class="table-caption" id="table-caption-03-4"><strong>Table 03-4：Arithmetic modulo 7: divide by multiplying an inverse</strong></p>
+<p class="table-caption" id="table-caption-03-1"><strong>Table 03-1：Arithmetic modulo 7: divide by multiplying an inverse</strong></p>
 
 | Step / stage | Explanation |
 | --- | --- |
@@ -162,7 +159,7 @@ The quotient is $X+1$ and the remainder is 2, so divisibility fails. This differ
 
 The coefficient list, the formal polynomial, and an evaluation at a point are related but distinct objects. The diagram summarizes these three stages and why a degree bound plus several points is needed to recover the original polynomial from evaluations.
 
-<StudyDiagram id="03-7" :en="true" />
+<StudyDiagram id="03-7" number="03-2" :en="true" />
 
 ### 3.2 The basic theorem on the number of roots
 
@@ -204,13 +201,13 @@ $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
 At each prescribed point exactly one basis is one. Toggle the weighted bases to compare the terms with their sum. Without the degree restriction, other polynomials can pass through the same three points.
 
-<PolynomialVisual kind="interpolation" :en="true" />
+<PolynomialVisual kind="interpolation" number="3" :en="true" />
 
 
 
-<div class="captioned-table" id="table-03-1" role="group" aria-labelledby="table-caption-03-1">
+<div class="captioned-table" id="table-03-2" role="group" aria-labelledby="table-caption-03-2">
 
-<p class="table-caption" id="table-caption-03-1"><strong>Table 03-1：Weighted basis and polynomial values at interpolation points</strong></p>
+<p class="table-caption" id="table-caption-03-2"><strong>Table 03-2：Weighted basis and polynomial values at interpolation points</strong></p>
 
 | x | ℓ₀(x) | 2ℓ₁(x) | 5ℓ₂(x) | f(x) |
 | --- | --- | --- | --- | --- |
@@ -222,7 +219,7 @@ At each prescribed point exactly one basis is one. Toggle the weighted bases to 
 
 Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod7$. Coordinates no longer describe the real curve.
 
-<StudyDiagram id="03-2" :en="true" />
+<StudyDiagram id="03-2" number="03-4" :en="true" />
 
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
@@ -281,7 +278,7 @@ For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{e
 
 The diagram summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" :en="true" />
+<StudyDiagram id="03-8" number="03-5" :en="true" />
 
 Choose a domain $D$ excluding zero and closed under negation. Squaring maps each pair $\{x,-x\}$ to one point, so $D'=\{x^2:x\in D\}$ has half as many elements. The order-eight multiplicative subgroup $\{1,2,4,8,16,15,13,9\}$ of $\mathbb F_{17}$ squares to $\{1,4,16,13\}$ and then to $\{1,16\}$.
 
@@ -306,7 +303,7 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" :en="true" />
+<StudyDiagram id="03-9" number="03-6" :en="true" />
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -325,13 +322,13 @@ What becomes small here is the number of points checked. Computing an evaluation
 
 Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. Intersections with the horizontal axis are precisely the test points that miss this difference. Fix the polynomials before sampling.
 
-<PolynomialVisual kind="testing" :en="true" />
+<PolynomialVisual kind="testing" number="7" :en="true" />
 
 
 
-<div class="captioned-table" id="table-03-2" role="group" aria-labelledby="table-caption-03-2">
+<div class="captioned-table" id="table-03-3" role="group" aria-labelledby="table-caption-03-3">
 
-<p class="table-caption" id="table-caption-03-2"><strong>Table 03-2：Candidate test points and values of the difference polynomial</strong></p>
+<p class="table-caption" id="table-caption-03-3"><strong>Table 03-3：Candidate test points and values of the difference polynomial</strong></p>
 
 | x | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -339,12 +336,9 @@ Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. In
 
 </div>
 
-<span id="figure-03-3"></span>
-<span id="caption-03-3"></span>
+<div class="captioned-table" id="table-03-4" role="group" aria-labelledby="table-caption-03-4">
 
-<div class="captioned-table" id="table-03-5" role="group" aria-labelledby="table-caption-03-5">
-
-<p class="table-caption" id="table-caption-03-5"><strong>Table 03-5：A larger sample set lowers the false-acceptance bound</strong></p>
+<p class="table-caption" id="table-caption-03-4"><strong>Table 03-4：A larger sample set lowers the false-acceptance bound</strong></p>
 
 | Condition | Upper bound on a false zero result |
 | --- | --- |
@@ -400,9 +394,9 @@ $$\Pr[h(r)=0]\le\min\left(1,\frac{d}{|S|}\right).$$
 
 A probability cannot exceed 1. When $d/|S|\ge1$, the lemma supplies no useful small-error guarantee.
 
-<div class="captioned-table" id="table-03-3" role="group" aria-labelledby="table-caption-03-3">
+<div class="captioned-table" id="table-03-5" role="group" aria-labelledby="table-caption-03-5">
 
-<p class="table-caption" id="table-caption-03-3"><strong>Table 03-3：Sampling sets and error probabilities for a quadratic polynomial</strong></p>
+<p class="table-caption" id="table-caption-03-5"><strong>Table 03-5：Sampling sets and error probabilities for a quadratic polynomial</strong></p>
 
 | Sampling set $S\subseteq\mathbb{F}_{101}$ | $\lvert S\rvert$ | Roots in $S$ | Actual error probability | Degree-2 upper bound |
 | --- | --- | --- | --- | --- |
@@ -431,7 +425,7 @@ For $S=\{0,1,\ldots,15\}\subset\mathbb{F}_{101}$ and $d=2$, the bound is $1/8$ f
 
 ### 5.4 Repetition cannot always compensate for a small field
 
-With $S=\{1,3\}$ in Table 03-3, every test misses the difference, however often it is repeated. Sampling the entire field need not fix the problem either. The formal polynomial
+With $S=\{1,3\}$ in Table 03-5, every test misses the difference, however often it is repeated. Sampling the entire field need not fix the problem either. The formal polynomial
 
 $$u(X)=X^{101}-X$$
 
@@ -445,7 +439,7 @@ The lemma does not require $S$ to be closed under addition or multiplication. Su
 
 A domain chosen for fast polynomial evaluation need not be the same set used to sample soundness challenges. For example, let $Z_D(X)=\prod_{a\in D}(X-a)$ vanish on a constraint domain $D$. Even if two polynomials differ by a nonzero multiple $Z_D(X)H(X)$, sampling only inside $D$ cannot detect that difference. Keep these roles separate when reading the QAP identities in Session 4.
 
-First choose a degree bound $d$ and acceptable error $\varepsilon$, then select the field, sampling set, and number of independent tests. Finally check that the polynomial is fixed before sampling, sampling is uniform, and evaluations are authentic. With these points understood, vary the sets in Table 03-3 and calculate both the bound and the actual probability as an exercise.
+First choose a degree bound $d$ and acceptable error $\varepsilon$, then select the field, sampling set, and number of independent tests. Finally check that the polynomial is fixed before sampling, sampling is uniform, and evaluations are authentic. With these points understood, vary the sets in Table 03-5 and calculate both the bound and the actual probability as an exercise.
 
 ### 5.6 Measuring complexity: query count is not running time
 

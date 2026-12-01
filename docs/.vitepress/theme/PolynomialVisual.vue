@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { basis, quadratic, difference, gridZeros } from './polynomialExamples.js';
-const props = defineProps({ kind: String, en: Boolean });
+const props = defineProps({ kind: String, number: String, en: Boolean });
 const tx = (ja, en) => props.en ? en : ja;
 const showBasis = ref(false);
 const interpolation = computed(() => props.kind === 'interpolation');
@@ -16,11 +16,15 @@ const path = fn => Array.from({ length: 181 }, (_, i) => {
  return `${i ? 'L' : 'M'}${px(x).toFixed(2)},${py(fn(x)).toFixed(2)}`;
 }).join(' ');
 const value = x => interpolation.value ? quadratic(x) : difference(x);
+const figureNumber = offset => {
+ const fallback = interpolation.value ? 4 : 5;
+ return String(Number(props.number || fallback) + offset);
+};
 </script>
 
 <template>
  <figure class="pv" :aria-labelledby="`pv-${kind}`">
-  <figcaption :id="`pv-${kind}`"><span>{{ tx('図', 'Figure') }} {{ interpolation ? '03-4' : '03-5' }}： </span>{{ interpolation ? tx('実数上の補間：3点から放物線を復元する', 'Interpolation over the reals: recover a parabola from three points') : tx('一変数：零点を引いたときだけ見逃す', 'One variable: a test misses the difference only at a root') }}</figcaption>
+  <figcaption :id="`pv-${kind}`"><span>{{ tx('図', 'Figure') }} 03-{{ figureNumber(0) }}： </span>{{ interpolation ? tx('実数上の補間：3点から放物線を復元する', 'Interpolation over the reals: recover a parabola from three points') : tx('一変数：零点を引いたときだけ見逃す', 'One variable: a test misses the difference only at a root') }}</figcaption>
   <p>{{ interpolation ? tx('f(x) = x² + 1．指定した点は (0, 1)，(1, 2)，(2, 5)．', 'f(x) = x² + 1. The prescribed points are (0, 1), (1, 2), (2, 5).') : tx('h(x) = f(x) − g(x) = (x − 1)(x − 3)．S = {0, 1, 2, 3, 4, 5, 6} から一様に選ぶ．', 'h(x) = f(x) − g(x) = (x − 1)(x − 3). Sample uniformly from S = {0, 1, 2, 3, 4, 5, 6}.') }}</p>
   <label v-if="interpolation" class="pv-control"><input type="checkbox" v-model="showBasis"> {{ tx('重み付き基底 ℓ₀，2ℓ₁，5ℓ₂ を重ねる', 'Overlay weighted bases ℓ₀, 2ℓ₁, 5ℓ₂') }}</label>
   <div class="pv-scroll" tabindex="0" :aria-label="tx('グラフを横スクロール', 'Scrollable graph')">
@@ -43,7 +47,7 @@ const value = x => interpolation.value ? quadratic(x) : difference(x);
   <p class="note">{{ interpolation ? tx('曲線は実数上の例である．有限体でも同じ補間公式を使えるが，座標は離散的な元であり，滑らかな曲線では結ばない．', 'This continuous curve is over the reals. The same interpolation formula works over finite fields, but field elements are discrete and are not joined by a smooth curve.') : tx('見逃す確率は 2/7 = d/|S|．それ以外の5点では違いを検出する．実数全体から選ぶのではなく，有限集合Sの7点から選ぶ例である．', 'The miss probability is 2/7 = d/|S|. The other five points detect a difference. Sampling is from the seven-point finite set S, not from all real numbers.') }}</p>
  </figure>
  <figure v-if="!interpolation" class="pv" aria-labelledby="pv-grid">
-  <figcaption id="pv-grid"><span>{{ tx('図', 'Figure') }} 03-6： </span>{{ tx('二変数：49個の候補点のうち，零点は13個', 'Two variables: 13 zeros among 49 candidate points') }}</figcaption>
+  <figcaption id="pv-grid"><span>{{ tx('図', 'Figure') }} 03-{{ figureNumber(1) }}： </span>{{ tx('二変数：49個の候補点のうち，零点は13個', 'Two variables: 13 zeros among 49 candidate points') }}</figcaption>
   <p>{{ tx('F₇ 上で h(X, Y) = (X − 1)(Y − 3)．全次数は2．S = F₇ として，XとYを独立かつ一様に選ぶ．', 'Over F₇, h(X, Y) = (X − 1)(Y − 3) has total degree 2. Choose X and Y independently and uniformly from S = F₇.') }}</p>
   <svg class="gridplot" viewBox="0 0 400 340" role="img" :aria-label="tx('7行7列の点．Xが1の列とYが3の行にある13点が零点', 'A seven by seven grid: the column X = 1 and row Y = 3 contain 13 zeros')">
    <template v-for="y in 7" :key="y"><template v-for="x in 7" :key="x"><circle :cx="70+(x-1)*40" :cy="275-(y-1)*40" r="11" :class="gridZeros(x-1,y-1) ? 'root' : 'sample'"/><text v-if="gridZeros(x-1,y-1)" :x="70+(x-1)*40" :y="280-(y-1)*40" text-anchor="middle" class="zero">0</text></template></template>
