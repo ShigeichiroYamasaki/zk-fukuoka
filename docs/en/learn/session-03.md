@@ -73,7 +73,9 @@ The nonzero elements $\mathbb{F}_p^*$ form a cyclic group of order $p-1$. Powers
 
 ### 2.4 Building finite-field symbols from an irreducible polynomial {#extension-field-coding}
 
-Session 5 uses a finite-field element as one data **symbol**. The relevant construction is a finite extension obtained modulo an irreducible polynomial, not the rational-function field $K(X)$.
+**A Reed–Solomon (RS) code** represents data with a polynomial over a finite field and evaluates that polynomial at multiple points to correct errors or missing data.
+
+Session 5 uses a finite-field element as one data **symbol**. In a Reed–Solomon code, each symbol is an element of a finite field. The relevant construction is a finite extension obtained modulo an irreducible polynomial, not the rational-function field $K(X)$.
 
 Over $\mathbb F_2$, choose $m(T)=T^3+T+1$. Both 0 and 1 give value 1, so it has no root. A reducible cubic has a linear factor; hence $m$ is irreducible. Set
 
