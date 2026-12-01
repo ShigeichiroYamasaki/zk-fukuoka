@@ -480,8 +480,8 @@ export const diagrams = {
       },
     ],
     "note": [
-      "例として，初期の表の要素数を64，次数上限を16とした．縦軸は対数目盛なので，折れ線が一段下がるごとに値は半分になる．グラフは有限体の値ではなく，表の大きさと次数上限の変化を描いている．各段階の整合性と最終次数を検査する詳細は第6回で扱う．",
-      "For illustration, the initial table has 64 entries and the degree bound is 16. The vertical axis is logarithmic, so each downward step halves the value. The graph plots table size and degree bound, not finite-field values. Session 6 explains the consistency checks at each stage and the final degree test."
+      "縦軸は表の要素数と次数上限を表し，有限体の要素値を実数グラフにしたものではない．",
+      "The vertical axis shows table size and the degree bound; it does not plot finite-field elements as real numbers."
     ]
   },
   "04-1": {
