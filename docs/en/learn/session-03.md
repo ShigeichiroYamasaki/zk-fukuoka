@@ -27,9 +27,11 @@ Last time, we saw why general computations need translation into a form that can
 
 Today's three objectives are:
 
-1. Establish the algebraic foundations of finite fields and polynomial rings (the algebraic structures whose elements are polynomials with addition and multiplication), which will provide a common language for all subsequent lectures.
-2. Understand the Schwartz–Zippel lemma, which bounds the chance that a nonzero polynomial evaluates to zero at a randomly chosen point, and how it supports probabilistic identity checks.
-3. Understand how this lemma supports polynomial identity testing (deciding whether a polynomial is identically zero—or, equivalently, whether two polynomials have identical coefficients—using evaluations) in PCPs (Probabilistically Checkable Proofs, where a verifier checks only a few randomly chosen proof locations) and IOPs (Interactive Oracle Proofs, interactive protocols where the verifier queries only a few locations in each proof message), making it a **complexity-theoretic** tool rather than merely an isolated result in algebra.
+1. Understand how finite fields and polynomials are used to check proofs.
+2. Learn how values at a few points can reveal whether two polynomial expressions differ.
+3. Understand how this idea helps verify proofs by checking only a small part.
+
+In this session, we use random evaluations to test whether polynomial expressions are identical. The **Schwartz–Zippel lemma** bounds the chance that different polynomials happen to agree at a sampled point. **Polynomial identity testing** is the problem of deciding whether a polynomial is identically zero. A **PCP (Probabilistically Checkable Proof)** lets a verifier read a few randomly selected locations in a proof. An **IOP (Interactive Oracle Proof)** extends this idea to multiple rounds, with the verifier querying only a few locations in each proof message. The following sections explain how these ideas connect to complexity theory and proof verification.
 
 In terms of the two-axis matrix introduced in the previous session, today we begin preparing the tools for arithmetization that support the expressiveness axis.
 
