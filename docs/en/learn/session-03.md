@@ -43,6 +43,8 @@ Why translate computation into polynomials? A polynomial is a finite sum of term
 
 The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. The degree is the largest exponent with a nonzero coefficient. This suggests comparing values at random points instead of comparing every coefficient. An **evaluation table** lists the pairs $(x_i,f(x_i))$ obtained by evaluating a polynomial $f$ on a finite set $D=\{x_1,\ldots,x_m\}$. It represents the polynomial by its values at selected points rather than by its coefficients. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
 
+Here is how this preparation connects to witnesses for general computations. In Session 4, we translate a program into either a circuit (a composition of small operations) or an execution trace (the states at each computation step listed in order). We arrange inputs kept private by the prover and intermediate values so that the computation’s conditions all hold. That collection of values is a witness for the circuit or trace. The polynomials in this session do not directly construct the witness. They prepare a way to represent the computation record containing it and efficiently check whether its conditions hold.
+
 This property follows from the root-count theorem in Section 3.2: a root is a point where a polynomial evaluates to zero, and a nonzero polynomial of degree $d$ has at most $d$ roots. Thus, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Figure 03-1 gives an example over the real numbers.
 
 <StudyDiagram id="03-10" number="03-1" :en="true" />
