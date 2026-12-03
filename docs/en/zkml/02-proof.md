@@ -8,13 +8,13 @@ import { withBase } from 'vitepress'
 
 # 2. Run private-input inference proofs
 
-Updated: October 18, 2026
+Updated: December 3, 2026
 
 [Overview](./) · [Model and arithmetization](./01-model) · [Docker environment](../exercises/manuals#docker)
 
 ## Download and run
 
-Use a maintained stable Ruby release, a Node.js LTS environment and npm. Save these four files in one new exercise directory.
+Use the latest stable patch release in Ruby 4.0.x, a Node.js LTS environment and npm. Save these four files in one new exercise directory.
 
 | File | Purpose |
 | --- | --- |

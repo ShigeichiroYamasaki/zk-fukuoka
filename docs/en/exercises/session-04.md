@@ -8,6 +8,8 @@ import { withBase } from "vitepress";
 
 # Session 4 exercise: from balanced deposits and withdrawals to R1CS, QAP, and AIR
 
+Updated: December 3, 2026
+
 [Session 4](../learn/session-04) · [Exercises index](./) · [Term guide](../learn/terms/)
 
 Translate a small program checking whether total deposits equal total withdrawals into R1CS, QAP, and AIR, then verify each representation. Try the questions first and compare your work with the derivations below.
@@ -249,7 +251,7 @@ Private values also need to be tied to the intended transaction data, for exampl
 
 ## 7. Run the Ruby example {#run}
 
-<a :href="withBase('/examples/balance_arithmetization.rb')" download>Download the Ruby file</a>. It uses only Ruby 2.6+ built-in features. In the directory containing the saved file, run:
+<a :href="withBase('/examples/balance_arithmetization.rb')" download>Download the Ruby file</a>. It uses only Ruby 4.0.x built-in features. In the directory containing the saved file, run:
 
 ```sh
 ruby balance_arithmetization.rb

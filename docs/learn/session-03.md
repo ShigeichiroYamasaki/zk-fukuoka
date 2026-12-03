@@ -533,7 +533,7 @@ $$\Pr[h(r)=0]\le\min\left(1,\frac{d}{|S|}\right)$$
 
 例えば $\{0,1,\ldots,99\}$ では，理論上の確率は $2/100=2\%$ であり，実験では約2.035%になった．10万回の有限な試行なので，実測頻度は厳密な確率と完全には一致しない．一方，根を含まない $\{4,5,6,7\}$ では，この多項式について見逃しは起きず，実測値も厳密な確率も0%である．ただし，次数だけから保証する上界は表03-6のとおり50%であり，この上界は根の位置を知らない場合にも成り立つ保証である．**実測値はこの例の挙動を確かめる資料であって，Schwartz–Zippel補題の保証の代わりではない**．
 
-表03-7は外部の観測データではなく，本節に掲載したコードをRuby 2.6.10p210で実行して得たシミュレーション出力である．seedは20_261_203とし，一つの疑似乱数生成器で各集合を表の順に処理し，集合ごとに100,000試行した[6]．`Random.new(seed)` による初期化と `rand(max)` の動作は，Ruby公式API文書[7]を参照．
+表03-7は外部の観測データではなく，本節に掲載したコードから得たシミュレーション出力である．この表の再現にはRuby 4.0系を使う．掲載値はRuby 4.0.5（revision 64336ffd0e）で，同じseed 20_261_203，各集合100,000試行として生成した．以前のRuby 2.6.10p210での集計とも，6集合すべてで見逃し回数が一致した．`Random.new(seed)` による初期化と `rand(max)` の動作は，Ruby 4.0公式API文書[6]を参照．
 
 ```ruby
 sets = [
@@ -651,9 +651,9 @@ Schwartz-Zippel補題は誤りの上界を与える．計算量の結論を出�
 
 [5] [SageMath: Quotients of Univariate Polynomial Rings](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_quotient_ring.html) — 多項式環と商環の構成例
 
-[6] 山崎重一郎，「[5.2.1節の標本シミュレーションデータ](#sampling-experiment-data)」，『ZK Fukuoka 第3回授業資料』，2026年12月3日．本節掲載コードをRuby 2.6.10p210で実行して生成（seed 20_261_203，各集合100,000試行）．外部データセットは使用していない．
+[6] Ruby Documentation Project, "[class Random](https://docs.ruby-lang.org/en/4.0/Random.html)," *Ruby 4.0 Core API Documentation*, accessed 2026-12-03. — `Random.new(seed)` と `Random#rand(max)` の仕様．
 
-[7] Ruby Documentation Project, "[class Random](https://docs.ruby-lang.org/en/2.6.0/Random.html)," *Ruby 2.6.0 Core API Documentation*, accessed 2026-12-03. — `Random.new(seed)` と `Random#rand(max)` の仕様．
+[7] Ruby Core Team, "[Ruby 4.0.5 Released](https://www.ruby-lang.org/en/news/2026/05/20/ruby-4-0-5-released/)," 20 May 2026. — 実行環境のリリース情報．
 
 ## 講義中に使える発問例
 

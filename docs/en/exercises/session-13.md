@@ -1,10 +1,10 @@
 # Session 13 exercise: STARK transparency and execution traces
 
-Updated: November 20, 2026
+Updated: December 3, 2026
 
 [Session 13: STARK](../learn/session-13) · [Exercises index](./)
 
-Check STARK trace constraints and the design tradeoff with transparent proofs. The runnable calculation example in this site uses Ruby by default.
+Check STARK trace constraints and the design tradeoff with transparent proofs. The runnable calculation examples in this site use Ruby 4.0.x.
 
 ### Try it
 

@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Basic operation manuals
 
-Updated: November 20, 2026
+Updated: December 3, 2026
 
 Follow the Act III exercises (Sessions 11–15): generate and verify a proof, compare setup requirements, inspect execution traces, compare results, and explore advanced constructions.
 
@@ -12,7 +12,7 @@ Follow the Act III exercises (Sessions 11–15): generate and verify a proof, co
 
 [Circom manual](./manuals/circom) · [snarkjs manual](./manuals/snarkjs) · [Foundry / Anvil manual](./manuals/foundry) · [SageMath manual](./manuals/sagemath)
 
-Official documentation reference check: November 20, 2026. This page provides a reading order and exercise guide to official manuals. Use commands from the documentation matching your chosen version. Checking a reference does not mean that version was tested locally.
+Official documentation reference check: November 20, 2026. This page provides a reading order and exercise guide to official manuals. Use commands from the documentation matching your chosen version. Checking a reference does not mean that version was tested locally. For Ruby, follow [ADR-0006](../adr/0006-ruby-version) and use the 4.0 series (4.0.x).
 
 [Applied course: build an ERC-20 transfer ZK rollup](../rollup/) - six development stages and runnable starter models.
 
@@ -22,7 +22,7 @@ Official documentation reference check: November 20, 2026. This page provides a 
 
 ## Run the tools in Docker {#docker}
 
-The repository's [`compose.yaml`](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/compose.yaml) provides separate containers for Ruby 3.4, Node.js 24, and optional Foundry / Anvil. Exercise files remain in your local checkout, and the Anvil port is bound to this computer only. Docker Desktop or Docker Engine with Compose v2 is required.
+The repository's [`compose.yaml`](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/compose.yaml) provides separate containers for Ruby 4.0, Node.js 24, and optional Foundry / Anvil. Exercise files remain in your local checkout, and the Anvil port is bound to this computer only. Docker Desktop or Docker Engine with Compose v2 is required.
 
 Run these commands from the repository root. On macOS / Linux, match the container UID and GID so files created by a container remain editable on the host. Omit the first line on Windows.
 
@@ -36,7 +36,7 @@ docker compose run --rm node npm --prefix docs/public/examples/zkml run demo
 
 ZKML's `node_modules` are stored in a named Docker volume. Run standalone Circom commands in the Node.js container, for example `npx --yes circom2@0.2.22 --version`. To use Foundry / Anvil, start `docker compose --profile evm run --rm --service-ports foundry` in another terminal. The local RPC endpoint is `http://127.0.0.1:8545`. Check Forge with `docker compose --profile evm run --rm --entrypoint forge foundry --version`. Follow each applied-course guide for the actual contract exercise.
 
-Stop Anvil with `Ctrl+C` in its terminal. Ruby and Node.js use major / minor tags that follow patch updates; Foundry is pinned to `v1.8.5`. To reproduce an experiment, record `docker compose images` and `docker compose config`, and pin image digests if needed. Anvil is for local exercises; this configuration does not connect to a testnet or production environment.
+Stop Anvil with `Ctrl+C` in its terminal. Ruby uses the `4.0` tag and follows patch updates within the 4.0 series; Node.js uses a major / minor tag. Foundry is pinned to `v1.8.5`. To reproduce an experiment, record `docker compose images` and `docker compose config`, and pin image digests if needed. Anvil is for local exercises; this configuration does not connect to a testnet or production environment.
 
 ### Test the Ruby examples {#ruby-tests}
 
@@ -55,10 +55,10 @@ Check what code is provided and what remains an implementation task. **You do no
 
 | Applied course | What currently runs in the course | Main tools | Not implemented / notes |
 | --- | --- | --- | --- |
-| [ERC-20 ZK rollup](../rollup/) | Ruby balance-ledger model and introductory Circom transfer-arithmetic circuit | Ruby, Circom / circomlib / snarkjs, Solidity / Foundry (Forge and Anvil), OpenZeppelin Contracts | Ruby is the default for off-chain reference models. A complete E2E connecting signatures, Merkle trees, batch proofs and L1 contracts is a student implementation task. |
-| [Private-input ZKML inference](../zkml/) | Train the small integer classifier in Ruby; run proof, verification and tamper-rejection with Circom / snarkjs | Ruby, Node.js LTS / npm, `circom2` 0.2.22 (Circom 2.2.2), `snarkjs` 0.7.5 | Ruby is the default for off-chain learning scripts. Proving tool versions are pinned in the provided `package.json`. EZKL / ONNX is an extension option and is not run by the provided code. |
+| [ERC-20 ZK rollup](../rollup/) | Ruby balance-ledger model and introductory Circom transfer-arithmetic circuit | Ruby 4.0.x, Circom / circomlib / snarkjs, Solidity / Foundry (Forge and Anvil), OpenZeppelin Contracts | Ruby 4.0.x is the default for off-chain reference models. A complete E2E connecting signatures, Merkle trees, batch proofs and L1 contracts is a student implementation task. |
+| [Private-input ZKML inference](../zkml/) | Train the small integer classifier in Ruby; run proof, verification and tamper-rejection with Circom / snarkjs | Ruby 4.0.x, Node.js LTS / npm, `circom2` 0.2.22 (Circom 2.2.2), `snarkjs` 0.7.5 | Ruby 4.0.x is the default for off-chain learning scripts. Proving tool versions are pinned in the provided `package.json`. EZKL / ONNX is an extension option and is not run by the provided code. |
 | [JPKI wallet tips](../tipping/) | Design data flows, public disclosures, threats and institutional assumptions | Synthetic data, spreadsheet or Markdown, threat-analysis table. Future prototype candidates: Circom / snarkjs and Foundry / Anvil | No implementation code, credential format, signature scheme or revocation scheme is provided or selected. Do not use real JPKI, My Number data or real assets. |
-| [Data minimization](../data-minimization/) | Compare stored fields and breach exposure for conventional and minimized designs using synthetic users | Spreadsheet or Ruby standard library (`csv`) | Ruby is the default for helper scripts. ZK attribute-proof circuit, credential signature format and issuance / revocation system are not provided or selected. This is currently a design exercise. |
+| [Data minimization](../data-minimization/) | Compare stored fields and breach exposure for conventional and minimized designs using synthetic users | Spreadsheet or Ruby 4.0.x standard library (`csv`) | Ruby 4.0.x is the default for helper scripts. ZK attribute-proof circuit, credential signature format and issuance / revocation system are not provided or selected. This is currently a design exercise. |
 
 ### Rollup: from reference model to a local L1 {#rollup-tools}
 
@@ -92,7 +92,7 @@ Check what code is provided and what remains an implementation task. **You do no
 | [14: Integration](../learn/session-14) | Record comparable experiments | [Comparison](#comparison) | Separate measurements from theoretical properties |
 | [15: Further directions](../learn/session-15) | Explore recursion, folding and sumcheck | [Advanced exercises](#advanced) | Explain what is combined and which costs are reduced |
 
-Ruby is the default for the site's exercise calculations and off-chain ledger, training and aggregation models. Circom is used for proof circuits, Solidity for L1 contracts, and Node.js where required by proving tools. In Session 13, follow the Ruby code for fields, polynomials, Merkle trees and FRI; Anatomy of a STARK (Python), Winterfell (Rust), and Miden VM are optional external implementations for further study. Installing every implementation is unnecessary.
+Ruby 4.0.x is the default for the site's exercise calculations and off-chain ledger, training and aggregation models. Use the latest stable patch release in the 4.0 series locally. Circom is used for proof circuits, Solidity for L1 contracts, and Node.js where required by proving tools. In Session 13, follow the Ruby code for fields, polynomials, Merkle trees and FRI; Anatomy of a STARK (Python), Winterfell (Rust), and Miden VM are optional external implementations for further study. Installing every implementation is unnecessary.
 
 ## Common preparation and circuit creation {#circuits}
 
@@ -105,7 +105,7 @@ Create an exercise directory and record the implementation release or commit and
 | Circom + snarkjs | [Circom manual](./manuals/circom) → [snarkjs manual](./manuals/snarkjs) | Node.js, Circom and snarkjs run; help is available |
 | Go | [gnark getting started](https://docs.gnark.consensys.com/how-to/get_started) | Example and dependency versions match |
 | Rust | [Rust installation](https://doc.rust-lang.org/book/ch01-01-installation.html) and the selected implementation README | Record Rust/Cargo versions and feature flags |
-| Ruby | [Installing Ruby](https://www.ruby-lang.org/en/documentation/installation/), [Ruby in Twenty Minutes](https://www.ruby-lang.org/en/documentation/quickstart/), [Ruby reference](https://docs.ruby-lang.org/en/) | Use a maintained stable release, not a preview. The provided Ruby code uses standard libraries only |
+| Ruby | [Installing Ruby](https://www.ruby-lang.org/en/documentation/installation/), [Ruby in Twenty Minutes](https://www.ruby-lang.org/en/documentation/quickstart/), [Ruby reference](https://docs.ruby-lang.org/en/), [ADR-0006](../adr/0006-ruby-version) | Use the latest stable patch in Ruby 4.0.x. The provided Ruby code uses standard libraries only |
 | Optional external Python resource | [Anatomy code](https://github.com/aszepieniec/stark-anatomy/tree/master/code) | This external resource's language choice does not replace the site's Ruby exercise |
 
 ### Prepare shared Circom inputs

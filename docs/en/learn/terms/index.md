@@ -1,5 +1,7 @@
 # Session 4: A guide to prerequisite terms
 
+Updated: December 3, 2026
+
 Use these explanations alongside Session 4. Each page develops a term through a definition, a worked example, its role in arithmetization and a self-check with an answer. You can read in order or open only the terms you need.
 
 [Session 4](../session-04) · [Topic index](../topics) · [Prerequisites](../foundations)
@@ -23,7 +25,7 @@ The shared arithmetic example uses $x^3+x+5=35$ over $\mathbb F_{101}$. Integer 
 
 ## Work through one program
 
-[Balanced deposits and withdrawals → R1CS / QAP / AIR](../../exercises/session-04). Apply these terms to one program and reproduce the calculation in Ruby.
+[Balanced deposits and withdrawals → R1CS / QAP / AIR](../../exercises/session-04). Apply these terms to one program and reproduce the calculation in Ruby 4.0.x.
 
 ## Before Session 1
 

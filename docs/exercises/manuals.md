@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # 基本操作マニュアル集
 
-更新日：2026年11月20日
+更新日：2026年12月3日
 
 幕III（第11〜15回）の演習を進めるための操作案内です．第11回で証明の生成・検証を一巡し，第12回でセットアップの違い，第13回で実行トレース，第14回で方式の比較，第15回で発展的な構成を確認します．
 
@@ -12,7 +12,7 @@ outline: [2, 3]
 
 [Circomの操作マニュアル](./manuals/circom) · [snarkjsの操作マニュアル](./manuals/snarkjs) · [Foundry／Anvilの操作マニュアル](./manuals/foundry) · [SageMathの操作マニュアル](./manuals/sagemath)
 
-公式資料の参照確認日：2026年11月20日．以下は公式手順への日本語の読み順・演習案内です．コマンドの詳細は利用する版の公式マニュアルで確認してください．参照先の確認は，その版を使ったローカル実行確認を意味しません．
+公式資料の参照確認日：2026年11月20日．以下は公式手順への日本語の読み順・演習案内です．コマンドの詳細は利用する版の公式マニュアルで確認してください．参照先の確認は，その版を使ったローカル実行確認を意味しません．Rubyの版は[ADR-0006](../adr/0006-ruby-version)に従い，4.0系（4.0.x）を使います．
 
 [応用編：ERC-20送金用ZK rollupを作る](../rollup/) — 6段階の開発教材と実行用モデル．
 
@@ -22,7 +22,7 @@ outline: [2, 3]
 
 ## Dockerで実行環境を揃える {#docker}
 
-リポジトリの[`compose.yaml`](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/compose.yaml)は，Ruby 3.4，Node.js 24，および任意のFoundry／Anvil環境を別々のコンテナとして起動します．教材と生成物はローカルの作業ディレクトリに保存され，AnvilのポートはこのPC内からのみ接続できます．Docker DesktopまたはDocker EngineとCompose v2が必要です．
+リポジトリの[`compose.yaml`](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/compose.yaml)は，Ruby 4.0系，Node.js 24，および任意のFoundry／Anvil環境を別々のコンテナとして起動します．教材と生成物はローカルの作業ディレクトリに保存され，AnvilのポートはこのPC内からのみ接続できます．Docker DesktopまたはDocker EngineとCompose v2が必要です．
 
 リポジトリのルートで次を実行します．macOS／LinuxではUIDとGIDを合わせ，コンテナが作成したファイルをホスト側でも編集できるようにします．Windowsではこの2行を省略してください．
 
@@ -36,7 +36,7 @@ docker compose run --rm node npm --prefix docs/public/examples/zkml run demo
 
 ZKMLの`node_modules`は名前付きDocker volumeに置かれます．Circomの単独コマンドはNode.jsコンテナ内で`npx --yes circom2@0.2.22 --version`のように実行できます．Foundry／Anvilを使う場合は，別のターミナルで`docker compose --profile evm run --rm --service-ports foundry`を起動します．ローカルRPCは`http://127.0.0.1:8545`です．Forgeコマンドは，たとえば`docker compose --profile evm run --rm --entrypoint forge foundry --version`で確認できます．実際のコントラクト課題は各応用編の手順に従ってください．
 
-終了時はAnvilを起動したターミナルで`Ctrl+C`を押します．RubyとNode.jsはメジャー／マイナー版のタグを使い，パッチ更新に追随します．Foundryは`v1.8.5`に固定しています．実験を再現可能にする場合は`docker compose images`の結果と`docker compose config`を記録し，必要なら利用したイメージをダイジェストで固定してください．ここでのAnvilはローカル学習用であり，テストネットや本番環境へ接続する設定は含みません．
+終了時はAnvilを起動したターミナルで`Ctrl+C`を押します．Rubyは`4.0`タグで4.0系のパッチ更新に追随し，Node.jsはメジャー／マイナー版のタグを使います．Foundryは`v1.8.5`に固定しています．実験を再現可能にする場合は`docker compose images`の結果と`docker compose config`を記録し，必要なら利用したイメージをダイジェストで固定してください．ここでのAnvilはローカル学習用であり，テストネットや本番環境へ接続する設定は含みません．
 
 ### Rubyの実装例をまとめてテストする {#ruby-tests}
 
@@ -55,10 +55,10 @@ docker compose run --rm ruby ruby test/ruby/test_examples.rb
 
 | 応用編 | 現在の教材で実行できる範囲 | 主なツール | 未実装・注意点 |
 | --- | --- | --- | --- |
-| [ERC-20 ZK rollup](../rollup/) | Ruby残高台帳モデル，送金算術のCircom入門回路 | Ruby，Circom／circomlib／snarkjs，Solidity／Foundry（Forge・Anvil），OpenZeppelin Contracts | オフチェーン参照モデルはRubyを基本にする．署名・Merkle木・バッチ証明・L1コントラクトを結んだ完成E2Eは受講者の実装課題．独立復元用TypeScriptのRPCクライアントは未指定 |
-| [入力を隠した推論 ZKML](../zkml/) | Ruby配布コードで小さな整数分類器を学習し，Circom／snarkjsで証明・検証・改ざん拒否を実行 | Ruby，Node.js LTS／npm，`circom2` 0.2.22（Circom 2.2.2），`snarkjs` 0.7.5 | オフチェーンの学習例はRubyを基本にする．証明ツールの版は配布`package.json`に固定．EZKL／ONNXは発展候補で，この教材の配布コードでは未実行 |
+| [ERC-20 ZK rollup](../rollup/) | Ruby残高台帳モデル，送金算術のCircom入門回路 | Ruby 4.0.x，Circom／circomlib／snarkjs，Solidity／Foundry（Forge・Anvil），OpenZeppelin Contracts | オフチェーン参照モデルはRuby 4.0.xを基本にする．署名・Merkle木・バッチ証明・L1コントラクトを結んだ完成E2Eは受講者の実装課題．独立復元用TypeScriptのRPCクライアントは未指定 |
+| [入力を隠した推論 ZKML](../zkml/) | Ruby配布コードで小さな整数分類器を学習し，Circom／snarkjsで証明・検証・改ざん拒否を実行 | Ruby 4.0.x，Node.js LTS／npm，`circom2` 0.2.22（Circom 2.2.2），`snarkjs` 0.7.5 | オフチェーンの学習例はRuby 4.0.xを基本にする．証明ツールの版は配布`package.json`に固定．EZKL／ONNXは発展候補で，この教材の配布コードでは未実行 |
 | [JPKIワレットの投げ銭](../tipping/) | データフロー，公開範囲，脅威・制度上の前提を設計する | 架空データ，表計算またはMarkdown，脅威分析表．将来の試作候補はCircom／snarkjsとFoundry／Anvil | 実装コード・資格形式・署名方式・失効方式は未提供／未決定．本物のJPKI，個人番号，実資産は使わない |
-| [個人情報の最小化](../data-minimization/) | 架空利用者データで，従来方式と最小化方式の保存項目・漏えい時の露出を比較 | 表計算ソフトまたはRuby標準ライブラリ（`csv`） | Rubyを補助プログラムの基本言語にする．ZK属性証明の回路・資格署名形式・発行／失効基盤は未提供／未決定．この課題自体は設計演習 |
+| [個人情報の最小化](../data-minimization/) | 架空利用者データで，従来方式と最小化方式の保存項目・漏えい時の露出を比較 | 表計算ソフトまたはRuby 4.0.x標準ライブラリ（`csv`） | Ruby 4.0.xを補助プログラムの基本言語にする．ZK属性証明の回路・資格署名形式・発行／失効基盤は未提供／未決定．この課題自体は設計演習 |
 
 ### Rollup：参照モデルからローカルL1まで {#rollup-tools}
 
@@ -92,7 +92,7 @@ docker compose run --rm ruby ruby test/ruby/test_examples.rb
 | [第14回・統合](../learn/session-14) | 条件を揃えて記録・比較する | [比較と考察](#comparison) | 実測値と理論的性質を分けて説明できる |
 | [第15回・発展](../learn/session-15) | 再帰・フォールディング・sumcheckの役割を調べる | [発展演習](#advanced) | 何を集約し，どの負担を減らすか説明できる |
 
-本サイトの演習用計算コードと応用編で自作するオフチェーンの台帳・学習・集計モデルはRubyを基本言語にします．証明回路にはCircom，L1コントラクトにはSolidity，証明ツールにはNode.jsが必要なため，これらは目的に応じて併用します．第13回ではRubyで有限体・多項式・Merkle木・FRIのコードを読み，必要ならAnatomy of a STARK（Python），Winterfell（Rust），Miden VMを外部実装の参考として読み進めます．すべて導入する必要はありません．
+本サイトの演習用計算コードと応用編で自作するオフチェーンの台帳・学習・集計モデルはRuby 4.0系（4.0.x）を基本にします．ローカルでは利用時点の最新安定パッチ版を使ってください．証明回路にはCircom，L1コントラクトにはSolidity，証明ツールにはNode.jsが必要なため，これらは目的に応じて併用します．第13回ではRubyで有限体・多項式・Merkle木・FRIのコードを読み，必要ならAnatomy of a STARK（Python），Winterfell（Rust），Miden VMを外部実装の参考として読み進めます．すべて導入する必要はありません．
 
 ## 共通の準備と回路の作成 {#circuits}
 
@@ -105,7 +105,7 @@ docker compose run --rm ruby ruby test/ruby/test_examples.rb
 | Circom＋snarkjs | [Circomの操作マニュアル](./manuals/circom) → [snarkjsの操作マニュアル](./manuals/snarkjs) | Node.js，Circom，snarkjsが起動し，ヘルプを参照できる |
 | Goの実装 | [gnark導入](https://docs.gnark.consensys.com/how-to/get_started) | 例と依存モジュールの版が一致する |
 | Rustの実装 | [Rust導入（日本語）](https://doc.rust-jp.rs/book-ja/ch01-01-installation.html)と選んだ実装のREADME | Rust/Cargoの版，必要な機能フラグを記録する |
-| Rubyの実装 | [Rubyのインストール](https://www.ruby-lang.org/ja/documentation/installation/)，[20分ではじめるRuby](https://www.ruby-lang.org/ja/documentation/quickstart/)，[リファレンスマニュアル](https://docs.ruby-lang.org/ja/) | プレビュー版ではなく，保守中の安定版Rubyを使う．応用編の配布Rubyコードは標準ライブラリで動く |
+| Rubyの実装 | [Rubyのインストール](https://www.ruby-lang.org/ja/documentation/installation/)，[20分ではじめるRuby](https://www.ruby-lang.org/ja/documentation/quickstart/)，[リファレンスマニュアル](https://docs.ruby-lang.org/ja/)，[ADR-0006](../adr/0006-ruby-version) | Ruby 4.0系の最新安定パッチ版を使う．応用編の配布Rubyコードは標準ライブラリで動く |
 | 任意の外部Python教材 | [Anatomy of a STARKのコード](https://github.com/aszepieniec/stark-anatomy/tree/master/code) | 外部教材の言語選択です．サイト内のRuby演習を置き換えるものではありません |
 
 ### Circomで共通の入力を用意する

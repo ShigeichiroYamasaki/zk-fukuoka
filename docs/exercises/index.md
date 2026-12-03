@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # 演習
 
-更新日：2026年11月20日
+更新日：2026年12月3日
 
 講義で学んだことを，計算や実装で確かめよう．演習教材，利用可能なツール，基本操作マニュアルをここから探せます．
 
@@ -54,7 +54,7 @@ outline: [2, 3]
 
 ## 配布ソースコードのテスト
 
-[Ruby演習のテストコード](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/test/ruby/test_examples.rb)で，第4回の算術化例，FRIのフォールディング例，rollup台帳，ZKML学習例，STARK概算モデルをまとめて確認できます．リポジトリのルートで実行してください．Rubyを直接使う場合は次のコマンドです．
+Ruby 4.0系（4.0.x）を使い，[Ruby演習のテストコード](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/test/ruby/test_examples.rb)で，第4回の算術化例，FRIのフォールディング例，rollup台帳，ZKML学習例，STARK概算モデルをまとめて確認できます．リポジトリのルートで実行してください．Rubyを直接使う場合は次のコマンドです．
 
 ```sh
 ruby test/ruby/test_examples.rb
@@ -105,7 +105,7 @@ Dockerを使う場合は `docker compose run --rm ruby ruby test/ruby/test_examp
 
 ## STARKの実装例と操作マニュアル {#stark}
 
-[第13回・STARK](../learn/session-13)では，まずサイト内の[Ruby FRI教材](./session-13#ruby-fri)で有限体・多項式・Merkle木・FRIを追います．この例はAIR制約に結び付いた完全なSTARKではありません．さらに学ぶ場合は，Anatomy of a STARK（Python），AIRを自分で記述するWinterfell（Rust），プログラムの実行を証明するMiden VMを選べます．本サイトの演習コードはRubyを基本にし，外部実装はそれぞれの開発言語を使います．
+[第13回・STARK](../learn/session-13)では，まずサイト内の[Ruby FRI教材](./session-13#ruby-fri)で有限体・多項式・Merkle木・FRIを追います．この例はAIR制約に結び付いた完全なSTARKではありません．さらに学ぶ場合は，Anatomy of a STARK（Python），AIRを自分で記述するWinterfell（Rust），プログラムの実行を証明するMiden VMを選べます．本サイトの演習コードはRuby 4.0系（4.0.x）を基本にし，外部実装はそれぞれの開発言語を使います．
 
 | 実装サイト | 演習で扱う例・学習の目的 | 環境・目安 | 操作マニュアル・実行例 |
 | --- | --- | --- | --- |

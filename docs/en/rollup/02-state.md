@@ -4,13 +4,13 @@ outline: [2, 3]
 
 # 2. Merkle state and roots
 
-Updated: October 18, 2026
+Updated: December 3, 2026
 
 [Overview](./) · [Previous: ledger](./01-ledger) · [Next: circuits](./03-circuit)
 
 ## What L1 stores
 
-Store an account-tree root rather than the entire ledger in contract storage. A root does not reconstruct balances: [Stage 6](./06-availability) separately publishes reconstruction data. Four accounts need four leaves, two internal nodes and one root. Two ID bits fix leaf position.
+Store an account-tree root rather than the entire ledger in contract storage. A root does not reconstruct balances: [Stage 6](./06-availability) separately publishes reconstruction data. Four accounts need four leaves, two internal nodes and one root. Two ID bits fix leaf position. The Ruby reference model on this page targets Ruby 4.0.x.
 
 ## Fix the leaf format
 

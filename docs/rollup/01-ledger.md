@@ -7,7 +7,7 @@ import { withBase } from "vitepress";
 
 # 1. 残高台帳と保存則
 
-更新日：2026年10月13日
+更新日：2026年12月3日
 
 [応用編の全体像](./) · [第4回](../learn/session-04) · [次：Merkle木](./02-state)
 
@@ -52,7 +52,7 @@ $$V=U+B+W$$
 
 ## 実行する {#run}
 
-<a :href="withBase('/examples/rollup/ledger_model.rb')" download>ledger_model.rbを保存</a>し，保守中の安定版Rubyで実行します（プレビュー版は使いません）．標準ライブラリのみを使います．
+<a :href="withBase('/examples/rollup/ledger_model.rb')" download>ledger_model.rbを保存</a>し，Ruby 4.0系（4.0.x）の最新安定パッチ版で実行します．標準ライブラリのみを使います．
 
 ```sh
 ruby ledger_model.rb

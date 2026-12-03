@@ -8,6 +8,8 @@ import { withBase } from "vitepress";
 
 # 第4回の演習：入金と出金の一致をR1CS・QAP・AIRへ変換する
 
+更新日：2026年12月3日
+
 [第4回の授業](../learn/session-04) · [演習トップ](./) · [用語ガイド](../learn/terms/)
 
 「入金金額の総額が，出金金額の総額に等しい」という小さなプログラムを，R1CS・QAP・AIRへ順に変換して検証する演習です．まず課題に取り組み，続く各節の導出と照合してください．
@@ -267,7 +269,7 @@ AIRでも，金額を処理する行にビット列を持たせ，ビット性�
 
 ## 7. Rubyで再現する {#run}
 
-<a :href="withBase('/examples/balance_arithmetization.rb')" download>実行用Rubyファイルをダウンロードする</a>．Ruby 2.6以降の標準機能だけで動く．保存した場所で次を実行する．
+<a :href="withBase('/examples/balance_arithmetization.rb')" download>実行用Rubyファイルをダウンロードする</a>．Ruby 4.0系（4.0.x）の標準機能だけで動く．保存した場所で次を実行する．
 
 ```sh
 ruby balance_arithmetization.rb

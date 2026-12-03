@@ -4,11 +4,13 @@ outline: [2, 3]
 
 # 1. Train a model and arithmetize inference
 
+Updated: December 3, 2026
+
 [Overview](./) · [Next: prove and verify](./02-proof)
 
 ## Separate training from inference
 
-Training chooses weights from labeled examples. Inference applies those fixed weights to an input. We prove inference only.
+Training chooses weights from labeled examples. Inference applies those fixed weights to an input. We prove inference only. The provided Ruby training script targets Ruby 4.0.x.
 
 Use all 256 pairs $x_0,x_1\in\{0,\ldots,15\}$, with the synthetic target “1 if the sum is at least 16, otherwise 0.” The task could be solved directly by addition; we deliberately train a model to illustrate moving learned coefficients into a circuit.
 

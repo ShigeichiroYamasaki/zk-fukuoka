@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # Applied course: reduce stored personal data with ZK attribute proofs
 
-Updated: October 13, 2026
+Updated: December 3, 2026
 
 ## The problem this lesson addresses
 
@@ -77,7 +77,7 @@ Even with ZK proofs, users may be inferred from IP addresses, timestamps, device
 5. Specify tests that reject an expired or revoked credential, a credential below the age threshold, and a modified proof.
 6. Separately consider compromise of the issuer, the user’s device, logs and backups.
 
-Use Ruby as the default language when scripting the comparison. This helper counts directly exposed identity fields in fictional CSV rows; it does not implement ZK attribute proofs.
+Use Ruby 4.0.x as the default language when scripting the comparison. Use the latest stable patch in the 4.0 series locally. This helper counts directly exposed identity fields in fictional CSV rows; it does not implement ZK attribute proofs.
 
 Use the header `alias,name,birth_date,document_image` and fictional values only.
 

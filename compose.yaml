@@ -1,6 +1,6 @@
 services:
   ruby:
-    image: ruby:3.4-bookworm
+    image: ruby:4.0-bookworm
     working_dir: /workspace
     volumes:
       - .:/workspace

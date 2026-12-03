@@ -9,6 +9,7 @@ Keep the context and reasoning behind important decisions, including alternative
 | [0003](./0003-three-act-syllabus) | Motivation-first, three-act syllabus | Proposed |
 | [0004](./0004-page-update-dates) | Displaying page update dates | Implemented on the site |
 | [0005](./0005-project-terminology) | Project-wide terminology and Japanese translations | Proposed and reflected on the site; community ratification pending |
+| [0006](./0006-ruby-version) | Ruby version for exercises and applied examples | Proposed and implemented on the site; community ratification pending |
 
 ## Adding a record
 

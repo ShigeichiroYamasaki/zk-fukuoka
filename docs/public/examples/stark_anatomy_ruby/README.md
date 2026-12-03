@@ -1,8 +1,8 @@
 # Ruby educational port: finite fields, Merkle trees, and FRI
 
-Updated: November 20, 2026
+Updated: December 3, 2026
 
-This is an original, standard-library-only Ruby teaching implementation of the core finite-field, polynomial, Merkle commitment, and FRI ideas explained in [Anatomy of a STARK](https://aszepieniec.github.io/stark-anatomy/). It is not a line-by-line translation of the Python repository. The original project is Apache-2.0 licensed; the accompanying license file is retained with this educational adaptation.
+This is an original, standard-library-only Ruby 4.0.x teaching implementation of the core finite-field, polynomial, Merkle commitment, and FRI ideas explained in [Anatomy of a STARK](https://aszepieniec.github.io/stark-anatomy/). Use the latest stable patch in the 4.0 series locally. It is not a line-by-line translation of the Python repository. The original project is Apache-2.0 licensed; the accompanying license file is retained with this educational adaptation.
 
 From the repository root, run:
 

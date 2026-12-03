@@ -7,7 +7,7 @@ import { withBase } from "vitepress";
 
 # 1. Ledger and conservation
 
-Updated: October 13, 2026
+Updated: December 3, 2026
 
 [Overview](./) · [Session 4](../learn/session-04) · [Next: Merkle state](./02-state)
 
@@ -52,7 +52,7 @@ Failed operations must leave state unchanged. The model's `apply` checks a copy 
 
 ## Run it {#run}
 
-<a :href="withBase('/examples/rollup/ledger_model.rb')" download>Download ledger_model.rb</a>; run with a maintained stable Ruby release (not a preview) and the standard library:
+<a :href="withBase('/examples/rollup/ledger_model.rb')" download>Download ledger_model.rb</a>; run with the latest stable patch in Ruby 4.0.x and the standard library:
 
 ```sh
 ruby ledger_model.rb

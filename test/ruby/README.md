@@ -1,5 +1,9 @@
 # Ruby examples: tests
 
+Updated: December 3, 2026
+
+Use Ruby 4.0.x (latest stable patch in the 4.0 series). This is the project baseline recorded in [ADR-0006](../../docs/adr/0006-ruby-version.md).
+
 Run the integration suite from the repository root:
 
 ```sh
