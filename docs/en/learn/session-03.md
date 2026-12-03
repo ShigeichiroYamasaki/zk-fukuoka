@@ -17,7 +17,7 @@ import PolynomialVisual from "../../.vitepress/theme/PolynomialVisual.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 2, 2026
+Last updated: December 3, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -197,7 +197,7 @@ First view the construction as a curve over the reals. Interpolate $(0,1),(1,2),
 
 $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
-At each prescribed point exactly one basis is one. Toggle the weighted bases to compare the terms with their sum. Without the degree restriction, other polynomials can pass through the same three points.
+At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-4 compares recovering a quadratic from three points with recovering a cubic from four. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
 
 <PolynomialVisual kind="interpolation" number="4" :en="true" />
 

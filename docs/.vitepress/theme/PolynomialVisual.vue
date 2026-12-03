@@ -5,6 +5,9 @@ const props = defineProps({ kind: String, number: String, en: Boolean });
 const tx = (ja, en) => props.en ? en : ja;
 const showBasis = ref(false);
 const interpolation = computed(() => props.kind === 'interpolation');
+const cubic = x => x * x * x;
+const quadraticPoints = [{ x: 0, y: 1 }, { x: 1, y: 2 }, { x: 2, y: 5 }];
+const cubicPoints = [{ x: -1, y: -1 }, { x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 8 }];
 const xs = computed(() => interpolation.value ? [0, 1, 2] : [0, 1, 2, 3, 4, 5, 6]);
 const xmin = computed(() => interpolation.value ? -0.4 : -0.3);
 const xmax = computed(() => interpolation.value ? 2.4 : 6.3);
@@ -15,6 +18,12 @@ const path = fn => Array.from({ length: 181 }, (_, i) => {
  const x = xmin.value + (xmax.value - xmin.value) * i / 180;
  return `${i ? 'L' : 'M'}${px(x).toFixed(2)},${py(fn(x)).toFixed(2)}`;
 }).join(' ');
+const chartX = (x, min, max, left, width) => left + (x - min) / (max - min) * width;
+const chartY = (y, min, max, top, height) => top + height - (y - min) / (max - min) * height;
+const chartPath = (fn, xMin, xMax, yMin, yMax, left, top, width, height) => Array.from({ length: 121 }, (_, i) => {
+ const x = xMin + (xMax - xMin) * i / 120;
+ return `${i ? 'L' : 'M'}${chartX(x, xMin, xMax, left, width).toFixed(2)},${chartY(fn(x), yMin, yMax, top, height).toFixed(2)}`;
+}).join(' ');
 const value = x => interpolation.value ? quadratic(x) : difference(x);
 const figureNumber = offset => {
  const fallback = interpolation.value ? 4 : 5;
@@ -23,7 +32,34 @@ const figureNumber = offset => {
 </script>
 
 <template>
- <figure class="pv" :aria-labelledby="`pv-${kind}`">
+ <figure v-if="interpolation" class="pv lagrange-compare" aria-labelledby="pv-interpolation">
+  <figcaption id="pv-interpolation"><span>{{ tx('図', 'Figure') }} 03-{{ figureNumber(0) }}： </span>{{ tx('次数上限と補間点の数：2次は3点，3次は4点', 'Degree bound and interpolation points: 3 for quadratic, 4 for cubic') }}</figcaption>
+  <p>{{ tx('次数の上限が分かっていれば，それより1つ多い相異なる点の値から多項式を一意に定められる．', 'When the degree bound is known, values at one more distinct point than the bound determine the polynomial uniquely.') }}</p>
+  <div class="pv-scroll lagrange-scroll" tabindex="0" :aria-label="tx('比較図を横スクロール', 'Scrollable comparison chart')">
+   <svg class="lagrange-chart" viewBox="0 0 640 220" role="img" :aria-label="tx('左は2次多項式を3点から，右は3次多項式を4点から復元する例', 'Left: recover a quadratic from 3 points; right: recover a cubic from 4 points')">
+   <rect class="chart-panel" x="12" y="8" width="300" height="204" rx="12"/>
+   <rect class="chart-panel" x="328" y="8" width="300" height="204" rx="12"/>
+   <text class="chart-title" x="162" y="28" text-anchor="middle">{{ tx('次数2以下：3点', 'Degree ≤ 2: 3 points') }}</text>
+   <text class="chart-formula" x="162" y="46" text-anchor="middle">f(x) = x² + 1</text>
+   <path class="mini-axis" :d="`M${chartX(0,-0.3,2.3,35,250)} 56V176 M35 ${chartY(0,0,6,56,120)}H285`"/>
+   <path class="curve" :d="chartPath(quadratic,-0.3,2.3,0,6,35,56,250,120)"/>
+   <g v-for="point in quadraticPoints" :key="point.x">
+    <circle class="sample" :cx="chartX(point.x,-0.3,2.3,35,250)" :cy="chartY(point.y,0,6,56,120)" r="4.5"/>
+    <text class="point-tick" :x="chartX(point.x,-0.3,2.3,35,250)" y="195" text-anchor="middle">{{ point.x }}</text>
+   </g>
+   <text class="chart-title" x="478" y="28" text-anchor="middle">{{ tx('次数3以下：4点', 'Degree ≤ 3: 4 points') }}</text>
+   <text class="chart-formula" x="478" y="46" text-anchor="middle">g(x) = x³</text>
+   <path class="mini-axis" :d="`M${chartX(0,-1.2,2.2,351,250)} 56V176 M351 ${chartY(0,-2,9,56,120)}H601`"/>
+   <path class="curve" :d="chartPath(cubic,-1.2,2.2,-2,9,351,56,250,120)"/>
+   <g v-for="point in cubicPoints" :key="point.x">
+    <circle class="sample" :cx="chartX(point.x,-1.2,2.2,351,250)" :cy="chartY(point.y,-2,9,56,120)" r="4.5"/>
+    <text class="point-tick" :x="chartX(point.x,-1.2,2.2,351,250)" y="195" text-anchor="middle">{{ point.x }}</text>
+   </g>
+   </svg>
+  </div>
+  <p class="note">{{ tx('左は f(x)=x²+1 の3点，右は g(x)=x³ の4点を示す．点の数は次数上限に対して必要な数であり，いずれも実数上の図である．有限体では点は離散的な値として扱う．', 'The left panel shows 3 points on f(x)=x²+1; the right shows 4 points on g(x)=x³. These counts are determined by the degree bounds. The curves are over the reals; finite-field points are discrete.') }}</p>
+ </figure>
+ <figure v-else class="pv" :aria-labelledby="`pv-${kind}`">
   <figcaption :id="`pv-${kind}`"><span>{{ tx('図', 'Figure') }} 03-{{ figureNumber(0) }}： </span>{{ interpolation ? tx('実数上の補間：3点から放物線を復元する', 'Interpolation over the reals: recover a parabola from three points') : tx('一変数：零点を引いたときだけ見逃す', 'One variable: a test misses the difference only at a root') }}</figcaption>
   <p>{{ interpolation ? tx('f(x) = x² + 1．指定した点は (0, 1)，(1, 2)，(2, 5)．', 'f(x) = x² + 1. The prescribed points are (0, 1), (1, 2), (2, 5).') : tx('h(x) = f(x) − g(x) = (x − 1)(x − 3)．S = {0, 1, 2, 3, 4, 5, 6} から一様に選ぶ．', 'h(x) = f(x) − g(x) = (x − 1)(x − 3). Sample uniformly from S = {0, 1, 2, 3, 4, 5, 6}.') }}</p>
   <label v-if="interpolation" class="pv-control"><input type="checkbox" v-model="showBasis"> {{ tx('重み付き基底 ℓ₀，2ℓ₁，5ℓ₂ を重ねる', 'Overlay weighted bases ℓ₀, 2ℓ₁, 5ℓ₂') }}</label>
@@ -60,5 +96,6 @@ const figureNumber = offset => {
 <style scoped>
 .pv{margin:28px 0;padding:20px;border:1px solid var(--vp-c-divider);border-radius:16px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1)}
 caption{text-align:left;font-weight:700;line-height:1.7;padding:12px 0;caption-side:top}figcaption{font-weight:700;font-size:1.1rem}.pv p{font-size:.95rem;line-height:1.8}.pv-scroll{overflow-x:auto}.pv-scroll svg{display:block;width:100%;min-width:460px}.pv svg text{fill:var(--vp-c-text-1);font-size:14px}.grid line{stroke:var(--vp-c-divider)}.axis{stroke:var(--vp-c-text-2);fill:none}.curve{stroke:var(--vp-c-brand-1);stroke-width:3;fill:none}.guide{stroke:var(--vp-c-text-3);stroke-dasharray:3 4}.sample{fill:var(--vp-c-brand-1)}.root{fill:#b94b08;stroke:var(--vp-c-text-1);stroke-width:1}.pv .zero{fill:white;font-size:13px}.basis{fill:none;stroke-width:2;stroke-dasharray:6 4}.b0{stroke:#a64dbe}.b1{stroke:#b94b08}.b2{stroke:#008577}.c0{color:#a64dbe}.c1{color:#b94b08}.c2{color:#008577}.pv-control{display:flex;align-items:center;gap:8px;cursor:pointer}.pv-control input{width:18px;height:18px}.note{border-top:1px solid var(--vp-c-divider);padding-top:12px}.gridplot{display:block;max-width:400px;width:100%;margin:auto}.pv table{font-size:.9rem}.dark .b0{stroke:#d995ef}.dark .b1{stroke:#ffab70}.dark .b2{stroke:#58cebf}.dark .c0{color:#d995ef}.dark .c1{color:#ffab70}.dark .c2{color:#58cebf}@media(max-width:640px){.pv{padding:14px}}
+.lagrange-chart{display:block;width:100%;height:auto}.pv-scroll .lagrange-chart{min-width:560px}.chart-panel{fill:var(--vp-c-bg);stroke:var(--vp-c-divider)}.mini-axis{stroke:var(--vp-c-text-3);fill:none;stroke-width:1}.chart-title{font-size:15px!important;font-weight:700}.chart-formula{font-size:14px!important}.point-tick{font-size:12px!important}
 figcaption span{font-size:16px}
 </style>
