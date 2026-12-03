@@ -370,6 +370,7 @@ The polynomials in the diagram must be fixed before the test point is chosen. Ot
 > $$\Pr[f(r_1, \dots, r_n) = 0] \le \frac{d}{|S|}.$$
 
 For one variable, $n=1$, this is exactly the fact from Section 3.2 that a polynomial has at most $d$ roots. The multivariate version extends it inductively. Sketch the proof in class by induction on $n$.
+For the original sources and early applications to polynomial identity testing, see Schwartz [1] and Zippel [2].
 
 ### 4.3 What the lemma tells us
 
@@ -468,6 +469,52 @@ A probability cannot exceed 1. When $d/|S|\ge1$, the lemma supplies no useful sm
 
 Even two sets of size 4 can have different actual probabilities. **$d/|S|$ is not always the actual error probability.** With degree fixed, enlarging the set lowers the upper bound, but switching to an arbitrary different set need not monotonically lower the actual probability. A proof system cannot rely on knowing and avoiding the roots of a dishonest polynomial, so it uses a bound independent of their locations.
 
+### 5.2.1 Sampling 100,000 times in Ruby {#sampling-experiment-data}
+
+The table above gives **exact probabilities**, calculated by counting roots. We can also simulate the same experiment in Ruby and compare the **observed frequencies** from a finite sample. On each trial, choose one $r$ uniformly from $S$. If $h(r)=0$, count it as a false match: two different polynomials were treated as equal. The table reports 100,000 trials for each set.
+
+<div class="captioned-table" id="table-03-7" role="group" aria-labelledby="table-caption-03-7">
+
+<p class="table-caption" id="table-caption-03-7"><strong>Table 03-7：Observed frequencies and exact probabilities in a seeded Ruby experiment</strong></p>
+
+| Sampling set $S$ | Trials | False matches | Observed frequency | Exact probability |
+| --- | ---: | ---: | ---: | ---: |
+| $\{1,3\}$ | 100,000 | 100,000 | 100% | 100% |
+| $\{0,1,2,3\}$ | 100,000 | 50,065 | 50.065% | 50% |
+| $\{4,5,6,7\}$ | 100,000 | 0 | 0% | 0% |
+| $\{0,1,\ldots,9\}$ | 100,000 | 19,916 | 19.916% | 20% |
+| $\{0,1,\ldots,99\}$ | 100,000 | 2,035 | 2.035% | 2% |
+| $\mathbb{F}_{101}$ | 100,000 | 1,964 | 1.964% | $2/101\approx1.980\%$ |
+
+</div>
+
+For example, with $\{0,1,\ldots,99\}$ the exact probability is $2/100=2\%$, while the simulation observed about 2.035%. A finite run of 100,000 trials need not match the exact probability. For $\{4,5,6,7\}$, which contains neither root, this polynomial is never missed; both the observed and exact rates are 0%. However, the degree-only upper bound is 50%, as shown in Table 03-6. That bound still applies when the root locations are unknown. **The observed frequencies illustrate this example; they do not replace the guarantee in the Schwartz–Zippel lemma.**
+
+Table 03-7 is not external observational data. It is simulation output from the code on this page, run with Ruby 2.6.10p210. The seed is 20_261_203; one pseudorandom generator processes the sets in table order, with 100,000 trials per set [6]. The Ruby API documentation [7] describes initialization with `Random.new(seed)` and the behavior of `rand(max)`.
+
+```ruby
+sets = [
+  ["{1,3}", [1, 3]],
+  ["{0,1,2,3}", [0, 1, 2, 3]],
+  ["{4,5,6,7}", [4, 5, 6, 7]],
+  ["{0,...,9}", (0...10).to_a],
+  ["{0,...,99}", (0...100).to_a],
+  ["F101", (0..100).to_a]
+]
+
+rng = Random.new(20_261_203)
+trials = 100_000
+
+sets.each do |label, points|
+  misses = trials.times.count do
+    r = points[rng.rand(points.length)]
+    ((r - 1) * (r - 3)) % 101 == 0
+  end
+  rate = 100.0 * misses / trials
+  puts format("%-12s %6d/%d  %.4f%%", label, misses, trials, rate)
+end
+```
+
 ### 5.3 Required set size and repeated tests
 
 To guarantee one-test error at most $\varepsilon$, it suffices that
@@ -551,15 +598,19 @@ In Session 4, we begin concrete arithmetization techniques: R1CS (Rank-1 Constra
 
 ## References and further reading
 
-[1] Schwartz, “[Fast Probabilistic Algorithms for Verification of Polynomial Identities](https://www.sigmod.org/publications/dblp/db/journals/jacm/Schwartz80.html),” JACM, 1980. — bibliography and publisher link hosted by ACM SIGMOD
+[1] Schwartz, J. T., “[Fast Probabilistic Algorithms for Verification of Polynomial Identities](https://doi.org/10.1145/322217.322225),” *Journal of the ACM*, 27(4), pp. 701–717, 1980. DOI: 10.1145/322217.322225.
 
-[2] Zippel, “[Probabilistic Algorithms for Sparse Polynomials](https://link.springer.com/chapter/10.1007/3-540-09519-5_73),” EUROSAM, 1979. — Springer publication page
+[2] Zippel, R., “[Probabilistic Algorithms for Sparse Polynomials](https://doi.org/10.1007/3-540-09519-5_73),” in *Symbolic and Algebraic Computation*, EUROSAM ’79, Lecture Notes in Computer Science, vol. 72, pp. 216–226, Springer, 1979. DOI: 10.1007/3-540-09519-5_73.
 
 [3] Motwani, Raghavan, *[Randomized Algorithms](https://www.cambridge.org/core/books/randomized-algorithms/6A3E5CD760B0DDBA3794A100EE2843E8)*, Chapter 7 (the algorithmic context of polynomial identity testing). — publisher’s book information
 
 [4] Anup Rao, "[Lecture 15: Error reduction, Schwartz-Zippel, Polynomial identity testing](https://homes.cs.washington.edu/~anuprao/pubs/cse431sp24/lecture15.pdf)," CSE 431, 2024 — lecture notes on arithmetic-circuit PIT and randomized complexity.
 
 [5] [SageMath: Quotients of Univariate Polynomial Rings](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_quotient_ring.html) — polynomial rings and quotient constructions.
+
+[6] Yamasaki, Shigeichiro, “[Sampling simulation data for Section 5.2.1](#sampling-experiment-data),” *ZK Fukuoka Session 3 lesson*, 3 December 2026. Generated by running the code in that section with Ruby 2.6.10p210, seed 20_261_203, and 100,000 trials per set. No external dataset was used.
+
+[7] Ruby Documentation Project, “[class Random](https://docs.ruby-lang.org/en/2.6.0/Random.html),” *Ruby 2.6.0 Core API Documentation*, accessed 2026-12-03. — Specification of `Random.new(seed)` and `Random#rand(max)`.
 
 ## Suggested classroom questions
 

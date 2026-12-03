@@ -411,6 +411,7 @@ $$h(X)=X^2-4X+3=(X-1)(X-3)$$
 > $$\Pr[f(r_1, \dots, r_n) = 0] \le \frac{d}{|S|}$$
 
 一変数の場合（$n=1$）は，第3.2節の「根は高々 $d$ 個」という定理にほかならない．多変数版は，この事実を変数の個数について帰納的に拡張したものである．講義では証明の概略を示す．
+補題の原典と，多項式恒等性検査への初期の応用については，Schwartz [1] と Zippel [2] を参照．
 
 ### 4.3 この補題が意味すること
 
@@ -511,6 +512,52 @@ $$\Pr[h(r)=0]\le\min\left(1,\frac{d}{|S|}\right)$$
 
 同じ大きさ4の集合でも，根を含むかどうかで実際の確率は違う．**$d/|S|$ は，常に実際の確率に等しいわけではない**．次数上限を固定して $|S|$ を大きくすれば保証の上界は小さくなるが，任意の別の集合へ取り替えたとき，実際の確率まで必ず単調に下がるとは限らない．実際の証明系では，不正な多項式の根をあらかじめ知って避けることは期待できないため，根の位置によらない上界を使う．
 
+### 5.2.1 Rubyで10万回ずつ標本を取る {#sampling-experiment-data}
+
+ここまでの表は，根を数えて得た**厳密な確率**である．次に，同じ設定をRubyでシミュレーションし，有限回の実験で得られる**実測頻度**と比べる．各試行では $S$ から一様に $r$ を1つ選び，$h(r)=0$ なら「異なる多項式を同じと見逃した」と数える．各集合について10万回試行した結果を示す．
+
+<div class="captioned-table" id="table-03-7" role="group" aria-labelledby="table-caption-03-7">
+
+<p class="table-caption" id="table-caption-03-7"><strong>表 03-7：固定seedのRuby実験で得た実測頻度と厳密な確率</strong></p>
+
+| 標本集合 $S$ | 試行回数 | 見逃し回数 | 実測頻度 | 実際の確率 |
+| ------------ | -------- | ---------- | -------- | ---------- |
+| $\{1,3\}$ | 100,000 | 100,000 | 100% | 100% |
+| $\{0,1,2,3\}$ | 100,000 | 50,065 | 50.065% | 50% |
+| $\{4,5,6,7\}$ | 100,000 | 0 | 0% | 0% |
+| $\{0,1,\ldots,9\}$ | 100,000 | 19,916 | 19.916% | 20% |
+| $\{0,1,\ldots,99\}$ | 100,000 | 2,035 | 2.035% | 2% |
+| $\mathbb{F}_{101}$ | 100,000 | 1,964 | 1.964% | $2/101\approx1.980\%$ |
+
+</div>
+
+例えば $\{0,1,\ldots,99\}$ では，理論上の確率は $2/100=2\%$ であり，実験では約2.035%になった．10万回の有限な試行なので，実測頻度は厳密な確率と完全には一致しない．一方，根を含まない $\{4,5,6,7\}$ では，この多項式について見逃しは起きず，実測値も厳密な確率も0%である．ただし，次数だけから保証する上界は表03-6のとおり50%であり，この上界は根の位置を知らない場合にも成り立つ保証である．**実測値はこの例の挙動を確かめる資料であって，Schwartz–Zippel補題の保証の代わりではない**．
+
+表03-7は外部の観測データではなく，本節に掲載したコードをRuby 2.6.10p210で実行して得たシミュレーション出力である．seedは20_261_203とし，一つの疑似乱数生成器で各集合を表の順に処理し，集合ごとに100,000試行した[6]．`Random.new(seed)` による初期化と `rand(max)` の動作は，Ruby公式API文書[7]を参照．
+
+```ruby
+sets = [
+  ["{1,3}", [1, 3]],
+  ["{0,1,2,3}", [0, 1, 2, 3]],
+  ["{4,5,6,7}", [4, 5, 6, 7]],
+  ["{0,...,9}", (0...10).to_a],
+  ["{0,...,99}", (0...100).to_a],
+  ["F101", (0..100).to_a]
+]
+
+rng = Random.new(20_261_203)
+trials = 100_000
+
+sets.each do |label, points|
+  misses = trials.times.count do
+    r = points[rng.rand(points.length)]
+    ((r - 1) * (r - 3)) % 101 == 0
+  end
+  rate = 100.0 * misses / trials
+  puts format("%-12s %6d/%d  %.4f%%", label, misses, trials, rate)
+end
+```
+
 ### 5.3 必要な集合の大きさと，繰り返しの効果
 
 1回の誤り確率を $\varepsilon$ 以下に保証したければ，次数上限 $d$ に対して
@@ -594,15 +641,19 @@ Schwartz-Zippel補題は誤りの上界を与える．計算量の結論を出�
 
 ## 参考文献・発展読書
 
-[1] Schwartz, "[Fast Probabilistic Algorithms for Verification of Polynomial Identities](https://www.sigmod.org/publications/dblp/db/journals/jacm/Schwartz80.html)," JACM, 1980 — ACM SIGMOD の書誌・出版社リンク
+[1] Schwartz, J. T., "[Fast Probabilistic Algorithms for Verification of Polynomial Identities](https://doi.org/10.1145/322217.322225)," *Journal of the ACM*, 27(4), pp. 701–717, 1980. DOI: 10.1145/322217.322225.
 
-[2] Zippel, "[Probabilistic Algorithms for Sparse Polynomials](https://link.springer.com/chapter/10.1007/3-540-09519-5_73)," EUROSAM, 1979 — Springer 文献ページ
+[2] Zippel, R., "[Probabilistic Algorithms for Sparse Polynomials](https://doi.org/10.1007/3-540-09519-5_73)," in *Symbolic and Algebraic Computation*, EUROSAM ’79, Lecture Notes in Computer Science, vol. 72, pp. 216–226, Springer, 1979. DOI: 10.1007/3-540-09519-5_73.
 
 [3] Motwani, Raghavan, *[Randomized Algorithms](https://www.cambridge.org/core/books/randomized-algorithms/6A3E5CD760B0DDBA3794A100EE2843E8)*, Chapter 7(多項式恒等性検査のアルゴリズム論的位置づけ) — 出版社の書籍案内
 
 [4] Anup Rao, "[Lecture 15: Error reduction, Schwartz-Zippel, Polynomial identity testing](https://homes.cs.washington.edu/~anuprao/pubs/cse431sp24/lecture15.pdf)," CSE 431, 2024 — 算術回路としてのPITと乱択計算量の講義ノート
 
 [5] [SageMath: Quotients of Univariate Polynomial Rings](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_quotient_ring.html) — 多項式環と商環の構成例
+
+[6] 山崎重一郎，「[5.2.1節の標本シミュレーションデータ](#sampling-experiment-data)」，『ZK Fukuoka 第3回授業資料』，2026年12月3日．本節掲載コードをRuby 2.6.10p210で実行して生成（seed 20_261_203，各集合100,000試行）．外部データセットは使用していない．
+
+[7] Ruby Documentation Project, "[class Random](https://docs.ruby-lang.org/en/2.6.0/Random.html)," *Ruby 2.6.0 Core API Documentation*, accessed 2026-12-03. — `Random.new(seed)` と `Random#rand(max)` の仕様．
 
 ## 講義中に使える発問例
 
