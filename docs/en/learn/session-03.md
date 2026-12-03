@@ -115,7 +115,13 @@ This is not the integer ring $\mathbb Z/8\mathbb Z$, where $2\cdot4=0$ and 2 has
 
 ### 3.1 Definitions and basic operations
 
-$\mathbb{F}_p[X]$ is the ring of univariate polynomials with finite-field coefficients. Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ yields $f(X)=q(X)g(X)+r(X)$ with $\deg r<\deg g$. The QAP (Quadratic Arithmetic Program) representation used in Session 4 combines computation constraints into a polynomial divisibility condition, for which a zero remainder is essential.
+$\mathbb{F}_p[X]$ is the ring of univariate polynomials with finite-field coefficients. Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ yields $f(X)=q(X)g(X)+r(X)$ with $\deg r<\deg g$.
+
+The QAP (Quadratic Arithmetic Program) in Session 4 represents a computation as a collection of arithmetic constraints (equations that variables over a finite field must satisfy), with each constraint assigned a distinct point in the field. Polynomials $A(X),B(X),C(X)$ are built to reflect a candidate assignment (provisional values for the computation's variables), so at the point $a_j$ for constraint $j$,
+
+$$A(a_j)B(a_j)-C(a_j)=0.$$
+
+All constraints hold exactly when the difference $F(X)=A(X)B(X)-C(X)$ vanishes at every assigned point. Here we lay the groundwork for connecting that condition to divisibility, meaning that the remainder is zero. Session 4 will explain how to construct $A,B,C$ from a circuit and its constraints.
 
 $$f(X) = q(X) g(X) + r(X), \qquad \deg r < \deg g.$$
 
@@ -249,7 +255,9 @@ At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$
 
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
-**Translate roots into divisibility** to connect to QAP. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
+The QAP (Quadratic Arithmetic Program) introduced in Section 3.1 associates each computation constraint with a point $a_j$ and builds polynomials $A,B,C$ from a candidate assignment. Constraint $j$ holds when $A(a_j)B(a_j)-C(a_j)=0$. With the residual polynomial $F(X)=A(X)B(X)-C(X)$, all constraints hold when $F$ vanishes at every constraint point. This section shows why that collection of pointwise conditions can be expressed as one divisibility condition. Session 4 will construct these QAP polynomials concretely from a circuit or R1CS.
+
+To make that connection, translate roots into divisibility. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
 
 $$f(a)=0\quad\Longleftrightarrow\quad (X-a)\mid f(X).$$
 
@@ -267,9 +275,13 @@ $$Z_D=(X-1)(X-2)=X^2+4X+2$$
 
 $$F=X^3+6=(X+3)(X^2+4X+2)=(X+3)Z_D.$$
 
-Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. Satisfying conditions at every point and having zero remainder express the same information.
+Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. Satisfying conditions at every point and having zero remainder express the same information. This is not a complete QAP for a program; it isolates the algebra used by QAPs: zero residuals at all constraint points are summarized by divisibility by the vanishing polynomial.
 
-In Session 4, constraint row $j$ corresponds to $a_j$, and $A,B,C$ incorporate the assignment. With $F=AB-C$, row conditions $A(a_j)B(a_j)=C(a_j)$ are exactly $F(a_j)=0$. Their combined form is $AB-C=HZ_D$. **The requirement is the existence of a polynomial $H$.** If rational functions in $K(X)$ were allowed, one could always write $H=F/Z_D$ for nonzero $Z_D$, which does not distinguish satisfying assignments.
+In the QAP used in Session 4, each constraint row $j$ corresponds to a distinct point $a_j$. The polynomials $A,B,C$ are constructed from the row coefficients and candidate assignment so that their evaluations at $a_j$ encode the values in that row. Thus the row condition $A(a_j)B(a_j)=C(a_j)$ says that the residual polynomial $F=AB-C$ vanishes there. All rows hold exactly when
+
+$$AB-C=HZ_D.$$
+
+Here $H$ is the quotient polynomial, not the witness itself. **QAP verification requires the existence of such a polynomial $H$, or equivalently a zero remainder.** If rational functions in $K(X)$ were allowed, one could always write $H=F/Z_D$ for nonzero $Z_D$, so requiring a polynomial quotient is essential.
 
 Two distinctions matter. First, $F\equiv0\pmod{Z_D}$ means zero remainder, not that $F$ is the zero polynomial; $F=X^3+6$ above is nonzero. For $m\ge2$, $Z_D$ factors into linear terms and $K[X]/(Z_D)$ is not a field. This quotient serves a different purpose from constructing a coefficient field using an irreducible polynomial. Second, control degrees. With ordinary interpolation, $\deg A,\deg B,\deg C<m$ and $m\ge2$. A nonzero $F$ has degree at most $2m-2$, so if divisible, its quotient satisfies $\deg H\le m-2$. When $F=0$, take $H=0$. These bounds apply to this interpolation form; modifications such as **blinding** (adding randomness to hide polynomials used in a proof) require revised bounds.
 
