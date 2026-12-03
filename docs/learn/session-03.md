@@ -361,6 +361,23 @@ $$\frac{f(2)+f(15)}2+2\frac{f(2)-f(15)}{2\cdot2}=6+2\cdot6=1\pmod{17}$$
 
 <StudyDiagram id="03-8" number="03-9" />
 
+図 03-9 の散布図では，元の表の値を丸印，フォールディング後の表の値を四角印で示す．横軸・縦軸の数値は，有限体 $\mathbb F_{17}$ の元を表示するための整数代表値であり，演算は17を法として行う．有限体上の値は実数上の連続曲線ではないので，点を線で結んでいない．表 03-3 は，$x$ と $-x$ の4組それぞれについて，二つの評価値から偶数次部分・奇数次部分を求め，チャレンジ $\alpha=2$ で一つにまとめる計算を示す．例えば $(x,-x)=(2,15)$ では，$f(2)=1$，$f(15)=11$ から両部分の値が6となり，$f'(4)=6+2\cdot6=1$ を得る．
+
+表では，$E=f_{\mathrm{even}}(Y)$，$O=f_{\mathrm{odd}}(Y)$ とし，最終列を $E+2O$ で計算する．表の値はすべて法17の剰余である．
+
+<div class="captioned-table" id="table-03-3" role="group" aria-labelledby="table-caption-03-3">
+
+<p class="table-caption" id="table-caption-03-3"><strong>表 03-3：F₁₇におけるフォールディングの計算（α=2）</strong></p>
+
+| 組 $(x,-x)$ | $Y=x^2$ | $f(x)$ | $f(-x)$ | $E$ | $O$ | $E+2O=f'(Y)$ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| $(1,16)$ | 1 | 11 | 5 | 8 | 3 | 14 |
+| $(2,15)$ | 4 | 1 | 11 | 6 | 6 | 1 |
+| $(4,13)$ | 16 | 2 | 11 | 15 | 1 | 0 |
+| $(8,9)$ | 13 | 1 | 16 | 0 | 15 | 13 |
+
+</div>
+
 **表をフォールディングできても，元の表が低次数多項式の評価表であるとは限らない．** この計算自体は，どのような表に対しても実行できるからである．FRIでは，証明者が表をコミットして固定した後，検証者がランダムな $\alpha$ を選ぶ．検証者は問い合わせを通じて，隣り合う段階の表がフォールディング式に従うかを確認し，最後に次数条件を検査する．こうした整合性検査とランダム性を組み合わせて，初めて低次数検定の健全性を得る．[第6回の具体例](./session-06.md#fri-worked-example)で，プロトコル全体の検査を数値で確かめよう．
 
 なお，[2.4節の $\mathbb F_8$](#extension-field-construction)は標数2なので $x=-x$，$2=0$ となり，この割り算は使えない．ここでは奇標数の乗法的なフォールディングに限定している．標数2では，加法的な評価領域に合わせた別の構成が必要になる．
@@ -383,6 +400,8 @@ $$h(X)=X^2-4X+3=(X-1)(X-3)$$
 となる．$X=1$ または $X=3$ を検査点に選ぶと $h(X)=0$ なので，この検査では異なる多項式を見逃す．一方，$X=0$ なら $h(0)=3$ となり，一回の評価で不一致が分かる．したがって，$h(r)\ne0$ なら二つは確実に異なるが，$h(r)=0$ だけでは同じ多項式だとは結論できない．
 
 <StudyDiagram id="03-9" number="03-10" />
+
+図 03-10 では，$x=1$ と $x=3$ で二つのグラフが交わる一方，$x=0$ では値に差があることを示した．この実数グラフは「一点で一致しても，多項式全体の一致は分からない」という直感をつかむためのものだ．Schwartz–Zippel補題の確率評価は，実数グラフではなく，有限体上の根の個数を使って導く．
 
 多項式は，検査点を選ぶ前に固定されていなければならない．検査点を見てから多項式を選べると，証明者はその点を根にして検査をすり抜けられる．次節では，先に固定された次数 $d$ 以下の多項式について，この偶然が起きる確率を高々 $d/|S|$ に抑えられることを示す．
 
@@ -407,9 +426,9 @@ $$h(X)=X^2-4X+3=(X-1)(X-3)$$
 
 
 
-<div class="captioned-table" id="table-03-3" role="group" aria-labelledby="table-caption-03-3">
+<div class="captioned-table" id="table-03-4" role="group" aria-labelledby="table-caption-03-4">
 
-<p class="table-caption" id="table-caption-03-3"><strong>表 03-3：検査候補点と差の多項式の値</strong></p>
+<p class="table-caption" id="table-caption-03-4"><strong>表 03-4：検査候補点と差の多項式の値</strong></p>
 
 | x    | 0   | 1   | 2   | 3   | 4   | 5   | 6   |
 | ---- | --- | --- | --- | --- | --- | --- | --- |
@@ -417,9 +436,9 @@ $$h(X)=X^2-4X+3=(X-1)(X-3)$$
 
 </div>
 
-<div class="captioned-table" id="table-03-4" role="group" aria-labelledby="table-caption-03-4">
+<div class="captioned-table" id="table-03-5" role="group" aria-labelledby="table-caption-03-5">
 
-<p class="table-caption" id="table-caption-03-4"><strong>表 03-4：標本集合を大きくすると，誤受理の上界が下がる</strong></p>
+<p class="table-caption" id="table-caption-03-5"><strong>表 03-5：標本集合を大きくすると，誤受理の上界が下がる</strong></p>
 
 | 条件               | 誤って0と判定する確率の上界 |
 | ------------------ | --------------------------- |
@@ -475,9 +494,9 @@ $$\Pr[h(r)=0]\le\min\left(1,\frac{d}{|S|}\right)$$
 
 という**誤り確率の上界**である．確率は1を超えないので，$d/|S|\ge1$ では，有用な小ささを保証できない．
 
-<div class="captioned-table" id="table-03-5" role="group" aria-labelledby="table-caption-03-5">
+<div class="captioned-table" id="table-03-6" role="group" aria-labelledby="table-caption-03-6">
 
-<p class="table-caption" id="table-caption-03-5"><strong>表 03-5：標本集合Sの選択と，二次多項式の誤り確率</strong></p>
+<p class="table-caption" id="table-caption-03-6"><strong>表 03-6：標本集合Sの選択と，二次多項式の誤り確率</strong></p>
 
 | 標本集合 $S\subseteq\mathbb{F}_{101}$ | $\lvert S\rvert$ | $S$ 内の根の数 | 実際の誤り確率     | 次数2からの上界 |
 | ------------------------------------- | ---------------- | -------------- | ------------------ | --------------- |

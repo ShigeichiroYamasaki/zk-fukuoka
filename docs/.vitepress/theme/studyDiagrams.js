@@ -465,6 +465,28 @@ export const diagrams = {
         "formula": "f′(4)=6+2·6=1 mod 17"
       }
     ],
+    "evaluationChart": {
+      "title": ["元の評価表とフォールディング後の表", "Original and folded evaluation tables"],
+      "intro": [
+        "f(X)=3+2X+5X²+X³を定義域D={1,2,4,8,16,15,13,9}で評価し，α=2でフォールディングしたときの値を並べている．",
+        "The plot compares f(X)=3+2X+5X²+X³ on D={1,2,4,8,16,15,13,9} with the values obtained after folding using α=2."
+      ],
+      "scrollLabel": ["有限体の評価値を示すグラフ（横にスクロールできます）", "Finite-field evaluation graph (scroll horizontally)"],
+      "alt": [
+        "F17の元を0から16の整数代表で示した散布図．丸印は元の表 f(x)，四角印はフォールディング後の表 f′(Y) の評価値．点は有限個の値を示し，線で結んでいない．",
+        "Scatter plot of F17 elements using integer representatives 0 through 16. Circles show original values f(x); squares show folded values f′(Y). The finite values are not connected by lines."
+      ],
+      "xAxis": ["F₁₇の元 x または Y（表示用代表値）", "Field element x or Y in F₁₇ (representative)"],
+      "yAxis": ["F₁₇での評価値（表示用代表値）", "Evaluation in F₁₇ (representative)"],
+      "originalLabel": ["元の評価表 f(x)", "Original table f(x)"],
+      "foldedLabel": ["フォールディング後 f′(Y)", "After folding f′(Y)"],
+      "note": [
+        "有限体の元はここでは0〜16の整数で表示している．演算はすべて17を法として行う．有限体上には実数の連続曲線はないため，点を線で結んでいない．",
+        "Field elements are displayed as integers from 0 to 16; all arithmetic is modulo 17. A finite field has no continuous real curve, so the points are not connected."
+      ],
+      "original": [[1,11],[2,1],[4,2],[8,1],[9,16],[13,11],[15,11],[16,5]],
+      "folded": [[1,14],[4,1],[13,13],[16,0]]
+    },
     "bottom": [
       "入力表の半分の点数で次の表を作る操作がフォールディングである．低次数性そのものは，後続段階との整合性や次数条件を検査して確かめる．",
       "Folding creates the next table with half as many points. Low-degree structure is established by checking consistency across rounds and the final degree condition."
@@ -498,6 +520,35 @@ export const diagrams = {
         "formula": "例：h(X)=(X−1)(X−3)"
       }
     ],
+    "polynomialGraph": {
+      "title": ["具体例を実数のグラフで見る", "A real-number graph of the example"],
+      "intro": [
+        "f(x)=x²+1とg(x)=4x−2は別の多項式だが，x=1とx=3では同じ値をとる．x=0を検査点にすると，二つの値の差が見える．",
+        "The distinct polynomials f(x)=x²+1 and g(x)=4x−2 agree at x=1 and x=3. At the test point x=0, their values differ."
+      ],
+      "scrollLabel": ["多項式の交点と検査点を示すグラフ（横にスクロールできます）", "Graph of polynomial intersections and a test point (scroll horizontally)"],
+      "alt": [
+        "実数上のグラフ．青緑の放物線f(x)=x²+1と紫の直線g(x)=4x−2はx=1とx=3で交わる．x=0ではf(0)=1，g(0)=−2で，縦の破線が値の差3を示す．",
+        "Real-number graph. The teal parabola f(x)=x²+1 and purple line g(x)=4x−2 intersect at x=1 and x=3. At x=0, f(0)=1 and g(0)=−2; a dashed vertical segment shows their difference of 3."
+      ],
+      "xAxis": ["入力・検査点 x", "Input or test point x"],
+      "yAxis": ["多項式の値", "Polynomial value"],
+      "fLabel": ["f(x)=x²+1", "f(x)=x²+1"],
+      "gLabel": ["g(x)=4x−2", "g(x)=4x−2"],
+      "ticksX": [-1,0,1,2,3,4,5],
+      "ticksY": [-5,0,5,10,15,20,25],
+      "fPoints": [[-1,2],[-0.5,1.25],[0,1],[0.5,1.25],[1,2],[1.5,3.25],[2,5],[2.5,7.25],[3,10],[3.5,13.25],[4,17],[4.5,21.25],[5,26]],
+      "gPoints": [[-1,-6],[-0.5,-4],[0,-2],[0.5,0],[1,2],[1.5,4],[2,6],[2.5,8],[3,10],[3.5,12],[4,14],[4.5,16],[5,18]],
+      "equalities": [
+        {"x":1,"y":2,"label":["x=1：一致", "x=1: equal"]},
+        {"x":3,"y":10,"label":["x=3：一致", "x=3: equal"]}
+      ],
+      "sample": {"x":0,"f":1,"g":-2},
+      "note": [
+        "このグラフは実数上の直感を示す図である．有限体上の検査を実数の曲線で表したものではない．x=0では差 h(0)=f(0)−g(0)=3となり，不一致を検出する．x=1や3で一致しても，多項式全体が同じとは限らない．",
+        "This graph gives intuition over the real numbers; it does not plot a finite-field test. At x=0, h(0)=f(0)−g(0)=3, so the test detects a difference. Agreement at x=1 or 3 does not make the polynomials identical."
+      ]
+    },
     "bottom": [
       "次数dの0でない多項式がランダム点で0になる確率は高々d/|S|（次節）．この図は実数上の直感を示すもので，有限体での確率保証は根の個数の定理から導く．評価値の正しさを保証する方法も，証明系では別途必要になる．",
       "For a nonzero degree-d polynomial, the chance of evaluating to zero at a random point is at most d/|S| (next section). This diagram gives real-number intuition; the finite-field guarantee follows from the root bound. Proof systems must also authenticate evaluations."

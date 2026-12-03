@@ -318,6 +318,23 @@ Figure 03-9 summarizes this correspondence: two values in the original table yie
 
 <StudyDiagram id="03-8" number="03-9" :en="true" />
 
+In the scatter plot in Figure 03-9, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
+
+In the table, let $E=f_{\mathrm{even}}(Y)$ and $O=f_{\mathrm{odd}}(Y)$. The last column is $E+2O$; every value is reduced modulo 17.
+
+<div class="captioned-table" id="table-03-3" role="group" aria-labelledby="table-caption-03-3">
+
+<p class="table-caption" id="table-caption-03-3"><strong>Table 03-3: Folding calculations in F₁₇ (α=2)</strong></p>
+
+| Pair $(x,-x)$ | $Y=x^2$ | $f(x)$ | $f(-x)$ | $E$ | $O$ | $E+2O=f'(Y)$ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| $(1,16)$ | 1 | 11 | 5 | 8 | 3 | 14 |
+| $(2,15)$ | 4 | 1 | 11 | 6 | 6 | 1 |
+| $(4,13)$ | 16 | 2 | 11 | 15 | 1 | 0 |
+| $(8,9)$ | 13 | 1 | 16 | 0 | 15 | 13 |
+
+</div>
+
 Choose a domain $D$ excluding zero and closed under negation. Squaring maps each pair $\{x,-x\}$ to one point, so $D'=\{x^2:x\in D\}$ has half as many elements. The order-eight multiplicative subgroup $\{1,2,4,8,16,15,13,9\}$ of $\mathbb F_{17}$ squares to $\{1,4,16,13\}$ and then to $\{1,16\}$.
 
 **Being able to fold a table does not establish that the original table has low degree.** The formula also works on arbitrary tables. FRI fixes each table before choosing a random challenge, then checks consistency between layers and the final degree condition. See the [worked example in Session 6](./session-06.md#fri-worked-example).
@@ -343,6 +360,8 @@ At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the 
 
 <StudyDiagram id="03-9" number="03-10" :en="true" />
 
+Figure 03-10 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
+
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
 ### 4.2 Statement of the lemma: the multivariate version
@@ -364,9 +383,9 @@ Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. In
 
 
 
-<div class="captioned-table" id="table-03-3" role="group" aria-labelledby="table-caption-03-3">
+<div class="captioned-table" id="table-03-4" role="group" aria-labelledby="table-caption-03-4">
 
-<p class="table-caption" id="table-caption-03-3"><strong>Table 03-3：Candidate test points and values of the difference polynomial</strong></p>
+<p class="table-caption" id="table-caption-03-4"><strong>Table 03-4：Candidate test points and values of the difference polynomial</strong></p>
 
 | x | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -374,9 +393,9 @@ Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. In
 
 </div>
 
-<div class="captioned-table" id="table-03-4" role="group" aria-labelledby="table-caption-03-4">
+<div class="captioned-table" id="table-03-5" role="group" aria-labelledby="table-caption-03-5">
 
-<p class="table-caption" id="table-caption-03-4"><strong>Table 03-4：A larger sample set lowers the false-acceptance bound</strong></p>
+<p class="table-caption" id="table-caption-03-5"><strong>Table 03-5：A larger sample set lowers the false-acceptance bound</strong></p>
 
 | Condition | Upper bound on a false zero result |
 | --- | --- |
@@ -432,9 +451,9 @@ $$\Pr[h(r)=0]\le\min\left(1,\frac{d}{|S|}\right).$$
 
 A probability cannot exceed 1. When $d/|S|\ge1$, the lemma supplies no useful small-error guarantee.
 
-<div class="captioned-table" id="table-03-5" role="group" aria-labelledby="table-caption-03-5">
+<div class="captioned-table" id="table-03-6" role="group" aria-labelledby="table-caption-03-6">
 
-<p class="table-caption" id="table-caption-03-5"><strong>Table 03-5：Sampling sets and error probabilities for a quadratic polynomial</strong></p>
+<p class="table-caption" id="table-caption-03-6"><strong>Table 03-6：Sampling sets and error probabilities for a quadratic polynomial</strong></p>
 
 | Sampling set $S\subseteq\mathbb{F}_{101}$ | $\lvert S\rvert$ | Roots in $S$ | Actual error probability | Degree-2 upper bound |
 | --- | --- | --- | --- | --- |
@@ -463,7 +482,7 @@ For $S=\{0,1,\ldots,15\}\subset\mathbb{F}_{101}$ and $d=2$, the bound is $1/8$ f
 
 ### 5.4 Repetition cannot always compensate for a small field
 
-With $S=\{1,3\}$ in Table 03-5, every test misses the difference, however often it is repeated. Sampling the entire field need not fix the problem either. The formal polynomial
+With $S=\{1,3\}$ in Table 03-6, every test misses the difference, however often it is repeated. Sampling the entire field need not fix the problem either. The formal polynomial
 
 $$u(X)=X^{101}-X$$
 
@@ -477,7 +496,7 @@ The lemma does not require $S$ to be closed under addition or multiplication. Su
 
 A domain chosen for fast polynomial evaluation need not be the same set used to sample soundness challenges. For example, let $Z_D(X)=\prod_{a\in D}(X-a)$ vanish on a constraint domain $D$. Even if two polynomials differ by a nonzero multiple $Z_D(X)H(X)$, sampling only inside $D$ cannot detect that difference. Keep these roles separate when reading the QAP identities in Session 4.
 
-First choose a degree bound $d$ and acceptable error $\varepsilon$, then select the field, sampling set, and number of independent tests. Finally check that the polynomial is fixed before sampling, sampling is uniform, and evaluations are authentic. With these points understood, vary the sets in Table 03-5 and calculate both the bound and the actual probability as an exercise.
+First choose a degree bound $d$ and acceptable error $\varepsilon$, then select the field, sampling set, and number of independent tests. Finally check that the polynomial is fixed before sampling, sampling is uniform, and evaluations are authentic. With these points understood, vary the sets in Table 03-6 and calculate both the bound and the actual probability as an exercise.
 
 ### 5.6 Measuring complexity: query count is not running time
 
