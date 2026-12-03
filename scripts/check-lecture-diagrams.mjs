@@ -49,8 +49,8 @@ for(const [id,d] of Object.entries(diagrams)){
  }
  if(d.type==='matrix')for(const row of d.rows)assert.equal(row.length,d.headers.length,id);
 }
-assert.equal(Object.keys(diagrams).length,47);
-console.log('47 bilingual diagram definitions: coverage, RS distance and correction, finite-field points, curve, trace, bounds and extraction verified.');
+assert.equal(Object.keys(diagrams).length,48);
+console.log('48 bilingual diagram definitions: coverage, RS distance and correction, finite-field points, curve, trace, bounds and extraction verified.');
 
 // Session 3: real interpolation and exact Schwartz-Zippel example counts.
 const { basis, quadratic, difference, gridZeros } = await import('../docs/.vitepress/theme/polynomialExamples.js');

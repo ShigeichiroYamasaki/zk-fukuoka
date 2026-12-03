@@ -307,6 +307,72 @@ export const diagrams = {
       }
     ]
   },
+  "03-12": {
+    "section": "3.3",
+    "type": "rs-correction",
+    "title": [
+      "Reed–Solomon符号で誤りと欠落を訂正する",
+      "Correcting errors and missing symbols with Reed–Solomon codes"
+    ],
+    "lead": [
+      "別の例として，f(X)=X²+1 を F₇ 上の D={0,1,2,3,4} で評価する．符号語は [1,2,5,3,3] で，[5,3,3]₇ 符号の最小距離は3である．このため，位置の分からない誤りを1個，または位置の分かる欠落を2個まで一意に訂正できる．",
+      "As a second example, evaluate f(X)=X²+1 over F₇ at D={0,1,2,3,4}. The codeword is [1,2,5,3,3]. This [5,3,3]₇ code has minimum distance 3, so it can uniquely correct one error at an unknown position or up to two erasures at known positions."
+    ],
+    "alt": [
+      "左図では正しい評価値と一箇所誤った受信値を異なる記号で示し，右図では既知の四点から欠落値を補間で復元する．点は F₇ の値であり，線で結ばない．",
+      "The left graph shows the correct evaluations and one corrupted received value with different markers. The right graph reconstructs a missing value by interpolation from four known points. Values are in F₇ and are not connected by lines."
+    ],
+    "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
+    "panels": [
+      {
+        "title": ["1個の誤り：別の符号語と区別する", "One error: distinguish the received word from the codeword"],
+        "description": [
+          "受信列は [1,2,1,3,3] で，x=2 の記号が誤っている．最小距離が3なら，距離1以内にある符号語は一つだけなので，元の [1,2,5,3,3] に復号できる．",
+          "The received word is [1,2,1,3,3], with an error at x=2. With minimum distance 3, only one codeword can be within distance 1, so decoding recovers [1,2,5,3,3]."
+        ],
+        "errorAt": { "x": 2, "from": 1, "to": 5 },
+        "series": [
+          {
+            "kind": "original",
+            "marker": "circle",
+            "label": ["正しい符号語", "Correct codeword"],
+            "points": [[0,1],[1,2],[2,5],[3,3],[4,3]]
+          },
+          {
+            "kind": "received",
+            "marker": "square",
+            "label": ["受信した値", "Received values"],
+            "points": [[0,1],[1,2],[2,1],[3,3],[4,3]]
+          }
+        ]
+      },
+      {
+        "title": ["1個の欠落：既知の位置を補間する", "One erasure: interpolate the known missing position"],
+        "description": [
+          "x=2 の位置は分かるが値が欠けている．残る相異なる評価点から次数2以下の多項式を補間すると，f(2)=5 を復元できる．",
+          "The location x=2 is known, but its value is missing. Interpolating the degree-at-most-2 polynomial from the remaining distinct evaluations recovers f(2)=5."
+        ],
+        "series": [
+          {
+            "kind": "known",
+            "marker": "circle",
+            "label": ["受信した既知の値", "Received known values"],
+            "points": [[0,1],[1,2],[3,3],[4,3]]
+          },
+          {
+            "kind": "recovered",
+            "marker": "ring",
+            "label": ["補間で復元した値", "Value recovered by interpolation"],
+            "points": [[2,5]]
+          }
+        ]
+      }
+    ],
+    "note": [
+      "横軸は評価点，縦軸は F₇ の元を 0〜6 の代表元で表す．有限体の値は離散的なので点を線で結ばない．同じ評価点に重なる記号は，見分けやすいよう横方向に少しずらしている．",
+      "The horizontal axis gives evaluation points; the vertical axis shows the representatives 0–6 of F₇. These finite-field values are discrete, so the points are not joined. Markers at the same evaluation point are offset slightly for visibility."
+    ]
+  },
   "03-3": {
     "section": "4.3",
     "type": "bars",

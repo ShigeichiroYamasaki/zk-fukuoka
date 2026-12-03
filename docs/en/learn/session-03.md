@@ -233,6 +233,12 @@ Here two coefficients produce four symbols, adding redundancy to the original da
 
 Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to construct the coefficient field $K$, while $X$ is the indeterminate in the polynomial ring $K[X]$. After substituting $X=\alpha$, however, use $\alpha^3=\alpha+1$ to calculate the value. In general, an irreducible polynomial of degree $s$ constructs a field with $q=p^s$ elements, so an ordinary RS code can use up to $q$ distinct evaluation points (or up to $q-1$ if restricted to nonzero points). The field size and the degree bound of the encoded polynomial are separate parameters.
 
+Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
+
+At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-6 illustrates one correction of each kind.
+
+<StudyDiagram id="03-12" number="03-6" :en="true" />
+
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
 **Translate roots into divisibility** to connect to QAP. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
@@ -288,9 +294,9 @@ $$\operatorname{Fold}_{\alpha}[f](x^2)
 
 For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{even}}(Y)+\alpha f_{\mathrm{odd}}(Y)$, with half the degree bound. Replacing $x$ by $-x$ gives the same value.
 
-The diagram summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
+Figure 03-7 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" number="03-6" :en="true" />
+<StudyDiagram id="03-8" number="03-7" :en="true" />
 
 Choose a domain $D$ excluding zero and closed under negation. Squaring maps each pair $\{x,-x\}$ to one point, so $D'=\{x^2:x\in D\}$ has half as many elements. The order-eight multiplicative subgroup $\{1,2,4,8,16,15,13,9\}$ of $\mathbb F_{17}$ squares to $\{1,4,16,13\}$ and then to $\{1,16\}$.
 
@@ -315,7 +321,7 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" number="03-7" :en="true" />
+<StudyDiagram id="03-9" number="03-8" :en="true" />
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -334,7 +340,7 @@ What becomes small here is the number of points checked. Computing an evaluation
 
 Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. Intersections with the horizontal axis are precisely the test points that miss this difference. Fix the polynomials before sampling.
 
-<PolynomialVisual kind="testing" number="8" :en="true" />
+<PolynomialVisual kind="testing" number="9" :en="true" />
 
 
 

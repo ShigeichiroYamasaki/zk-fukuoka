@@ -12,6 +12,8 @@ const py = y => 260 - y / d.value.maxY * 220;
 const chartX = round => 76 + round / 4 * 480;
 const chartY = count => 270 - Math.log2(count) / 6 * 220;
 const chartPath = series => series.points.map(([round, count], index) => `${index ? 'L' : 'M'}${chartX(round)},${chartY(count)}`).join(' ');
+const rsPointX = (panelIndex, x, seriesIndex) => 72 + panelIndex * 375 + x * 54 + (seriesIndex === 0 ? -3 : 3);
+const rsPointY = value => 274 - value * 30;
 </script>
 <template>
  <figure class="study-diagram" :id="`figure-${number || id}`" :aria-labelledby="`caption-${number || id}`">
@@ -25,6 +27,45 @@ const chartPath = series => series.points.map(([round, count], index) => `${inde
    </svg></div>
    <div class="sd-legend"><span v-for="(s,j) in d.series" :key="j">{{ j === 0 ? '●' : '■' }} {{ tx(s.label) }}</span></div>
    <details><summary>{{ en ? 'Point coordinates (text version)' : '点の座標（テキスト版）' }}</summary><p v-for="(s,j) in d.series" :key="j">{{ tx(s.label) }}: {{ s.points.map(p=>`(${p.join(', ')})`).join(' · ') }}</p></details>
+  </template>
+  <template v-else-if="d.type === 'rs-correction'">
+   <div class="sd-svg-scroll sd-rs-scroll" tabindex="0" :aria-label="en ? 'Scrollable Reed–Solomon correction graphs' : '横にスクロールできるリード・ソロモン符号の訂正グラフ'">
+    <svg class="sd-rs-svg" viewBox="0 0 760 326" role="img" :aria-label="tx(d.alt)">
+     <g v-for="(panel, panelIndex) in d.panels" :key="panelIndex">
+      <text class="sd-rs-title" :x="190 + panelIndex * 375" y="28" text-anchor="middle">{{ tx(panel.title) }}</text>
+      <g class="sd-rs-grid">
+       <template v-for="value in [0,1,2,3,4,5,6]" :key="`y-${panelIndex}-${value}`">
+        <line :x1="48 + panelIndex * 375" :x2="328 + panelIndex * 375" :y1="rsPointY(value)" :y2="rsPointY(value)" />
+        <text :x="40 + panelIndex * 375" :y="rsPointY(value) + 4" text-anchor="end">{{ value }}</text>
+       </template>
+       <template v-for="x in [0,1,2,3,4]" :key="`x-${panelIndex}-${x}`">
+        <line :x1="72 + panelIndex * 375 + x * 54" :x2="72 + panelIndex * 375 + x * 54" y1="94" y2="274" />
+        <text :x="72 + panelIndex * 375 + x * 54" y="294" text-anchor="middle">{{ x }}</text>
+       </template>
+      </g>
+      <path class="sd-rs-axes" :d="`M${48 + panelIndex * 375} 82V274H${328 + panelIndex * 375}`" />
+      <text class="sd-rs-axis-label" :x="45 + panelIndex * 375" y="74" text-anchor="middle">f(x)</text>
+      <text class="sd-rs-axis-label" :x="190 + panelIndex * 375" y="316" text-anchor="middle">{{ tx(d.xAxis) }}</text>
+      <line v-if="panel.errorAt" class="sd-rs-error-guide" :x1="72 + panelIndex * 375 + panel.errorAt.x * 54" :x2="72 + panelIndex * 375 + panel.errorAt.x * 54" :y1="rsPointY(panel.errorAt.from)" :y2="rsPointY(panel.errorAt.to)" />
+      <g v-for="(series, seriesIndex) in panel.series" :key="series.kind" :class="`sd-rs-${series.kind}`">
+       <template v-for="(point, pointIndex) in series.points" :key="pointIndex">
+        <circle v-if="series.marker !== 'square'" :cx="rsPointX(panelIndex, point[0], seriesIndex)" :cy="rsPointY(point[1])" :r="series.marker === 'ring' ? 8 : 6" />
+        <rect v-else :x="rsPointX(panelIndex, point[0], seriesIndex) - 5" :y="rsPointY(point[1]) - 5" width="10" height="10" />
+       </template>
+      </g>
+     </g>
+     <line class="sd-rs-divider" x1="380" x2="380" y1="14" y2="307" />
+    </svg>
+   </div>
+   <div class="sd-rs-descriptions">
+    <section v-for="(panel, panelIndex) in d.panels" :key="panelIndex" class="sd-rs-description">
+     <strong>{{ tx(panel.title) }}</strong>
+     <p>{{ tx(panel.description) }}</p>
+     <div class="sd-rs-legend">
+      <span v-for="series in panel.series" :key="series.kind" :class="`sd-rs-legend-${series.kind}`">{{ series.marker === 'square' ? '■' : series.marker === 'ring' ? '◯' : '●' }} {{ tx(series.label) }}</span>
+     </div>
+    </section>
+   </div>
   </template>
   <template v-else-if="d.type === 'line-chart'">
    <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable line chart' : '横にスクロールできる折れ線グラフ'">
@@ -175,9 +216,10 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-svg-scroll{overflow-x:auto}svg{display:block;width:100%;min-width:520px;height:auto}.sd-step>div{min-width:0}.sd-step p,.sd-panel p,.sd-shared{overflow-wrap:anywhere}.sd-grid line{stroke:var(--sd-line);stroke-width:.5;opacity:.65}.sd-grid text,.sd-axis-label{fill:var(--sd-ink);font:13px system-ui,sans-serif}.sd-axes{stroke:var(--sd-ink);fill:none;stroke-width:1.5}.sd-series-0{fill:var(--sd-accent)}.sd-series-1{fill:var(--sd-second)}.sd-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.sd-legend span:first-child{color:var(--sd-accent)}.sd-legend span:nth-child(2){color:var(--sd-second)}details{margin-top:12px;font-size:13px}summary{cursor:pointer}details p{font-size:12px!important;overflow-wrap:anywhere}.sd-bar-scale{font-size:12px;color:var(--sd-muted);margin-bottom:16px}.sd-bar-row{margin-bottom:16px}.sd-bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}.sd-track{height:16px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:4px;overflow:hidden}.sd-bar{height:100%;background:var(--sd-accent)}.sd-tree-edges{stroke:var(--sd-line);stroke-width:2;fill:none}.sd-tree-nodes{fill:var(--sd-card);stroke:var(--sd-accent)}.sd-tree-labels{fill:var(--sd-ink);font:14px system-ui,sans-serif}
 .sd-poly-grid line{stroke:var(--sd-line);stroke-width:.6;opacity:.65}.sd-poly-grid text,.sd-poly-legend text,.sd-poly-crossing-label{fill:var(--sd-ink);font:13px system-ui,sans-serif}.sd-poly-curve-a{stroke:var(--sd-accent);stroke-width:3;fill:none}.sd-poly-curve-b{stroke:var(--sd-second);stroke-width:3;fill:none}.sd-poly-crossings circle{fill:var(--sd-card);stroke:var(--sd-ink);stroke-width:2}.sd-poly-crossing-label{font-size:11px;font-weight:700}.sd-poly-legend line{stroke-width:3}
 .sd-chart-grid line{stroke:var(--sd-line);stroke-width:.6;opacity:.65}.sd-chart-grid text,.sd-chart-axis-label{fill:var(--sd-ink);font:13px system-ui,sans-serif}.sd-chart-series{fill:none}.sd-chart-series path{stroke-width:3;fill:none}.sd-chart-series-0{stroke:var(--sd-accent)}.sd-chart-series-0 circle{fill:var(--sd-accent)}.sd-chart-series-1{stroke:var(--sd-second)}.sd-chart-series-1 circle{fill:var(--sd-second)}
+.sd-rs-svg{min-width:760px}.sd-rs-grid line{stroke:var(--sd-line);stroke-width:.6;opacity:.65}.sd-rs-grid text,.sd-rs-axis-label{fill:var(--sd-ink);font:13px system-ui,sans-serif}.sd-rs-title{fill:var(--sd-ink);font:700 15px system-ui,sans-serif}.sd-rs-axes,.sd-rs-divider{stroke:var(--sd-ink);stroke-width:1.3;fill:none}.sd-rs-divider{stroke:var(--sd-line);stroke-dasharray:4 5}.sd-rs-original circle,.sd-rs-known circle{fill:var(--sd-accent);stroke:var(--sd-accent);stroke-width:2}.sd-rs-received rect{fill:#c5413c;stroke:#c5413c}.sd-rs-recovered circle{fill:var(--sd-card);stroke:var(--sd-second);stroke-width:3}.sd-rs-error-guide{stroke:#c5413c;stroke-width:2;stroke-dasharray:5 4}.sd-rs-descriptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}.sd-rs-description{min-width:0;padding:14px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:10px}.sd-rs-description p{margin:6px 0 10px!important;font-size:14px;line-height:1.7}.sd-rs-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}.sd-rs-legend-original,.sd-rs-legend-known{color:var(--sd-accent)}.sd-rs-legend-received{color:#a62b27}.sd-rs-legend-recovered{color:var(--sd-second)}:global(.dark) .sd-rs-received rect,:global(.dark) .sd-rs-error-guide{fill:#ff918a;stroke:#ff918a}:global(.dark) .sd-rs-legend-received{color:#ffaaa5}
 .sd-flow{display:grid;align-items:stretch;gap:10px}.sd-flow-item{display:flex;gap:6px;align-items:center;min-width:0}.sd-flow-node{display:flex;gap:12px;align-items:flex-start;flex:1;min-width:0;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:10px;padding:16px 12px}.sd-flow-node>div{min-width:0}.sd-flow .sd-arrow{flex:0 0 24px}.sd-intro{margin-bottom:16px}.sd-outro{margin-top:16px}.sd-math-formula{overflow-x:auto}.sd-math-formula math{font-size:1.08em}.sd-extractor-setup,.sd-extractor-result{display:flex;gap:12px;align-items:flex-start;background:var(--sd-card);border:2px solid var(--sd-accent);border-radius:12px;padding:16px}.sd-extractor-setup>div{min-width:0}.sd-extractor-setup p,.sd-extractor-branch p,.sd-extractor-result p{margin:6px 0 0!important;font-size:14px;line-height:1.7;overflow-wrap:anywhere}.sd-extractor-graphs{margin:14px 0}.sd-extractor-graph line{stroke:var(--sd-line);stroke-width:2.5}.sd-extractor-graph circle{fill:var(--sd-card);stroke:var(--sd-accent);stroke-width:2}.sd-extractor-graph text{fill:var(--sd-ink);font:600 14px system-ui,sans-serif}.sd-extractor-graph .sd-extractor-graph-title{fill:var(--sd-accent);font-weight:700;font-size:16px}.sd-extractor-maps line{stroke:var(--sd-accent);stroke-width:2;fill:none}.sd-extractor-maps marker path{fill:var(--sd-accent)}.sd-extractor-maps text{fill:var(--sd-accent);font:700 15px ui-monospace,monospace}.sd-extractor-fork{text-align:center;padding:12px 8px;color:var(--sd-accent);font-weight:700}.sd-extractor-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}.sd-extractor-branch{position:relative;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:10px;padding:16px}.sd-extractor-branch:after{content:'↓';display:block;text-align:center;position:absolute;left:0;right:0;bottom:-29px;color:var(--sd-accent);font-size:22px;font-weight:700}.sd-extractor-answer{margin-top:12px;padding:10px;border-radius:8px;background:var(--sd-tint);font-size:14px;font-weight:650;overflow-wrap:anywhere}.sd-extractor-join{text-align:center;color:var(--sd-accent);font-size:22px;margin-top:26px}.sd-extractor-result{display:block;background:var(--sd-tint)}.sd-extractor-formula{margin-top:10px;font:700 18px/1.5 ui-monospace,monospace;text-align:center;overflow-wrap:anywhere}.sd-role-table{overflow-x:auto;border:1px solid var(--sd-line);border-radius:10px}.sd-role-row{display:grid;grid-auto-columns:minmax(100px,1fr);grid-auto-flow:column;min-width:max-content}.sd-role-row>span{padding:10px 12px;border-right:1px solid var(--sd-line);border-top:1px solid var(--sd-line);background:var(--sd-card);white-space:pre-line;overflow-wrap:anywhere}.sd-role-row>span:last-child{border-right:0}.sd-role-head>span{border-top:0;background:var(--sd-tint);font-weight:700}.sd-role-row:not(.sd-role-head):nth-child(odd)>span{background:var(--sd-tint)}
 .sd-overview-core,.sd-overview-card{background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px;padding:16px}.sd-overview-core{max-width:760px;margin:0 auto;text-align:center;border-color:var(--sd-accent);border-width:2px}.sd-overview-core strong,.sd-overview-card strong{font-size:16px}.sd-overview-core p,.sd-overview-card p{margin:6px 0 0!important;font-size:14px;line-height:1.7}.sd-overview-branches,.sd-overview-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.sd-overview-branches:before{content:'↓';grid-column:1/-1;text-align:center;color:var(--sd-accent);font-size:22px;line-height:1}.sd-overview-card:nth-child(even){background:var(--sd-tint)}.sd-overview-heading{margin:22px 0 10px;font-size:16px;color:var(--sd-ink)}.sd-overview-pipeline .sd-flow-node{padding:12px 10px}.sd-overview-examples .sd-overview-card:first-child{border-color:var(--sd-accent)}
-@media(max-width:700px){.sd-flow{grid-template-columns:1fr!important}.sd-flow-item{flex-direction:column}.sd-flow .sd-arrow{transform:rotate(90deg);font-size:20px}.sd-panels,.sd-extractor-branches{grid-template-columns:1fr}.sd-extractor-branch:after{position:static;margin-bottom:-22px}.sd-extractor-join{margin-top:0}}
+@media(max-width:700px){.sd-flow{grid-template-columns:1fr!important}.sd-flow-item{flex-direction:column}.sd-flow .sd-arrow{transform:rotate(90deg);font-size:20px}.sd-panels,.sd-extractor-branches,.sd-rs-descriptions{grid-template-columns:1fr}.sd-extractor-branch:after{position:static;margin-bottom:-22px}.sd-extractor-join{margin-top:0}}
 @media(max-width:700px){.sd-overview-branches,.sd-overview-examples{grid-template-columns:1fr}.sd-overview-branches:before{grid-column:auto}.sd-overview-branches:before{content:'↓'}}
 @media(max-width:520px){.study-diagram{padding:16px 12px}figcaption,caption{font-size:16px;gap:8px}.sd-step{padding:12px;gap:10px}.sd-table{min-width:440px}.sd-note{font-size:13px!important}}
 @media print{.study-diagram{break-inside:avoid}.sd-table-wrap{overflow:visible}.sd-table{min-width:0}}
