@@ -17,6 +17,20 @@ const foldPlotY = value => 270 - value / 16 * 220;
 const comparePlotX = value => 64 + (value + 1) / 6 * 496;
 const comparePlotY = value => 280 - (value + 6) / 34 * 230;
 const comparePath = points => points.map(([x,y], index) => `${index ? 'L' : 'M'}${comparePlotX(x)},${comparePlotY(y)}`).join(' ');
+const crossingPlotX = x => 60 + (x - d.value.xDomain[0]) / (d.value.xDomain[1] - d.value.xDomain[0]) * 500;
+const crossingPlotY = y => 275 - (y - d.value.yDomain[0]) / (d.value.yDomain[1] - d.value.yDomain[0]) * 240;
+const polynomialValue = (coefficients, x) => coefficients.reduce((sum, coefficient, power) => sum + coefficient * x ** power, 0);
+const polynomialDerivative = (coefficients, x) => coefficients.reduce((sum, coefficient, power) => power ? sum + power * coefficient * x ** (power - 1) : sum, 0);
+// A cubic Bezier segment exactly represents a polynomial of degree at most 3 over this interval.
+const polynomialCurvePath = coefficients => {
+ const [x0, x1] = d.value.xDomain;
+ const dx = x1 - x0;
+ const y0 = polynomialValue(coefficients, x0);
+ const y1 = polynomialValue(coefficients, x1);
+ const c1y = y0 + dx * polynomialDerivative(coefficients, x0) / 3;
+ const c2y = y1 - dx * polynomialDerivative(coefficients, x1) / 3;
+ return `M${crossingPlotX(x0)},${crossingPlotY(y0)} C${crossingPlotX(x0 + dx / 3)},${crossingPlotY(c1y)} ${crossingPlotX(x1 - dx / 3)},${crossingPlotY(c2y)} ${crossingPlotX(x1)},${crossingPlotY(y1)}`;
+};
 const rsPointX = (panelIndex, x, seriesIndex) => 72 + panelIndex * 375 + x * 54 + (seriesIndex === 0 ? -3 : 3);
 const rsPointY = value => 274 - value * 30;
 </script>
@@ -94,15 +108,15 @@ const rsPointY = value => 274 - value * 30;
    <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable polynomial graph' : '横にスクロールできる多項式のグラフ'">
     <svg viewBox="0 0 620 330" role="img" :aria-label="tx(d.alt)">
      <g class="sd-poly-grid">
-      <template v-for="(x, i) in [-2, -1, 0, 1, 2]" :key="`x-${x}`"><line :x1="60 + i * 125" :x2="60 + i * 125" y1="35" y2="275"/><text :x="60 + i * 125" y="298" text-anchor="middle">{{ x }}</text></template>
-      <template v-for="(y, i) in [-2, -1, 0, 1, 2, 3, 4]" :key="`y-${y}`"><line x1="60" x2="560" :y1="275 - i * 40" :y2="275 - i * 40"/><text x="47" :y="280 - i * 40" text-anchor="end">{{ y }}</text></template>
+      <template v-for="x in d.ticksX" :key="`x-${x}`"><line :x1="crossingPlotX(x)" :x2="crossingPlotX(x)" y1="35" y2="275"/><text :x="crossingPlotX(x)" y="298" text-anchor="middle">{{ x }}</text></template>
+      <template v-for="y in d.ticksY" :key="`y-${y}`"><line x1="60" x2="560" :y1="crossingPlotY(y)" :y2="crossingPlotY(y)"/><text x="47" :y="crossingPlotY(y)+5" text-anchor="end">{{ y }}</text></template>
      </g>
-     <path class="sd-axes" d="M60 195H560M310 35V275"/>
-     <text class="sd-axis-label" x="570" y="200">x</text><text class="sd-axis-label" x="315" y="25">y</text>
-     <path class="sd-poly-curve-a" d="M60 35 L122.5 105 L185 155 L247.5 185 L310 195 L372.5 185 L435 155 L497.5 105 L560 35"/>
-     <path class="sd-poly-curve-b" d="M60 275 L122.5 205 L185 155 L247.5 125 L310 115 L372.5 125 L435 155 L497.5 205 L560 275"/>
-     <g class="sd-poly-crossings"><circle cx="185" cy="155" r="7"/><circle cx="435" cy="155" r="7"/></g>
-     <text class="sd-poly-crossing-label" x="185" y="143" text-anchor="middle">{{ tx(d.samePoint) }}</text><text class="sd-poly-crossing-label" x="435" y="143" text-anchor="middle">{{ tx(d.samePoint) }}</text>
+     <path class="sd-axes" :d="`M60 ${crossingPlotY(0)}H560M${crossingPlotX(0)} 35V275`"/>
+     <text class="sd-axis-label" x="570" :y="crossingPlotY(0)+5">x</text><text class="sd-axis-label" :x="crossingPlotX(0)+5" y="25">y</text>
+     <path class="sd-poly-curve-a" :d="polynomialCurvePath(d.curveACoefficients)"/>
+     <path class="sd-poly-curve-b" :d="polynomialCurvePath(d.curveBCoefficients)"/>
+     <g class="sd-poly-crossings"><circle v-for="point in d.intersections" :key="point.x" :cx="crossingPlotX(point.x)" :cy="crossingPlotY(point.y)" r="6"/></g>
+     <g class="sd-poly-crossing-labels"><text v-for="point in d.intersections" :key="`label-${point.x}`" class="sd-poly-crossing-label" :x="crossingPlotX(point.x)+8" :y="crossingPlotY(point.y)-8">{{ tx(point.label) }}</text></g>
      <g class="sd-poly-legend"><line x1="95" y1="52" x2="125" y2="52" class="sd-poly-curve-a"/><text x="132" y="57">{{ tx(d.curveA) }}</text><line x1="300" y1="52" x2="330" y2="52" class="sd-poly-curve-b"/><text x="337" y="57">{{ tx(d.curveB) }}</text></g>
     </svg>
    </div>

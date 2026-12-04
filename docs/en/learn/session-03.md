@@ -19,7 +19,7 @@ import WitnessPolynomialExample from "../../.vitepress/theme/WitnessPolynomialEx
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 3, 2026
+Last updated: December 4, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -47,7 +47,7 @@ The property to notice is that **distinct low-degree polynomials cannot agree at
 
 Here is how this preparation connects to witnesses for general computations. In Session 4, we translate a program into either a circuit (a composition of small operations) or an execution trace (the states at each computation step listed in order). We arrange inputs kept private by the prover and intermediate values so that the computation’s conditions all hold. That collection of values is a witness for the circuit or trace. The polynomials in this session do not directly construct the witness. They prepare a way to represent the computation record containing it and efficiently check whether its conditions hold.
 
-This property follows from the root-count theorem in Section 3.2: a root is a point where a polynomial evaluates to zero, and a nonzero polynomial of degree $d$ has at most $d$ roots. Thus, distinct polynomials of degree at most $d$ can agree at no more than $d$ points. Figure 03-1 gives an example over the real numbers.
+Points where two polynomials $p$ and $q$ agree are roots of their difference $h=p-q$. For example, let $p(x)=x^3+2x^2-2x+1$ and $q(x)=x^2+1$. Their difference is $h(x)=x(x+2)(x-1)$, which is zero only at $x=-2,0,1$. The two graphs therefore meet at three points. If distinct polynomials of degree at most 3 agreed at four points, their nonzero difference would have four roots. But a nonzero polynomial of degree at most 3 can have at most three roots. Figure 03-1 illustrates this root-count theorem with a concrete example over the real numbers.
 
 <StudyDiagram id="03-10" number="03-1" :en="true" />
 

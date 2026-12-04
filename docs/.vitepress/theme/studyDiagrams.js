@@ -558,19 +558,29 @@ export const diagrams = {
     "section": "1",
     "type": "polynomial-crossings",
     "title": [
-      "二次多項式のグラフと交点",
-      "Quadratic graphs and their intersections"
+      "異なる次数3以下の多項式が3点で一致する例",
+      "Two distinct polynomials of degree at most 3 agreeing at three points"
     ],
     "alt": [
-      "実数上の f(x)=x² と g(x)=−x²+2 のグラフが，x=−1 と x=1 の二点で交わる．",
-      "The real-valued graphs of f(x)=x² and g(x)=−x²+2 intersect at x=−1 and x=1."
+      "実数上の p(x)=x³+2x²−2x+1 と q(x)=x²+1 の滑らかなグラフが，x=−2，0，1 の3点で交わる．差 p−q=x(x+2)(x−1) の3つの根を表す．",
+      "Smooth real-valued graphs of p(x)=x³+2x²−2x+1 and q(x)=x²+1 meet at x=−2, 0, and 1, the three roots of their difference p−q=x(x+2)(x−1)."
     ],
-    "curveA": ["f(x) = x²", "f(x) = x²"],
-    "curveB": ["g(x) = −x² + 2", "g(x) = −x² + 2"],
-    "samePoint": ["同じ値", "same value"],
+    "xDomain": [-3, 2],
+    "yDomain": [-4, 14],
+    "ticksX": [-3, -2, -1, 0, 1, 2],
+    "ticksY": [-4, -2, 0, 2, 4, 6, 8, 10, 12, 14],
+    "curveA": ["p(x)=x³+2x²−2x+1", "p(x)=x³+2x²−2x+1"],
+    "curveACoefficients": [1, -2, 2, 1],
+    "curveB": ["q(x)=x²+1", "q(x)=x²+1"],
+    "curveBCoefficients": [1, 0, 1],
+    "intersections": [
+      {"x": -2, "y": 5, "label": ["x=−2 で一致", "equal at x=−2"]},
+      {"x": 0, "y": 1, "label": ["x=0 で一致", "equal at x=0"]},
+      {"x": 1, "y": 2, "label": ["x=1 で一致", "equal at x=1"]}
+    ],
     "note": [
-      "有限体の要素は離散的なので，値を連続曲線で結ばず，各入力に対する値として扱う．",
-      "Finite-field elements are discrete, so we handle values at individual inputs rather than joining them with a continuous curve."
+      "差 h(x)=p(x)−q(x)=x(x+2)(x−1) は次数3で，根は−2，0，1である．4点目でも一致するなら，hは4つの根を持ち，根の個数の定理からh=0，つまりp=qとなる．この曲線は実数上の例であり，有限体上の値を連続曲線で表したものではない．",
+      "The difference h(x)=p(x)−q(x)=x(x+2)(x−1) has degree 3 and roots −2, 0, and 1. A fourth intersection would give h four roots, forcing h=0 by the root-count theorem, which would mean p=q. This is an example over the real numbers, not a continuous plot of finite-field values."
     ]
   },
   "03-11": {
