@@ -131,14 +131,14 @@ const rsPointY = value => 274 - value * 30;
   </template>
   <template v-else-if="d.type === 'flow'">
    <div v-if="d.top || d.lead" class="sd-shared sd-intro">{{ tx(d.top || d.lead) }}</div>
-   <div class="sd-flow" :style="{ gridTemplateColumns: `repeat(${d.nodes.length}, minmax(0, 1fr))` }" :aria-label="tx(d.title)">
+   <div class="sd-flow" :class="{ 'sd-flow-vertical': d.direction === 'vertical' }" :style="{ gridTemplateColumns: d.direction === 'vertical' ? 'minmax(0, 1fr)' : `repeat(${d.nodes.length}, minmax(0, 1fr))` }" :aria-label="tx(d.title)">
     <template v-for="(node, index) in d.nodes" :key="index">
      <div class="sd-flow-item">
       <section class="sd-flow-node" role="group">
        <span class="sd-step-number">{{ index + 1 }}</span>
        <div><strong>{{ tx(node.title) }}</strong><p v-if="node.body">{{ tx(node.body) }}</p><div v-if="node.formula" class="sd-formula">{{ node.formula }}</div><div v-if="node.formulaMath" class="sd-formula sd-math-formula" v-html="node.formulaMath"></div></div>
       </section>
-      <div v-if="index < d.nodes.length - 1" class="sd-arrow" aria-hidden="true">→</div>
+      <div v-if="index < d.nodes.length - 1" class="sd-arrow" aria-hidden="true">{{ d.direction === 'vertical' ? '↓' : '→' }}</div>
      </div>
     </template>
    </div>
@@ -302,4 +302,7 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 @media(max-width:700px){.sd-method-head{display:none}.sd-method-lane{grid-template-columns:1fr;gap:8px;padding:12px;background:var(--sd-tint);border-radius:12px}.sd-method-name{justify-content:flex-start;border:0;background:transparent;padding:2px 4px}.sd-method-step{padding:12px}.sd-method-stage-label{display:block;margin-bottom:4px;color:var(--sd-muted);font-size:12px;font-weight:700}.sd-method-step:not(:last-child):after{content:'↓';right:0;left:0;top:auto;bottom:-27px;transform:none;text-align:center}.sd-method-step:not(:last-child){margin-bottom:18px}.sd-overview-branches,.sd-overview-examples{grid-template-columns:1fr}.sd-overview-branches:before{grid-column:auto}.sd-overview-branches:before{content:'↓'}}
 @media(max-width:520px){.study-diagram{padding:16px 12px}figcaption,caption{font-size:16px;gap:8px}.sd-step{padding:12px;gap:10px}.sd-table{min-width:440px}.sd-note{font-size:13px!important}}
 @media print{.study-diagram{break-inside:avoid}.sd-table-wrap{overflow:visible}.sd-table{min-width:0}}
+.sd-flow-vertical .sd-flow-item{flex-direction:column;align-items:stretch}
+.sd-flow-vertical .sd-arrow{transform:none}
+.sd-flow-vertical .sd-formula{white-space:nowrap;overflow-x:auto;overflow-wrap:normal}
 </style>

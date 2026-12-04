@@ -15,7 +15,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 27, 2026<br>
-Last updated: October 18, 2026
+Last updated: December 4, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 15 in the syllabus](./#session-15) · [Session 15 exercises](../exercises/session-15)
 
@@ -109,6 +109,8 @@ Conceptual view motivated by Nova. Folding alone is not a succinct zero-knowledg
 
 Do not measure folding’s benefit from a single fold alone. Include step computation, commitments, and final compression in the total work of proving accumulated computation. Compression frequency and implementation affect the improvement.
 
+[Neo and SuperNeo](https://eprint.iacr.org/2026/242) are 2026 research examples. Both target post-quantum security under the lattice-based Module-SIS assumption and use sumcheck over a small-field extension for folding. SuperNeo removes Neo’s requirement for SIMD constraint systems. Compare the supported constraints and security assumptions alongside prover cost.
+
 ---
 
 ## 3. GKR/sumcheck-based directions
@@ -180,7 +182,7 @@ Use the table as a set of questions for evaluating new schemes. Lower prover cos
 
 ### 4.2 Recent directions: interoperability and security alongside speed
 
-**Information checked on September 29, 2026.** This is a snapshot of research and proposals based on primary sources. Roadmap objectives, EIP proposals, and mainnet activation are different stages. EIP status may change, so check the official page when using this material.
+**Information checked on December 4, 2026.** This is a snapshot of research and proposals based on primary sources. Roadmap objectives, EIP proposals, and mainnet activation are different stages. EIP status may change, so check the official page when using this material.
 
 - **A common zkVM foundation:** Proving EVM execution programs inside general-purpose zkVMs requires compatible guest interfaces. The February 16, 2026 zkVM Standards v0 release defines RV64IM + Zicclsm and C interfaces for precompiles and IO. Guests still need recompilation and relinking; this is not universal binary portability. [EF standards announcement](https://zkevm.ethereum.foundation/blog/zkevm-standards-v0-release)
 - **Evaluating security alongside speed:** Average proving time is insufficient; difficult blocks matter too. EF's May 2026 rollout article discusses worst-case proving, while a separate article examines the scope and assumptions of formal verification. Benchmarks and a “formally verified” label cannot establish security of the entire stack. [Rollout and worst-case challenges](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota), [formal-verification scope](https://zkevm.ethereum.foundation/blog/sp1-fv)
@@ -188,9 +190,9 @@ Use the table as a set of questions for evaluating new schemes. Lower prover cos
 
 ### 4.3 EIP-8025: Optional Execution Proofs {#eip-8025}
 
-[EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) is **Draft** on the official page checked on September 29, 2026. It proposes opt-in execution-proof distribution and verification over the consensus-layer P2P network. **Current specifications retain payload re-execution: proofs are supplementary checks.** Mandatory proofs and removing re-execution belong to a later EIP. This proposal adds no proving rewards. See its [Consensus Layer section](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer).
+[EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) is **Draft** on the official page checked on December 4, 2026. It proposes opt-in execution-proof distribution and verification over the consensus-layer P2P network. **Current specifications retain payload re-execution: proofs are supplementary checks.** Mandatory proofs and removing re-execution belong to a later EIP. This proposal adds no proving rewards. See its [Consensus Layer section](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer).
 
-EF's May 14, 2026 article proposes inclusion in Hegotá; a proposal does not establish mainnet activation. [Hegotá proposal article](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota)
+The Ethereum Foundation workstream proposed inclusion in Hegotá in May 2026. On October 15, All Core Devs – Consensus #189 marked it Declined for Inclusion in Hegotá. On October 7, the consensus-specs repository had already merged a change limiting the ProofEngine to verification and leaving proof generation outside the specification. A specification merge, fork inclusion, and mainnet activation are separate stages. [Ethereum Foundation](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) · [ACDC #189](https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-189-october-15-2026/29847) · [consensus-specs #5639](https://github.com/ethereum/consensus-specs/pull/5639)
 
 <StudyDiagram id="15-4" en />
 
@@ -207,7 +209,7 @@ EF's May 14, 2026 article proposes inclusion in Hegotá; a proposal does not est
 
 The “zk” name alone does not imply transaction privacy
 
-Visual summary of the lecture’s September 29, 2026 snapshot. The Draft EIP-8025 proposal uses proofs as optional supplementary checks while re-execution continues. This does not indicate mainnet activation.
+Visual summary of the lecture’s December 4, 2026 snapshot. The Draft EIP-8025 proposal uses proofs as optional supplementary checks while re-execution continues. This does not indicate mainnet activation.
 
 ### 4.4 Connecting the application to the course's research map
 
@@ -227,6 +229,16 @@ Return from the Ethereum example to the course’s questions. The following tabl
 </div>
 
 Discussion prompts: “If a proof is small but slow to generate, how do L2 batching and L1 block validation differ?” and “What measurements and security evidence are needed before supplementary proofs become mandatory?” These questions connect theoretical efficiency to operational requirements.
+
+### 4.5 Transitioning to post-quantum cryptography {#post-quantum-transition}
+
+Security estimates change as attack algorithms and computing hardware advance. In classical cryptanalysis, progress on the extended tower number field sieve (exTNFS) changed the estimated cost of discrete logarithms in pairing target fields, prompting a reassessment of individual curves. A sufficiently large error-corrected quantum computer could use Shor’s algorithm to solve integer factoring and elliptic-curve discrete logarithms efficiently. Increasing the curve size alone cannot provide a long-term migration path against that algorithm. [Pairing security estimates](https://eprint.iacr.org/2017/334) · [Shor’s paper](https://arxiv.org/abs/quant-ph/9508027)
+
+Quantum error-correction experiments have demonstrated lower logical error rates as the surface code grows. In 2026, researchers also revised the resource estimates for solving discrete logarithms on secp256k1. The experiments show hardware progress, while the estimates depend on assumptions about logical qubits, gates, and error correction. Neither study reports breaking deployed-size cryptography on hardware. Traffic collected today may be decrypted later, and replacing keys, signatures, and verification software takes time. These are reasons to prepare before a hardware demonstration of cryptanalysis. [Error-correction experiment](https://www.nature.com/articles/s41586-024-08449-y) · [2026 resource estimates](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf)
+
+- **Inventory proof-system dependencies.** Groth16 (Session 11), KZG-based PLONK (Session 12), and elliptic-curve-based Nova (Section 2) depend on groups or pairings. The hash-and-FRI STARKs in Session 13 are candidates for post-quantum proofs. Check the security of the chosen hash against quantum attacks, the soundness error, and the Fiat–Shamir analysis in the quantum random-oracle model (QROM) for the specific construction and parameters. A final Groth16 or KZG-based compression layer retains classical security assumptions in the outer proof. [Fiat–Shamir in the quantum random-oracle model](https://arxiv.org/abs/1902.07556)
+- **Migrate key establishment and signatures separately.** NIST standardized ML-KEM (FIPS 203) for key establishment and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. Its October 2026 final transition guidance sets an overall goal of migrating from quantum-vulnerable public-key cryptography in NIST standards by 2035. These standards cover key establishment and signatures. Replacing a proof system requires a separate design. [NIST standards](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/publications) · [Transition guidance IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)
+- **Test the transition and its costs.** Inventory signing keys, proof verification keys, verifiers, and data-layer commitments. Distinguish old and new keys and proof formats, and prioritize long-lived data and accounts with exposed public keys. Decide when old formats will stop being accepted and how existing assets, state, and proof history will carry over. Measure proof size, verification time, prover cost, and onchain verification fees. The Ethereum Foundation’s November 2026 update describes December 2028 as a proposed target and 2029 as its internal deadline. [Ethereum Foundation progress report](https://blog.ethereum.org/2026/11/23/pqai-0)
 
 ---
 

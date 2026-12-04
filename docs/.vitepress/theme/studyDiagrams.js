@@ -2414,6 +2414,7 @@ export const diagrams = {
   "15-3": {
     "section": "3.1",
     "type": "flow",
+    "direction": "vertical",
     "title": [
       "Sumcheck：総和を，一つの評価の確認まで減らす",
       "Sumcheck: reduce a sum proposition to checking one evaluation"
@@ -2428,9 +2429,10 @@ export const diagrams = {
           "最初の命題",
           "Initial proposition"
         ],
+        "formulaMath": "<math><mi>T</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi mathvariant=\"bold\">b</mi><mo>∈</mo><msup><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow><mi>n</mi></msup></mrow></munder><mi>g</mi><mo>(</mo><mi mathvariant=\"bold\">b</mi><mo>)</mo></math>",
         "body": [
-          "T = ∑_{b₁,…,bₙ∈{0,1}} g(b₁,…,bₙ)",
-          "T = ∑_{b₁,…,bₙ∈{0,1}} g(b₁,…,bₙ)"
+          "bはn個のビットからなる組．",
+          "The vector b consists of n bits."
         ]
       },
       {
@@ -2439,9 +2441,10 @@ export const diagrams = {
           "Check a univariate polynomial"
         ],
         "body": [
-          "p₁(0)+p₁(1)=T → ランダムなr₁でp₁(r₁)へ",
-          "p₁(0)+p₁(1)=T → reduce to p₁(r₁) at random r₁"
-        ]
+          "和の一致を確かめ，ランダムな点r₁での評価へ進む．",
+          "Check the sum, then evaluate at a random point r₁."
+        ],
+        "formula": "p₁(0) + p₁(1) = T"
       },
       {
         "title": [
@@ -2459,9 +2462,10 @@ export const diagrams = {
           "Check the final evaluation"
         ],
         "body": [
-          "g(r₁,…,rₙ)を独立に計算するか，適切な検証手段で確認",
-          "Compute g(r₁,…,rₙ) independently or check it with an appropriate mechanism"
-        ]
+          "この値を独立に計算するか，適切な検証手段で確認する．",
+          "Compute this value independently or check it with an appropriate mechanism."
+        ],
+        "formula": "g(r₁, …, rₙ)"
       }
     ]
   },
@@ -2473,8 +2477,8 @@ export const diagrams = {
       "Ethereum: distinguish L2 proofs from L1 execution proofs"
     ],
     "note": [
-      "本文の2026年9月27日時点の整理を比較．EIP-8025のDraft提案では証明は任意の補助チェックで，再実行を継続する．メインネットでの有効化を示すものではない．",
-      "Visual summary of the lecture’s September 27, 2026 snapshot. The Draft EIP-8025 proposal uses proofs as optional supplementary checks while re-execution continues. This does not indicate mainnet activation."
+      "本文の2026年12月4日時点の整理を比較．EIP-8025のDraft提案では証明は任意の補助チェックで，再実行を継続する．メインネットでの有効化を示すものではない．",
+      "Visual summary of the lecture’s December 4, 2026 snapshot. The Draft EIP-8025 proposal uses proofs as optional supplementary checks while re-execution continues. This does not indicate mainnet activation."
     ],
     "nodes": [
       {
