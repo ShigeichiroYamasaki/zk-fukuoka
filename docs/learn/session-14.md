@@ -81,8 +81,6 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 Groth16の汎用群モデルでの解析，PLONKの多項式コミットメントを用いる構成，STARKの符号理論的な構成を，すべて巻き戻しや分岐補題の一般化として説明することはできない．知識の健全性を読む際は，何が抽出されるか，抽出器にどのアクセスが許されるか，どの仮定を使うかを区別する．
 
-<StudyDiagram id="14-1" />
-
 <div class="captioned-table" id="table-14-2" role="group" aria-labelledby="table-caption-14-2">
 
 <p class="table-caption" id="table-caption-14-2"><strong>表 14-2：四つの問いで，安全性の説明を読む</strong></p>
