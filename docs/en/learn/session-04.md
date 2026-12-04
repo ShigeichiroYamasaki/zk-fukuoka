@@ -16,7 +16,7 @@ import ArithmetizationOverview from "../../.vitepress/theme/ArithmetizationOverv
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: October 18, 2026
+Last updated: December 4, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -50,7 +50,7 @@ Arithmetization expresses the computation from input to output as constraints th
 
 The three techniques we study today—R1CS, QAP, and AIR—are different implementations of the same translation: computation → polynomial constraints.
 
-The diagram first expresses the existence of a valid private input and execution, for fixed public input and output, as circuit satisfiability. It then translates the circuit conditions into finite-field constraints. Distinguish this Boolean-circuit reduction from arithmetization, and checking an assignment from finding one.
+Separate the theoretical route to generality from the implementation routes for concrete arithmetization. Arithmetic computations can go directly from an arithmetic circuit to R1CS constraints. An execution trace can go directly to AIR constraints. To explain why the approach covers general NP relations, however, we expand a verifier into a Boolean circuit. This is not a required step that converts every arithmetic circuit into a Boolean one. Figure 04-4 separates these three starting points and their constraint translations. Also distinguish checking a satisfying assignment from searching for an unknown witness.
 
 <ArithmetizationOverview :en="true" />
 
@@ -73,6 +73,8 @@ AIR instead records the relationship between states at successive times, rather 
 Can the same approach handle general NP problems, rather than just one program? The background is the Cook–Levin theorem establishing NP-completeness of SAT. Here we reason using the corresponding NP-completeness of CircuitSAT.
 
 > **Circuit formulation corresponding to Cook–Levin:** [CircuitSAT](./terms/reductions), the problem of determining whether a [Boolean circuit](./terms/circuits) is satisfiable, is NP-complete.
+
+Here, Boolean circuits serve as a theoretical normal form for showing that general NP verification can be represented by a circuit. When encoding a Boolean circuit over a finite field, add constraints requiring each wire to be 0 or 1 (Section 3.2). This is one route from CircuitSAT to arithmetization. An implementation that starts from the arithmetic circuits in Session 3 can encode arithmetic gates directly, without first converting them to Boolean gates. AIR also starts directly from an execution trace.
 
 NP-completeness concerns decision-problem reductions. To prove knowledge of a witness, also check how witnesses correspond. Expanding the polynomial-time verifier for an NP relation $R(x,w)$ into a circuit and fixing public input $x$ gives $C_x(w)=1$ exactly when $R(x,w)=1$. Introducing variables for intermediate values gives a satisfying assignment for the accepting computation. This explicit correspondence supports the translation into constraints.
 

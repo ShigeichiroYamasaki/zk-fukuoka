@@ -17,36 +17,55 @@ const t = (ja, en) => props.en ? en : ja;
     </section>
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
-      <h3>{{ t('② 検証計算をブール回路へ展開する', '② Expand the verification computation into a Boolean circuit') }}</h3>
-      <p>{{ t('公開値xを固定した回路 Cₓ に，秘密入力wを与える．各配線は0か1であり，受理出力が1になることを要求する．', 'Fix public x in circuit Cₓ. Supply private w, require Boolean wires and an acceptance output of 1.') }}</p>
-      <div class="ao-equation">∃w : R(x,w)=1 ⇔ ∃w : Cₓ(w)=1</div>
-      <p class="ao-small">{{ t('最小例：P(a,b)=a AND b．計算結果tと公開出力yの一致まで検査する．', 'Minimal example: P(a,b)=a AND b. Check that computed t equals public y.') }}</p>
-      <div class="ao-circuit" tabindex="0" :aria-label="t('横にスクロールできるブール回路例', 'Scrollable Boolean circuit example')">
-        <svg viewBox="0 0 600 150" role="img" :aria-label="t('公開ビットaと秘密ビットbをANDゲートに入力し，結果tと公開ビットyを一致比較する．一致したときだけ受理出力1となる．', 'Public bit a and private bit b enter AND. Its result t is compared with public bit y by XNOR; acceptance requires output 1.')">
-          <g class="ao-wires"><path d="M100 35H165V55H190 M100 90H165V80H190 M272 67H380 M315 125H350V90H380 M485 76H560"/></g>
-          <path class="ao-gate" d="M190 35H240A32 32 0 0 1 240 99H190Z"/>
-          <rect class="ao-gate" x="380" y="42" width="105" height="65" rx="10"/>
-          <g class="ao-label"><text x="10" y="40">a ({{ t('公開', 'public') }})</text><text x="10" y="95">b ({{ t('秘密', 'private') }})</text><text x="225" y="73">AND</text><text x="322" y="58">t</text><text x="230" y="130">y ({{ t('公開', 'public') }})</text><text x="392" y="70">{{ t('一致比較', 'Equality') }}</text><text x="400" y="93">XNOR</text><text x="505" y="65">{{ t('受理', 'Accept') }}</text><text x="512" y="97">= 1</text></g>
-        </svg>
+      <h3>{{ t('② 計算をどの形式で表すか選ぶ', '② Choose a representation for the computation') }}</h3>
+      <p>{{ t('ここでは三つの入口を区別する．ブール回路は一般のNP計算を回路にできることを示す理論上の経路，算術回路と実行トレースは具体的な算術化で直接使える表現である．', 'Distinguish three starting points. Boolean circuits provide a theoretical route showing how general NP computations become circuits; arithmetic circuits and execution traces are representations that can directly feed concrete arithmetization.') }}</p>
+      <div class="ao-routes">
+        <div class="ao-route">
+          <b>{{ t('理論上の一般性：ブール回路', 'Generality: Boolean circuit') }}</b>
+          <p>{{ t('NP関係の検証器を回路に展開し，公開入力 x を固定した Cₓ を作る．ウィットネス w を入力したとき，受理すれば出力は1になる．Cook–Levin定理を使う議論はこちらにつながる．', 'Expand an NP-relation verifier into a circuit Cₓ with public input x fixed. On witness w, acceptance produces output 1. This is the route used in the Cook–Levin complexity argument.') }}</p>
+          <div class="ao-equation">R(x,w)=1 ⇔ Cₓ(w)=1</div>
+          <p class="ao-small">{{ t('これは一般性を説明するための正規形であり，算術回路を必ずブール回路に変換するという意味ではない．', 'This is a normal form for explaining generality; it does not mean arithmetic circuits must first be converted to Boolean circuits.') }}</p>
+        </div>
+        <div class="ao-route">
+          <b>{{ t('実装の直接経路：算術回路', 'Direct implementation: arithmetic circuit') }}</b>
+          <p>{{ t('加算・乗算を有限体上で行う計算は，その演算ゲートをそのまま制約にできる．ブール回路への変換は要らない．', 'A computation using addition and multiplication over a finite field can encode those arithmetic gates directly as constraints. No Boolean-circuit conversion is needed.') }}</p>
+          <div class="ao-equation">t=x²,　s=tx,　y=s+x+5</div>
+        </div>
+        <div class="ao-route">
+          <b>{{ t('実装の直接経路：実行トレース', 'Direct implementation: execution trace') }}</b>
+          <p>{{ t('反復計算などは，各時点の状態を行に並べ，隣り合う行の関係を記録できる．これはAIRの出発点になる．', 'For iterative computations, list each state as a row and record the relation between neighboring rows. This is the starting point for AIR.') }}</p>
+          <div class="ao-equation">u₀　→　u₁　→　u₂　→　…</div>
+        </div>
       </div>
-      <p class="ao-small">{{ t('例：a=1，y=0なら，b=0，t=0は充足割当になる．出力を1とする条件を外すと，目的の計算結果を保証できない．', 'For a=1 and y=0, b=0 and t=0 satisfy the circuit. Omitting the acceptance condition loses the claimed-result guarantee.') }}</p>
     </section>
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
-      <h3>{{ t('③ 配線・ゲート・出力を有限体上の制約へ', '③ Encode wires, gates, and outputs over a finite field') }}</h3>
-      <div class="ao-equation">t = ab　／　t − y = 0　／　v(v − 1) = 0 (v ∈ {a,b,t,y})</div>
-      <p>{{ t('ANDの演算だけでなく，出力の一致とビット条件も含める．同じ配線は同じ変数を使うか，コピーの等式で結ぶ．aとyは公開値に固定する．', 'Encode AND, output equality, and bit constraints. Reuse variables for shared wires or impose copy equalities. Fix a and y to their public values.') }}</p>
-      <p class="ao-small">{{ t('一般の整数計算では，範囲・桁上がり・比較・分岐条件も制約化する．有限体のmod pでの一致だけでは，整数としての一致にならない．', 'For integers, also constrain ranges, carries, comparisons, and branches. Equality modulo p alone is not integer equality.') }}</p>
-      <div class="ao-equation">∃w : R(x,w)=1 ⇔ ∃(w,u) : {{ t('すべての制約が成立', 'all constraints hold') }}</div>
+      <h3>{{ t('③ 出発点に応じた制約を作る', '③ Build constraints for the chosen starting point') }}</h3>
+      <div class="ao-routes">
+        <div class="ao-route">
+          <b>{{ t('ブール回路 → 有限体', 'Boolean circuit → finite field') }}</b>
+          <p>{{ t('回路のビット値を保つため，各ビット v に v(v−1)=0 を課す．ANDゲートは t=ab と表せる．出力条件も制約に含める．', 'To keep each wire Boolean, constrain every bit v by v(v−1)=0. An AND gate is t=ab; include the required output condition too.') }}</p>
+        </div>
+        <div class="ao-route">
+          <b>{{ t('算術回路 → 有限体', 'Arithmetic circuit → finite field') }}</b>
+          <p>{{ t('乗算ゲート t=ab は直接R1CS制約にし，加算などの線形関係も制約にする．値がビットでないなら，ビット条件を一律に加える必要はない．', 'Encode a multiplication gate t=ab directly as an R1CS constraint, and encode additions as linear relations. Do not add bit constraints unless the values are meant to be bits.') }}</p>
+        </div>
+        <div class="ao-route">
+          <b>{{ t('実行トレース → AIR', 'Execution trace → AIR') }}</b>
+          <p>{{ t('各行の状態に，行間の遷移制約と初期・最終状態の境界制約を課す．R1CSやQAPを経由しなくてよい．', 'Constrain each row with transition relations and initial/final boundary conditions. This route need not pass through R1CS or QAP.') }}</p>
+        </div>
+      </div>
+      <div class="ao-equation">{{ t('いずれも：正しい実行 ⇔ 対応するすべての制約が成立', 'In each route: correct execution ⇔ all corresponding constraints hold') }}</div>
+      <p class="ao-small">{{ t('整数計算を有限体で表す場合は，範囲・桁上がり・比較・分岐の条件も必要に応じて制約化する．mod pで等しいことだけでは，整数として等しいとは限らない．', 'When encoding integer computation in a finite field, constrain ranges, carries, comparisons, and branches as needed. Equality modulo p alone does not imply integer equality.') }}</p>
     </section>
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
       <h3>{{ t('④ 同じ正しさを，目的に合う表現へ', '④ Choose a constraint representation') }}</h3>
       <div class="ao-columns">
-        <div><b>R1CS → QAP</b><p>{{ t('変数間の制約を行列にする → 多項式の割り切れ性にまとめる．', 'Matrix constraints between variables → a polynomial divisibility identity.') }}</p></div>
-        <div><b>AIR</b><p>{{ t('実行トレースの各行を，遷移制約・境界制約で結ぶ．', 'Connect trace rows through transition and boundary constraints.') }}</p></div>
+        <div><b>R1CS → QAP</b><p>{{ t('算術回路を直接制約化できる．ブール回路を使う場合は，ビット条件を含む制約にしてからR1CSで表す．QAPはR1CSの制約を多項式の整除性にまとめる．', 'Arithmetic circuits can be constrained directly. A Boolean-circuit route first includes bit constraints, then uses R1CS. QAP summarizes R1CS constraints as a polynomial divisibility condition.') }}</p></div>
+        <div><b>AIR</b><p>{{ t('実行トレースの各行を，遷移制約・境界制約で結ぶ．算術回路やブール回路への変換を必須としない．', 'Connect trace rows through transition and boundary constraints. No conversion to an arithmetic or Boolean circuit is required.') }}</p></div>
       </div>
-      <p class="ao-small">{{ t('ブール回路は一般性を説明する経路である．実装では算術回路や実行トレースから直接変換してよく，AIRがR1CS/QAPを経由する必要はない．', 'Boolean circuits explain generality. Implementations may start directly from arithmetic circuits or traces; AIR need not pass through R1CS/QAP.') }}</p>
+      <p class="ao-small">{{ t('ブール回路はNPの一般性を示す理論上の経路である．実装上の出発点は対象の計算に合わせて選ぶ．', 'The Boolean-circuit route establishes generality for NP. Implementations choose a starting representation suited to the computation.') }}</p>
     </section>
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
@@ -62,6 +81,7 @@ const t = (ja, en) => props.en ? en : ja;
 .arith-overview{--ao-bg:#f3f7fc;--ao-card:#fff;--ao-ink:#172d48;--ao-line:#91a7bf;--ao-accent:#07685f;margin:32px 0;padding:24px;border:1px solid var(--ao-line);border-radius:18px;background:var(--ao-bg);color:var(--ao-ink);scroll-margin-top:100px}
 :global(.dark) .arith-overview{--ao-bg:#19283b;--ao-card:#22364d;--ao-ink:#f1f6fc;--ao-line:#6f849d;--ao-accent:#99ebd8}
 figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bottom:20px}figcaption span{white-space:nowrap;font:700 16px/1.5 monospace;color:var(--ao-accent)}
-.ao-box{padding:16px;border:1px solid var(--ao-line);border-radius:10px;background:var(--ao-card)}.ao-box h3{margin:0 0 10px;border:0;font-size:16px;line-height:1.6}.ao-box p{font-size:14px;line-height:1.8;margin:8px 0}.ao-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ao-columns>div{border-left:3px solid var(--ao-accent);padding-left:12px}.ao-equation{padding:10px;background:var(--ao-bg);border-radius:6px;font-size:14px;overflow-wrap:anywhere;line-height:1.8}.ao-arrow{text-align:center;color:var(--ao-accent);font-size:25px}.ao-small{font-size:13px!important}.ao-circuit{overflow-x:auto}svg{width:100%;min-width:510px;display:block}.ao-wires{stroke:var(--ao-accent);stroke-width:2;fill:none}.ao-gate{stroke:var(--ao-accent);stroke-width:2;fill:var(--ao-bg)}.ao-label{fill:var(--ao-ink);font:14px system-ui,sans-serif}
-@media(max-width:600px){.arith-overview{padding:14px}.ao-box{padding:12px}.ao-columns{grid-template-columns:1fr}figcaption{font-size:15px}}
+.ao-box{padding:16px;border:1px solid var(--ao-line);border-radius:10px;background:var(--ao-card)}.ao-box h3{margin:0 0 10px;border:0;font-size:16px;line-height:1.6}.ao-box p{font-size:14px;line-height:1.8;margin:8px 0}.ao-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ao-columns>div{border-left:3px solid var(--ao-accent);padding-left:12px}.ao-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}.ao-route{border-left:3px solid var(--ao-accent);padding:4px 0 4px 12px;min-width:0}.ao-route>b{display:block;color:var(--ao-accent);line-height:1.6}.ao-equation{padding:10px;background:var(--ao-bg);border-radius:6px;font-size:14px;overflow-wrap:anywhere;line-height:1.8}.ao-arrow{text-align:center;color:var(--ao-accent);font-size:25px}.ao-small{font-size:13px!important}
+@media(max-width:850px){.ao-routes{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.arith-overview{padding:14px}.ao-box{padding:12px}.ao-columns,.ao-routes{grid-template-columns:1fr}figcaption{font-size:15px}}
 </style>
