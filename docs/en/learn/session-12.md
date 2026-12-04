@@ -100,8 +100,6 @@ $$F(X)=Z_H(X)T_{\mathrm{gate}}(X)$$
 
 for a quotient polynomial $T_{\mathrm{gate}}(X)$. The full protocol combines this with copy constraints and checks polynomial relations using degree bounds and commitments. **Separating fixed circuit preprocessing from each proof's witness** lets a universal SRS support proofs of a specified circuit. See the [PLONK paper](https://eprint.iacr.org/2019/953).
 
-<StudyDiagram id="12-1" en />
-
 <div class="captioned-table" id="table-12-1" role="group" aria-labelledby="table-caption-12-1">
 
 <p class="table-caption" id="table-caption-12-1"><strong>Table 12-1：Selectors choose the operation on the same columns</strong></p>
@@ -136,18 +134,6 @@ The left side encodes values with their original positions; the right side pairs
 PLONK uses a grand-product polynomial to handle the many factors, enforcing adjacent-row updates and boundary conditions. Checking only the final product would not suffice: the accumulation updates must also be constrained. See the [original permutation argument](https://eprint.iacr.org/2019/953) for the construction.
 
 <StudyDiagram id="12-2" en />
-
-<div class="captioned-table" id="table-12-2" role="group" aria-labelledby="table-caption-12-2">
-
-<p class="table-caption" id="table-caption-12-2"><strong>Table 12-2：Copy constraints must bind specific positions</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Specify positions that must agree | p₁ = a₁, p₂ = b₃, p₃ = c₅ |
-| 2. Fix a permutation cycle | p₁ → p₂ → p₃ → p₁ |
-| 3. Compare products binding values to positions | Check products of vⱼ + β·idⱼ + γ and vⱼ + β·idσ(j) + γ |
-
-</div>
 
 Example with three positions assigned to one variable. Values alone form the same multiset after any permutation; position labels and a circuit-fixed permutation are essential.
 
@@ -192,8 +178,6 @@ Review where circuit-specific information is fixed, which relations are checked,
 - **Non-interactivity:** The Fiat–Shamir transform (Session 9) makes the protocol non-interactive. Unlike Groth16, PLONK is first designed as an interactive IOP and then made non-interactive, following the Session 10 map more directly.
 
 Universal, updatable SRS with a fixed capacity
-
-<StudyDiagram id="12-3" en />
 
 <div class="captioned-table" id="table-12-3" role="group" aria-labelledby="table-caption-12-3">
 

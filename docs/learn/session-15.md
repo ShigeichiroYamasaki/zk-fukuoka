@@ -57,18 +57,6 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 <StudyDiagram id="15-1" />
 
-<div class="captioned-table" id="table-15-3" role="group" aria-labelledby="table-caption-15-3">
-
-<p class="table-caption" id="table-caption-15-3"><strong>表 15-3：再帰：前の証明の検証を，次の計算に含める</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 前の結果 | 状態sᵢと，その履歴の証明πᵢ |
-| 2. 次の証明対象 | πᵢの検証 ＋ sᵢ → sᵢ₊₁ の正しい実行 |
-| 3. 新しい結果 | 状態sᵢ₊₁と証明πᵢ₊₁を次のステップへ |
-
-</div>
-
 各時点までの有限の履歴を扱う手順．公開状態とステップの連鎖を正しく結び付ける必要がある．検証回路の効率は群や体の選択にも依存する．
 
 ---
@@ -91,18 +79,6 @@ Novaは，**緩和されたR1CSのインスタンスを集約し，対応する�
 
 <StudyDiagram id="15-2" />
 
-<div class="captioned-table" id="table-15-4" role="group" aria-labelledby="table-caption-15-4">
-
-<p class="table-caption" id="table-caption-15-4"><strong>表 15-4：フォールディング・IVC・圧縮を，別の役割として読む</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. フォールディング | 二つの緩和R1CSインスタンスを集約し，ウィットネスを更新 |
-| 2. IVC | 各ステップと累積した関係の連鎖を保証 |
-| 3. 圧縮 | 累積した関係を，提示しやすい簡潔な証明にする |
-
-</div>
-
 Novaを念頭に置いた概念の整理．フォールディングだけで簡潔なゼロ知識証明が完成するわけではない．FRIの次数縮小とは対象も安全性の議論も異なる．
 
 ### 2.3 このアプローチが解決する問題の位置づけ
@@ -124,19 +100,6 @@ $$\sum_{x_1, \dots, x_n \in \{0,1\}} g(x_1, \dots, x_n)$$
 という総和の値を，検証者が全項を計算することなく，対話的に(各変数を1つずつ確定させていく形で)検証できるプロトコルである．各変数の次数上限を定め，各ラウンドの一変数多項式の次数と和の整合性を検査する．最後に残るランダム点での $g$ の評価も，検証者自身の計算や別の適切な検証手段で確認する必要がある．この最終確認なしに，総和の正しさは保証できない．SumcheckはIP=PSPACE定理(第1回)の証明技法の中核でもある．
 
 <StudyDiagram id="15-3" />
-
-<div class="captioned-table" id="table-15-5" role="group" aria-labelledby="table-caption-15-5">
-
-<p class="table-caption" id="table-caption-15-5"><strong>表 15-5：Sumcheck：総和を，一つの評価の確認まで減らす</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 最初の命題 | T = ∑\_&#123;b₁,…,bₙ∈&#123;0,1&#125;&#125; g(b₁,…,bₙ) |
-| 2. 一変数の多項式で確認 | p₁(0)+p₁(1)=T → ランダムなr₁でp₁(r₁)へ |
-| 3. 変数を一つずつ確定 | 残る和について同じ検査を繰り返す |
-| 4. 最後の評価を確認 | g(r₁,…,rₙ)を独立に計算するか，適切な検証手段で確認 |
-
-</div>
 
 各ラウンドで次数上限と和の整合性を検査し，メッセージの後にチャレンジを選ぶ．最後の評価の確認は省けない．GKRでは層ごとの命題を縮約するためにこの考え方を使う．
 
@@ -193,8 +156,6 @@ GKRは，回路の出力についての命題を，前の層の値について�
 [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025)は，コンセンサス層で**任意の実行証明**を扱う提案で，2026年12月4日に確認した公式ページ上のステータスは**Draft**である．証明者が生成した証明をP2Pで配布し，参加ノードが検証する．現行仕様では**証明は補助チェックであり，ノードは実行ペイロードの再実行を継続する**．証明の必須化や再実行の廃止は，後続EIPで検討する別の段階である．証明生成への報酬もこのEIPでは導入しない．[現行仕様のConsensus Layer節](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer)
 
 2026年5月にEthereum Foundationの作業チームがHegotáへの採用を提案した．10月15日のAll Core Devs – Consensus会議（第189回）では，Hegotáへの採用を見送る（Declined for Inclusion）とされた．その前の10月7日には，コンセンサス層の仕様リポジトリで，ProofEngineを証明検証専用とし，証明生成を仕様の外に置く変更が取り込まれた．仕様への取り込み，アップグレードへの採用，メインネットでの有効化はそれぞれ別の段階である． [Ethereum Foundation](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) · [ACDC #189](https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-189-october-15-2026/29847) · [consensus-specs #5639](https://github.com/ethereum/consensus-specs/pull/5639)
-
-<StudyDiagram id="15-4" />
 
 <div class="captioned-table" id="table-15-6" role="group" aria-labelledby="table-caption-15-6">
 

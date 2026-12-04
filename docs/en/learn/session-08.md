@@ -68,8 +68,6 @@ $$\mathrm{Eval}(c, x, y, \pi) \to \{0, 1\}$$
 
 This equation describes checking the proposition $f(x)=y$ about a committed polynomial using a proof $\pi$. The goal is to authenticate a needed evaluation without resending the entire polynomial. It helps implement Session 3’s requirement to fix the arithmetization polynomials before selecting the test point.
 
-<StudyDiagram id="08-1" en />
-
 <div class="captioned-table" id="table-08-3" role="group" aria-labelledby="table-caption-08-3">
 
 <p class="table-caption" id="table-caption-08-3"><strong>Table 08-3：Binding and hiding are separate requirements</strong></p>
@@ -114,18 +112,6 @@ $$e(C \cdot g_1^{-y}, g_2) = e(\pi, g_2^{\tau} \cdot g_2^{-x})$$
 Write the preceding generator $g$ as $g_1\in G_1$ and include $g_2,g_2^\tau\in G_2$ in the verifier parameters. Reading the equation in the exponent gives $f(\tau)-y=q(\tau)(\tau-x)$. Session 7’s pairing handles this product relation without exposing the secret point.
 
 <StudyDiagram id="08-2" en />
-
-<div class="captioned-table" id="table-08-4" role="group" aria-labelledby="table-caption-08-4">
-
-<p class="table-caption" id="table-caption-08-4"><strong>Table 08-4：KZG: check divisibility with a pairing</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Commit to the polynomial | C = g₁^&#123;f(τ)&#125; |
-| 2. Prove the evaluation f(x)=y | q(X) = (f(X)−y)/(X−x), π = g₁^&#123;q(τ)&#125; |
-| 3. Check the pairing equation | e(C·g₁^&#123;−y&#125;, g₂) = e(π, g₂^τ·g₂^&#123;−x&#125;) |
-
-</div>
 
 Typed-group notation: use the required G₁ powers in the SRS and g₂, g₂^τ in G₂. Basic KZG does not automatically provide hiding.
 

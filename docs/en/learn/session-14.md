@@ -81,8 +81,6 @@ In Session 2, two accepting Schnorr transcripts sharing the first commitment but
 
 Groth16's generic-group analysis, PLONK's polynomial-commitment construction, and STARK's coding-theoretic construction cannot all be described as generalizations of rewinding or the forking lemma. Identify what is extracted, which access the extractor has, and which assumptions it uses.
 
-<StudyDiagram id="14-1" en />
-
 <div class="captioned-table" id="table-14-2" role="group" aria-labelledby="table-caption-14-2">
 
 <p class="table-caption" id="table-caption-14-2"><strong>Table 14-2：Read security through four questions</strong></p>
@@ -179,19 +177,6 @@ Imagine choosing a scheme for each situation below. Give more than its name: exp
 If groups reach different conclusions, compare their premises first. One may prioritize verification cost, another setup or long-term security. Asking which changed condition would change the decision is a practical way to understand the tradeoffs.
 
 <StudyDiagram id="14-3" en />
-
-<div class="captioned-table" id="table-14-6" role="group" aria-labelledby="table-caption-14-6">
-
-<p class="table-caption" id="table-caption-14-6"><strong>Table 14-6：Fix evaluation conditions before choosing a system</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Set requirements | Is a secret setup acceptable? Which security properties are required? |
-| 2. Identify constraints | Which of proving time, verification time, communication or memory is limiting? |
-| 3. Measure under matched conditions | Match circuit, hardware, public inputs and security parameters. |
-| 4. Choose with evidence | Explain the improvement and the costs or assumptions accepted. |
-
-</div>
 
 There is no universal ranking. Compare end-to-end costs for the same computation and security conditions.
 

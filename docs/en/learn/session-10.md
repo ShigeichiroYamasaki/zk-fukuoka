@@ -79,8 +79,6 @@ Intuitively, constructions used in the theorem can be turned into reductions sho
 
 Represent a PCP verifier’s local tests as constraints
 
-<StudyDiagram id="10-2" en />
-
 <div class="captioned-table" id="table-10-2" role="group" aria-labelledby="table-caption-10-2">
 
 <p class="table-caption" id="table-caption-10-2"><strong>Table 10-2：From PCPs to a gap optimization problem</strong></p>
@@ -116,8 +114,6 @@ A useful comparison is:
 - IP: Multiple rounds of interaction, with messages read in full.
 - IOP: Multiple rounds of interaction, with oracle access to prover messages.
 
-<StudyDiagram id="10-1" en />
-
 <div class="captioned-table" id="table-10-1" role="group" aria-labelledby="table-caption-10-1">
 
 <p class="table-caption" id="table-caption-10-1"><strong>Table 10-1：PCP, IP and IOP: separate access from interaction</strong></p>
@@ -144,21 +140,6 @@ For each tool, identify what it represents, what it fixes, and what it checks. T
 One approach designs a polynomial IOP, implements the required access using commitments, and applies Fiat–Shamir. This does not allow arbitrary IOPs and commitments to be combined without checking access types and security conditions. Groth16 in Session 11 is instead constructed directly in the CRS model. Use the map while respecting its scope.
 
 <StudyDiagram id="10-3" en />
-
-<div class="captioned-table" id="table-10-3" role="group" aria-labelledby="table-caption-10-3">
-
-<p class="table-caption" id="table-caption-10-3"><strong>Table 10-3：From abstract checks to a non-interactive cryptographic protocol</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Arithmetization | Translate computations into constraints and polynomial relations |
-| 2. Design IOP checks | Check degrees, relations and consistency |
-| 3. Commit to the data | Authenticate openings of tables or polynomials |
-| 4. Apply Fiat–Shamir | Derive challenges from the transcript |
-
-</div>
-
-A representative public-coin IOP / polynomial-IOP construction. Each stage needs security conditions. Groth16 does not follow this exact compilation path (Session 11).
 
 ### 3.3 Restating the SNARK/STARK comparison
 

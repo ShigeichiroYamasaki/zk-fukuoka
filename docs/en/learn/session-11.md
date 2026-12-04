@@ -74,18 +74,6 @@ This represents a **product** of exponents in the target group $G_{T}$, providin
 
 <StudyDiagram id="11-1" en />
 
-<div class="captioned-table" id="table-11-2" role="group" aria-labelledby="table-caption-11-2">
-
-<p class="table-caption" id="table-caption-11-2"><strong>Table 11-2：Move the QAP product into a target-group relation</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Desired relation | $A(\tau)B(\tau)=C(\tau)+H(\tau)Z(\tau)$ |
-| 2. Encode values in group elements | $g_1^{A(\tau)}$, $g_2^{B(\tau)}$ |
-| 3. Use bilinearity to check the product | $e(g_1^{A(\tau)},g_2^{B(\tau)})=e(g_1,g_2)^{A(\tau)B(\tau)}$ |
-
-</div>
-
 Conceptual sketch only. This relation alone gives neither Groth16 soundness nor zero-knowledge; the construction also needs circuit-specific keys, additional terms and randomization.
 
 ---
@@ -118,8 +106,6 @@ The elements $[\alpha]P_1,[\beta]P_2,[\gamma]P_2,[\delta]P_2$ in this equation a
 
 The proof has **three group elements**, independent of circuit size and witness length. The pairing count is also constant: precomputing $e([\alpha]P_1,[\beta]P_2)$ leaves three pairings at verification time. However, computing $\mathrm{IC}$ requires group operations proportional to $\ell$. **Total verification time is therefore not constant with respect to the number of public inputs.** For fixed groups and security parameters, it consists of public-input processing plus a constant number of pairings. See the [original construction and efficiency analysis](https://iacr.org/archive/eurocrypt2016/96650272/96650272.pdf).
 
-<StudyDiagram id="11-2" en />
-
 <div class="captioned-table" id="table-11-1" role="group" aria-labelledby="table-caption-11-1">
 
 <p class="table-caption" id="table-caption-11-1"><strong>Table 11-1：Roles of the terms in Groth16 verification</strong></p>
@@ -148,18 +134,6 @@ The construction depends on allowing use of public group elements while keeping 
 What must change when the circuit changes? Groth16’s keys contain information about its QAP, so a new circuit requires corresponding proving and verification keys. Shared preparation stages can exist, but a circuit-specific stage remains. Reducing that operational burden motivates the universal SRS studied with PLONK next time.
 
 <StudyDiagram id="11-3" en />
-
-<div class="captioned-table" id="table-11-3" role="group" aria-labelledby="table-caption-11-3">
-
-<p class="table-caption" id="table-caption-11-3"><strong>Table 11-3：Circuit-specific keys and secrets that must not remain</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Circuit and setup | Generate keys from the circuit QAP and secret randomness |
-| 2. Publish versus erase | Keep proving and verification keys. Erase the secret trapdoors. |
-| 3. When the circuit changes | Prepare corresponding circuit-specific keys again |
-
-</div>
 
 The toxic waste includes more than τ. MPC requires the stated honesty and erasure conditions. Reusable preparation does not remove Groth16’s circuit-specific phase.
 

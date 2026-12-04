@@ -100,8 +100,6 @@ $$F(X)=Z_H(X)T_{\mathrm{gate}}(X)$$
 
 と表せる．実際のプロトコルではコピー制約等も組み合わせ，次数の制限とコミットメントに基づいて多項式関係を検証する．**回路を固定する前処理データと，各証明のウィットネスを分ける**ことが，汎用SRSを使いながら指定の回路を証明するための要点である．[PLONK原論文](https://eprint.iacr.org/2019/953)を参照．
 
-<StudyDiagram id="12-1" />
-
 <div class="captioned-table" id="table-12-1" role="group" aria-labelledby="table-caption-12-1">
 
 <p class="table-caption" id="table-caption-12-1"><strong>表 12-1：同じ列でも，セレクタが計算を選ぶ</strong></p>
@@ -136,18 +134,6 @@ $$\prod_j\bigl(v_j+\beta\,\mathrm{id}_j+\gamma\bigr)=\prod_j\bigl(v_j+\beta\,\ma
 多数の積を扱うため，PLONKは**累積積（grand product）多項式**を用い，隣接行の更新関係と境界条件を検証する．積の終点だけでなく，累積積の更新も正しく制約する必要がある．[原論文のpermutation argument](https://eprint.iacr.org/2019/953)で具体的な構成を確認できる．
 
 <StudyDiagram id="12-2" />
-
-<div class="captioned-table" id="table-12-2" role="group" aria-labelledby="table-caption-12-2">
-
-<p class="table-caption" id="table-caption-12-2"><strong>表 12-2：コピー制約は，「どの位置」を結び付けるかが重要</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 同じ値が必要な位置を決める | p₁ = a₁，p₂ = b₃，p₃ = c₅ |
-| 2. 置換の巡回として固定 | p₁ → p₂ → p₃ → p₁ |
-| 3. 値と位置を混ぜた積を照合 | vⱼ + β·idⱼ + γ と vⱼ + β·idσ(j) + γ の積を検査 |
-
-</div>
 
 三つの位置を同じ変数に割り当てる例．値だけの多重集合は並べ替えても変わらないため，位置ラベルと回路で固定された置換を使う．
 
@@ -192,8 +178,6 @@ $$\Pr\left[\bigcup_i E_i\right]\le\sum_i\epsilon_i$$
 - **非対話化**:Fiat-Shamir変換(第9回)によって非対話化される．Groth16とは異なり，PLONKは対話型のIOPとしてまず設計され，その後Fiat-Shamirで非対話化するという，より第10回の見取り図に忠実な構成を取っている点も対比しておきたい
 
 上限を定めた汎用・更新可能SRS
-
-<StudyDiagram id="12-3" />
 
 <div class="captioned-table" id="table-12-3" role="group" aria-labelledby="table-caption-12-3">
 

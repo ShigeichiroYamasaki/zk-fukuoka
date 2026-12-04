@@ -68,8 +68,6 @@ $$\mathrm{Eval}(c, x, y, \pi) \to \{0, 1\}$$
 
 この式は，コミット済みの多項式 $f$ について，命題 $f(x)=y$ を証明 $\pi$ で検査する手続きを表す．多項式全体を送り直さずに，必要な点の値を確かめられることが目的である．算術化で作った多項式を先に固定し，その後で検査点を選ぶ，という第3回の条件を実装する道具になる．
 
-<StudyDiagram id="08-1" />
-
 <div class="captioned-table" id="table-08-3" role="group" aria-labelledby="table-caption-08-3">
 
 <p class="table-caption" id="table-caption-08-3"><strong>表 08-3：拘束性と隠蔽性は，別々に必要になる</strong></p>
@@ -114,18 +112,6 @@ $$e(C \cdot g_1^{-y}, g_2) = e(\pi, g_2^{\tau} \cdot g_2^{-x})$$
 ここでは前節の $g$ を $g_1\in G_1$ と書き直し，検証用SRSに $g_2,g_2^\tau\in G_2$ も含める．式を指数の関係として読むと，$f(\tau)-y=q(\tau)(\tau-x)$ を確認している．秘密点を公開せずに積の関係を扱うために，第7回のペアリングを使っているのである．
 
 <StudyDiagram id="08-2" />
-
-<div class="captioned-table" id="table-08-4" role="group" aria-labelledby="table-caption-08-4">
-
-<p class="table-caption" id="table-caption-08-4"><strong>表 08-4：KZG：整除性をペアリングで検証する</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 多項式を固定する | C = g₁^&#123;f(τ)&#125; |
-| 2. f(x)=yの開示証明を作る | q(X) = (f(X)−y)/(X−x)，π = g₁^&#123;q(τ)&#125; |
-| 3. ペアリング等式を確認する | e(C·g₁^&#123;−y&#125;, g₂) = e(π, g₂^τ·g₂^&#123;−x&#125;) |
-
-</div>
 
 群を区別した表記．次数に対応するG₁のべきのSRSと，G₂のg₂・g₂^τを使う．基本形のKZGは隠蔽性を自動では与えない．
 

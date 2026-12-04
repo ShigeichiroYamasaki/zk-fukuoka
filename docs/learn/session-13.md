@@ -50,8 +50,6 @@ Groth16とKZG型PLONKでは，セットアップの秘密を適切に扱うこ�
 
 本講義では，AIR・FRI・Merkle木を組み合わせる代表的なSTARKを扱う．Merkle木は評価値の表への拘束性を，FRIは低次数多項式への近接性の検査を担う．この構成はKZGのような秘密のトラップドアを必要としない．ただし，透明性だけからAIR・FRIが唯一の選択として決まるわけではない．また，証明系全体の安全性はMerkle木に用いる暗号学的ハッシュ関数の衝突耐性だけでは説明できず，4.2節の条件も必要になる．
 
-<StudyDiagram id="13-1" />
-
 <div class="captioned-table" id="table-13-2" role="group" aria-labelledby="table-caption-13-2">
 
 <p class="table-caption" id="table-caption-13-2"><strong>表 13-2：透明性と，各部品が保証すること</strong></p>
@@ -102,19 +100,6 @@ AIR・FRI型STARKの代表例．透明性だけからAIRやFRIが唯一の選択
 ゼロ知識性を持たせる構成では，開示するトレース評価値等からウィットネスの情報が漏れないよう，次数上限や制約と整合するランダムなマスキングも必要になる．透明性やFRIの使用だけで，ゼロ知識性が自動的に得られるわけではない．
 
 <StudyDiagram id="13-2" />
-
-<div class="captioned-table" id="table-13-3" role="group" aria-labelledby="table-caption-13-3">
-
-<p class="table-caption" id="table-caption-13-3"><strong>表 13-3：STARK：固定してから，チャレンジを導出する</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 実行と符号化 | トレース → 補間 → 低次数拡張 → Merkleコミット |
-| 2. 制約をまとめる | トランスクリプトから係数を導出し，商・合成多項式を構成してコミット |
-| 3. FRIを構成する | 各表のコミット後にフォールディングチャレンジを導出 |
-| 4. まとめて検証する | 制約の関係・表の整合性・FRI・Merkle経路を検査 |
-
-</div>
 
 非対話型構成の概略．問い合わせは必要なコミットメントが固定された後に決める．ゼロ知識性には別途マスキング等が必要．
 
@@ -196,8 +181,6 @@ $$S \approx q(2wB+cE+2rE)+qH\left(3\log_2N+\sum_{j=1}^{r}(\log_2N-j)\right)+TE+(
 比較の前に，何を固定しているかを揃えよう．群と安全性パラメータを固定すると，Groth16や原論文のKZG型PLONKでは，回路が大きくなっても証明の群要素等の個数を定数にできる．一方，公開入力を読む処理は残る．「定数サイズの証明」と「どの入力でも定数時間で検証できる」を同じ意味で使わないようにしよう．
 
 一方，ここで扱うFRI型STARKはトラステッドセットアップを不要にする代わりに，評価値や認証経路の通信・検証を必要とする．**比較すべきなのは，特定の構成と条件におけるセットアップ・証明サイズ・検証コストの組合せ**である．「透明な証明は必ず大きくなる」という不可能性定理ではなく，Groth16をKZG系と分類することも正確ではない．
-
-<StudyDiagram id="13-3" />
 
 <div class="captioned-table" id="table-13-1" role="group" aria-labelledby="table-caption-13-1">
 

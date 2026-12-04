@@ -70,17 +70,6 @@ $$c = H(\text{コミット}, x)$$
 
 <StudyDiagram id="09-1" />
 
-<div class="captioned-table" id="table-09-2" role="group" aria-labelledby="table-caption-09-2">
-
-<p class="table-caption" id="table-caption-09-2"><strong>表 09-2：Fiat–Shamir：チャレンジの出どころが変わる</strong></p>
-
-| 項目 | 説明 |
-| --- | --- |
-| 対話型 | Pがコミットtを送る<br>Vがランダムなcを返す<br>Pが応答sを送る |
-| 非対話型 | Pがtを作る<br>c = H(文脈, x, t)<br>Pが(t,s)を送り，Vもcを再計算 |
-
-</div>
-
 概念の整理．実装では公開入力・プロトコル識別子・それまでの記録などを曖昧さなく符号化する．暗号学的ハッシュ関数の一方向性だけで変換の安全性が証明されるわけではない．
 
 ### 2.3 暗号学的ハッシュ関数の出力を有限体のチャレンジに変換する

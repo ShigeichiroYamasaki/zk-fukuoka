@@ -79,8 +79,6 @@ PCP定理の記法では，$n$ は入力長，$O(\log n)$ は乱数ビット数�
 
 PCP検証者の局所的な検査を，制約として表す
 
-<StudyDiagram id="10-2" />
-
 <div class="captioned-table" id="table-10-2" role="group" aria-labelledby="table-caption-10-2">
 
 <p class="table-caption" id="table-caption-10-2"><strong>表 10-2：PCPからギャップのある最適化問題へ</strong></p>
@@ -116,8 +114,6 @@ PCP検証者の局所的な検査を，制約として表す
 
 という位置づけで整理すると理解しやすい．
 
-<StudyDiagram id="10-1" />
-
 <div class="captioned-table" id="table-10-1" role="group" aria-labelledby="table-caption-10-1">
 
 <p class="table-caption" id="table-caption-10-1"><strong>表 10-1：PCP・IP・IOP：読む量と対話を切り分ける</strong></p>
@@ -144,21 +140,6 @@ PCP検証者の局所的な検査を，制約として表す
 このように，多項式IOPを設計し，コミットメントで必要なアクセスを実装し，Fiat-Shamirで非対話化する，という組み立て方がある．ただし，任意のIOPを任意のコミットメントと組み合わせればよいわけではない．アクセスの種類や安全性条件を合わせる必要がある．また，第11回のGroth16はこの手順をそのまま使う方式ではなく，CRSモデルで直接構成される．見取り図の共通点と適用範囲を分けて使おう．
 
 <StudyDiagram id="10-3" />
-
-<div class="captioned-table" id="table-10-3" role="group" aria-labelledby="table-caption-10-3">
-
-<p class="table-caption" id="table-caption-10-3"><strong>表 10-3：抽象的な検査を，非対話の暗号プロトコルへ</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 算術化 | 計算を制約と多項式の関係へ |
-| 2. IOPの検査を設計 | 次数・関係式・整合性を検査する |
-| 3. コミットメントで固定 | 表または多項式に対する認証された開示 |
-| 4. Fiat–Shamirで非対話化 | トランスクリプトからチャレンジを導出 |
-
-</div>
-
-代表的な公開コインIOP／多項式IOPの構成手順．各段階の安全性条件が必要．Groth16をこの変換列そのものとして扱わない（第11回）．
 
 ### 3.3 STARKとSNARKの違いをIOPの言葉で言い直す
 

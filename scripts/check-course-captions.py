@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import unicodedata
 
 class Node:
     def __init__(self, tag='', attrs=(), parent=None):
@@ -28,6 +29,15 @@ class Document(HTMLParser):
         if n.parent: self.current=n.parent
     def handle_data(self, data): self.current.children.append(data)
 
+def caption_key(text):
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text))
+
+def report_cross_kind_matches(file, captions):
+    for key in sorted(captions['figure'].keys() & captions['table'].keys()):
+        for figure in captions['figure'][key]:
+            for table in captions['table'][key]:
+                print(f'{file}: review Figure {figure} and Table {table}: matching caption text')
+
 base=Path(__file__).resolve().parents[1]/'docs/.vitepress/dist'
 totals=[0,0]
 for session in [f'{n:02}' for n in range(1,16)]+['01-illustrated']:
@@ -40,6 +50,7 @@ for session in [f'{n:02}' for n in range(1,16)]+['01-illustrated']:
         assert markdown_tables==len(list(doc.find('table'))), (file, 'every table must originate in Markdown')
         assert '<CaptionedTable' not in source and '<table' not in source, (file, 'component or HTML table in lesson source')
         found=[]
+        captions={'figure': {}, 'table': {}}
         for kind in ['figure','table']:
             numbers=[]
             for node in doc.find(kind):
@@ -53,10 +64,12 @@ for session in [f'{n:02}' for n in range(1,16)]+['01-illustrated']:
                 m=re.match(r'(?:Figure|図)\s+(\d\d-\d+)\s*[:：]?\s*(.+)' if kind=='figure' else r'(?:Table|表)\s+(\d\d-\d+)\s*[:：]?\s*(.+)',label)
                 assert m and m[1].startswith(session[:2]+'-'), (file,kind,label)
                 numbers.append(m[1])
+                captions[kind].setdefault(caption_key(m[2]), []).append(m[1])
             assert len(numbers)==len(set(numbers)), (file,kind,'duplicate numbers')
             if session=='02':
                 assert numbers==[f'02-{i}' for i in range(1,len(numbers)+1)], (file,kind,'numbers must follow reading order',numbers)
             found.append(numbers)
+        report_cross_kind_matches(file, captions)
         ids.append(found)
         if locale=='' and session!='01-illustrated':
             totals=[a+len(b) for a,b in zip(totals,found)]

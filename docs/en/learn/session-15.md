@@ -57,18 +57,6 @@ One useful tool is an **elliptic-curve cycle**. In a two-curve cycle, one curve'
 
 <StudyDiagram id="15-1" en />
 
-<div class="captioned-table" id="table-15-3" role="group" aria-labelledby="table-caption-15-3">
-
-<p class="table-caption" id="table-caption-15-3"><strong>Table 15-3：Recursion: include verification of the previous proof in the next computation</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Previous result | State sᵢ and proof πᵢ of its history |
-| 2. Next proposition to establish | Verify πᵢ and correctly execute sᵢ → sᵢ₊₁ |
-| 3. New result | Pass state sᵢ₊₁ and proof πᵢ₊₁ to the next step |
-
-</div>
-
 Schematic for a finite history up to each step. Bind the public state and step linkage correctly. Verifier-circuit efficiency also depends on group and field choices.
 
 ---
@@ -91,18 +79,6 @@ FRI from Session 6 also uses folding, but reduces polynomial degree for proximit
 
 <StudyDiagram id="15-2" en />
 
-<div class="captioned-table" id="table-15-4" role="group" aria-labelledby="table-caption-15-4">
-
-<p class="table-caption" id="table-caption-15-4"><strong>Table 15-4：Separate the roles of folding, IVC and compression</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Folding | Combine two relaxed-R1CS instances and update their witnesses |
-| 2. IVC | Ensure the linkage of steps and the accumulated relation |
-| 3. Compression | Turn the accumulated relation into a succinct proof for presentation |
-
-</div>
-
 Conceptual view motivated by Nova. Folding alone is not a succinct zero-knowledge proof. Its objects and security arguments differ from FRI degree reduction.
 
 ### 2.3 Where this approach helps
@@ -124,19 +100,6 @@ $$\sum_{x_1, \dots, x_n \in \{0,1\}} g(x_1, \dots, x_n)$$
 interactively, fixing one variable at a time, without the verifier evaluating every summand. Each variable needs a degree bound, and the verifier checks degrees and sum consistency round by round. The final random-point evaluation of $g$ must also be verified, either directly or through another appropriate mechanism; without that check, the proposition that this is the correct sum is not established. Sumcheck is also central to IP = PSPACE from Session 1.
 
 <StudyDiagram id="15-3" en />
-
-<div class="captioned-table" id="table-15-5" role="group" aria-labelledby="table-caption-15-5">
-
-<p class="table-caption" id="table-caption-15-5"><strong>Table 15-5：Sumcheck: reduce the sum proposition to checking one evaluation</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Initial proposition | T = ∑\_&#123;b₁,…,bₙ∈&#123;0,1&#125;&#125; g(b₁,…,bₙ) |
-| 2. Check a univariate polynomial | p₁(0)+p₁(1)=T → reduce to p₁(r₁) at random r₁ |
-| 3. Fix one variable per round | Repeat the check for the remaining sum |
-| 4. Check the final evaluation | Compute g(r₁,…,rₙ) independently or check it with an appropriate mechanism |
-
-</div>
 
 Check degree bounds and sum consistency each round, choosing the challenge after the message. The final evaluation check is essential. GKR uses such reductions between layers.
 
@@ -193,8 +156,6 @@ Use the table as a set of questions for evaluating new schemes. Lower prover cos
 [EIP-8025](https://eips.ethereum.org/EIPS/eip-8025) is **Draft** on the official page checked on December 4, 2026. It proposes opt-in execution-proof distribution and verification over the consensus-layer P2P network. **Current specifications retain payload re-execution: proofs are supplementary checks.** Mandatory proofs and removing re-execution belong to a later EIP. This proposal adds no proving rewards. See its [Consensus Layer section](https://eips.ethereum.org/EIPS/eip-8025#consensus-layer).
 
 The Ethereum Foundation workstream proposed inclusion in Hegotá in May 2026. On October 15, All Core Devs – Consensus #189 marked it Declined for Inclusion in Hegotá. On October 7, the consensus-specs repository had already merged a change limiting the ProofEngine to verification and leaving proof generation outside the specification. A specification merge, fork inclusion, and mainnet activation are separate stages. [Ethereum Foundation](https://zkevm.ethereum.foundation/blog/eip-8025-optional-execution-proofs-hegota) · [ACDC #189](https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-189-october-15-2026/29847) · [consensus-specs #5639](https://github.com/ethereum/consensus-specs/pull/5639)
-
-<StudyDiagram id="15-4" en />
 
 <div class="captioned-table" id="table-15-6" role="group" aria-labelledby="table-caption-15-6">
 

@@ -70,17 +70,6 @@ The prover can choose commitments and inspect the outputs of the cryptographic h
 
 <StudyDiagram id="09-1" en />
 
-<div class="captioned-table" id="table-09-2" role="group" aria-labelledby="table-caption-09-2">
-
-<p class="table-caption" id="table-caption-09-2"><strong>Table 09-2：Fiat–Shamir changes where challenges come from</strong></p>
-
-| Item | Explanation |
-| --- | --- |
-| Interactive | P sends commitment t<br>V returns random c<br>P sends response s |
-| Non-interactive | P constructs t<br>c = H(context, x, t)<br>P sends (t,s); V recomputes c |
-
-</div>
-
 Conceptual overview. Encode public inputs, protocol identifiers and the prior transcript unambiguously. One-wayness of the cryptographic hash function alone does not establish security.
 
 ### 2.3 Mapping a cryptographic hash-function output to a finite-field challenge
