@@ -16,7 +16,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: November 25, 2026
+Last updated: December 4, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 7 in the syllabus](./#session-7) · [Session 7 exercises](../exercises/session-07)
 
@@ -326,6 +326,21 @@ DL alone may not suffice to prove a scheme’s required properties. Some constru
 
 Labels such as “standard” and “non-standard” do not order all security guarantees on one scale. Assess the history of analysis, information given to the adversary, and whether an extractor’s existence is assumed. q-SDH and KEA are different kinds of assumptions. Groth16’s original knowledge-soundness analysis in Session 11 uses the generic bilinear group model; distinguish it from q-SDH-based evaluation binding for KZG.
 
+### 3.5 Quantum computers and post-quantum cryptography
+
+A **qubit** is a basic unit of information represented by a quantum state. Before measurement, its state can be represented as a superposition of the 0 and 1 components. **Interference** is the way these components can reinforce or cancel one another during a computation. Quantum computers use this property; they do not simply try every answer at once and read out the correct one. Some known quantum algorithms exploit the structure of particular problems.
+
+Shor’s algorithm solves integer factorization and the discrete logarithm problem in polynomial time on a sufficiently large, error-corrected quantum computer. Therefore, cryptography whose security relies on elliptic-curve discrete logarithms, including pairing-based assumptions built on those groups, would not remain secure against such a computer. Pairings are powerful tools for checking multiplication relations, but their security premises are affected by quantum computing.
+
+**Post-quantum cryptography** is a collective name for cryptographic schemes designed to remain secure against quantum-enabled attackers, using problems such as lattice problems or cryptographic hash functions that are not known to be efficiently solvable by current quantum algorithms. This is not an absolute guarantee. Security depends on the problem, construction, parameters, and future analysis. Session 13 will compare hash-based STARK constructions with pairing-based systems from this perspective.
+
+| Topic in this session | Outlook against quantum computers |
+| --- | --- |
+| Elliptic-curve discrete logarithms and pairing-based assumptions | Shor’s algorithm would undermine their security on a sufficiently large quantum computer |
+| Constructions based on lattice problems or cryptographic hash functions | Designed to target resistance to currently known quantum algorithms; each construction and parameter set still needs evaluation |
+
+Resistance to quantum computers does not follow from a scheme’s name alone. Check which problem its security relies on.
+
 ---
 
 ## 4. Security proofs by reduction
@@ -371,6 +386,7 @@ Today we studied a tool for checking multiplication and the premises for using i
 - The definition of bilinear pairings and their multiplicative verification capability.
 - The practical role of pairing-friendly curves such as BN254 and BLS12-381.
 - The progression from discrete logarithms to q-SDH and KEA, and the distinction between standard and non-standard assumptions.
+- Shor’s algorithm and its impact on elliptic-curve discrete logarithms, plus the basic idea of post-quantum cryptography.
 - Reductions as a way to establish cryptographic security relative to assumptions.
 
 In Session 8, we will study polynomial commitments: committing to a polynomial and later revealing its value at a chosen point in a verifiable way. We will examine both KZG commitments, which use today's pairings, and FRI-based commitments, which use FRI from Session 6, alongside the cryptographic definitions of binding and hiding.
@@ -386,6 +402,10 @@ In Session 8, we will study polynomial commitments: committing to a polynomial a
 [3] Barreto and Naehrig, [“Pairing-Friendly Elliptic Curves of Prime Order,” SAC 2005](https://eprint.iacr.org/2005/133) — public IACR ePrint version with PDF; the conference proceedings were published in 2006.
 
 [4] Katz and Lindell, [*Introduction to Modern Cryptography*](https://www.cs.umd.edu/~jkatz/imc.html) — textbook treatment of reduction-based security; author's book page, contents, and errata. The supplied manuscript specifies Chapter 11; check the contents of the edition you are using.
+
+[5] Shor, P. W., [“Algorithms for Quantum Computation: Discrete Logarithms and Factoring,” *Proceedings of the 35th Annual Symposium on Foundations of Computer Science*, pp. 124–134, 1994](https://klein.mit.edu/~shor/papers/algsfqc-dlf.pdf) — polynomial-time quantum algorithms for factoring and discrete logarithms.
+
+[6] National Institute of Standards and Technology, [“What Is Post-Quantum Cryptography?”](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography) — overview of post-quantum cryptography and schemes based on lattices and hashes.
 
 ## Suggested discussion questions
 
