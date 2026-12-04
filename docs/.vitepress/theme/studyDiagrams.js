@@ -2223,58 +2223,50 @@ export const diagrams = {
   },
   "14-2": {
     "section": "2",
-    "type": "matrix",
+    "type": "method-lanes",
     "title": [
-      "共通の道具を，異なる構成に組み合わせる",
-      "Shared tools, different constructions"
+      "三方式の証明構成を，三段階で比べる",
+      "Compare the three proof constructions in three stages"
+    ],
+    "top": [
+      "計算の正しさを証明する流れは共通でも，各段階の実現方法は方式ごとに異なる．",
+      "The overall goal is shared, but each system implements the stages differently."
+    ],
+    "methodHeader": ["方式", "System"],
+    "stages": [
+      ["① 計算を多項式で表す", "1. Express the computation as polynomials"],
+      ["② 関係を検査する", "2. Check the relations"],
+      ["③ 非対話型にする", "3. Make the proof non-interactive"]
     ],
     "note": [
-      "Groth16をKZGの応用やFiat–Shamirの変換結果として分類しない．表は本講義で扱った代表構成についてのもの．",
-      "Do not classify Groth16 as a KZG application or a Fiat–Shamir compilation. The table describes the representative constructions taught here."
+      "Groth16はペアリングを使うが，KZGを部品として使わず，CRSモデルで直接非対話型にする．ここでは構成の流れを示しており，安全性の証明全体を示すものではない．",
+      "Groth16 uses pairings but not KZG as a component, and is non-interactive directly in the CRS model. This diagram shows the construction flow, not the complete security proof."
     ],
-    "headers": [
-      [
-        "構成",
-        "Construction"
-      ],
-      [
-        "算術化",
-        "Arithmetization"
-      ],
-      [
-        "検証を支える道具",
-        "Checking tools"
-      ],
-      [
-        "非対話性",
-        "Non-interactivity"
-      ]
-    ],
-    "rows": [
-      [
-        "Groth16",
-        "QAP",
-        [
-          "回路固有の鍵・ペアリング",
-          "Circuit-specific keys and pairings"
-        ],
-        [
-          "CRSモデルで直接",
-          "Directly in the CRS model"
+    "lanes": [
+      {
+        "title": "Groth16",
+        "cells": [
+          {"title": "QAP", "body": ["回路の制約を一つの多項式関係にまとめる", "Combine circuit constraints into a polynomial relation."]},
+          {"title": ["回路固有CRSとペアリング", "Circuit-specific CRS and pairings"], "body": ["QAPの関係をペアリングの検証式で確認する（KZGは使わない）", "Check the QAP relation with a pairing equation (without KZG)."]},
+          {"title": ["CRSで直接", "Directly in the CRS model"], "body": ["Fiat–Shamir変換を使わず，セットアップ済みのCRSで非対話型にする", "Use the prepared CRS for non-interactivity; no Fiat–Shamir transform is used."]}
         ]
-      ],
-      [
-        "PLONK",
-        "PLONKish",
-        "KZG",
-        "Fiat–Shamir"
-      ],
-      [
-        "STARK",
-        "AIR",
-        "Merkle + FRI",
-        "Fiat–Shamir"
-      ]
+      },
+      {
+        "title": "PLONK",
+        "cells": [
+          {"title": "PLONKish", "body": ["セレクタ多項式とコピー制約で回路を表す", "Represent the circuit with selector polynomials and copy constraints."]},
+          {"title": "KZG", "body": ["多項式にコミットし，必要な評価だけを開く", "Commit to polynomials and open only the required evaluations."]},
+          {"title": "Fiat–Shamir", "body": ["対話型のチャレンジをハッシュから導く（ROM）", "Derive interactive challenges from hashes (ROM)."]}
+        ]
+      },
+      {
+        "title": "STARK",
+        "cells": [
+          {"title": "AIR", "body": ["実行トレースを遷移制約・境界制約で表す", "Represent the execution trace with transition and boundary constraints."]},
+          {"title": ["Merkle木とFRI", "Merkle trees and FRI"], "body": ["表を固定し，低次数多項式との近さを検査する", "Commit to tables and test proximity to low-degree polynomials."]},
+          {"title": "Fiat–Shamir", "body": ["対話型のチャレンジをハッシュから導く（ROM）", "Derive interactive challenges from hashes (ROM)."]}
+        ]
+      }
     ]
   },
   "14-3": {

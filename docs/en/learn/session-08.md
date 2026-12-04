@@ -17,7 +17,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: November 17, 2026
+Last updated: December 4, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 8 in the syllabus](./#session-8) · [Session 8 exercises](../exercises/session-08)
 
@@ -133,6 +133,8 @@ Typed-group notation: use the required G₁ powers in the SRS and g₂, g₂^τ 
 
 The binding property to check here concerns evaluation: opening one commitment at the same point to different values. KZG analyzes it under an SDH-type assumption corresponding to the degree bound. Knowledge extraction and hiding require separate treatment. The basic commitment shown so far is deterministic and is not inherently hiding; zero-knowledge requires appropriate randomization.
 
+**Extractability is a separate guarantee from evaluation binding.** Binding says that one commitment cannot be opened to inconsistent evaluations. Extractability says that, in a security proof, an extractor with the access allowed by the definition can obtain a valid object from a prover whose proof is accepted. For a polynomial commitment, the object to extract is the committed polynomial; for knowledge soundness of the full proof system, it is a witness satisfying the relation with the public input. Extracting the polynomial does not automatically extract that witness. The SDH-type assumption used to analyze evaluation binding should therefore not be read as proving knowledge extraction. See [Session 2](./session-02) for the general role of an extractor and [Session 14](./session-14) for the differences among proof systems.
+
 ::: tip Connection to PLONK: bind a polynomial, then open evaluations
 The original PLONK uses KZG. The prover commits to polynomials such as the wire columns, then opens evaluations requested by Fiat–Shamir challenges. Binding makes it hard to replace a polynomial later, while an evaluation proof lets the verifier check needed values without receiving the whole polynomial. See Session 7 for pairing-based opening verification and [Session 12](./session-12) for its use in PLONK. Basic KZG does not automatically provide zero knowledge.
 :::
@@ -187,6 +189,8 @@ A Merkle path establishes membership of a value in the fixed table. FRI separate
 ### 3.3 Security foundations
 
 Collision resistance of the cryptographic hash function prevents changing the committed table; FRI soundness rejects tables far from low degree. The combined evaluation protocol must be analyzed as a whole. Non-interactive versions also introduce Fiat–Shamir and an oracle model. Assessing quantum resistance requires examining the transformed protocol, not merely the hash-function choice.
+
+FRI soundness here means that a table far from every low-degree polynomial is rejected with high probability; it is distinct from knowledge extraction. Whether an extractor can recover the polynomial from a FRI-based commitment, or a witness from a complete STARK, requires a separate analysis of the extractor's access and running time. In particular, an extraction result for interactive FRI does not automatically apply to every STARK after the Fiat–Shamir transform. See Reference [4] for an advanced analysis of extraction from interactive FRI.
 
 ### 3.4 Checking the same $f(3)=1$ using tables and a quotient {#fri-pcs-worked-example}
 
@@ -262,7 +266,7 @@ The transmitted objects include the initial root $R_f$, the asserted evaluation 
 
 </div>
 
-Compare what is fixed, what is checked, and which assumptions are used. Folding depth is distinct from total proof size including authentication paths and queries. Non-interactivity and knowledge extraction require additional security conditions beyond evaluation binding. Act III compares KZG-based PLONK with representative FRI-based STARKs. Groth16 uses pairings but does not incorporate KZG as a component; preserve that distinction when reading the constructions.
+Compare what is fixed, what is checked, and which assumptions are used. Folding depth is distinct from total proof size including authentication paths and queries. Non-interactive security and knowledge soundness—the guarantee that an extractor can recover a valid witness—must be analyzed separately. Act III compares KZG-based PLONK with representative FRI-based STARKs. Groth16 uses pairings but does not incorporate KZG as a component; preserve that distinction when reading the constructions.
 
 ---
 
@@ -287,6 +291,8 @@ In Session 9, we will study the Fiat–Shamir transform: how to turn the interac
 [2] Ben-Sasson et al., [“Scalable, transparent, and post-quantum secure computational integrity,” 2018](https://eprint.iacr.org/2018/046) — context for FRI-based commitments; public IACR ePrint version with PDF.
 
 [3] Goldreich, [*Foundations of Cryptography, Volume 1*, Section 4.4](https://www.wisdom.weizmann.ac.il/~oded/foc-vol1.html) — general commitment theory, particularly Section 4.4.1; author's book page, table of contents, and errata.
+
+[4] Attema, Thomas; Fehr, Serge; Resch, Nicolas. [“Generalized Special-Sound Interactive Proofs and their Knowledge Soundness.”](https://eprint.iacr.org/2023/818) IACR Cryptology ePrint Archive, Report 2023/818, 2023 — an advanced analysis of knowledge extraction from Merkle-committed interactive FRI.
 
 ## Suggested discussion questions
 

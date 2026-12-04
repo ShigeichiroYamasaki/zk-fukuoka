@@ -17,7 +17,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 27, 2026<br>
-Last updated: October 18, 2026
+Last updated: December 4, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 14 in the syllabus](./#session-14) · [Session 14 exercises](../exercises/session-14)
 
@@ -121,7 +121,7 @@ Now shift from properties to tools. Even the same finite fields and polynomials 
 
 </div>
 
-Sharing tools does not make entire constructions equivalent. Groth16 and KZG-based PLONK both use pairings, but Groth16 does not incorporate KZG openings. In a STARK, Merkle trees fix tables while FRI checks low-degree proximity. Read across and down the table to check these different roles.
+Sharing tools does not make entire constructions equivalent. Groth16 and KZG-based PLONK both use pairings, but Groth16 does not incorporate KZG openings. Figure 14-2 lays out each system as a lane from arithmetization through its checking mechanism to non-interactivity. Follow each lane from left to right to see where the constructions share tools and where they diverge.
 
 <StudyDiagram id="14-2" en />
 
