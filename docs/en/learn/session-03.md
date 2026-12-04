@@ -51,9 +51,17 @@ Points where two polynomials $p$ and $q$ agree are roots of their difference $h=
 
 <StudyDiagram id="03-10" number="03-1" :en="true" />
 
+Figure 03-2 presents $f(X)=X^2+1$ in four forms. The “coefficient list” gives the number multiplying each power: $(a_0,a_1,a_2)=(1,0,1)$ represents $f(X)=a_0+a_1X+a_2X^2$. Here $X$ is a symbol whose input has not yet been chosen. An “evaluation point” $x$ is a specific input, and the “evaluation value” $f(x)$ is the result. An “evaluation table” records selected input-value pairs row by row. On the right, each pair $(x,f(x))$ is plotted as a point on the graph.
+
 <PolynomialRepresentations number="03-2" :en="true" />
 
+The coefficient list describes the polynomial’s rule; the table and graph show results after substituting selected inputs. All four representations refer to the same polynomial $f$. An evaluation table records values only at selected points, so it does not always determine a unique polynomial by itself. If we require the degree to be at most $d$, values at $d+1$ or more distinct evaluation points determine the polynomial. Recovering it this way is called “interpolation,” which we develop in Section 3.3.
+
+Figure 03-3 applies the same idea to a small computation record. Here $\mathbb{F}_{17}$ is the finite field whose elements are remainders 0 through 16 modulo 17. A private input is known to the prover but not disclosed; a public output is also shown to the verifier. In this example, square the private input $r_0=3$ to obtain $r_1=9$, then add 1 to obtain the public output $r_2=10$. An “arithmetic circuit” breaks a computation into multiplication and addition gates; an “execution trace” lists the values at each step. The equations that must hold at each step are called “constraints.” Here they are $r_1-r_0^2=0$ and $r_2-r_1-1=0$, both of which hold in $\mathbb{F}_{17}$. Section 2 explains finite fields in more detail.
+
 <WitnessPolynomialExample number="03-3" :en="true" />
+
+A “witness” is the set of values the prover supplies to show that the public input-output conditions hold. In this example, the private input $r_0=3$ and intermediate value $r_1=9$ form the witness and are consistent with the public output $r_2=10$. The “interpolating polynomial” $R(X)=6X^2+3$ represents the trace values as $R(0)=3$, $R(1)=9$, and $R(2)=10$ (with arithmetic in $\mathbb{F}_{17}$). However, showing that $R$ passes through those values does not by itself prove the computation was correct. We must also check both constraints. This distinction leads to the arithmetization in Session 4.
 
 We will study concrete arithmetization techniques—how to turn computation into polynomial constraints—in Session 4. Today we prepare by developing the algebra of polynomials and the testing capabilities it provides.
 
