@@ -129,6 +129,21 @@ const rsPointY = value => 274 - value * 30;
    </svg></div>
    <div class="sd-shared">{{ tx(d.bottom) }}</div>
   </template>
+  <template v-else-if="d.type === 'sequence'">
+   <section v-for="panel in d.panels" :key="tx(panel.title)" class="sd-sequence">
+    <h4>{{ tx(panel.title) }}</h4>
+    <div class="sd-sequence-lanes">
+     <strong>{{ en ? 'Prover P' : '証明者 P' }}</strong>
+     <strong>{{ en ? 'Verifier V' : '検証者 V' }}</strong>
+    </div>
+    <ol class="sd-sequence-steps">
+     <li v-for="([kind, label], index) in panel.steps" :key="index" :class="'sd-sequence-' + kind" :style="{ gridRow: index + 1 }">
+      <span v-if="kind === 'right'">P → V · </span><span v-else-if="kind === 'left'">V → P · </span>
+      <span v-else>{{ kind === 'p' ? 'P' : 'V' }} · </span>{{ tx(label) }}
+     </li>
+    </ol>
+   </section>
+  </template>
   <template v-else-if="d.type === 'flow'">
    <div v-if="d.top || d.lead" class="sd-shared sd-intro">{{ tx(d.top || d.lead) }}</div>
    <div class="sd-flow" :class="{ 'sd-flow-vertical': d.direction === 'vertical' }" :style="{ gridTemplateColumns: d.direction === 'vertical' ? 'minmax(0, 1fr)' : `repeat(${d.nodes.length}, minmax(0, 1fr))` }" :aria-label="tx(d.title)">
@@ -305,4 +320,12 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-flow-vertical .sd-flow-item{flex-direction:column;align-items:stretch}
 .sd-flow-vertical .sd-arrow{transform:none}
 .sd-flow-vertical .sd-formula{white-space:nowrap;overflow-x:auto;overflow-wrap:normal}
+.sd-sequence{margin:20px 0}
+.sd-sequence h4{margin:0 0 12px}
+.sd-sequence-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}
+.sd-sequence .sd-sequence-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none;background:linear-gradient(var(--sd-line),var(--sd-line)) 25%/1px 100% no-repeat,linear-gradient(var(--sd-line),var(--sd-line)) 75%/1px 100% no-repeat}
+.sd-sequence-steps li{grid-column:1/-1;margin:0;padding:6px 8px;text-align:center;background:var(--sd-tint);border:1px solid var(--sd-line);border-radius:8px;overflow-wrap:anywhere}
+.sd-sequence-steps .sd-sequence-p,.sd-sequence-steps .sd-sequence-v{grid-column:1;background:var(--sd-card)}
+.sd-sequence-steps .sd-sequence-v{grid-column:2}
+.sd-sequence-steps span{white-space:nowrap;color:var(--sd-accent);font-weight:700}
 </style>

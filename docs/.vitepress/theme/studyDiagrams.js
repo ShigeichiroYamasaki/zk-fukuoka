@@ -1377,7 +1377,7 @@ export const diagrams = {
   },
   "09-1": {
     "section": "2.2",
-    "type": "compare",
+    "type": "sequence",
     "title": [
       "Fiat–Shamir：チャレンジの出どころが変わる",
       "Fiat–Shamir changes where challenges come from"
@@ -1386,25 +1386,26 @@ export const diagrams = {
       "概念の整理．実装では公開入力・プロトコル識別子・それまでの記録などを曖昧さなく符号化する．ハッシュの一方向性だけで変換の安全性が証明されるわけではない．",
       "Conceptual overview. Encode public inputs, protocol identifiers and the prior transcript unambiguously. One-wayness of the hash alone does not establish security."
     ],
-    "nodes": [
+    "panels": [
       {
-        "title": [
-          "対話型",
-          "Interactive"
-        ],
-        "body": [
-          "Pがコミットtを送る\nVがランダムなcを返す\nPが応答sを送る",
-          "P sends commitment t\nV returns random c\nP sends response s"
+        "title": ["変換前：対話型", "Before: interactive"],
+        "steps": [
+          ["right", ["コミット t", "Commitment t"]],
+          ["v", ["t の受信後に c をランダムに選ぶ", "Sample c after receiving t"]],
+          ["left", ["チャレンジ c", "Challenge c"]],
+          ["p", ["応答 s を計算", "Compute the response s"]],
+          ["right", ["応答 s", "Response s"]],
+          ["v", ["x, t, c, s で検証", "Verify using x, t, c, s"]]
         ]
       },
       {
-        "title": [
-          "非対話型",
-          "Non-interactive"
-        ],
-        "body": [
-          "Pがtを作る\nc = H(文脈, x, t)\nPが(t,s)を送り，Vもcを再計算",
-          "P constructs t\nc = H(context, x, t)\nP sends (t,s); V recomputes c"
+        "title": ["変換後：非対話型", "After: non-interactive"],
+        "steps": [
+          ["p", ["t を作り、c = H(文脈, x, t) を計算", "Create t and compute c = H(context, x, t)"]],
+          ["p", ["応答 s を計算", "Compute the response s"]],
+          ["right", ["証明 (t, s)", "Proof (t, s)"]],
+          ["v", ["同じ入力から c を再計算", "Recompute c from the same inputs"]],
+          ["v", ["x, t, c, s で検証", "Verify using x, t, c, s"]]
         ]
       }
     ]
