@@ -2415,7 +2415,6 @@ export const diagrams = {
   "15-3": {
     "section": "3.1",
     "type": "flow",
-    "direction": "vertical",
     "title": [
       "Sumcheck：総和を，一つの評価の確認まで減らす",
       "Sumcheck: reduce a sum proposition to checking one evaluation"
