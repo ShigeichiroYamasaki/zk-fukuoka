@@ -105,8 +105,6 @@ $$c = H(\text{コミット}, x)$$
 - 同じ入力には常に同じ出力を返す(一貫性)
 - 攻撃者を含むすべてのアルゴリズムは，$H$ の中身を直接見ることはできず，問い合わせを通じてのみアクセスできる
 
-<StudyDiagram id="09-2" />
-
 <div class="captioned-table" id="table-09-1" role="group" aria-labelledby="table-caption-09-1">
 
 <p class="table-caption" id="table-caption-09-1"><strong>表 09-1：ランダムオラクル：新しい入力には乱数，同じ入力には同じ値</strong></p>
@@ -136,8 +134,6 @@ ROMで安全性を示したとき，何について証明できたのかを確�
 ### 4.2 理論的な反例
 
 Canetti・Goldreich・Haleviの結果は，この区別が言葉だけの問題ではないことを示す．ROMでは安全でも，具体的な暗号学的ハッシュ関数で実体化すると安全でなくなる人工的な構成がある．2004年のJACM論文は，このような反例を扱っている．これは実用方式への攻撃を一括して示す結果ではなく，ROMから実装への保証を一般には導けないという結果である．
-
-<StudyDiagram id="09-3" />
 
 <div class="captioned-table" id="table-09-3" role="group" aria-labelledby="table-caption-09-3">
 

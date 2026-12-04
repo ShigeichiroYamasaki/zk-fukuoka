@@ -105,8 +105,6 @@ To model how responses to inputs are determined, treat the cryptographic hash fu
 - Repeated queries on the same input always receive the same output, ensuring consistency.
 - All algorithms, including attackers, access $H$ only through queries and cannot inspect its internal representation.
 
-<StudyDiagram id="09-2" en />
-
 <div class="captioned-table" id="table-09-1" role="group" aria-labelledby="table-caption-09-1">
 
 <p class="table-caption" id="table-caption-09-1"><strong>Table 09-1：Random oracle: fresh input, random answer; repeated input, same answer</strong></p>
@@ -136,8 +134,6 @@ After proving security in ROM, ask exactly what was proved. The theorem concerns
 ### 4.2 Theoretical counterexamples
 
 Canetti, Goldreich, and Halevi show that this distinction has mathematical consequences. There are artificial constructions secure in ROM but insecure under concrete cryptographic hash-function instantiations, discussed in their 2004 JACM paper. This is not a blanket attack on practical schemes; it rules out a general implication from ROM security to implementation security.
-
-<StudyDiagram id="09-3" en />
 
 <div class="captioned-table" id="table-09-3" role="group" aria-labelledby="table-caption-09-3">
 
