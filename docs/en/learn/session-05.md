@@ -10,13 +10,14 @@ next:
 
 <script setup>
 import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
+import Session05EvaluationFigure from "../../.vitepress/theme/Session05EvaluationFigure.vue";
 </script>
 
 # Session 5: Error-correcting codes and the information-theoretic perspective
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: October 18, 2026
+Last updated: December 4, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 5 in the syllabus](./#session-5) · [Session 5 exercises](../exercises/session-05)
 
@@ -55,7 +56,7 @@ The prerequisites are random variables, events, independence, logarithms, and bi
 
 </div>
 
-The table above shows the distance between two codewords. The next diagram uses a small finite-field calculation to show why that distance permits error correction. It also leads to Session 6’s question of testing proximity to low-degree polynomials with few queries.
+This sequence moves from the form of valid evaluation tables to worst-case correction and candidate lists. First, see how the polynomial constraints from arithmetization connect to evaluation tables.
 
 ## 1. Why do we need coding theory? — Motivation
 
@@ -68,6 +69,8 @@ To prepare to answer this question, we introduce the concept of a **code**, part
 ### 1.2 The fundamental question of coding theory
 
 Communication adds redundancy so that the original message can be recovered after corruption. In a proof system, keeping valid data objects sufficiently separated can likewise help detect invalid data. Channel noise and deliberate prover misconduct have different causes, however; we will distinguish their error models.
+
+<Session05EvaluationFigure stage="motivation" number="05-1" en />
 
 ---
 
@@ -85,6 +88,8 @@ $$f \mapsto (f(x_1), f(x_2), \dots, f(x_n))$$
 
 This mapping is a Reed–Solomon code. After fixing the polynomial, we evaluate it at more points than are needed to determine it. The extra values are not unrelated data; they come from the same polynomial. That relationship supplies redundancy. Read Session 3’s interpolation now as a representation that protects information.
 
+<Session05EvaluationFigure stage="encoding" number="05-2" en />
+
 ### 2.2 Minimum distance
 
 If two messages produce almost identical tables, a few errors may make them indistinguishable. Measure the minimum number of positions at which distinct codewords differ: the **minimum distance**. For the Reed–Solomon code with the preceding degree bound, it is:
@@ -96,9 +101,6 @@ This follows from the fact established in Session 3: a nonzero polynomial of deg
 ### 2.3 Error-correcting capability
 
 For minimum distance $\delta$, changing at most $\lfloor(\delta-1)/2\rfloor$ positions around each codeword gives disjoint neighborhoods. This is why unique correction is possible. Reed–Solomon codes attain the Singleton bound for length $n$ and dimension $d$, making them MDS codes. Notice how distance determines the number of correctable errors.
-
-<span id="figure-05-1"></span>
-<span id="caption-05-1"></span>
 
 <div class="captioned-table" id="table-05-1" role="group" aria-labelledby="table-caption-05-1">
 
@@ -114,7 +116,7 @@ For minimum distance $\delta$, changing at most $\lfloor(\delta-1)/2\rfloor$ pos
 
 RS code over F₇ of degree &lt;2, evaluated at 0–4. With n=5 and d=2, minimum distance is 4 and one error is uniquely correctable. The two displayed codewords differ in four positions.
 
-<StudyDiagram id="05-4" en />
+<StudyDiagram id="05-4" number="05-3" en />
 
 ### 2.4 Parameters and distances in equations {#rs-parameters}
 
@@ -161,9 +163,6 @@ The **Shannon model** specifies a probabilistic channel; independent symbol erro
 
 A verifier cannot assume that a prover’s errors are independent random noise. The prover may choose positions and values that are likely to pass inspection. We therefore need worst-case properties, such as distance from codewords. Randomizing the verifier’s queries is different from assuming the errors themselves are random.
 
-<span id="figure-05-2"></span>
-<span id="caption-05-2"></span>
-
 <div class="captioned-table" id="table-05-2" role="group" aria-labelledby="table-caption-05-2">
 
 <p class="table-caption" id="table-caption-05-2"><strong>Table 05-2：Separate noise models from adversarial models</strong></p>
@@ -176,6 +175,8 @@ A verifier cannot assume that a prover’s errors are independent random noise. 
 </div>
 
 Verifier randomness randomizes checks on adversarial data; it does not assume cheating behaves like natural random noise.
+
+<Session05EvaluationFigure stage="models" number="05-4" en />
 
 ### 3.3 Deriving the Hamming bound from ball volume
 
@@ -218,9 +219,6 @@ For Reed–Solomon codes, algorithms such as Guruswami–Sudan support list deco
 
 Received word, possibly corrupted
 
-<span id="figure-05-3"></span>
-<span id="caption-05-3"></span>
-
 <div class="captioned-table" id="table-05-3" role="group" aria-labelledby="table-caption-05-3">
 
 <p class="table-caption" id="table-caption-05-3"><strong>Table 05-3：Unique versus list decoding: what must be returned?</strong></p>
@@ -245,6 +243,8 @@ Within the unique-decoding radius it has at most one candidate. Beyond that, we 
 A Johnson-type radius for RS is $J=n-\sqrt{n(d-1)}$. Guruswami–Sudan decoding handles a range strictly inside this radius. Boundary and runtime details depend on parameters, so use $t<J$ here and retain a gap from the boundary in asymptotic bounds. Its relative version is $1-\sqrt{(d-1)/n}$, approaching $1-\sqrt R$ for fixed rate $R=d/n$ as $n$ grows.
 
 For $n=7,d=3$, unique decoding guarantees two errors, while $J=7-\sqrt{14}\approx3.258$ includes a list-decoding radius of three errors. Coding information alone need not identify which candidate was sent. Nor can this radius be substituted directly for FRI soundness error: folding and query analysis are additional requirements.
+
+<Session05EvaluationFigure stage="list" number="05-5" en />
 
 
 ---
@@ -274,6 +274,8 @@ The two unknown coefficients of $E$ and five of $Q$ give seven unknowns in seven
 $$E=(X-1)(X-4)=X^2+2X+4,\qquad Q=X^4+4X^3+2X^2+3X+4.$$
 
 At corrupted points both $E$ and $Q$ vanish; elsewhere $r_i=f(x_i)$. Dividing $Q$ by $E$ leaves zero remainder and recovers $f=X^2+2X+1$. Finally re-evaluate and check disagreement with the received word in at most two positions. This uses both field division on coefficients and polynomial division with remainder.
+
+<Session05EvaluationFigure stage="exercise" number="05-6" en />
 
 ### 5.2 Complexity and the distinction from FRI testing
 

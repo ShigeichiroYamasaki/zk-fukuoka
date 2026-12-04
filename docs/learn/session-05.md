@@ -10,13 +10,14 @@ next:
 
 <script setup>
 import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
+import Session05EvaluationFigure from "../.vitepress/theme/Session05EvaluationFigure.vue";
 </script>
 
 # 第5回:誤り訂正符号と情報理論的視点
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年11月15日
+最終更新日付：2026年12月4日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第5回](./#session-5) · [第5回の演習](../exercises/session-05)
 
@@ -55,7 +56,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 </div>
 
-上の表で二つの符号語の距離を見た．次の図では，その距離が誤り訂正を可能にする理由を，有限体上の小さな計算で確かめる．第6回の「低次数多項式に近い表を少数の問い合わせで見分ける」という問いにもつながる．
+この順序で，許された評価表の形から，最悪ケースでの訂正や候補リストへ進む．まず，算術化で得た多項式制約と評価表がどうつながるかを見よう．
 
 ## 1. なぜ符号理論が必要になるのか — 動機
 
@@ -68,6 +69,8 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 ### 1.2 符号理論の基本的な問い
 
 通信では，途中でデータが変わっても，元のメッセージを復元したい．そのために，あらかじめ冗長な情報を加える．証明系でも，許された形のデータ同士が十分離れていれば，不正なデータを検出する手掛かりになる．ただし，通信のノイズと証明者の不正は同じ原因ではない．後で誤りのモデルを分けて考える．
+
+<Session05EvaluationFigure stage="motivation" number="05-1" />
 
 ---
 
@@ -85,6 +88,8 @@ $$f \mapsto (f(x_1), f(x_2), \dots, f(x_n))$$
 
 この写像がReed-Solomon符号である．多項式を決めた後で，多項式を特定するのに必要な数より多くの点を評価している．余分な評価値は無関係な情報ではなく，同じ多項式から計算された値である．この関係が冗長性になる．第3回の補間を，今度は情報を保護するための表現として読み直そう．
 
+<Session05EvaluationFigure stage="encoding" number="05-2" />
+
 ### 2.2 最小距離
 
 異なる二つのメッセージが，ほとんど同じ表になると，少しの誤りで区別できなくなる．そこで，異なる符号語が少なくとも何か所違うかを測る．これが**最小距離**である．次数上限を前節のように定めたRS符号では，次の値になる．
@@ -96,9 +101,6 @@ $$\delta = n - d + 1$$
 ### 2.3 誤り訂正能力
 
 最小距離が $\delta$ なら，各符号語の周りで $\lfloor(\delta-1)/2\rfloor$ 個まで値を変えても，他の符号語の同じ範囲とは重ならない．これが一意に訂正できる理由である．RS符号は，長さ $n$ と次元 $d$ に対するSingleton限界を達成するMDS符号である．距離の大きさが，許容できる誤りの数にどう対応するかを確認しておこう．
-
-<span id="figure-05-1"></span>
-<span id="caption-05-1"></span>
 
 <div class="captioned-table" id="table-05-1" role="group" aria-labelledby="table-caption-05-1">
 
@@ -114,7 +116,7 @@ $$\delta = n - d + 1$$
 
 F₇，次数&lt;2，評価点0〜4のRS符号．n=5，d=2なので最小距離は4，一意訂正は1誤りまで．二つの表示符号語も4箇所で異なる．
 
-<StudyDiagram id="05-4" />
+<StudyDiagram id="05-4" number="05-3" />
 
 ### 2.4 数式で読む符号のパラメータと距離 {#rs-parameters}
 
@@ -161,9 +163,6 @@ $$2t+e<\delta\quad\Longleftrightarrow\quad 2t+e\le n-d$$
 
 検証者は，証明者の間違い方が独立なランダムノイズだとは仮定できない．証明者は，検査を通りやすい場所や値を選ぶかもしれない．そのため，表が符号語からどれだけ離れているかという，最悪ケースでも使える性質が必要になる．検証者がランダムに問い合わせることと，誤り自体をランダムだと仮定することは別である．
 
-<span id="figure-05-2"></span>
-<span id="caption-05-2"></span>
-
 <div class="captioned-table" id="table-05-2" role="group" aria-labelledby="table-caption-05-2">
 
 <p class="table-caption" id="table-caption-05-2"><strong>表 05-2：ノイズのモデルと，不正のモデルを分ける</strong></p>
@@ -176,6 +175,8 @@ $$2t+e<\delta\quad\Longleftrightarrow\quad 2t+e\le n-d$$
 </div>
 
 検証者の乱数は，不正な証明者のデータに対する検査をランダム化するために使う．不正そのものを自然なランダム誤りと仮定するわけではない．
+
+<Session05EvaluationFigure stage="models" number="05-4" />
 
 ### 3.3 Hamming限界を球の体積から導く
 
@@ -218,9 +219,6 @@ RS符号では，Guruswami–Sudanのアルゴリズムなどにより，Johnson
 
 受信した，誤りを含むかもしれない語
 
-<span id="figure-05-3"></span>
-<span id="caption-05-3"></span>
-
 <div class="captioned-table" id="table-05-3" role="group" aria-labelledby="table-caption-05-3">
 
 <p class="table-caption" id="table-caption-05-3"><strong>表 05-3：一意復号とリスト復号：出力に何を要求するか</strong></p>
@@ -245,6 +243,8 @@ $$\mathcal L_t(r)=\{f\in K[X]:\deg f<d,\ d_H(\operatorname{ev}_D(f),r)\le t\}$$
 RS符号の距離に対して使えるJohnson型の半径は $J=n-\sqrt{n(d-1)}$ である．Guruswami–Sudan型の復号では，この半径より内側の範囲を扱える．境界そのものの扱いや計算量にはパラメータの条件があるため，ここでは $t<J$ とし，漸近的な議論では境界から余裕を取る．相対半径は $J/n=1-\sqrt{(d-1)/n}$ であり，符号率 $R=d/n$ が一定で $n$ が大きいと $1-\sqrt R$ に近づく．
 
 例えば $n=7,d=3$ なら，一意復号は2誤りまでだが，$J=7-\sqrt{14}\approx3.258$ なので3誤りまでをリストとして扱う範囲に入る．ただし，リスト内のどれが送信されたものかを，符号の情報だけで常に決められるわけではない．また，この半径をFRIの健全性誤差へ直接代入することはできない．FRIには，近接性を保つフォールディングや問い合わせの解析が別途必要である．
+
+<Session05EvaluationFigure stage="list" number="05-5" />
 
 
 ---
@@ -274,6 +274,8 @@ $$Q(x_i)=r_iE(x_i)$$
 $$E=(X-1)(X-4)=X^2+2X+4,\qquad Q=X^4+4X^3+2X^2+3X+4$$
 
 が得られる．誤った点では $E=Q=0$ なので方程式が成立し，それ以外では $r_i=f(x_i)$ によって成立する．$Q$ を $E$ で割ると剰余0で $f=X^2+2X+1$ が戻る．最後に再評価し，受信語との差が2か所以内であることを確認する．体での係数の割り算と，多項式環での商・剰余の両方が必要になる例である．
+
+<Session05EvaluationFigure stage="exercise" number="05-6" />
 
 ### 5.2 計算量と，FRIで行う検査との違い
 
