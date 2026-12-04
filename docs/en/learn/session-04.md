@@ -10,6 +10,7 @@ next:
 
 <script setup>
 import ArithmetizationOverview from "../../.vitepress/theme/ArithmetizationOverview.vue";
+import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
 </script>
 
 # Session 4: Arithmetization techniques and complexity theory
@@ -63,6 +64,10 @@ $$x=3\;\longrightarrow\;t=3\times3=9\;\longrightarrow\;s=9\times3=27\;\longright
 R1CS expresses it as three constraints: $x\cdot x=t$, $t\cdot x=s$, and $(s+x+5)\cdot1=y$. It checks whether the assignment $(x,t,s,y)=(3,9,27,35)$ satisfies every row. Section 3.3 works this out with matrices, and Section 4.3 carries the same example into QAP polynomials. The arithmetic is over $\mathbb F_{101}$; these values happen to match ordinary integer arithmetic.
 
 AIR instead records the relationship between states at successive times, rather than organizing constraints by circuit rows. Section 5.4 uses a different short example, repeated squaring $3\to9\to13\to16$ over $\mathbb F_{17}$, to make the state transition uniform. These examples serve different purposes: R1CS/QAP constraints and AIR state transitions.
+
+Figure 04-5 maps the arithmetic circuit's gates to R1CS rows and shows QAP combining those same row conditions into polynomial divisibility. The AIR lane uses a separate computation, represented as an execution trace and checked with transition and boundary constraints.
+
+<ArithmetizationWorkedExample :en="true" />
 
 ---
 

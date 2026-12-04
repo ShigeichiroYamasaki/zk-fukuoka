@@ -10,6 +10,7 @@ next:
 
 <script setup>
 import ArithmetizationOverview from "../.vitepress/theme/ArithmetizationOverview.vue";
+import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWorkedExample.vue";
 </script>
 
 # 第4回:算術化の技法と計算量理論
@@ -70,6 +71,10 @@ $$x=3\;\longrightarrow\;t=3\times3=9\;\longrightarrow\;s=9\times3=27\;\longright
 と追える．R1CSでは，この計算を $x\cdot x=t$，$t\cdot x=s$，$(s+x+5)\cdot1=y$ という三つの制約として表し，正しい割当 $(x,t,s,y)=(3,9,27,35)$ が各行を満たすか確認する．第3.3節で行列による計算を，第4.3節で同じ例をQAPの多項式に移す計算を追う．ここでの数値は $\mathbb F_{101}$ 上の計算であり，この例では整数計算と同じ値になる．
 
 AIRでは，回路の制約行ではなく，各時刻の状態と次の状態の関係を表にする．第5.4節では，遷移規則を一つにそろえて見やすくするため，別の短い例 $3\to9\to13\to16$（$\mathbb F_{17}$ 上で二乗を繰り返す計算）を使う．二つの例は，それぞれR1CS/QAPの制約表現とAIRの状態遷移表現を理解するためのものである．
+
+図 04-5 では，算術回路のゲートをR1CSの各行へ対応づけ，QAPが同じ行の条件を多項式の整除性へまとめる流れを示す．下段のAIRは，別の計算例を実行トレースとして表し，遷移制約と境界制約で検査する流れである．
+
+<ArithmetizationWorkedExample />
 
 ---
 
