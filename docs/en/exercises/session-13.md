@@ -1,18 +1,32 @@
 # Session 13 exercise: STARK transparency and execution traces
 
-Updated: December 3, 2026
-
 [Session 13: STARK](../learn/session-13) · [Exercises index](./)
 
 Check STARK trace constraints and the design tradeoff with transparent proofs. The runnable calculation examples in this site use Ruby 4.0.x.
 
-### Try it
+## Exercise 1: Build an AIR trace
 
-Over $\mathbb F_{17}$, start at $s_0=3$ and apply $s_{i+1}=s_i^2$ three times. Write the trace and separate transition constraints from boundary constraints. Compare KZG and FRI by setup, assumptions, and proof size.
+Over $\mathbb F_{17}$, take $s_0=3$ and apply $s_{i+1}=s_i^2$ three times. If the public final value is 16, give the trace and boundary constraints.
 
-### Check
+::: details Sample answer
+The trace is $(3,9,13,16)$. The boundaries are $s_0=3$ and $s_3=16$; the transitions are $s_{i+1}-s_i^2=0$ for $i=0,1,2$.
+:::
 
-The trace is $3,9,13,16$. Transitions check each adjacent squaring step; boundaries fix $s_0=3$ and $s_3=16$. KZG uses a trusted setup and pairing assumptions for short proofs. FRI uses transparent commitments based on cryptographic hash functions, typically with larger proofs and verification work.
+## Exercise 2: Detect a bad intermediate row
+
+If the submitted trace for Exercise 1 is $(3,9,12,16)$, which transitions fail? Also check the boundaries.
+
+::: details Sample answer
+Both boundaries pass. Transitions $i=1,2$ fail because $9^2\equiv13$ rather than 12 and $12^2\equiv8$ rather than 16.
+:::
+
+## Exercise 3: Compare transparency and proof size
+
+Compare setup for a KZG-based system and a FRI-based STARK. Give two conditions to hold fixed when comparing proof sizes.
+
+::: details Sample answer
+Standard KZG uses a structured reference string. A representative hash-and-FRI STARK needs no secret setup. Hold the computation and security parameters fixed, and agree on which items count toward size, such as public inputs or authentication paths.
+:::
 
 ### Check a folding calculation in Ruby {#ruby-folding}
 

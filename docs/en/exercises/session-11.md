@@ -4,10 +4,26 @@
 
 Relate the QAP relation, Groth16 verification, and the setup trapdoor.
 
-### Try it
+## Exercise 1: Read QAP residuals
 
-Use the Groth16 verification equation $e(A,B)=e(\alpha,\beta)e(\mathrm{IC},\gamma)e(C,\delta)$. Match each term to public inputs, proof elements, or setup data using the lecture. Explain how pairing bilinearity helps check a relation among values hidden in group elements. Then state what must remain secret in a circuit-specific trusted setup and why.
+At QAP points $1,2,3$, suppose $a(X)b(X)-c(X)$ evaluates to $0,1,0$. Is it divisible by $(X-1)(X-2)(X-3)$?
 
-### Check
+::: details Sample answer
+No. The row at $2$ has a nonzero residual, so $X-2$ is not a factor.
+:::
 
-Pairing bilinearity compares products of exponents in the target group. $A,B,C$ are proof elements, $\mathrm{IC}$ encodes the public inputs, and $\alpha,\beta,\gamma,\delta$ come from setup-encoded values. The verification equation is Groth16-specific and incorporates the QAP and setup-generated coefficients; it is not a KZG opening equation or the QAP divisibility relation copied literally. Trapdoor leakage can enable false proofs, so setup secrets must be destroyed or safely generated in a distributed ceremony.
+## Exercise 2: Identify the verification terms
+
+In the Groth16 verification equation, where do the group elements associated with $A,B,C$, $\mathrm{IC}$, and $\alpha,\beta,\gamma,\delta$ come from? What does bilinearity enable?
+
+::: details Sample answer
+$A,B,C$ come from the proof; $\mathrm{IC}$ is computed from public inputs and the verification key. The remaining elements encode setup values. Bilinearity lets the verifier check relations involving products of exponents via an equation in the target group.
+:::
+
+## Exercise 3: Distinguish setup secrets from public keys
+
+Distinguish the published verification key from the secret scalars used during setup. Which property can their disclosure endanger?
+
+::: details Sample answer
+The group elements in the verification key are public. Disclosure of the underlying secret scalars can enable proofs of false statements, endangering soundness. Secure distributed generation relies on at least one honest contributor discarding their secret contribution.
+:::
