@@ -61,6 +61,15 @@ In this example, the coefficient list, expression, evaluation table, and graph g
 
 To verify a computation, we make its operations, the values at each step, and the conditions connecting those values explicit. An “arithmetic circuit” represents a computation as addition and multiplication operations. An “execution trace” lists the values produced at each step. A “constraint” is an equation that checks whether the recorded values follow the stated operation. Inputs known to the prover but withheld from the verifier are “private inputs”; inputs or outputs also shown to the verifier are “public inputs” or “public outputs.” A “witness” is a set of values, such as private inputs and intermediate results, that satisfies the constraints for the public inputs and outputs. We can also represent an execution trace as a polynomial by treating each step index as an input and its value as the output. But encoding the trace as a polynomial and checking whether the computation followed its constraints are separate tasks.
 
+**To turn an arithmetic circuit into polynomials, rewrite each gate’s output rule as a difference that must be zero.** Consider a circuit that squares its input and then adds one. Let $r_0$ be the input, $r_1$ the output of the squaring gate, and $r_2$ the output of the addition gate. The wire between the gates is represented by using the same variable $r_1$ in both equations.
+
+$$\underbrace{r_1-r_0^2}_{\text{squaring gate}}=0,\qquad
+  \underbrace{r_2-r_1-1}_{\text{addition gate}}=0.$$
+
+Each left-hand side is a **polynomial** in the wire values. Substituting those values gives the error, or residual, for that gate. For $(r_0,r_1,r_2)=(3,9,10)$ the residuals are $(0,0)$. Changing only the intermediate value to get $(3,8,10)$ produces $(-1,1)$. The gate equations expose the error even though the input and output stay the same.
+
+The two kinds of polynomials have different roles. A **circuit constraint polynomial** takes wire values and returns a gate residual. The **trace interpolation polynomial** takes a step index and returns the recorded value. An incorrect trace can also be interpolated, so correctness still requires checking the constraints. Session 4 assigns a check point to each constraint and shows how polynomial divisibility can express that the residual is zero at all those points.
+
 Figure 03-3 illustrates these relationships with a computation over $\mathbb{F}_{17}$, the finite field of remainders 0 through 16 modulo 17. Let the private input, known to the prover but not disclosed, be $r_0=3$. Squaring it gives $r_1=9$, then adding 1 gives the public output $r_2=10$, which is also shown to the verifier. The constraints are $r_1-r_0^2=0$ and $r_2-r_1-1=0$. The execution trace lists the values $(3,9,10)$ at step indices $0,1,2$. The interpolating polynomial is $R(X)=6X^2+3$; over this field, $R(0)=3$, $R(1)=9$, and $R(2)=10$. Section 2 explains finite fields in more detail.
 
 <WitnessPolynomialExample number="03-3" :en="true" />
