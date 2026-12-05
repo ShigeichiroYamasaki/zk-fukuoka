@@ -108,15 +108,13 @@ An **IOP (Interactive Oracle Proof)** is an interactive proof in which a prover 
 
 Now consider how extension fields relate to FRI. FRI uses finite-field arithmetic for table values and challenges. Some constructions sample challenges or evaluation points from an extension field, which has more elements than the base field. Having more choices can help reduce the chance that a false relation passes by coincidence. This connects to the idea behind the Schwartz–Zippel lemma in Section 4.2: sampling from a larger set lowers the chance of hitting a root of a nonzero polynomial. An extension field is not required by FRI; the choice of field depends on the evaluation domain (the set of input points where polynomials are evaluated) and the protocol's security and efficiency parameters.
 
-<StudyDiagram id="03-11" number="03-4" :en="true" />
+In an IOP, the prover fixes a large message as an oracle in each round. Instead of reading the entire message, the verifier checks only selected positions. Figure 03-4 shows a two-round **public-coin** example, where the verifier also sends its random challenge to the prover. The queries in the diagram are the verifier's local reads of fixed messages.
 
-In an IOP, the prover fixes a large message as an oracle in each round. Instead of reading the entire message, the verifier checks only selected positions. Figure 03-5 shows a two-round **public-coin** example, where the verifier also sends its random challenge to the prover. The queries in the diagram are the verifier's local reads of fixed messages.
+<StudyDiagram id="03-13" number="03-4" :en="true" />
 
-<StudyDiagram id="03-13" number="03-5" :en="true" />
+FRI is an IOP that tests whether an evaluation table is close to one from a low-degree polynomial. As Figure 03-5 shows, after the prover fixes a table, the verifier sends a random challenge used to fold that table into the next one. The process lowers the degree bound; random queries then check consistency across rounds. This figure gives the intuition. Session 6 and Session 8 cover the concrete checks and authentication paths.
 
-FRI is an IOP that tests whether an evaluation table is close to one from a low-degree polynomial. As Figure 03-6 shows, after the prover fixes a table, the verifier sends a random challenge used to fold that table into the next one. The process lowers the degree bound; random queries then check consistency across rounds. This figure gives the intuition. Session 6 and Session 8 cover the concrete checks and authentication paths.
-
-<StudyDiagram id="03-14" number="03-6" :en="true" />
+<StudyDiagram id="03-14" number="03-5" :en="true" />
 
 ### 2.3 The structure of the multiplicative group
 
@@ -198,7 +196,7 @@ The quotient is $X+1$ and the remainder is 2, so divisibility fails. This differ
 
 The coefficient list, the formal polynomial, and an evaluation at a point are related but distinct objects. The diagram summarizes these three stages and why a degree bound plus several points is needed to recover the original polynomial from evaluations.
 
-<StudyDiagram id="03-7" number="03-7" :en="true" />
+<StudyDiagram id="03-7" number="03-6" :en="true" />
 
 ### 3.2 The basic theorem on the number of roots
 
@@ -240,9 +238,9 @@ First view the construction as a curve over the reals. Interpolate $(0,1),(1,2),
 
 $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
-At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-8 compares recovering a quadratic from three points with recovering a cubic from four. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
+At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-7 compares recovering a quadratic from three points with recovering a cubic from four. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
 
-<PolynomialVisual kind="interpolation" number="8" :en="true" />
+<PolynomialVisual kind="interpolation" number="7" :en="true" />
 
 
 
@@ -260,7 +258,7 @@ At each prescribed point exactly one basis is one. Adding the weighted bases giv
 
 Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod7$. Coordinates no longer describe the real curve.
 
-<StudyDiagram id="03-2" number="03-9" :en="true" />
+<StudyDiagram id="03-2" number="03-8" :en="true" />
 
 #### Reed–Solomon codes: using evaluation values to correct errors
 
@@ -278,9 +276,9 @@ Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to constr
 
 Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
 
-At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-10 illustrates one correction of each kind.
+At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-9 illustrates one correction of each kind.
 
-<StudyDiagram id="03-12" number="03-10" :en="true" />
+<StudyDiagram id="03-12" number="03-9" :en="true" />
 
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
@@ -322,6 +320,10 @@ A later random-point test checks whether $F-HZ_D$ is zero for fixed, degree-boun
 The purpose of this section is not to explain the entire FRI protocol, but to make the term **folding** concrete. Folding takes two values in an evaluation table, at $x$ and $-x$, combines them using a challenge $\alpha$, and produces one value for the next table at $x^2$. We will identify the inputs, the combination, and the output through equations and an example.
 
 Section 3.4 combined conditions at several points into divisibility by a vanishing polynomial. Here we consider a different question: how can an evaluation table be handled so that it can be checked with fewer queries? FRI, introduced in Session 6, tests low-degree structure by repeatedly folding the table, reducing its size and the corresponding degree bound in stages.
+
+FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-10 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
+
+<StudyDiagram id="03-11" number="03-10" :en="true" />
 
 Folding does not mean arbitrarily discarding half the table, and it is different from convolution in signal processing. Nor does the ability to compute a folded table prove that the original table came from a low-degree polynomial. This section explains the operation itself; Session 6 covers the complete FRI protocol, including post-commitment challenges, query consistency checks, and the final degree test.
 

@@ -584,7 +584,7 @@ export const diagrams = {
     ]
   },
   "03-11": {
-    "section": "2.2",
+    "section": "3.5",
     "type": "line-chart",
     "title": [
       "FRIの各段階で評価表の大きさと次数上限が減る",
