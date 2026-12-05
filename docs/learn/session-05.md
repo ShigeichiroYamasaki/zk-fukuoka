@@ -77,7 +77,7 @@ import Session05EvaluationFigure from "../.vitepress/theme/Session05EvaluationFi
 ## 2. Reed-Solomon符号
 
 ::: tip 数学的な前提
-係数と評価点に使う有限体は，[第3回・既約多項式から作る有限体](./session-03#extension-field-coding)で具体的に構成する．多項式の商・剰余や根は，[多項式環の基礎](./session-03#_3-1-定義と基本操作)を参照してほしい．
+係数と評価点に使う有限体は，[第3回・既約多項式から作る有限体](./session-03#extension-field-construction)で具体的に構成する．多項式の商・剰余や根は，[多項式環の基礎](./session-03#_3-1-定義と基本操作)を参照してほしい．
 :::
 
 ### 2.1 定義

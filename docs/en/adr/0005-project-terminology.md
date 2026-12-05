@@ -1,7 +1,7 @@
 # ADR-0005 · Project-wide terminology and Japanese translations
 
 - Date: 2026-10-12
-- Last updated: October 20, 2026
+- Last updated: December 1, 2026
 - Status: Proposed and reflected on the site; community ratification pending
 
 ## Context
@@ -10,7 +10,7 @@ The lessons, exercises, supplementary materials, and applied courses are authore
 
 ## Decision
 
-Use the following preferred Japanese terms throughout the project. Where helpful, give the English term at first use. Add a short explanation whenever a translation alone does not preserve a distinction needed by a definition or formula.
+Use the following preferred Japanese terms throughout the project. Where helpful, give the English term at first use. Add a short explanation whenever a translation alone does not preserve a distinction needed by a definition or formula. **Before discussing a property, mechanism, or relationship that depends on a technical term, define or explain the term itself.** Do not assume readers already understand an undefined term; order the explanation as “define or explain the term, then discuss it using that term.”
 
 | English | Preferred Japanese | Usage |
 | --- | --- | --- |

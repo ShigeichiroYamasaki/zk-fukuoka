@@ -77,7 +77,7 @@ Communication adds redundancy so that the original message can be recovered afte
 ## 2. Reed–Solomon codes
 
 ::: tip Mathematical prerequisites
-Construct coefficient and evaluation fields in [Session 3: finite fields from irreducible polynomials](./session-03#extension-field-coding). For division, remainders, and roots, review [polynomial ring basics](./session-03#_3-1-definitions-and-basic-operations).
+Construct coefficient and evaluation fields in [Session 3: finite fields from irreducible polynomials](./session-03#extension-field-construction). For division, remainders, and roots, review [polynomial ring basics](./session-03#_3-1-definitions-and-basic-operations).
 :::
 
 ### 2.1 Definition
