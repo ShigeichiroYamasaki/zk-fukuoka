@@ -112,7 +112,7 @@ In an IOP, the prover fixes a large message as an oracle in each round. Instead 
 
 <StudyDiagram id="03-13" number="03-4" :en="true" />
 
-FRI is an IOP that tests whether an evaluation table is close to one from a low-degree polynomial. As Figure 03-5 shows, after the prover fixes a table, the verifier sends a random challenge used to fold that table into the next one. The process lowers the degree bound; random queries then check consistency across rounds. This figure gives the intuition. Session 6 and Session 8 cover the concrete checks and authentication paths.
+FRI is an IOP that tests whether an evaluation table is close to one from a low-degree polynomial. Here, **folding** means combining corresponding values in a table with a challenge to form a smaller table with a lower degree bound. Section 3.5 works through this operation with a concrete example. As Figure 03-5 shows, after the prover fixes a table, the verifier sends a random challenge used to fold that table into the next one. The process lowers the degree bound; random queries then check consistency across rounds. This figure gives the intuition. Session 6 and Session 8 cover the concrete checks and authentication paths.
 
 <StudyDiagram id="03-14" number="03-5" :en="true" />
 
