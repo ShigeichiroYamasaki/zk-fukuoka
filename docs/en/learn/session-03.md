@@ -110,6 +110,14 @@ Now consider how extension fields relate to FRI. FRI uses finite-field arithmeti
 
 <StudyDiagram id="03-11" number="03-4" :en="true" />
 
+In an IOP, the prover fixes a large message as an oracle in each round. Instead of reading the entire message, the verifier checks only selected positions. Figure 03-5 shows a two-round **public-coin** example, where the verifier also sends its random challenge to the prover. The queries in the diagram are the verifier's local reads of fixed messages.
+
+<StudyDiagram id="03-13" number="03-5" :en="true" />
+
+FRI is an IOP that tests whether an evaluation table is close to one from a low-degree polynomial. As Figure 03-6 shows, after the prover fixes a table, the verifier sends a random challenge used to fold that table into the next one. The process lowers the degree bound; random queries then check consistency across rounds. This figure gives the intuition. Session 6 and Session 8 cover the concrete checks and authentication paths.
+
+<StudyDiagram id="03-14" number="03-6" :en="true" />
+
 ### 2.3 The structure of the multiplicative group
 
 The nonzero elements $\mathbb{F}_p^*$ form a **cyclic group** of order $p-1$: every element is a power of one generator. A subgroup is a subset closed under the group operation, and its order is its number of elements. Powers of a generator give structured evaluation points. A desired power-of-two subgroup requires its order to divide $p-1$. This condition matters when using an **NTT (number-theoretic transform)**, the finite-field analogue of a discrete Fourier transform, to accelerate multipoint evaluation and interpolation. The elements of this group are nonzero field elements; an exponent is an integer that specifies how many times to multiply a group element. Keep the two distinct.
@@ -190,7 +198,7 @@ The quotient is $X+1$ and the remainder is 2, so divisibility fails. This differ
 
 The coefficient list, the formal polynomial, and an evaluation at a point are related but distinct objects. The diagram summarizes these three stages and why a degree bound plus several points is needed to recover the original polynomial from evaluations.
 
-<StudyDiagram id="03-7" number="03-5" :en="true" />
+<StudyDiagram id="03-7" number="03-7" :en="true" />
 
 ### 3.2 The basic theorem on the number of roots
 
@@ -232,9 +240,9 @@ First view the construction as a curve over the reals. Interpolate $(0,1),(1,2),
 
 $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
-At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-6 compares recovering a quadratic from three points with recovering a cubic from four. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
+At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-8 compares recovering a quadratic from three points with recovering a cubic from four. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
 
-<PolynomialVisual kind="interpolation" number="6" :en="true" />
+<PolynomialVisual kind="interpolation" number="8" :en="true" />
 
 
 
@@ -252,7 +260,7 @@ At each prescribed point exactly one basis is one. Adding the weighted bases giv
 
 Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod7$. Coordinates no longer describe the real curve.
 
-<StudyDiagram id="03-2" number="03-7" :en="true" />
+<StudyDiagram id="03-2" number="03-9" :en="true" />
 
 #### Reed–Solomon codes: using evaluation values to correct errors
 
@@ -270,9 +278,9 @@ Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to constr
 
 Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
 
-At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-8 illustrates one correction of each kind.
+At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-10 illustrates one correction of each kind.
 
-<StudyDiagram id="03-12" number="03-8" :en="true" />
+<StudyDiagram id="03-12" number="03-10" :en="true" />
 
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
@@ -335,11 +343,11 @@ $$\operatorname{Fold}_{\alpha}[f](x^2)
 
 For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{even}}(Y)+\alpha f_{\mathrm{odd}}(Y)$, with half the degree bound. Replacing $x$ by $-x$ gives the same value.
 
-Figure 03-9 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
+Figure 03-11 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" number="03-9" :en="true" />
+<StudyDiagram id="03-8" number="03-11" :en="true" />
 
-In the scatter plot in Figure 03-9, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
+In the scatter plot in Figure 03-11, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
 
 In the table, let $E=f_{\mathrm{even}}(Y)$ and $O=f_{\mathrm{odd}}(Y)$. The last column is $E+2O$; every value is reduced modulo 17.
 
@@ -379,9 +387,9 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" number="03-10" :en="true" />
+<StudyDiagram id="03-9" number="03-12" :en="true" />
 
-Figure 03-10 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
+Figure 03-12 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -401,7 +409,7 @@ What becomes small here is the number of points checked. Computing an evaluation
 
 Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. Intersections with the horizontal axis are precisely the test points that miss this difference. Fix the polynomials before sampling.
 
-<PolynomialVisual kind="testing" number="11" :en="true" />
+<PolynomialVisual kind="testing" number="13" :en="true" />
 
 
 

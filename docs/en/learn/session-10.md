@@ -16,7 +16,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 27, 2026<br>
-Last updated: October 18, 2026
+Last updated: December 5, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 10 in the syllabus](./#session-10) · [Session 10 exercises](../exercises/session-10)
 
@@ -39,7 +39,7 @@ First use the PCP theorem to understand how a long proof can be checked with few
 
 The discussion branches in two directions from the PCP theorem: its connection to hardness of approximation, and the IOP framework that combines PCP-style query access with interactive proofs. Use the diagram to see the overall route and how it relates to the protocols in Act III.
 
-<StudyDiagram id="10-4" en />
+<StudyDiagram id="10-4" number="10-1" en />
 
 ---
 
@@ -128,6 +128,10 @@ A useful comparison is:
 
 Few queries and zero-knowledge are different properties. An oracle represents a theoretical access model to fixed data.
 
+The next figure shows two rounds of a public-coin IOP. In a public-coin protocol, the verifier reveals its random challenges to the prover. “Read” means that the verifier locally accesses selected positions in an oracle; the query locations themselves need not be sent to the prover.
+
+<StudyDiagram id="10-5" number="10-2" en />
+
 ### 3.2 Revisiting earlier techniques in the language of IOPs
 
 For each tool, identify what it represents, what it fixes, and what it checks. Techniques using polynomials can still serve different roles.
@@ -139,7 +143,7 @@ For each tool, identify what it represents, what it fixes, and what it checks. T
 
 One approach designs a polynomial IOP, implements the required access using commitments, and applies Fiat–Shamir. This does not allow arbitrary IOPs and commitments to be combined without checking access types and security conditions. Groth16 in Session 11 is instead constructed directly in the CRS model. Use the map while respecting its scope.
 
-<StudyDiagram id="10-3" en />
+<StudyDiagram id="10-3" number="10-3" en />
 
 ### 3.3 Restating the SNARK/STARK comparison
 

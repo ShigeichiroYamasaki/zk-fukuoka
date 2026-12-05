@@ -611,6 +611,55 @@ export const diagrams = {
       "The vertical axis shows table size and the degree bound; it does not plot finite-field elements as real numbers."
     ]
   },
+  "03-13": {
+    "section": "2.2",
+    "type": "sequence",
+    "title": [
+      "IOP：ラウンドごとにオラクルを固定して検査する",
+      "IOP: fix an oracle and check it in each round"
+    ],
+    "note": [
+      "公開コイン型IOPの概念図．検証者の問い合わせは固定済みオラクルへの局所アクセスであり，証明者へ問い合わせ位置を送る通信とは限らない．",
+      "Conceptual public-coin IOP. Verifier queries are local access to fixed oracles; query locations need not be sent to the prover as messages."
+    ],
+    "panels": [
+      {
+        "title": ["大きな証明を少数の位置で調べる", "Check a large proof at a few positions"],
+        "steps": [
+          ["right", ["証明者が第1ラウンドのメッセージ Π₁ を固定する", "Prover fixes the round-1 message Π₁"]],
+          ["v", ["検証者は Π₁ の選んだ位置だけを読む", "Verifier reads only selected positions in Π₁"]],
+          ["left", ["公開コイン型の例：検証者が乱数 r₁ を選び，証明者に伝える", "Public-coin example: verifier samples r₁ and sends it to the prover"]],
+          ["right", ["証明者が r₁ に応じた第2ラウンドのメッセージ Π₂ を固定する", "Prover fixes the round-2 message Π₂ based on r₁"]],
+          ["v", ["検証者は Π₁ と Π₂ の少数の位置を読み，受理か拒否かを決める", "Verifier reads a few positions in Π₁ and Π₂, then accepts or rejects"]]
+        ]
+      }
+    ]
+  },
+  "03-14": {
+    "section": "2.2",
+    "type": "sequence",
+    "title": [
+      "FRIの直観：表を固定し，チャレンジで次数を下げる",
+      "FRI intuition: fix a table, then lower the degree with a challenge"
+    ],
+    "note": [
+      "FRIのラウンド構造を示す概念図．チャレンジは直前の表を固定した後に選び，最後に少数の位置で各段階の整合性と最終次数を調べる．Merkle木による開示の詳細は第6回・第8回で扱う．",
+      "Conceptual diagram of FRI rounds. Each challenge follows a fixed table; a few positions are checked at the end for consistency and the final degree bound. Session 6 and Session 8 cover Merkle openings in more detail."
+    ],
+    "panels": [
+      {
+        "title": ["次数上限と評価表を段階的に小さくする", "Shrink the degree bound and evaluation table in stages"],
+        "steps": [
+          ["right", ["証明者が元の評価表 f₀ をオラクルとして固定する", "Prover fixes the original evaluation table f₀ as an oracle"]],
+          ["left", ["検証者がランダムな係数 α₀ を送る", "Verifier sends a random coefficient α₀"]],
+          ["right", ["証明者は f₀ をフォールディングし，次数上限が小さい表 f₁ を固定する", "Prover folds f₀ and fixes a table f₁ with a smaller degree bound"]],
+          ["left", ["f₁ の固定後，次の係数 α₁ を送る", "After f₁ is fixed, verifier sends the next coefficient α₁"]],
+          ["right", ["同じ操作で f₂,… を作り，最後に小さな次数の多項式を示す", "Repeat to form f₂,… and finish with a polynomial of small degree"]],
+          ["v", ["検証者はランダムな位置の値だけを読み，フォールディング式と最終次数を確認する", "Verifier reads values at random positions and checks the folding relations and final degree bound"]]
+        ]
+      }
+    ]
+  },
   "04-1": {
     "section": "3.3",
     "type": "flow",
@@ -959,6 +1008,33 @@ export const diagrams = {
         "body": [
           "8 → 4 → 2 → 1（定数多項式）",
           "8 → 4 → 2 → 1 (constant polynomial)"
+        ]
+      }
+    ]
+  },
+  "06-4": {
+    "section": "2.2",
+    "type": "sequence",
+    "title": [
+      "FRI：チャレンジと問い合わせの順序",
+      "FRI: the order of challenges and queries"
+    ],
+    "note": [
+      "対話型FRIの概念図．各表を固定してから次のチャレンジを選ぶ．問い合わせはオラクルモデルでの局所アクセスを表し，Merkle木による実装では値と認証経路を開示する．細部は構成により異なる．",
+      "Conceptual diagram of interactive FRI. Each table is fixed before the next challenge is sampled. Queries are local oracle access; a Merkle-tree implementation opens values and authentication paths. Details vary by construction."
+    ],
+    "panels": [
+      {
+        "title": ["表を固定してから次の段階へ進む", "Fix each table before moving to the next round"],
+        "steps": [
+          ["right", ["初期の評価表 f₀ を固定する（Merkle実装ではroot R₀）", "Fix the initial evaluation table f₀ (root R₀ in a Merkle implementation)"]],
+          ["left", ["検証者がランダムな係数 α₀ を送る", "Verifier sends a random challenge α₀"]],
+          ["right", ["f₀ を α₀ でフォールディングし，次の表 f₁ を固定する", "Fold f₀ using α₀ and fix the next table f₁"]],
+          ["left", ["f₁ の固定後，次の係数 α₁ を送る", "After f₁ is fixed, send the next challenge α₁"]],
+          ["right", ["同じ手順で f₂,… を作り，最後の小さな多項式を提示する", "Repeat to form f₂,…, then provide the final small polynomial"]],
+          ["v", ["ランダムな位置を選び，各段階の表から必要な値だけを問い合わせる", "Choose random positions and query only the needed values from each table"]],
+          ["right", ["問い合わせに対応する評価値を開示する（Merkle実装では認証経路も添える）", "Open the queried evaluations (and authentication paths in a Merkle implementation)"]],
+          ["v", ["開示・フォールディングの整合性・最終次数を検査して受理／拒否を決める", "Check the openings, folding consistency and final degree bound; accept or reject"]]
         ]
       }
     ]
@@ -1715,6 +1791,31 @@ export const diagrams = {
     "note": [
       "PCP定理は計算量理論上の結果であり，それだけでゼロ知識性や暗号プロトコルが得られるわけではない．",
       "The PCP theorem is a complexity-theoretic result; by itself it does not provide zero-knowledge or a cryptographic protocol."
+    ]
+  },
+  "10-5": {
+    "section": "3.1",
+    "type": "sequence",
+    "title": [
+      "IOP：オラクルを固定し，必要な位置だけを読む",
+      "IOP: fix oracles and read only selected positions"
+    ],
+    "note": [
+      "公開コイン型IOPを簡略化した例．検証者は固定済みの各オラクルを局所的に問い合わせる．図では，ランダムチャレンジを証明者にも公開する型を示すが，すべてのIOPが同一の対話方式をとるわけではない．",
+      "A simplified public-coin IOP. The verifier locally queries each fixed oracle. The diagram shows a variant that reveals random challenges to the prover; not every IOP uses the same interaction pattern."
+    ],
+    "panels": [
+      {
+        "title": ["一つのラウンドを重ねて検査する", "Repeat the check across rounds"],
+        "steps": [
+          ["right", ["ラウンド1：証明者が大きなメッセージ Π₁ を固定して提示", "Round 1: prover fixes and supplies a large message Π₁"]],
+          ["v", ["検証者は Π₁ の選んだ位置だけをローカルに読む", "Verifier locally reads only selected positions in Π₁"]],
+          ["left", ["検証者がランダムチャレンジ r₁ を選び，証明者へ伝える", "Verifier samples a random challenge r₁ and sends it to the prover"]],
+          ["right", ["ラウンド2：r₁ に応じたメッセージ Π₂ を固定して提示", "Round 2: prover fixes and supplies a message Π₂ based on r₁"]],
+          ["v", ["検証者は Π₁ と Π₂ の必要な位置を問い合わせ，局所検査を行う", "Verifier queries needed positions in Π₁ and Π₂ and performs local checks"]],
+          ["v", ["検査結果から受理または拒否を決める", "Decide whether to accept or reject from the checks"]]
+        ]
+      }
     ]
   },
   "11-1": {

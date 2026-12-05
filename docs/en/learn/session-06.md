@@ -10,13 +10,14 @@ next:
 
 <script setup>
 import { withBase } from "vitepress";
+import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 </script>
 
 # Session 6: Low-degree testing and soundness amplification
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 3, 2026
+Last updated: December 5, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 6 in the syllabus](./#session-6) · [Session 6 exercises](../exercises/session-06)
 
@@ -163,6 +164,10 @@ One query path checks a constant number of values per stage, giving roughly $O(\
 </div>
 
 Schematic multiplicative FRI. Fix each table before receiving its new challenge. Check proximity and folding consistency; this is not simply discarding half a table.
+
+The previous figure shows the degree bound shrinking; the next shows the order of messages between prover and verifier. Before choosing a challenge, the verifier requires the prover to fix the preceding evaluation table. In a Merkle-tree implementation, the prover sends a root that commits to the table's values using a cryptographic hash function, then opens queried values with authentication paths.
+
+<StudyDiagram id="06-4" en />
 
 ### 2.3 Why low-degree testing is approximate
 
