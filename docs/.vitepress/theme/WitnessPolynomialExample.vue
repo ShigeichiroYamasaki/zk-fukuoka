@@ -120,13 +120,13 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-circuit{display:block;width:100%;min-width:800px;height:auto;margin:12px 0}
 .wp-edges path{fill:none;stroke:var(--wp-accent);stroke-width:2.5}
 .wp-edges marker path{fill:var(--wp-accent)}
-.wp-wire-labels{fill:var(--wp-accent);font:700 14px ui-monospace,monospace;paint-order:stroke;stroke:var(--wp-card);stroke-width:5px;stroke-linejoin:round}
+.wp-wire-labels{fill:var(--wp-accent);font:700 18px ui-monospace,monospace;paint-order:stroke;stroke:var(--wp-card);stroke-width:6px;stroke-linejoin:round}
 .wp-source rect,.wp-output rect{fill:var(--vp-c-bg,#fff);stroke:var(--wp-line);stroke-width:2}
-.wp-source text,.wp-output text{fill:var(--wp-ink);font:700 14px ui-monospace,monospace}
-.wp-source .wp-node-note,.wp-output .wp-node-note{font:12px system-ui,sans-serif;fill:var(--wp-muted)}
+.wp-source text,.wp-output text{fill:var(--wp-ink);font:700 17px ui-monospace,monospace}
+.wp-source .wp-node-note,.wp-output .wp-node-note{font:14px system-ui,sans-serif;fill:var(--wp-muted)}
 .wp-gate-node circle{fill:var(--vp-c-bg,#fff);stroke:var(--wp-accent);stroke-width:2.5}
-.wp-gate-id{fill:var(--wp-muted);font:600 11px ui-monospace,monospace;text-anchor:middle}
-.wp-gate-op{fill:var(--wp-accent);font:700 25px system-ui,sans-serif;text-anchor:middle}
+.wp-gate-id{fill:var(--wp-muted);font:600 14px ui-monospace,monospace;text-anchor:middle}
+.wp-gate-op{fill:var(--wp-accent);font:700 32px system-ui,sans-serif;text-anchor:middle}
 .wp-circuit-hint{margin:0 0 10px;font-size:12px;color:var(--wp-muted)}
 .wp-small{margin:12px 0 0!important;font-size:12px!important;color:var(--wp-muted)}
 .wp-trace{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
