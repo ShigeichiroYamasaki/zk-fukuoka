@@ -16,17 +16,55 @@ const tx = (ja, en) => props.en ? en : ja;
   <div class="wp-views">
    <section class="wp-card wp-circuit-card">
     <h3>{{ tx('算術回路', 'Arithmetic circuit') }}</h3>
-    <p>{{ tx('計算を乗算・加算の部品に分ける．', 'Break the computation into multiplication and addition gates.') }}</p>
+    <p>{{ tx('丸いノードが演算ゲート，有向エッジがワイヤである．エッジのラベルにはワイヤ名と値を記す．', 'Circular nodes are operation gates, and directed edges are wires. Each edge label gives the wire name and value.') }}</p>
     <div class="wp-circuit-scroll" role="group" tabindex="0" :aria-label="tx('算術回路．横方向にスクロールできます．', 'Arithmetic circuit. Scroll horizontally if needed.')">
-     <div class="wp-circuit" role="img" :aria-label="tx('入力 r₀=3 を二乗して r₁=9 を得て，1を加え r₂=10 を得る回路', 'Circuit: square input r₀=3 to get r₁=9, then add 1 to get r₂=10')">
-      <span class="wp-value">r₀ = 3</span><span class="wp-arrow" aria-hidden="true">→</span>
-      <span class="wp-gate"><span>×</span><small>r₀ × r₀</small></span><span class="wp-arrow" aria-hidden="true">→</span>
-      <span class="wp-value">r₁ = 9</span><span class="wp-arrow" aria-hidden="true">→</span>
-      <span class="wp-gate"><span>+</span><small>1</small></span><span class="wp-arrow" aria-hidden="true">→</span>
-      <span class="wp-value">r₂ = 10</span>
-     </div>
+     <svg class="wp-circuit" viewBox="0 0 860 250" role="img" :aria-label="tx('秘密入力 r₀=3 から二本のワイヤが乗算ゲートへ入り，出力ワイヤ r₁=9 が加算ゲートへ進む．定数ワイヤ c=1 と加算され，出力ワイヤ r₂=10 になる有向グラフ．', 'A directed graph: two wires from private input r₀=3 enter a multiplication gate; output wire r₁=9 enters an addition gate, where it is added to constant wire c=1 to produce output wire r₂=10.')">
+      <defs>
+       <marker id="wp-arrow-head" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+        <path d="M0 0 L8 4 L0 8 Z" />
+       </marker>
+      </defs>
+      <g class="wp-edges">
+       <path d="M150 110 C196 110 222 102 275 112" marker-end="url(#wp-arrow-head)" />
+       <path d="M150 140 C196 140 222 150 275 140" marker-end="url(#wp-arrow-head)" />
+       <path d="M356 125 H504" marker-end="url(#wp-arrow-head)" />
+       <path d="M475 195 L529 158" marker-end="url(#wp-arrow-head)" />
+       <path d="M596 125 H720" marker-end="url(#wp-arrow-head)" />
+      </g>
+      <g class="wp-wire-labels">
+       <text x="178" y="94">r₀ = 3</text>
+       <text x="178" y="157">r₀ = 3</text>
+       <text x="394" y="113">r₁ = 9</text>
+       <text x="486" y="183">c = 1</text>
+       <text x="636" y="113">r₂ = 10</text>
+      </g>
+      <g class="wp-source">
+       <rect x="25" y="95" width="125" height="60" rx="10" />
+       <text x="42" y="121">r₀ = 3</text>
+       <text class="wp-node-note" x="42" y="142">{{ tx('秘密入力', 'private input') }}</text>
+      </g>
+      <g class="wp-gate-node">
+       <circle cx="314" cy="125" r="42" />
+       <text class="wp-gate-id" x="314" y="113">G₁</text>
+       <text class="wp-gate-op" x="314" y="145">×</text>
+      </g>
+      <g class="wp-gate-node">
+       <circle cx="554" cy="125" r="42" />
+       <text class="wp-gate-id" x="554" y="113">G₂</text>
+       <text class="wp-gate-op" x="554" y="145">+</text>
+      </g>
+      <g class="wp-source wp-constant">
+       <rect x="430" y="195" width="90" height="40" rx="8" />
+       <text x="445" y="220">c = 1</text>
+      </g>
+      <g class="wp-output">
+       <rect x="720" y="95" width="115" height="60" rx="10" />
+       <text x="737" y="121">r₂ = 10</text>
+       <text class="wp-node-note" x="737" y="142">{{ tx('公開出力', 'public output') }}</text>
+      </g>
+     </svg>
     </div>
-    <p class="wp-circuit-hint">{{ tx('回路は一列で表示します．狭い画面では横にスクロールできます．', 'The circuit stays on one line. Scroll horizontally on narrow screens.') }}</p>
+    <p class="wp-circuit-hint">{{ tx('矢印は値の流れる向きを示す．同じ入力 r₀ は二本のワイヤとして乗算ゲートに入る．', 'Arrows show the direction of value flow. The same input r₀ enters the multiplication gate on two wires.') }}</p>
     <p class="wp-small">{{ tx('秘密入力と中間値 r₀=3，r₁=9 がウィットネス．公開する出力は r₂=10．', 'The witness contains the private input and intermediate value r₀=3, r₁=9. The public output is r₂=10.') }}</p>
    </section>
    <section class="wp-card">
@@ -79,12 +117,17 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-card>p{margin:0 0 12px;color:var(--wp-muted)}
 .wp-circuit-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 .wp-circuit-scroll:focus-visible{outline:2px solid var(--wp-accent);outline-offset:3px;border-radius:4px}
-.wp-circuit{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-evenly;gap:8px;width:max-content;min-width:100%;margin:14px 0;padding:6px 4px 10px}
-.wp-value,.wp-gate{display:inline-flex;flex:0 0 auto;min-height:42px;align-items:center;justify-content:center;padding:7px 9px;border:2px solid var(--wp-accent);border-radius:8px;background:var(--vp-c-bg,#fff);font:700 14px/1.3 ui-monospace,monospace;white-space:nowrap}
-.wp-gate{width:60px;height:60px;min-height:60px;flex-direction:column;gap:1px;padding:4px;border-radius:50%;color:var(--wp-accent);font-size:18px}
-.wp-gate small{position:static;font:600 9px/1.2 ui-monospace,monospace;color:var(--wp-muted);white-space:nowrap}
-.wp-arrow{flex:0 0 auto;color:var(--wp-accent);font-size:17px}
-.wp-circuit-hint{display:none;margin:0 0 10px;font-size:12px;color:var(--wp-muted)}
+.wp-circuit{display:block;width:100%;min-width:800px;height:auto;margin:12px 0}
+.wp-edges path{fill:none;stroke:var(--wp-accent);stroke-width:2.5}
+.wp-edges marker path{fill:var(--wp-accent)}
+.wp-wire-labels{fill:var(--wp-accent);font:700 14px ui-monospace,monospace;paint-order:stroke;stroke:var(--wp-card);stroke-width:5px;stroke-linejoin:round}
+.wp-source rect,.wp-output rect{fill:var(--vp-c-bg,#fff);stroke:var(--wp-line);stroke-width:2}
+.wp-source text,.wp-output text{fill:var(--wp-ink);font:700 14px ui-monospace,monospace}
+.wp-source .wp-node-note,.wp-output .wp-node-note{font:12px system-ui,sans-serif;fill:var(--wp-muted)}
+.wp-gate-node circle{fill:var(--vp-c-bg,#fff);stroke:var(--wp-accent);stroke-width:2.5}
+.wp-gate-id{fill:var(--wp-muted);font:600 11px ui-monospace,monospace;text-anchor:middle}
+.wp-gate-op{fill:var(--wp-accent);font:700 25px system-ui,sans-serif;text-anchor:middle}
+.wp-circuit-hint{margin:0 0 10px;font-size:12px;color:var(--wp-muted)}
 .wp-small{margin:12px 0 0!important;font-size:12px!important;color:var(--wp-muted)}
 .wp-trace{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
 .wp-trace th,.wp-trace td{padding:7px 8px;border:1px solid var(--wp-line);background:var(--vp-c-bg,#fff);color:var(--wp-ink)}
@@ -100,6 +143,6 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-formula strong{font:700 20px/1.5 ui-monospace,monospace;color:var(--wp-accent);overflow-wrap:anywhere}
 .wp-conclusion{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--wp-accent);background:var(--wp-card)}
 .wp-conclusion strong{display:block;margin-bottom:4px;color:var(--wp-accent)}
-@media(max-width:700px){.witness-polynomial{padding:18px 14px}.wp-polynomial{grid-template-columns:1fr;gap:12px}.wp-circuit{justify-content:flex-start;gap:7px}.wp-value,.wp-gate{padding:6px;font-size:12px}.wp-circuit-hint{display:block}}
+@media(max-width:700px){.witness-polynomial{padding:18px 14px}.wp-polynomial{grid-template-columns:1fr;gap:12px}}
 @media print{.witness-polynomial{break-inside:avoid}.wp-circuit-scroll{overflow:visible}.wp-circuit{width:100%;gap:6px}}
 </style>

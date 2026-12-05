@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../../.vitepress/theme/Arithmetization
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 4, 2026
+Last updated: December 5, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
