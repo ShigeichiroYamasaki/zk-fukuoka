@@ -276,7 +276,7 @@ Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to constr
 
 Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
 
-At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-9 illustrates one correction of each kind.
+At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-9 shows correction of one error and recovery from two erasures.
 
 <StudyDiagram id="03-12" number="03-9" :en="true" />
 

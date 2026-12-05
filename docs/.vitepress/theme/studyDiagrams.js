@@ -319,8 +319,8 @@ export const diagrams = {
       "As a second example, evaluate f(X)=X²+1 over F₇ at D={0,1,2,3,4}. The codeword is [1,2,5,3,3]. This [5,3,3]₇ code has minimum distance 3, so it can uniquely correct one error at an unknown position or up to two erasures at known positions."
     ],
     "alt": [
-      "左図では正しい評価値と一箇所誤った受信値を異なる記号で示し，右図では既知の四点から欠落値を補間で復元する．点は F₇ の値であり，線で結ばない．",
-      "The left graph shows the correct evaluations and one corrupted received value with different markers. The right graph reconstructs a missing value by interpolation from four known points. Values are in F₇ and are not connected by lines."
+      "左図では正しい評価値と一箇所誤った受信値を異なる記号で示し，右図では三つの既知の評価値から二つの欠落値を補間で復元する．点は F₇ の値であり，線で結ばない．",
+      "The left graph shows the correct evaluations and one corrupted received value with different markers. The right graph reconstructs two missing values by interpolation from three known points. Values are in F₇ and are not connected by lines."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
@@ -347,23 +347,23 @@ export const diagrams = {
         ]
       },
       {
-        "title": ["1個の欠落：既知の位置を補間する", "One erasure: interpolate the known missing position"],
+        "title": ["2個の欠落：既知の位置を補間する", "Two erasures: interpolate the known missing positions"],
         "description": [
-          "x=2 の位置は分かるが値が欠けている．残る相異なる評価点から次数2以下の多項式を補間すると，f(2)=5 を復元できる．",
-          "The location x=2 is known, but its value is missing. Interpolating the degree-at-most-2 polynomial from the remaining distinct evaluations recovers f(2)=5."
+          "x=1 と x=3 の位置は分かるが値が欠けている．残る三つの相異なる評価点から次数2以下の多項式を補間し，f(1)=2 と f(3)=3 を復元する．",
+          "The locations x=1 and x=3 are known, but their values are missing. Interpolating the degree-at-most-2 polynomial from the three remaining distinct evaluations recovers f(1)=2 and f(3)=3."
         ],
         "series": [
           {
             "kind": "known",
             "marker": "circle",
-            "label": ["受信した既知の値", "Received known values"],
-            "points": [[0,1],[1,2],[3,3],[4,3]]
+            "label": ["受信した3個の既知の値", "Three received known values"],
+            "points": [[0,1],[2,5],[4,3]]
           },
           {
             "kind": "recovered",
             "marker": "ring",
-            "label": ["補間で復元した値", "Value recovered by interpolation"],
-            "points": [[2,5]]
+            "label": ["補間で復元した2個の値", "Two values recovered by interpolation"],
+            "points": [[1,2],[3,3]]
           }
         ]
       }
@@ -613,51 +613,53 @@ export const diagrams = {
   },
   "03-13": {
     "section": "2.2",
-    "type": "sequence",
+    "type": "oracle-sequence",
     "title": [
-      "IOP：ラウンドごとにオラクルを固定して検査する",
-      "IOP: fix an oracle and check it in each round"
+      "IOP：固定表への局所問い合わせをラウンドで行う",
+      "IOP: query fixed tables locally across rounds"
     ],
     "note": [
-      "公開コイン型IOPの概念図．検証者の問い合わせは固定済みオラクルへの局所アクセスであり，証明者へ問い合わせ位置を送る通信とは限らない．",
-      "Conceptual public-coin IOP. Verifier queries are local access to fixed oracles; query locations need not be sent to the prover as messages."
+      "表のアイコンは証明者が固定したオラクルを表す．検証者から表への問い合わせと値の読み出しは局所アクセスであり，証明者への通信ではない．",
+      "The table icon represents an oracle fixed by the prover. Queries and value reads between the verifier and table are local oracle access, not messages to the prover."
     ],
-    "panels": [
-      {
-        "title": ["大きな証明を少数の位置で調べる", "Check a large proof at a few positions"],
-        "steps": [
-          ["right", ["証明者が第1ラウンドのメッセージ Π₁ を固定する", "Prover fixes the round-1 message Π₁"]],
-          ["v", ["検証者は Π₁ の選んだ位置だけを読む", "Verifier reads only selected positions in Π₁"]],
-          ["left", ["公開コイン型の例：検証者が乱数 r₁ を選び，証明者に伝える", "Public-coin example: verifier samples r₁ and sends it to the prover"]],
-          ["right", ["証明者が r₁ に応じた第2ラウンドのメッセージ Π₂ を固定する", "Prover fixes the round-2 message Π₂ based on r₁"]],
-          ["v", ["検証者は Π₁ と Π₂ の少数の位置を読み，受理か拒否かを決める", "Verifier reads a few positions in Π₁ and Π₂, then accepts or rejects"]]
-        ]
-      }
+    "actors": [
+      ["証明者 P", "Prover P"],
+      ["固定された表（オラクル）", "Fixed table (oracle)"],
+      ["検証者 V", "Verifier V"]
+    ],
+    "events": [
+      {"kind": "fix", "table": ["Π₁", "Π₁"], "label": ["証明者が大きな表を固定", "Prover fixes the large table"]},
+      {"kind": "query", "table": ["Π₁", "Π₁"], "query": ["指定位置 i, j を読む", "Read selected positions i, j"], "result": ["値 Π₁[i], Π₁[j]", "Values Π₁[i], Π₁[j]"]},
+      {"kind": "challenge", "label": ["公開乱数 r₁ を証明者へ送る", "Send public random challenge r₁ to the prover"]},
+      {"kind": "fix", "table": ["Π₂", "Π₂"], "label": ["r₁ に応じた第2の表を固定", "Fix the second table based on r₁"]},
+      {"kind": "query", "table": ["Π₁, Π₂", "Π₁, Π₂"], "query": ["両方の表から少数の位置を読む", "Read a few positions in both tables"], "result": ["指定位置の値", "Values at the selected positions"]},
+      {"kind": "verify", "label": ["受理または拒否を決める", "Accept or reject"]}
     ]
   },
   "03-14": {
     "section": "2.2",
-    "type": "sequence",
+    "type": "oracle-sequence",
     "title": [
-      "FRIの直観：表を固定し，チャレンジで次数を下げる",
-      "FRI intuition: fix a table, then lower the degree with a challenge"
+      "FRIのラウンド：表を固定し，問い合わせて整合性を調べる",
+      "FRI rounds: fix tables, query them, and check consistency"
     ],
     "note": [
-      "FRIのラウンド構造を示す概念図．チャレンジは直前の表を固定した後に選び，最後に少数の位置で各段階の整合性と最終次数を調べる．Merkle木による開示の詳細は第6回・第8回で扱う．",
-      "Conceptual diagram of FRI rounds. Each challenge follows a fixed table; a few positions are checked at the end for consistency and the final degree bound. Session 6 and Session 8 cover Merkle openings in more detail."
+      "各段階で表を固定してから次のチャレンジを選ぶ．検証者は最後に表の指定位置を問い合わせ，フォールディングの整合性と最終次数を確認する．図の表アイコンは評価表を表し，Merkle木による認証経路は省略している．",
+      "Each table is fixed before the next challenge is chosen. The verifier later queries selected positions to check folding consistency and the final degree bound. Table icons represent evaluation tables; Merkle authentication paths are omitted."
     ],
-    "panels": [
-      {
-        "title": ["次数上限と評価表を段階的に小さくする", "Shrink the degree bound and evaluation table in stages"],
-        "steps": [
-          ["right", ["証明者が元の評価表 f₀ をオラクルとして固定する", "Prover fixes the original evaluation table f₀ as an oracle"]],
-          ["left", ["検証者がランダムな係数 α₀ を送る", "Verifier sends a random coefficient α₀"]],
-          ["right", ["証明者は f₀ をフォールディングし，次数上限が小さい表 f₁ を固定する", "Prover folds f₀ and fixes a table f₁ with a smaller degree bound"]],
-          ["left", ["f₁ の固定後，次の係数 α₁ を送る", "After f₁ is fixed, verifier sends the next coefficient α₁"]],
-          ["right", ["同じ操作で f₂,… を作り，最後に小さな次数の多項式を示す", "Repeat to form f₂,… and finish with a polynomial of small degree"]],
-          ["v", ["検証者はランダムな位置の値だけを読み，フォールディング式と最終次数を確認する", "Verifier reads values at random positions and checks the folding relations and final degree bound"]]
-        ]
-      }
+    "actors": [
+      ["証明者 P", "Prover P"],
+      ["固定された評価表", "Fixed evaluation tables"],
+      ["検証者 V", "Verifier V"]
+    ],
+    "events": [
+      {"kind": "fix", "table": ["f₀（大きな表）", "f₀ (large table)"], "label": ["初期の評価表を固定", "Fix the initial evaluation table"]},
+      {"kind": "challenge", "label": ["チャレンジ α₀ を送る", "Send challenge α₀"]},
+      {"kind": "fix", "table": ["f₁（縮小した表）", "f₁ (smaller table)"], "label": ["α₀ でフォールディングした表を固定", "Fix the table folded with α₀"]},
+      {"kind": "challenge", "label": ["次のチャレンジ α₁ を送る", "Send the next challenge α₁"]},
+      {"kind": "fix", "table": ["f₂（さらに縮小）", "f₂ (smaller again)"], "label": ["同じ操作で次の表を固定", "Fix the next table using the same operation"]},
+      {"kind": "query", "table": ["f₀, f₁, f₂", "f₀, f₁, f₂"], "query": ["ランダムな位置を問い合わせる", "Query random positions"], "result": ["各段階の対応する値", "Corresponding values at each stage"]},
+      {"kind": "verify", "label": ["整合性と最終次数を確認", "Check consistency and final degree"]}
     ]
   },
   "04-1": {

@@ -33,6 +33,8 @@ const polynomialCurvePath = coefficients => {
 };
 const rsPointX = (panelIndex, x, seriesIndex) => 72 + panelIndex * 375 + x * 54 + (seriesIndex === 0 ? -3 : 3);
 const rsPointY = value => 274 - value * 30;
+const oracleEventY = index => 120 + index * 88;
+const oracleSequenceHeight = computed(() => 168 + (d.value?.events?.length ?? 0) * 88);
 </script>
 <template>
  <figure class="study-diagram" :id="`figure-${number || id}`" :aria-labelledby="`caption-${number || id}`">
@@ -128,6 +130,61 @@ const rsPointY = value => 274 - value * 30;
     <g class="sd-tree-labels" text-anchor="middle"><text x="310" y="46">root</text><text x="165" y="126">H(h₀ ∥ h₁)</text><text x="460" y="126">H(h₂ ∥ h₃)</text><text x="78" y="215">h₀ = H(v₀)</text><text x="248" y="215">h₁ = H(v₁)</text><text x="393" y="215">h₂ = H(v₂)</text><text x="563" y="215">h₃ = H(v₃)</text></g>
    </svg></div>
    <div class="sd-shared">{{ tx(d.bottom) }}</div>
+  </template>
+  <template v-else-if="d.type === 'oracle-sequence'">
+   <div class="sd-oracle-sequence-scroll" tabindex="0" :aria-label="en ? 'Scrollable protocol sequence diagram' : '横にスクロールできるプロトコルのシーケンス図'">
+    <svg class="sd-oracle-sequence-svg" :viewBox="`0 0 960 ${oracleSequenceHeight}`" role="img" :aria-label="tx(d.title)">
+     <defs>
+      <marker :id="`oracle-arrow-${id}`" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+       <path d="M0,0 L10,5 L0,10 z" />
+      </marker>
+      <marker :id="`oracle-result-arrow-${id}`" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+       <path class="sd-oracle-result-head" d="M0,0 L10,5 L0,10 z" />
+      </marker>
+     </defs>
+     <g class="sd-oracle-participants">
+      <rect x="55" y="18" width="190" height="42" rx="8" />
+      <rect x="355" y="18" width="250" height="42" rx="8" />
+      <rect x="715" y="18" width="190" height="42" rx="8" />
+      <text x="150" y="45" text-anchor="middle">{{ tx(d.actors[0]) }}</text>
+      <text x="480" y="45" text-anchor="middle">{{ tx(d.actors[1]) }}</text>
+      <text x="810" y="45" text-anchor="middle">{{ tx(d.actors[2]) }}</text>
+     </g>
+     <g class="sd-oracle-lifelines">
+      <line x1="150" x2="150" y1="60" :y2="oracleSequenceHeight - 24" />
+      <line x1="480" x2="480" y1="60" :y2="oracleSequenceHeight - 24" />
+      <line x1="810" x2="810" y1="60" :y2="oracleSequenceHeight - 24" />
+     </g>
+     <g v-for="(event, index) in d.events" :key="index" class="sd-oracle-event">
+      <template v-if="event.kind === 'fix'">
+       <line class="sd-oracle-message" x1="250" x2="390" :y1="oracleEventY(index)" :y2="oracleEventY(index)" :marker-end="`url(#oracle-arrow-${id})`" />
+       <text class="sd-oracle-event-label" x="320" :y="oracleEventY(index) - 12" text-anchor="middle">{{ tx(event.label) }}</text>
+      </template>
+      <template v-else-if="event.kind === 'challenge'">
+       <line class="sd-oracle-message" x1="710" x2="250" :y1="oracleEventY(index)" :y2="oracleEventY(index)" :marker-end="`url(#oracle-arrow-${id})`" />
+       <text class="sd-oracle-event-label" x="480" :y="oracleEventY(index) - 12" text-anchor="middle">{{ tx(event.label) }}</text>
+      </template>
+      <template v-else-if="event.kind === 'query'">
+       <line class="sd-oracle-query" x1="710" x2="570" :y1="oracleEventY(index) - 8" :y2="oracleEventY(index) - 8" :marker-end="`url(#oracle-arrow-${id})`" />
+       <text class="sd-oracle-event-label" x="640" :y="oracleEventY(index) - 19" text-anchor="middle">{{ tx(event.query) }}</text>
+       <line class="sd-oracle-result" x1="570" x2="710" :y1="oracleEventY(index) + 13" :y2="oracleEventY(index) + 13" :marker-end="`url(#oracle-result-arrow-${id})`" />
+       <text class="sd-oracle-event-label" x="640" :y="oracleEventY(index) + 34" text-anchor="middle">{{ tx(event.result) }}</text>
+      </template>
+      <template v-else-if="event.kind === 'verify'">
+       <rect class="sd-oracle-decision" x="710" :y="oracleEventY(index) - 25" width="200" height="50" rx="10" />
+       <text class="sd-oracle-decision-label" x="810" :y="oracleEventY(index) + 6" text-anchor="middle">{{ tx(event.label) }}</text>
+      </template>
+      <g v-if="event.table" class="sd-oracle-table" :transform="`translate(390 ${oracleEventY(index) - 25})`">
+       <rect width="180" height="50" rx="5" />
+       <line x1="0" x2="180" y1="18" y2="18" />
+       <line x1="0" x2="180" y1="34" y2="34" />
+       <line x1="60" x2="60" y1="18" y2="50" />
+       <line x1="120" x2="120" y1="18" y2="50" />
+       <text x="90" y="14" text-anchor="middle">{{ tx(event.table) }}</text>
+      </g>
+     </g>
+    </svg>
+   </div>
   </template>
   <template v-else-if="d.type === 'sequence'">
    <section v-for="panel in d.panels" :key="tx(panel.title)" class="sd-sequence">
@@ -329,4 +386,21 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-sequence-steps .sd-sequence-p,.sd-sequence-steps .sd-sequence-v{grid-column:1;background:var(--sd-card)}
 .sd-sequence-steps .sd-sequence-v{grid-column:2}
 .sd-sequence-steps span{white-space:nowrap;color:var(--sd-accent);font-weight:700}
+.sd-oracle-sequence-scroll{overflow-x:auto;margin:12px 0 4px}
+.sd-oracle-sequence-svg{display:block;width:100%;min-width:780px;height:auto;color:var(--sd-ink);font:15px/1.4 var(--vp-font-family-base)}
+.sd-oracle-participants rect{fill:var(--sd-tint);stroke:var(--sd-line);stroke-width:1.5}
+.sd-oracle-participants text{fill:var(--sd-ink);font-size:16px;font-weight:700}
+.sd-oracle-lifelines line{stroke:var(--sd-line);stroke-width:1.5;stroke-dasharray:5 6}
+.sd-oracle-message,.sd-oracle-query,.sd-oracle-result{fill:none;stroke-width:2}
+.sd-oracle-message{stroke:var(--sd-accent)}
+.sd-oracle-query{stroke:var(--sd-accent);stroke-dasharray:5 4}
+.sd-oracle-result{stroke:var(--sd-muted)}
+.sd-oracle-sequence-svg marker path{fill:var(--sd-accent)}
+.sd-oracle-sequence-svg marker .sd-oracle-result-head{fill:var(--sd-muted)}
+.sd-oracle-event-label,.sd-oracle-decision-label{fill:var(--sd-ink);font-size:14px}
+.sd-oracle-decision{fill:var(--sd-tint);stroke:var(--sd-accent);stroke-width:1.5}
+.sd-oracle-decision-label{font-weight:700}
+.sd-oracle-table rect{fill:var(--sd-card);stroke:var(--sd-accent);stroke-width:1.5}
+.sd-oracle-table line{stroke:var(--sd-line);stroke-width:1}
+.sd-oracle-table text{fill:var(--sd-ink);font-size:13px;font-weight:700}
 </style>
