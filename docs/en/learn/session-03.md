@@ -20,7 +20,7 @@ import ExecutionTraceOverview from "../../.vitepress/theme/ExecutionTraceOvervie
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 6, 2026
+Last updated: December 7, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -269,31 +269,33 @@ Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod
 
 ### 3.4 Reed–Solomon codes: codeword definition and error correction {#reed-solomon-code}
 
-A **Reed–Solomon (RS) code** adds redundancy to data by evaluating a degree-bounded polynomial over a finite field at several points. One finite-field element is a **symbol**; an ordered list of symbols is a **codeword**.
+Reed–Solomon (RS) codes evaluate a degree-bounded polynomial over a finite field at several points and use the redundant evaluations to recover data when values are changed or missing. A missing value can be recovered by polynomial interpolation when its position is known; a changed value at an unknown position is corrected by checking the received values against the degree bound. First, consider the small example in Figure 03-8.
 
-Write a finite field with $q$ elements as $\mathbb F_q$, and let $D=(a_1,\ldots,a_n)$ be $n$ distinct evaluation points. For $1\le k\le n\le q$, encode a polynomial $f$ of degree less than $k$ as
+Evaluate $f(X)=X^2+1$ over $\mathbb F_7$ at $D=(0,1,2,3,4)$. The resulting sequence is $(1,2,5,3,3)$. This polynomial has three coefficients, while five evaluation values are sent, adding redundancy to the original data. The left panel shows a received sequence in which one value has changed. The receiver is not told which position changed; comparing the sequence with evaluations of degree-at-most-2 polynomials uniquely identifies the original sequence in this example. The right panel shows the values at $x=1$ and $x=3$ missing. Since their positions are known, interpolate a degree-at-most-2 polynomial from the three remaining evaluations and recover both values. With an unknown-position change, the receiver must also locate the error; with known missing positions, it can interpolate directly from the remaining values.
+
+<StudyDiagram id="03-12" number="03-8" :en="true" />
+
+Now define the terms precisely. One element of the finite field is a **symbol**. An **error** is a symbol changed at a position that is not known in advance; an **erasure** is a missing value whose position is known.
+
+For the general definition, let $\mathbb F_q$ be a finite field with $q$ elements, and let $D=(a_1,\ldots,a_n)$ be $n$ distinct evaluation points. For $1\le k\le n\le q$, define the evaluation sequence of a polynomial $f$ of degree less than $k$ by
 
 $$
 \mathrm{Enc}_{D,k}(f)=(f(a_1),\ldots,f(a_n))\in\mathbb F_q^n.
 $$
 
-The resulting RS code is
+The set of all sequences obtained this way is the RS code with parameters $D,k$:
 
 $$
 \mathrm{RS}_{D,k}=\{\mathrm{Enc}_{D,k}(f)\mid f\in\mathbb F_q[X],\ \deg f<k\}.
 $$
 
-Each codeword is a sequence of $n$ symbols; $n$ is the code's **length**. The set from which each symbol is chosen, here $\mathbb F_q$, is its **alphabet**. A polynomial of degree less than $k$ has $k$ coefficients. Since there are at least $k$ distinct evaluation points, two such polynomials that agree at every point must be identical: their difference would otherwise have at least $k$ roots despite having degree at most $k-1$. Thus the evaluation map is one-to-one, and the codewords form a $k$-dimensional vector space over $\mathbb F_q$ with $q^k$ elements. This $k$ is the code's **dimension**.
+The elements of this RS code are the **codewords**. Each codeword contains $n$ symbols, so $n$ is the code's **length**. The set from which symbols are drawn, here $\mathbb F_q$, is the **alphabet**. A polynomial of degree less than $k$ has $k$ coefficients. Evaluations at $n\ge k$ distinct points determine it uniquely: otherwise the difference of two such polynomials would have degree at most $k-1$ and at least $k$ roots. Thus the codewords form a $k$-dimensional vector space over $\mathbb F_q$; $k$ is the code's **dimension**.
 
-The parameters of an RS code are written $[n,k,d]_q$: $n$ is the length, $k$ the dimension, $d$ the minimum distance (the smallest number of positions in which distinct codewords differ), and $\mathbb F_q$ the alphabet. The minimum distance is
+RS code parameters are written $[n,k,d]_q$: $n$ is the length, $k$ the dimension, $d$ the **minimum distance** (the smallest number of positions in which distinct codewords differ), and $\mathbb F_q$ the alphabet. For an RS code,
 
 $$d=n-k+1.$$
 
-Indeed, the difference between distinct codewords is the evaluation vector of a nonzero polynomial of degree at most $k-1$. By the root-count theorem in Section 3.2, it can vanish at no more than $k-1$ evaluation points, so two codewords differ in at least $n-k+1$ positions.
-
-The example in Figure 03-8 evaluates $f(X)=X^2+1$ over $\mathbb F_7$ at $D=(0,1,2,3,4)$. Its codeword is $(1,2,5,3,3)$ in a $[5,3,3]_7$ RS code. An **error** changes a symbol at a position that is not known in advance; an **erasure** is a missing symbol whose position is known. Since the minimum distance is 3, this code uniquely corrects up to one error or up to two erasures. The figure shows these two correction cases.
-
-<StudyDiagram id="03-12" number="03-8" :en="true" />
+The difference between distinct codewords is the evaluation vector of a nonzero polynomial of degree at most $k-1$. By the root-count theorem in Section 3.2, it can vanish at no more than $k-1$ evaluation points, so two codewords differ in at least $n-k+1$ positions. Conversely, choose $k-1$ points from $D$ and form a degree-$(k-1)$ polynomial having exactly those roots. Its evaluation vector is nonzero at exactly $n-k+1$ positions. Hence the minimum distance is exactly $d=n-k+1$. A code with minimum distance $d$ uniquely corrects $t$ errors at unknown positions when $2t<d$, or up to $d-1$ erasures at known positions. This example is a $[5,3,3]_7$ code, so it corrects one error or two erasures. Session 5 develops error-correction capability in more detail.
 
 ### 3.5 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
 

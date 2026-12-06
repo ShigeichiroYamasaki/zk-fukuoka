@@ -311,46 +311,46 @@ export const diagrams = {
     "section": "3.4",
     "type": "rs-correction",
     "title": [
-      "Reed–Solomon符号で誤りと消失を訂正する",
-      "Correcting errors and erasures with Reed–Solomon codes"
+      "Reed–Solomon符号：値の置き換わりと消失から復元する",
+      "Reed–Solomon codes: recover from changed or erased values"
     ],
     "lead": [
-      "最小距離から得られる訂正能力を，位置不明の誤りと位置既知の消失の二つの場合で比べる．",
-      "The figure compares the correction capability implied by minimum distance for an error at an unknown position and erasures at known positions."
+      "位置の分からない値の置き換わりと，位置が分かる値の欠落を，それぞれどう復元するかを示す．",
+      "The figure shows how to recover from a changed value at an unknown position and from missing values at known positions."
     ],
     "alt": [
-      "左図は位置不明の誤りを含む受信列を符号語と比べ，右図は位置が既知の二つの消失を残りの評価値から補間して復元する．点は F₇ の値であり，線で結ばない．",
-      "The left panel compares a codeword with a received word containing an error at an unknown position. The right panel reconstructs two erasures at known positions by interpolating from the remaining evaluations. Values are in F₇ and are not connected by lines."
+      "左図は一つの値が変わった受信列を元の評価列と比べ，右図は位置が分かる二つの欠落値を残りの評価値から補間して復元する．点は F₇ の値であり，線で結ばない．",
+      "The left panel compares a received sequence with one changed value to the original evaluation sequence. The right panel recovers two missing values at known positions by interpolating from the remaining evaluations. Values are in F₇ and are not connected by lines."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
       {
-        "title": ["1個の誤り：別の符号語と区別する", "One error: distinguish the received word from the codeword"],
+        "title": ["位置不明で値が1つ変わった場合", "One value changed at an unknown position"],
         "description": [
-          "受信列は [1,2,1,3,3] で，x=2 の記号が誤っている．最小距離が3なら，距離1以内にある符号語は一つだけなので，元の [1,2,5,3,3] に復号できる．",
-          "The received word is [1,2,1,3,3], with an error at x=2. With minimum distance 3, only one codeword can be within distance 1, so decoding recovers [1,2,5,3,3]."
+          "受信列は [1,2,1,3,3] で，x=2 の値が変わっている．受信側にはその位置は知らされない．次数2以下の多項式から得られる列と照合すると，この例では [1,2,5,3,3] が元の列として一意に定まる．",
+          "The received sequence is [1,2,1,3,3], with the value at x=2 changed. The receiver is not told the position. Comparing it with sequences from degree-at-most-2 polynomials uniquely identifies [1,2,5,3,3] as the original in this example."
         ],
         "errorAt": { "x": 2, "from": 1, "to": 5 },
         "series": [
           {
             "kind": "original",
             "marker": "circle",
-            "label": ["正しい符号語", "Correct codeword"],
+            "label": ["元の評価列", "Original evaluation sequence"],
             "points": [[0,1],[1,2],[2,5],[3,3],[4,3]]
           },
           {
             "kind": "received",
             "marker": "square",
-            "label": ["受信した値", "Received values"],
+            "label": ["受信した列", "Received sequence"],
             "points": [[0,1],[1,2],[2,1],[3,3],[4,3]]
           }
         ]
       },
       {
-        "title": ["2個の消失：既知の位置を補間する", "Two erasures: interpolate the known positions"],
+        "title": ["位置が分かる2値が消失した場合", "Two values missing at known positions"],
         "description": [
           "x=1 と x=3 の値が消失している．残る三つの相異なる評価点から次数2以下の多項式を補間し，二つの値を復元する．",
-          "The values at x=1 and x=3 are erased. Interpolating the degree-at-most-2 polynomial from the three remaining distinct evaluations recovers them."
+          "The values at x=1 and x=3 are missing. Interpolating the degree-at-most-2 polynomial from the three remaining distinct evaluations recovers them."
         ],
         "series": [
           {
