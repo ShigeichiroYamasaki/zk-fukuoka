@@ -33,7 +33,7 @@ Today's three objectives are:
 2. Learn how values at a few points can reveal whether two polynomial expressions differ.
 3. Understand how this idea helps verify proofs by checking only a small part.
 
-In this session, we use random evaluations to test whether polynomial expressions are identical. The **Schwartz–Zippel lemma** bounds the chance that different polynomials happen to agree at a sampled point. The idea of checking a few selected values instead of reading an entire proof will connect these algebraic tools to proof verification later in the lesson.
+In this session, we use random evaluations to test whether polynomial expressions are identical. The **Schwartz–Zippel lemma** bounds the chance that different polynomials happen to agree at a sampled point. Later, we examine the complexity-theoretic problem of using random evaluations to decide whether a polynomial is identically zero, and connect this test to interactive verification that checks a few values instead of reading an entire table.
 
 In terms of the two-axis matrix introduced in the previous session, today we begin preparing the tools for arithmetization that support the expressiveness axis.
 
@@ -130,15 +130,13 @@ This is not the integer ring $\mathbb Z/8\mathbb Z$, where $2\cdot4=0$ and 2 has
 
 ### 3.1 Definitions and basic operations
 
-$\mathbb{F}_p[X]$ is the ring of univariate polynomials with finite-field coefficients. Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ yields $f(X)=q(X)g(X)+r(X)$ with $\deg r<\deg g$.
-
-The QAP (Quadratic Arithmetic Program) in Session 4 represents a computation as a collection of arithmetic constraints (equations that variables over a finite field must satisfy), with each constraint assigned a distinct point in the field. Polynomials $A(X),B(X),C(X)$ are built to reflect a candidate assignment (provisional values for the computation's variables), so at the point $a_j$ for constraint $j$,
-
-$$A(a_j)B(a_j)-C(a_j)=0.$$
-
-All constraints hold exactly when the difference $F(X)=A(X)B(X)-C(X)$ vanishes at every assigned point. Here we lay the groundwork for connecting that condition to divisibility, meaning that the remainder is zero. Session 4 will explain how to construct $A,B,C$ from a circuit and its constraints.
+$\mathbb{F}_p[X]$ is the set of univariate polynomials with finite-field coefficients, equipped with addition, subtraction, and multiplication; with these operations it forms a **ring** (an algebraic structure with these operations). Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ gives a quotient $q(X)$ and remainder $r(X)$:
 
 $$f(X) = q(X) g(X) + r(X), \qquad \deg r < \deg g.$$
+
+This section reviews basic polynomial operations. Section 3.4 shows how conditions at specified points can be collected into one divisibility condition, meaning that the remainder is zero.
+
+A polynomial describes a computation before an input is substituted. For example, $f(X)=X^2+1$ represents “square the input and add 1.” Substituting $X=2$ gives $f(2)=5$, the result for that input. **Equality of polynomials is different from equality of their values at one point.** This distinction motivates later probabilistic tests.
 
 #### The coefficient field and the polynomial ring
 
@@ -152,7 +150,7 @@ $$(X+3)(X+5)=X^2+8X+15=X^2+X+1.$$
 
 Reduce coefficients modulo 7, not powers of $X$. The highest nonzero coefficient determines the degree; a nonzero constant has degree zero. Treat the zero polynomial separately, or use the convention $\deg0=-\infty$.
 
-A **ring** supports addition, subtraction, and multiplication without requiring every nonzero element to have an inverse. Nonzero constants from $K$ remain invertible in $K[X]$, but $1/X$ is not a polynomial. For nonzero polynomials,
+Unlike a field, not every nonzero element of $K[X]$ has an inverse. Nonzero constants from $K$ remain invertible in $K[X]$, but $1/X$ is not a polynomial. For nonzero polynomials,
 
 $$\deg(fg)=\deg f+\deg g.$$
 
@@ -230,7 +228,7 @@ $$
 
 Each row of $V$ describes evaluation at one point. Its determinant, a number used to test whether a matrix is invertible, is $(x_1-x_0)(x_2-x_0)(x_2-x_1)$. It is nonzero when the three points are distinct. Therefore $V$ has an inverse and the coefficients can be recovered from the values as $c=V^{-1}y$. Lagrange interpolation expresses this inverse transformation in terms of **basis polynomials**. For more on basis vectors and row reduction, see the [vectors and matrices tutorial](./linear-algebra-tutorial).
 
-For the same three points $(0,1),(1,2),(2,5)$,
+For the same three points $(0,1),(1,2),(2,5)$, display the following matrix and inverse over the rationals. Over $\mathbb F_7$, interpret the denominators as multiplicative inverses; the interpolation result is the same.
 
 $$
 V=\begin{pmatrix}1&0&0\\1&1&1\\1&2&4\end{pmatrix},\qquad
@@ -284,11 +282,11 @@ At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$
 
 <StudyDiagram id="03-12" number="03-7" :en="true" />
 
-### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
+### 3.4 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
 
-The QAP (Quadratic Arithmetic Program) introduced in Section 3.1 associates each computation constraint with a point $a_j$ and builds polynomials $A,B,C$ from a candidate assignment. Constraint $j$ holds when $A(a_j)B(a_j)-C(a_j)=0$. With the residual polynomial $F(X)=A(X)B(X)-C(X)$, all constraints hold when $F$ vanishes at every constraint point. This section shows why that collection of pointwise conditions can be expressed as one divisibility condition. Session 4 will construct these QAP polynomials concretely from a circuit or R1CS.
+Section 3.2 established that a nonzero polynomial of degree $d$ has at most $d$ roots. Section 3.3 showed how values in a table can be represented by one polynomial. Now ask how conditions at several specified points can be expressed as a single algebraic condition. The key is to express roots as polynomial factors.
 
-To make that connection, translate roots into divisibility. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
+To connect these ideas, translate roots into divisibility. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
 
 $$f(a)=0\quad\Longleftrightarrow\quad (X-a)\mid f(X).$$
 
@@ -306,9 +304,13 @@ $$Z_D=(X-1)(X-2)=X^2+4X+2$$
 
 $$F=X^3+6=(X+3)(X^2+4X+2)=(X+3)Z_D.$$
 
-Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. Satisfying conditions at every point and having zero remainder express the same information. This is not a complete QAP for a program; it isolates the algebra used by QAPs: zero residuals at all constraint points are summarized by divisibility by the vanishing polynomial.
+Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. The conditions at all specified points correspond to a zero remainder after division by the vanishing polynomial. The next subsection applies this correspondence to arithmetic constraints.
 
-In the QAP used in Session 4, each constraint row $j$ corresponds to a distinct point $a_j$. The polynomials $A,B,C$ are constructed from the row coefficients and candidate assignment so that their evaluations at $a_j$ encode the values in that row. Thus the row condition $A(a_j)B(a_j)=C(a_j)$ says that the residual polynomial $F=AB-C$ vanishes there. All rows hold exactly when
+#### 3.4.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
+
+A **QAP (Quadratic Arithmetic Program)** is an arithmetization method that assigns each arithmetic constraint (an equation over a finite field that variables must satisfy under addition or multiplication) to a distinct point and represents a candidate assignment (a proposed tuple of values for the computation's variables) with polynomials. Here we focus on why the condition for satisfying the constraints becomes polynomial divisibility, rather than constructing a full QAP. The preceding $F,G$ example isolates this algebraic mechanism; it is not itself a QAP for a program.
+
+In the construction used in Session 4, each constraint row $j$ corresponds to a distinct point $a_j$. The polynomials $A,B,C$ are built from the row coefficients and candidate assignment so that their evaluations at $a_j$ encode the values in that row. Thus the row condition $A(a_j)B(a_j)=C(a_j)$ says that the residual polynomial $F=AB-C$ vanishes there. All rows hold exactly when
 
 $$AB-C=HZ_D.$$
 
@@ -337,9 +339,7 @@ FRI performs its table and challenge arithmetic over finite fields. Some constru
 
 #### 3.5.1 Folding: reducing an evaluation table in FRI {#fri-polynomial-folding}
 
-The purpose of this section is not to explain the entire FRI protocol, but to make the term **folding** concrete. Folding takes two values in an evaluation table, at $x$ and $-x$, combines them using a challenge $\alpha$, and produces one value for the next table at $x^2$. We will identify the inputs, the combination, and the output through equations and an example.
-
-The first part of this section introduced FRI as an IOP for testing low-degree structure and outlined its rounds of challenges and queries. Here we work through the folding operation that reduces the evaluation table, using equations and a numerical example.
+The previous section introduced FRI as an IOP that fixes an evaluation table, then uses random challenges and queries to test low-degree structure. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
 
 FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-10 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
 
@@ -421,7 +421,7 @@ The polynomials in the diagram must be fixed before the test point is chosen. Ot
 > $$\Pr[f(r_1, \dots, r_n) = 0] \le \frac{d}{|S|}.$$
 
 For one variable, $n=1$, this is exactly the fact from Section 3.2 that a polynomial has at most $d$ roots. The multivariate version extends it inductively. Sketch the proof in class by induction on $n$.
-For the original sources and early applications to polynomial identity testing, see Schwartz [1] and Zippel [2].
+For the original sources of the lemma, see Schwartz [1] and Zippel [2].
 
 ### 4.3 What the lemma tells us
 
@@ -429,7 +429,7 @@ To compare two polynomials, take $h=f-g$. If they differ, $h$ is nonzero, so acc
 
 What becomes small here is the number of points checked. Computing an evaluation is not automatically cheap. The argument also fails if polynomials can be chosen after seeing the test point. A proof system must fix them first and authenticate the required evaluations.
 
-Compare $f(X)=X^2+1$ with $g(X)=4X-2$. Their difference is $h(X)=(X-1)(X-3)$. Intersections with the horizontal axis are precisely the test points that miss this difference. Fix the polynomials before sampling.
+Figure 03-12 introduced this example as a graph. Here, Figure 03-13 and Table 03-4 count the candidate points where the difference is zero. Figure 03-14 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
 
 <PolynomialVisual kind="testing" number="13" :en="true" />
 
@@ -461,9 +461,15 @@ Schwartz–Zippel bounds for a fixed nonzero polynomial of total degree d=2, wit
 
 ### 4.4 The complexity-theoretic significance
 
+#### 4.4.1 Polynomial identity testing (PIT)
+
 As an algorithm, choose a random point $r$ and answer “identically zero” exactly when $h(r)=0$. This is the **polynomial identity testing** problem (**PIT**).
 
-Before naming the complexity classes, examine the error direction. If $h$ is the zero polynomial, every sample gives the right answer. If it is nonzero, the answer can be wrong only when the sample happens to be a root; the Schwartz–Zippel lemma bounds that probability. Thus, for the question “Is $h$ identically zero?”, the algorithm can answer Yes incorrectly only on a No instance. If we reverse the question to “Is $h$ nonzero?”, the error direction reverses: it can answer No incorrectly only on a Yes instance.
+If $h$ is the zero polynomial, every sample gives the right answer. If it is nonzero, the answer can be wrong only when the sample happens to be a root; the Schwartz–Zippel lemma bounds that probability. Thus, for the question “Is $h$ identically zero?”, the algorithm can answer Yes incorrectly only on a No instance.
+
+#### 4.4.2 Complexity classes and proof systems
+
+If we reverse the question to “Is $h$ nonzero?”, the error direction reverses: the algorithm can answer No incorrectly only on a Yes instance.
 
 Randomized polynomial-time decision algorithms with these one-sided error directions are called **coRP** (the complement of RP; for this question, “Is $h$ identically zero?”) and **RP** (**Randomized Polynomial time**; here, “Is $h$ nonzero?”), respectively. **BPP** (**Bounded-error Probabilistic Polynomial time**) allows bounded error on either answer, for example at most $1/3$. “Polynomial time” is measured against the input description length, not just the polynomial's degree. With an efficiently evaluable representation and a suitable sampling space, PIT for identity is in coRP, and coRP is contained in BPP. The direction of error is what connects this analysis to soundness.
 
@@ -625,13 +631,13 @@ For the quadratic example in Section 5.3, compare two ways to reach error at mos
 
 The first approach evaluates repeatedly in a small field; the second evaluates once in a larger field. Saving 15 random bits does not by itself make the second faster. Compare evaluation count, bit cost per field operation, and field preparation together. These are error bounds for this test alone, not security guarantees for an entire proof system.
 
-### 5.8 Locating the algorithm in complexity theory
+### 5.8 Implementation assumptions behind the complexity classification
 
-Applying the classes defined in Section 4.4, the PIT question “Is $h$ identically zero?” is in coRP; the complementary question “Is $h$ nonzero?” is in RP. Also, coRP is contained in BPP. This classification assumes that field arithmetic, sampling, and the required field representation or construction can all be handled in polynomial time in the input length. For example, a sufficiently large field and an efficiently generated power-of-two sampling set avoid the variable running time of rejection sampling.
+The coRP classification in Section 4.4.2 assumes that field arithmetic and sampling are efficient, and that the polynomial representation supports efficient evaluation. For example, a sufficiently large field and an efficiently generated power-of-two sampling set avoid the variable running time of rejection sampling.
 
-Polynomial time is measured against the **input description length**, not just the polynomial's degree. A circuit with $L$ binary multiplication gates can reach degree $2^L$ through repeated squaring. But the point representation needed for $m\ge2d$ uses only $O(\log d)$ bits, which is $O(L)$ when $d\le2^L$. Evaluating the circuit directly over a suitable finite field avoids reading the expanded coefficient list. Conversely, a small query count alone does not imply polynomial running time for a black box without an efficient evaluation procedure.
+For arithmetic-circuit inputs, running time is measured against the **input length, including the circuit description**, not just the polynomial's degree. A circuit with $L$ binary multiplication gates can reach degree $2^L$ through repeated squaring, but the degree bound takes only $O(L)$ bits to write. Evaluating the circuit directly over a suitable finite field avoids constructing the expanded coefficient list. A **black box**, whose internal computation is hidden and can be accessed only by querying inputs and receiving outputs, may take more than polynomial time even when the number of queries is small. Field arithmetic and random-point generation must also take polynomial time in the input length.
 
-Schwartz–Zippel bounds the error. A complexity analysis must also specify **the input representation, operations, randomness, and number of repetitions**. See Anup Rao's lecture notes in the references for arithmetic-circuit PIT.
+Schwartz–Zippel bounds the error probability; a complexity analysis must also count **the input representation, evaluation method, field operations, and random-point generation**. See Anup Rao's lecture notes in the references for arithmetic-circuit PIT.
 
 ---
 
