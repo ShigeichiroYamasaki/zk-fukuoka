@@ -212,7 +212,7 @@ R1CS reuses the same variable across constraints, so equality of those occurrenc
 ### 4.1 From R1CS to QAP
 
 ::: tip Prerequisites for QAP
-Review division with remainder, the factor theorem, vanishing polynomials, and quotient degree bounds in [Session 3, Section 3.4](./session-03#qap-polynomial-prerequisites). Start at Section 3.1 for the distinction between a field and a polynomial ring.
+Review the mathematical foundations of division with remainder, the factor theorem, and vanishing polynomials in [Session 3, Section 3.4](./session-03#qap-polynomial-prerequisites). For the QAP divisibility condition and quotient degree bounds that apply these ideas to arithmetic constraints, see [the QAP subsection](./session-03#qap-divisibility). Start at Section 3.1 for the distinction between a field and a polynomial ring.
 :::
 
 R1CS represents constraints as matrix rows. Now assign distinct evaluation points to the rows and represent each column by a polynomial. Moving to QAP means reading the same constraints as polynomial evaluations. This is where Session 3’s [Lagrange interpolation](./terms/polynomials) is needed.
