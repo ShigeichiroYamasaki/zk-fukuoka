@@ -33,7 +33,7 @@ Today's three objectives are:
 2. Learn how values at a few points can reveal whether two polynomial expressions differ.
 3. Understand how this idea helps verify proofs by checking only a small part.
 
-In this session, we use random evaluations to test whether polynomial expressions are identical. The **Schwartz–Zippel lemma** bounds the chance that different polynomials happen to agree at a sampled point. **Polynomial identity testing** is the problem of deciding whether a polynomial is identically zero. A **PCP (Probabilistically Checkable Proof)** lets a verifier read a few randomly selected locations in a proof. An **IOP (Interactive Oracle Proof)** extends this idea to multiple rounds, with the verifier querying only a few locations in each proof message. The following sections explain how these ideas connect to complexity theory and proof verification.
+In this session, we use random evaluations to test whether polynomial expressions are identical. The **Schwartz–Zippel lemma** bounds the chance that different polynomials happen to agree at a sampled point. The idea of checking a few selected values instead of reading an entire proof will connect these algebraic tools to proof verification later in the lesson.
 
 In terms of the two-axis matrix introduced in the previous session, today we begin preparing the tools for arithmetization that support the expressiveness axis.
 
@@ -103,18 +103,6 @@ For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. Here $\math
 ### 2.2 A brief mention of extension fields
 
 An **irreducible polynomial** over a field cannot be factored into lower-degree polynomials over that field. It can be used to define an **extension field**, a larger field that contains the original field, called the base field. A **polynomial ring** consists of polynomials over a coefficient field, with addition and multiplication defined for those polynomials. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from an extension field.
-
-An **IOP (Interactive Oracle Proof)** is an interactive proof in which a prover fixes a large table and the verifier checks it by querying only a few chosen locations, rather than reading it all. **FRI (Fast Reed–Solomon IOP of Proximity)** uses this approach to test whether a finite-field evaluation table corresponds to a low-degree polynomial. A **challenge** is a random value selected by the verifier for a check; a **query** asks for the table's value at a chosen location. The Reed–Solomon code named in FRI is an error-correcting code whose codewords are evaluations of low-degree polynomials over a finite field; Section 3.3 defines it in detail. Session 6 explains the full FRI protocol.
-
-Now consider how extension fields relate to FRI. FRI uses finite-field arithmetic for table values and challenges. Some constructions sample challenges or evaluation points from an extension field, which has more elements than the base field. Having more choices can help reduce the chance that a false relation passes by coincidence. This connects to the idea behind the Schwartz–Zippel lemma in Section 4.2: sampling from a larger set lowers the chance of hitting a root of a nonzero polynomial. An extension field is not required by FRI; the choice of field depends on the evaluation domain (the set of input points where polynomials are evaluated) and the protocol's security and efficiency parameters.
-
-In an IOP, the prover fixes a large message as an oracle in each round. Instead of reading the entire message, the verifier checks only selected positions. Figure 03-4 shows a two-round **public-coin** example, where the verifier also sends its random challenge to the prover. The queries in the diagram are the verifier's local reads of fixed messages.
-
-<StudyDiagram id="03-13" number="03-4" :en="true" />
-
-FRI is an IOP that tests whether an evaluation table is close to one from a low-degree polynomial. Here, **folding** means combining corresponding values in a table with a challenge to form a smaller table with a lower degree bound. Section 3.5 works through this operation with a concrete example. As Figure 03-5 shows, after the prover fixes a table, the verifier sends a random challenge used to fold that table into the next one. The process lowers the degree bound; random queries then check consistency across rounds. This figure gives the intuition. Session 6 and Session 8 cover the concrete checks and authentication paths.
-
-<StudyDiagram id="03-14" number="03-5" :en="true" />
 
 ### 2.3 The structure of the multiplicative group
 
@@ -196,7 +184,7 @@ The quotient is $X+1$ and the remainder is 2, so divisibility fails. This differ
 
 The coefficient list, the formal polynomial, and an evaluation at a point are related but distinct objects. The diagram summarizes these three stages and why a degree bound plus several points is needed to recover the original polynomial from evaluations.
 
-<StudyDiagram id="03-7" number="03-6" :en="true" />
+<StudyDiagram id="03-7" number="03-4" :en="true" />
 
 ### 3.2 The basic theorem on the number of roots
 
@@ -208,9 +196,9 @@ This theorem has two roles in the next topics. In the next section, it explains 
 
 In general, take $d+1$ distinct points $(x_0,y_0),\dots,(x_d,y_d)$ and suppose two polynomials $f$ and $g$, each of degree at most $d$, pass through all of them. Passing through the same points means that $f(x_i)=g(x_i)=y_i$ for every $i$. Their difference $h=f-g$ therefore satisfies $h(x_i)=f(x_i)-g(x_i)=y_i-y_i=0$ at all $d+1$ points. Thus $h$ has $d+1$ distinct roots. Since $f$ and $g$ have degree at most $d$, $h$ also has degree at most $d$. The root-count theorem says a nonzero polynomial of degree at most $d$ can have at most $d$ roots. Therefore $h$ must be the zero polynomial, which means $f=g$. This proves that for any degree bound $d$, there is at most one polynomial of degree at most $d$ through the $d+1$ specified points. The root-count theorem alone does not prove existence; the Lagrange formula in the next section constructs such a polynomial.
 
-Figure 03-7 illustrates this general argument with two concrete cases. The left panel uses three points for degree bound 2; the right uses four points for degree bound 3. In both, one more distinct point than the degree bound determines a unique polynomial. The root-count proof above applies to every degree bound $d$.
+Figure 03-5 illustrates this general argument with two concrete cases. The left panel uses three points for degree bound 2; the right uses four points for degree bound 3. In both, one more distinct point than the degree bound determines a unique polynomial. The root-count proof above applies to every degree bound $d$.
 
-<PolynomialVisual kind="interpolation" number="7" :en="true" />
+<PolynomialVisual kind="interpolation" number="5" :en="true" />
 
 ### 3.3 Lagrange interpolation
 
@@ -274,7 +262,7 @@ At each prescribed point exactly one basis is one. Adding the weighted bases giv
 
 Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod7$. Coordinates no longer describe the real curve.
 
-<StudyDiagram id="03-2" number="03-8" :en="true" />
+<StudyDiagram id="03-2" number="03-6" :en="true" />
 
 #### Reed–Solomon codes: using evaluation values to correct errors
 
@@ -292,9 +280,9 @@ Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to constr
 
 Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
 
-At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-9 shows correction of one error and recovery from two erasures.
+At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-7 shows correction of one error and recovery from two erasures.
 
-<StudyDiagram id="03-12" number="03-9" :en="true" />
+<StudyDiagram id="03-12" number="03-7" :en="true" />
 
 ### 3.4 Roots, vanishing polynomials, and QAP divisibility {#qap-polynomial-prerequisites}
 
@@ -331,11 +319,27 @@ Two distinctions matter. First, $F\equiv0\pmod{Z_D}$ means zero remainder, not t
 A later random-point test checks whether $F-HZ_D$ is zero for fixed, degree-bounded $F,H$. It must not allow the quotient value to be chosen after seeing the point. Reuse this correspondence in [Session 4's QAP construction](./session-04#_4-1-from-r1cs-to-qap) and the [interpolation and divisibility guide](./terms/polynomials).
 
 
-### 3.5 What “folding” means: reducing an evaluation table in FRI {#fri-polynomial-folding}
+### 3.5 IOP and FRI: checking evaluation tables with a few queries {#iop-fri-overview}
+
+Section 3.3 showed that evaluating a low-degree polynomial over a finite field produces a Reed–Solomon codeword. How can a verifier check whether a large table sent by a prover is close to such an evaluation table without reading every entry? We introduce a framework that combines interaction with queries to a few table locations, then place a low-degree testing protocol in that framework.
+
+An **IOP (Interactive Oracle Proof)** is an interactive proof in which the prover and verifier exchange messages over several rounds. Here, an **oracle** is a long message fixed by the prover. Instead of receiving the whole message, the verifier can query only selected locations. Fixing each round's message before those queries lets the verifier use a few values to inspect a property of a large table. A **challenge** is a random value chosen by the verifier for a check; a **query** asks for the value at a selected position in the fixed table.
+
+Figure 03-8 shows a two-round **public-coin** example, where the verifier also reveals its random challenges to the prover. Queries in the diagram are the verifier's local reads from messages that have already been fixed.
+
+<StudyDiagram id="03-13" number="03-8" :en="true" />
+
+**FRI (Fast Reed–Solomon IOP of Proximity)** is a low-degree testing protocol in the IOP framework. It checks whether the fraction of positions in a supplied evaluation table that differ from a low-degree polynomial's evaluation table is sufficiently small—in other words, whether the table is close to a Reed–Solomon codeword. A **proximity test** measures how close a supplied table is, by the fraction of differing positions, to a table with the required property. In FRI, after the prover fixes an evaluation table, the verifier uses random challenges to shrink the table in stages and checks consistency between stages with a few queries. Figure 03-9 gives an overview of this interaction and table reduction. The following subsection works through the reduction step; Session 6 covers the full protocol checks.
+
+<StudyDiagram id="03-14" number="03-9" :en="true" />
+
+FRI performs its table and challenge arithmetic over finite fields. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. An **evaluation domain** is the set of input points at which a polynomial is evaluated. A larger choice set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
+
+#### 3.5.1 Folding: reducing an evaluation table in FRI {#fri-polynomial-folding}
 
 The purpose of this section is not to explain the entire FRI protocol, but to make the term **folding** concrete. Folding takes two values in an evaluation table, at $x$ and $-x$, combines them using a challenge $\alpha$, and produces one value for the next table at $x^2$. We will identify the inputs, the combination, and the output through equations and an example.
 
-Section 3.4 combined conditions at several points into divisibility by a vanishing polynomial. Here we consider a different question: how can an evaluation table be handled so that it can be checked with fewer queries? FRI, introduced in Session 6, tests low-degree structure by repeatedly folding the table, reducing its size and the corresponding degree bound in stages.
+The first part of this section introduced FRI as an IOP for testing low-degree structure and outlined its rounds of challenges and queries. Here we work through the folding operation that reduces the evaluation table, using equations and a numerical example.
 
 FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-10 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
 
@@ -463,7 +467,7 @@ Before naming the complexity classes, examine the error direction. If $h$ is the
 
 Randomized polynomial-time decision algorithms with these one-sided error directions are called **coRP** (the complement of RP; for this question, “Is $h$ identically zero?”) and **RP** (**Randomized Polynomial time**; here, “Is $h$ nonzero?”), respectively. **BPP** (**Bounded-error Probabilistic Polynomial time**) allows bounded error on either answer, for example at most $1/3$. “Polynomial time” is measured against the input description length, not just the polynomial's degree. With an efficiently evaluable representation and a suitable sampling space, PIT for identity is in coRP, and coRP is contained in BPP. The direction of error is what connects this analysis to soundness.
 
-For this course, its crucial role is as **the theoretical foundation for polynomial identity testing, a core technique in PCPs and IOPs**. In many SNARKs (Succinct Non-interactive Arguments of Knowledge, proof systems with short proofs that can be checked without interaction) and STARKs (Scalable Transparent Arguments of Knowledge, proof systems designed to scale without a secret trusted setup), the prover asserts that a polynomial relation holds. Rather than checking the entire relation, the verifier checks evaluations at random points, or random linear combinations (sums formed using random coefficients). The Schwartz–Zippel lemma provides the mathematical justification for this idea of checking at a random point without examining the whole object.
+Here, a **PCP (Probabilistically Checkable Proof)** is a proof format in which a verifier checks correctness by reading only a few randomly selected locations instead of the entire proof. The IOP defined earlier combines this partial-query approach with interaction over several rounds. The Schwartz–Zippel lemma provides **the mathematical foundation for polynomial identity tests used in PCPs and IOPs**. In many SNARKs (Succinct Non-interactive Arguments of Knowledge, proof systems with short proofs that can be checked without interaction) and STARKs (Scalable Transparent Arguments of Knowledge, proof systems designed to scale without a secret trusted setup), the prover asserts that a polynomial relation holds. Rather than checking the entire relation, the verifier checks evaluations at random points, or random linear combinations (sums formed using random coefficients). The Schwartz–Zippel lemma justifies checking at random points without examining the whole object.
 
 *(We will study concrete applications in the later sessions of Act II on FRI and PCPs/IOPs. Today we first establish why this technique supports soundness.)*
 
