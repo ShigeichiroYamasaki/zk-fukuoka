@@ -208,6 +208,10 @@ This theorem has two roles in the next topics. In the next section, it explains 
 
 In general, take $d+1$ distinct points $(x_0,y_0),\dots,(x_d,y_d)$ and suppose two polynomials $f$ and $g$, each of degree at most $d$, pass through all of them. Passing through the same points means that $f(x_i)=g(x_i)=y_i$ for every $i$. Their difference $h=f-g$ therefore satisfies $h(x_i)=f(x_i)-g(x_i)=y_i-y_i=0$ at all $d+1$ points. Thus $h$ has $d+1$ distinct roots. Since $f$ and $g$ have degree at most $d$, $h$ also has degree at most $d$. The root-count theorem says a nonzero polynomial of degree at most $d$ can have at most $d$ roots. Therefore $h$ must be the zero polynomial, which means $f=g$. This proves that for any degree bound $d$, there is at most one polynomial of degree at most $d$ through the $d+1$ specified points. The root-count theorem alone does not prove existence; the Lagrange formula in the next section constructs such a polynomial.
 
+Figure 03-7 illustrates this general argument with two concrete cases. The left panel uses three points for degree bound 2; the right uses four points for degree bound 3. In both, one more distinct point than the degree bound determines a unique polynomial. The root-count proof above applies to every degree bound $d$.
+
+<PolynomialVisual kind="interpolation" number="7" :en="true" />
+
 ### 3.3 Lagrange interpolation
 
 **Lagrange interpolation** is a method for finding the polynomial that passes through specified points with given values.
@@ -252,9 +256,7 @@ First view the construction as a curve over the reals. Interpolate $(0,1),(1,2),
 
 $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
-At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-7 shows two instances of the general rule that $n$ points correspond to degree bound $n-1$: the left panel has $d=2,n=3$, and the right has $d=3,n=4$. The figure illustrates these two cases; the root-count argument in Section 3.2 applies to every $d$. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
-
-<PolynomialVisual kind="interpolation" number="7" :en="true" />
+At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
 
 
 
