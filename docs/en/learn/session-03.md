@@ -212,7 +212,15 @@ For example, suppose two polynomials of degree at most two over $\mathbb{F}_7$ b
 
 **Lagrange interpolation** is a method for finding the polynomial that passes through specified points with given values.
 
-Given $d+1$ distinct points $(x_0, y_0), \dots, (x_d, y_d)$, there is a unique polynomial of degree at most $d$ passing through all of them:
+First, distinguish the number of interpolation points from the degree bound. Assume that all interpolation points have distinct $x$-coordinates. With $n$ points, the standard choice is a degree bound of $n-1$. For a fixed degree bound $d$, the cases are:
+
+| Number of points and degree bound | Existence and uniqueness |
+| ---------------------------------- | ------------------------ |
+| $n=d+1$                            | For any specified values, exactly one polynomial of degree at most $d$ exists |
+| $n<d+1$                            | An interpolating polynomial exists, but the degree bound alone does not make it unique |
+| $n>d+1$                            | It exists only if the values fit a polynomial of degree at most $d$; if it exists, it is unique |
+
+Now take the standard case: $d+1$ distinct points $(x_0, y_0), \dots, (x_d, y_d)$ and degree bound $d$. The Lagrange formula constructs a polynomial passing through all the specified values, so it proves existence. Its uniqueness follows from the root-count theorem in Section 3.2.
 
 $$f(X) = \sum_{i=0}^{d} y_i \prod_{j \ne i} \frac{X - x_j}{x_i - x_j}.$$
 
