@@ -206,7 +206,7 @@ The following fundamental fact holds for polynomials over a field:
 
 This theorem has two roles in the next topics. In the next section, it explains why there can be at most one interpolating polynomial; in Section 4, it helps bound the error probability of checking at a random point. The absence of zero divisors in a field supports the root bound.
 
-For example, suppose two polynomials $f,g$ of degree at most two over $\mathbb{F}_7$ both pass through $(0,1),(1,2),(2,5)$. Passing through the same points means they take the same specified value at each input: $f(0)=g(0)=1$, $f(1)=g(1)=2$, and $f(2)=g(2)=5$. Their difference $h=f-g$ therefore satisfies $h(0)=1-1=0$, $h(1)=2-2=0$, and $h(2)=5-5=0$. So $h$ has three distinct roots. Since $f$ and $g$ have degree at most two, $h$ also has degree at most two. The root-count theorem says a nonzero polynomial of degree at most two has at most two roots. Therefore $h$ must be the zero polynomial, which means $f=g$. This proves there is at most one polynomial through the specified points. It does not yet prove existence; the Lagrange formula in the next section constructs one.
+In general, take $d+1$ distinct points $(x_0,y_0),\dots,(x_d,y_d)$ and suppose two polynomials $f$ and $g$, each of degree at most $d$, pass through all of them. Passing through the same points means that $f(x_i)=g(x_i)=y_i$ for every $i$. Their difference $h=f-g$ therefore satisfies $h(x_i)=f(x_i)-g(x_i)=y_i-y_i=0$ at all $d+1$ points. Thus $h$ has $d+1$ distinct roots. Since $f$ and $g$ have degree at most $d$, $h$ also has degree at most $d$. The root-count theorem says a nonzero polynomial of degree at most $d$ can have at most $d$ roots. Therefore $h$ must be the zero polynomial, which means $f=g$. This proves that for any degree bound $d$, there is at most one polynomial of degree at most $d$ through the $d+1$ specified points. The root-count theorem alone does not prove existence; the Lagrange formula in the next section constructs such a polynomial.
 
 ### 3.3 Lagrange interpolation
 
@@ -252,7 +252,7 @@ First view the construction as a curve over the reals. Interpolate $(0,1),(1,2),
 
 $$f(X)=1\ell_0(X)+2\ell_1(X)+5\ell_2(X)=X^2+1.$$
 
-At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-7 compares recovering a quadratic from three points with recovering a cubic from four. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
+At each prescribed point exactly one basis is one. Adding the weighted bases gives $X^2+1$. Figure 03-7 shows two instances of the general rule that $n$ points correspond to degree bound $n-1$: the left panel has $d=2,n=3$, and the right has $d=3,n=4$. The figure illustrates these two cases; the root-count argument in Section 3.2 applies to every $d$. The degree bound is essential: without it, other polynomials can pass through the same prescribed points.
 
 <PolynomialVisual kind="interpolation" number="7" :en="true" />
 
