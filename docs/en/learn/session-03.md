@@ -19,7 +19,7 @@ import WitnessPolynomialExample from "../../.vitepress/theme/WitnessPolynomialEx
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 5, 2026
+Last updated: December 6, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -214,7 +214,11 @@ Given $d+1$ distinct points $(x_0, y_0), \dots, (x_d, y_d)$, there is a unique p
 
 $$f(X) = \sum_{i=0}^{d} y_i \prod_{j \ne i} \frac{X - x_j}{x_i - x_j}.$$
 
-In this formula, each product is one at its designated point and zero at the other specified points. Weighting and adding these products gives the required values. **Given a degree bound and sufficiently many distinct points, coefficients and evaluation values specify the same polynomial.** Arithmetization will turn tables into polynomials; a **polynomial commitment** is a cryptographic commitment that binds its creator to a polynomial and supports proofs of selected evaluation values. Notice why both representations are useful.
+Each product in the formula is a **Lagrange basis polynomial**. For example, over $\mathbb{F}_7$, take the specified points $x_0=0,x_1=1,x_2=2$. The basis polynomial for $x_0$ is
+
+$$\ell_0(X)=\frac{(X-1)(X-2)}{(0-1)(0-2)}=\frac{(X-1)(X-2)}{2}.$$
+
+Since $2^{-1}=4$ in $\mathbb{F}_7$, we get $\ell_0(0)=1$. The factors $X-1$ and $X-2$ make $\ell_0(1)=\ell_0(2)=0$. Thus this polynomial is 1 at its designated point and 0 at the other specified points. The other basis polynomials are constructed in the same way; multiplying each $\ell_i$ by its target value $y_i$ and adding them gives a polynomial with all the specified values. For example, the points $(0,1),(1,2),(2,5)$ determine $f(X)=X^2+1$. **Given a degree bound and sufficiently many distinct points, coefficients and evaluation values specify the same polynomial.** Arithmetization will turn tables into polynomials; a **polynomial commitment** is a cryptographic commitment that binds its creator to a polynomial and supports proofs of selected evaluation values. Notice why both representations are useful.
 
 The same correspondence has a linear-algebra form using a **Vandermonde matrix**. Write a degree-at-most-two polynomial as $f(X)=a_0+a_1X+a_2X^2$, and collect its coefficients in $c=(a_0,a_1,a_2)^T$. Its values $y=(f(x_0),f(x_1),f(x_2))^T$ at three points are
 
