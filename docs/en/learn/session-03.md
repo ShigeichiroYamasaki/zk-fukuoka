@@ -13,6 +13,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 import PolynomialVisual from "../../.vitepress/theme/PolynomialVisual.vue";
 import PolynomialRepresentations from "../../.vitepress/theme/PolynomialRepresentations.vue";
 import WitnessPolynomialExample from "../../.vitepress/theme/WitnessPolynomialExample.vue";
+import ExecutionTraceOverview from "../../.vitepress/theme/ExecutionTraceOverview.vue";
 </script>
 
 # Session 3: Algebra of finite fields and polynomials; probabilistic checking
@@ -47,15 +48,19 @@ The property to notice is that **distinct low-degree polynomials cannot agree at
 
 Here is how this preparation connects to witnesses for general computations. In Session 4, we translate a program into either a circuit (a composition of small operations) or an execution trace (the states at each computation step listed in order). We arrange inputs kept private by the prover and intermediate values so that the computation’s conditions all hold. That collection of values is a witness for the circuit or trace. The polynomials in this session do not directly construct the witness. They prepare a way to represent the computation record containing it and efficiently check whether its conditions hold.
 
-Points where two polynomials $p$ and $q$ agree are roots of their difference $h=p-q$. For example, let $p(x)=x^3+2x^2-2x+1$ and $q(x)=x^2+1$. Their difference is $h(x)=x(x+2)(x-1)$, which is zero only at $x=-2,0,1$. The two graphs therefore meet at three points. If distinct polynomials of degree at most 3 agreed at four points, their nonzero difference would have four roots. But a nonzero polynomial of degree at most 3 can have at most three roots. Figure 03-1 illustrates this root-count theorem with a concrete example over the real numbers.
+<ExecutionTraceOverview number="03-1" :en="true" />
 
-<StudyDiagram id="03-10" number="03-1" :en="true" />
+Figure 03-1 shows how states are recorded in step order and how the initial condition, state transitions, and final condition are checked. A concrete example with values appears later in Figure 03-4.
+
+Points where two polynomials $p$ and $q$ agree are roots of their difference $h=p-q$. For example, let $p(x)=x^3+2x^2-2x+1$ and $q(x)=x^2+1$. Their difference is $h(x)=x(x+2)(x-1)$, which is zero only at $x=-2,0,1$. The two graphs therefore meet at three points. If distinct polynomials of degree at most 3 agreed at four points, their nonzero difference would have four roots. But a nonzero polynomial of degree at most 3 can have at most three roots. Figure 03-2 illustrates this root-count theorem with a concrete example over the real numbers.
+
+<StudyDiagram id="03-10" number="03-2" :en="true" />
 
 The same polynomial can be represented in several forms: a coefficient list, an expression, an evaluation table, or a graph. The coefficient list and expression describe the polynomial’s rule. An evaluation table records values only at selected inputs. A graph over the real numbers represents every input $x$ by the coordinate $(x,f(x))$; each row in an evaluation table is one selected point on that graph. Thus, the coefficient list and expression describe the whole polynomial, while an evaluation table contains information only at selected points. To determine the polynomial uniquely from a table, we need a degree bound. If its degree is at most $d$, values at $d+1$ or more distinct points determine it. Over a finite field, inputs and values are discrete, so we do not join them with continuous graph lines.
 
-Figure 03-2 checks these relationships using $f(X)=X^2+1$. Its coefficient list $(a_0,a_1,a_2)=(1,0,1)$ represents $f(X)=a_0+a_1X+a_2X^2$. The symbol $X$ has not yet been assigned an input. Substituting the evaluation points $x=0,1,2$ gives the values $1,2,5$, respectively. The table rows $(0,1),(1,2),(2,5)$ appear as the same coordinate points on a graph over the real numbers.
+Figure 03-3 checks these relationships using $f(X)=X^2+1$. Its coefficient list $(a_0,a_1,a_2)=(1,0,1)$ represents $f(X)=a_0+a_1X+a_2X^2$. The symbol $X$ has not yet been assigned an input. Substituting the evaluation points $x=0,1,2$ gives the values $1,2,5$, respectively. The table rows $(0,1),(1,2),(2,5)$ appear as the same coordinate points on a graph over the real numbers.
 
-<PolynomialRepresentations number="03-2" :en="true" />
+<PolynomialRepresentations number="03-3" :en="true" />
 
 In this example, the coefficient list, expression, evaluation table, and graph give different views of the same polynomial. Finding a polynomial from its evaluation values is called “interpolation.” Section 3.3 explains why we need a degree bound and distinct evaluation points.
 
@@ -70,9 +75,9 @@ Each left-hand side is a **polynomial** in the wire values. Substituting those v
 
 The two kinds of polynomials have different roles. A **circuit constraint polynomial** takes wire values and returns a gate residual. The **trace interpolation polynomial** takes a step index and returns the recorded value. An incorrect trace can also be interpolated, so correctness still requires checking the constraints. Session 4 assigns a check point to each constraint and shows how polynomial divisibility can express that the residual is zero at all those points.
 
-Figure 03-3 illustrates these relationships with a computation over $\mathbb{F}_{17}$, the finite field of remainders 0 through 16 modulo 17. Let the private input, known to the prover but not disclosed, be $r_0=3$. Squaring it gives $r_1=9$, then adding 1 gives the public output $r_2=10$, which is also shown to the verifier. The constraints are $r_1-r_0^2=0$ and $r_2-r_1-1=0$. The execution trace lists the values $(3,9,10)$ at step indices $0,1,2$. The interpolating polynomial is $R(X)=6X^2+3$; over this field, $R(0)=3$, $R(1)=9$, and $R(2)=10$. Section 2 explains finite fields in more detail.
+Figure 03-4 illustrates these relationships with a computation over $\mathbb{F}_{17}$, the finite field of remainders 0 through 16 modulo 17. Let the private input, known to the prover but not disclosed, be $r_0=3$. Squaring it gives $r_1=9$, then adding 1 gives the public output $r_2=10$, which is also shown to the verifier. The constraints are $r_1-r_0^2=0$ and $r_2-r_1-1=0$. The execution trace lists the values $(3,9,10)$ at step indices $0,1,2$. The interpolating polynomial is $R(X)=6X^2+3$; over this field, $R(0)=3$, $R(1)=9$, and $R(2)=10$. Section 2 explains finite fields in more detail.
 
-<WitnessPolynomialExample number="03-3" :en="true" />
+<WitnessPolynomialExample number="03-4" :en="true" />
 
 The upper half of the figure represents the same computation as an arithmetic circuit and as an execution trace; the lower half represents the trace values as an evaluation table and an interpolating polynomial. The private input $r_0=3$ and intermediate value $r_1=9$ form the witness, and together with the public output $r_2=10$ they satisfy both constraints. However, the fact that $R$ passes through the table values does not prove the computation is correct. We must check the constraints themselves. Session 4 develops this combination of representing a computation record with polynomials and checking its constraints.
 
@@ -182,7 +187,7 @@ The quotient is $X+1$ and the remainder is 2, so divisibility fails. This differ
 
 The coefficient list, the formal polynomial, and an evaluation at a point are related but distinct objects. The diagram summarizes these three stages and why a degree bound plus several points is needed to recover the original polynomial from evaluations.
 
-<StudyDiagram id="03-7" number="03-4" :en="true" />
+<StudyDiagram id="03-7" number="03-5" :en="true" />
 
 ### 3.2 The basic theorem on the number of roots
 
@@ -194,9 +199,9 @@ This theorem has two roles in the next topics. In the next section, it explains 
 
 In general, take $d+1$ distinct points $(x_0,y_0),\dots,(x_d,y_d)$ and suppose two polynomials $f$ and $g$, each of degree at most $d$, pass through all of them. Passing through the same points means that $f(x_i)=g(x_i)=y_i$ for every $i$. Their difference $h=f-g$ therefore satisfies $h(x_i)=f(x_i)-g(x_i)=y_i-y_i=0$ at all $d+1$ points. Thus $h$ has $d+1$ distinct roots. Since $f$ and $g$ have degree at most $d$, $h$ also has degree at most $d$. The root-count theorem says a nonzero polynomial of degree at most $d$ can have at most $d$ roots. Therefore $h$ must be the zero polynomial, which means $f=g$. This proves that for any degree bound $d$, there is at most one polynomial of degree at most $d$ through the $d+1$ specified points. The root-count theorem alone does not prove existence; the Lagrange formula in the next section constructs such a polynomial.
 
-Figure 03-5 illustrates this general argument with two concrete cases. The left panel uses three points for degree bound 2; the right uses four points for degree bound 3. In both, one more distinct point than the degree bound determines a unique polynomial. The root-count proof above applies to every degree bound $d$.
+Figure 03-6 illustrates this general argument with two concrete cases. The left panel uses three points for degree bound 2; the right uses four points for degree bound 3. In both, one more distinct point than the degree bound determines a unique polynomial. The root-count proof above applies to every degree bound $d$.
 
-<PolynomialVisual kind="interpolation" number="5" :en="true" />
+<PolynomialVisual kind="interpolation" number="6" :en="true" />
 
 ### 3.3 Lagrange interpolation
 
@@ -260,7 +265,7 @@ At each prescribed point exactly one basis is one. Adding the weighted bases giv
 
 Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod7$. Coordinates no longer describe the real curve.
 
-<StudyDiagram id="03-2" number="03-6" :en="true" />
+<StudyDiagram id="03-2" number="03-7" :en="true" />
 
 #### Reed–Solomon codes: using evaluation values to correct errors
 
@@ -278,9 +283,9 @@ Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to constr
 
 Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
 
-At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-7 shows correction of one error and recovery from two erasures.
+At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-8 shows correction of one error and recovery from two erasures.
 
-<StudyDiagram id="03-12" number="03-7" :en="true" />
+<StudyDiagram id="03-12" number="03-8" :en="true" />
 
 ### 3.4 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
 
@@ -327,13 +332,13 @@ Section 3.3 showed that evaluating a low-degree polynomial over a finite field p
 
 An **IOP (Interactive Oracle Proof)** is an interactive proof in which the prover and verifier exchange messages over several rounds. Here, an **oracle** is a long message fixed by the prover. Instead of receiving the whole message, the verifier can query only selected locations. Fixing each round's message before those queries lets the verifier use a few values to inspect a property of a large table. A **challenge** is a random value chosen by the verifier for a check; a **query** asks for the value at a selected position in the fixed table.
 
-Figure 03-8 shows a two-round **public-coin** example, where the verifier also reveals its random challenges to the prover. Queries in the diagram are the verifier's local reads from messages that have already been fixed.
+Figure 03-9 shows a two-round **public-coin** example, where the verifier also reveals its random challenges to the prover. Queries in the diagram are the verifier's local reads from messages that have already been fixed.
 
-<StudyDiagram id="03-13" number="03-8" :en="true" />
+<StudyDiagram id="03-13" number="03-9" :en="true" />
 
-**FRI (Fast Reed–Solomon IOP of Proximity)** is a low-degree testing protocol in the IOP framework. It checks whether the fraction of positions in a supplied evaluation table that differ from a low-degree polynomial's evaluation table is sufficiently small—in other words, whether the table is close to a Reed–Solomon codeword. A **proximity test** measures how close a supplied table is, by the fraction of differing positions, to a table with the required property. In FRI, after the prover fixes an evaluation table, the verifier uses random challenges to shrink the table in stages and checks consistency between stages with a few queries. Figure 03-9 gives an overview of this interaction and table reduction. The following subsection works through the reduction step; Session 6 covers the full protocol checks.
+**FRI (Fast Reed–Solomon IOP of Proximity)** is a low-degree testing protocol in the IOP framework. It checks whether the fraction of positions in a supplied evaluation table that differ from a low-degree polynomial's evaluation table is sufficiently small—in other words, whether the table is close to a Reed–Solomon codeword. A **proximity test** measures how close a supplied table is, by the fraction of differing positions, to a table with the required property. In FRI, after the prover fixes an evaluation table, the verifier uses random challenges to shrink the table in stages and checks consistency between stages with a few queries. Figure 03-10 gives an overview of this interaction and table reduction. The following subsection works through the reduction step; Session 6 covers the full protocol checks.
 
-<StudyDiagram id="03-14" number="03-9" :en="true" />
+<StudyDiagram id="03-14" number="03-10" :en="true" />
 
 FRI performs its table and challenge arithmetic over finite fields. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. An **evaluation domain** is the set of input points at which a polynomial is evaluated. A larger choice set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
 
@@ -341,9 +346,9 @@ FRI performs its table and challenge arithmetic over finite fields. Some constru
 
 The previous section introduced FRI as an IOP that fixes an evaluation table, then uses random challenges and queries to test low-degree structure. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
 
-FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-10 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
+FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-11 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
 
-<StudyDiagram id="03-11" number="03-10" :en="true" />
+<StudyDiagram id="03-11" number="03-11" :en="true" />
 
 Folding does not mean arbitrarily discarding half the table, and it is different from convolution in signal processing. Nor does the ability to compute a folded table prove that the original table came from a low-degree polynomial. This section explains the operation itself; Session 6 covers the complete FRI protocol, including post-commitment challenges, query consistency checks, and the final degree test.
 
@@ -365,11 +370,11 @@ $$\operatorname{Fold}_{\alpha}[f](x^2)
 
 For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{even}}(Y)+\alpha f_{\mathrm{odd}}(Y)$, with half the degree bound. Replacing $x$ by $-x$ gives the same value.
 
-Figure 03-11 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
+Figure 03-12 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" number="03-11" :en="true" />
+<StudyDiagram id="03-8" number="03-12" :en="true" />
 
-In the scatter plot in Figure 03-11, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
+In the scatter plot in Figure 03-12, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
 
 In the table, let $E=f_{\mathrm{even}}(Y)$ and $O=f_{\mathrm{odd}}(Y)$. The last column is $E+2O$; every value is reduced modulo 17.
 
@@ -409,9 +414,9 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" number="03-12" :en="true" />
+<StudyDiagram id="03-9" number="03-13" :en="true" />
 
-Figure 03-12 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
+Figure 03-13 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -429,9 +434,9 @@ To compare two polynomials, take $h=f-g$. If they differ, $h$ is nonzero, so acc
 
 What becomes small here is the number of points checked. Computing an evaluation is not automatically cheap. The argument also fails if polynomials can be chosen after seeing the test point. A proof system must fix them first and authenticate the required evaluations.
 
-Figure 03-12 introduced this example as a graph. Here, Figure 03-13 and Table 03-4 count the candidate points where the difference is zero. Figure 03-14 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
+Figure 03-13 introduced this example as a graph. Here, Figure 03-14 and Table 03-4 count the candidate points where the difference is zero. Figure 03-15 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
 
-<PolynomialVisual kind="testing" number="13" :en="true" />
+<PolynomialVisual kind="testing" number="14" :en="true" />
 
 
 
