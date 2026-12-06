@@ -204,7 +204,9 @@ The following fundamental fact holds for polynomials over a field:
 
 > **Theorem:** If $f(X) \in K[X]$ is not identically zero and has degree $d$, where $K$ is a field, then $f$ has at most $d$ roots.
 
-Read this theorem from the perspective of checking. For a nonzero polynomial, the number of locations where a random evaluation might be zero is bounded by its degree. The absence of zero divisors in a field supports this bound. Next, we extend the idea to several variables.
+This theorem has two roles in the next topics. In the next section, it explains why there can be at most one interpolating polynomial; in Section 4, it helps bound the error probability of checking at a random point. The absence of zero divisors in a field supports the root bound.
+
+For example, suppose two polynomials of degree at most two over $\mathbb{F}_7$ both pass through $(0,1),(1,2),(2,5)$. Their difference $h=f-g$ has degree at most two, but has all three distinct elements $0,1,2$ as roots. A nonzero polynomial of degree at most two can have at most two roots, so $h$ must be the zero polynomial. Thus $f=g$: there is at most one such polynomial. The root theorem alone does not show that one exists. In the next section, Lagrange basis polynomials construct one, proving existence as well as uniqueness.
 
 ### 3.3 Lagrange interpolation
 
