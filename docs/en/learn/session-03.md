@@ -139,7 +139,7 @@ $\mathbb{F}_p[X]$ is the set of univariate polynomials with finite-field coeffic
 
 $$f(X) = q(X) g(X) + r(X), \qquad \deg r < \deg g.$$
 
-This section reviews basic polynomial operations. Section 3.4 shows how conditions at specified points can be collected into one divisibility condition, meaning that the remainder is zero.
+This section reviews basic polynomial operations. Section 3.5 shows how conditions at specified points can be collected into one divisibility condition, meaning that the remainder is zero.
 
 A polynomial describes a computation before an input is substituted. For example, $f(X)=X^2+1$ represents “square the input and add 1.” Substituting $X=2$ gives $f(2)=5$, the result for that input. **Equality of polynomials is different from equality of their values at one point.** This distinction motivates later probabilistic tests.
 
@@ -267,29 +267,37 @@ Now read the same $X^2+1$ over $\mathbb{F}_7$: for example, $f(3)=10\equiv3\pmod
 
 <StudyDiagram id="03-2" number="03-7" :en="true" />
 
-#### Reed–Solomon codes: using evaluation values to correct errors
+### 3.4 Reed–Solomon codes: codeword definition and error correction {#reed-solomon-code}
 
-**A Reed–Solomon (RS) code** represents data with a polynomial over a finite field and evaluates that polynomial at multiple points to correct errors or missing data. Each finite-field element is a **symbol**, one value in the encoded data sequence; the ordered list of evaluation values is a **codeword**.
+A **Reed–Solomon (RS) code** adds redundancy to data by evaluating a degree-bounded polynomial over a finite field at several points. One finite-field element is a **symbol**; an ordered list of symbols is a **codeword**.
 
-Use $K=\mathbb F_8$, constructed in Section 2.4. Choose coefficients and evaluation points from $K$, and write the polynomial using a separate indeterminate $X$. For example, evaluating $f(X)=1+X$ at the ordered points $D=(0,1,\alpha,\alpha+1)$ gives
+Write a finite field with $q$ elements as $\mathbb F_q$, and let $D=(a_1,\ldots,a_n)$ be $n$ distinct evaluation points. For $1\le k\le n\le q$, encode a polynomial $f$ of degree less than $k$ as
 
 $$
-(f(0),f(1),f(\alpha),f(\alpha+1))=(1,0,1+\alpha,\alpha).
+\mathrm{Enc}_{D,k}(f)=(f(a_1),\ldots,f(a_n))\in\mathbb F_q^n.
 $$
 
-Here two coefficients produce four symbols, adding redundancy to the original data. Values at any two distinct points determine a degree-at-most-one polynomial by Lagrange interpolation. This is a codeword of a $[4,2,3]_8$ RS code. The notation gives its length (4), dimension (2 independent field-symbol coefficients), minimum distance (3), and alphabet $\mathbb F_8$. The minimum distance is the smallest number of positions in which two distinct codewords differ; Session 5 explains its relation to error correction.
+The resulting RS code is
 
-Do not reduce powers of $X$ modulo $T^3+T+1$. The variable $T$ is used to construct the coefficient field $K$, while $X$ is the indeterminate in the polynomial ring $K[X]$. After substituting $X=\alpha$, however, use $\alpha^3=\alpha+1$ to calculate the value. In general, an irreducible polynomial of degree $s$ constructs a field with $q=p^s$ elements, so an ordinary RS code can use up to $q$ distinct evaluation points (or up to $q-1$ if restricted to nonzero points). The field size and the degree bound of the encoded polynomial are separate parameters.
+$$
+\mathrm{RS}_{D,k}=\{\mathrm{Enc}_{D,k}(f)\mid f\in\mathbb F_q[X],\ \deg f<k\}.
+$$
 
-Now use the earlier example $f(X)=X^2+1$ to see how an RS code repairs errors and missing values. An **error** replaces a symbol, and its position is not known in advance. An **erasure** is a missing symbol whose position is known. Decoding looks for the evaluation sequence of a polynomial within the degree bound that is closest to the received sequence.
+Each codeword is a sequence of $n$ symbols; $n$ is the code's **length**. The set from which each symbol is chosen, here $\mathbb F_q$, is its **alphabet**. A polynomial of degree less than $k$ has $k$ coefficients. Since there are at least $k$ distinct evaluation points, two such polynomials that agree at every point must be identical: their difference would otherwise have at least $k$ roots despite having degree at most $k-1$. Thus the evaluation map is one-to-one, and the codewords form a $k$-dimensional vector space over $\mathbb F_q$ with $q^k$ elements. This $k$ is the code's **dimension**.
 
-At $D=\{0,1,2,3,4\}$, the codeword is $[1,2,5,3,3]$. It belongs to a $[5,3,3]_7$ RS code: length 5, dimension 3, minimum distance 3. Thus this code uniquely corrects up to one error at an unknown position or up to two erasures at known positions. Figure 03-8 shows correction of one error and recovery from two erasures.
+The parameters of an RS code are written $[n,k,d]_q$: $n$ is the length, $k$ the dimension, $d$ the minimum distance (the smallest number of positions in which distinct codewords differ), and $\mathbb F_q$ the alphabet. The minimum distance is
+
+$$d=n-k+1.$$
+
+Indeed, the difference between distinct codewords is the evaluation vector of a nonzero polynomial of degree at most $k-1$. By the root-count theorem in Section 3.2, it can vanish at no more than $k-1$ evaluation points, so two codewords differ in at least $n-k+1$ positions.
+
+The example in Figure 03-8 evaluates $f(X)=X^2+1$ over $\mathbb F_7$ at $D=(0,1,2,3,4)$. Its codeword is $(1,2,5,3,3)$ in a $[5,3,3]_7$ RS code. An **error** changes a symbol at a position that is not known in advance; an **erasure** is a missing symbol whose position is known. Since the minimum distance is 3, this code uniquely corrects up to one error or up to two erasures. The figure shows these two correction cases.
 
 <StudyDiagram id="03-12" number="03-8" :en="true" />
 
-### 3.4 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
+### 3.5 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
 
-Section 3.2 established that a nonzero polynomial of degree $d$ has at most $d$ roots. Section 3.3 showed how values in a table can be represented by one polynomial. Now ask how conditions at several specified points can be expressed as a single algebraic condition. The key is to express roots as polynomial factors.
+Section 3.2 established that a nonzero polynomial of degree $d$ has at most $d$ roots. Section 3.3 showed how values in a table can be represented by one polynomial, and Section 3.4 treated its evaluations as an RS codeword. Now ask how conditions at several specified points can be expressed as a single algebraic condition. The key is to express roots as polynomial factors.
 
 To connect these ideas, translate roots into divisibility. Division of $f$ by $X-a$ leaves a constant remainder $r$. Substituting $X=a$ gives $r=f(a)$, hence the factor theorem:
 
@@ -311,7 +319,7 @@ $$F=X^3+6=(X+3)(X^2+4X+2)=(X+3)Z_D.$$
 
 Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. The conditions at all specified points correspond to a zero remainder after division by the vanishing polynomial. The next subsection applies this correspondence to arithmetic constraints.
 
-#### 3.4.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
+#### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
 A **QAP (Quadratic Arithmetic Program)** is an arithmetization method that assigns each arithmetic constraint (an equation over a finite field that variables must satisfy under addition or multiplication) to a distinct point and represents a candidate assignment (a proposed tuple of values for the computation's variables) with polynomials. Here we focus on why the condition for satisfying the constraints becomes polynomial divisibility, rather than constructing a full QAP. The preceding $F,G$ example isolates this algebraic mechanism; it is not itself a QAP for a program.
 
@@ -326,9 +334,9 @@ Two distinctions matter. First, $F\equiv0\pmod{Z_D}$ means zero remainder, not t
 A later random-point test checks whether $F-HZ_D$ is zero for fixed, degree-bounded $F,H$. It must not allow the quotient value to be chosen after seeing the point. Reuse this correspondence in [Session 4's QAP construction](./session-04#_4-1-from-r1cs-to-qap) and the [interpolation and divisibility guide](./terms/polynomials).
 
 
-### 3.5 IOP and FRI: checking evaluation tables with a few queries {#iop-fri-overview}
+### 3.6 IOP and FRI: checking evaluation tables with a few queries {#iop-fri-overview}
 
-Section 3.3 showed that evaluating a low-degree polynomial over a finite field produces a Reed–Solomon codeword. How can a verifier check whether a large table sent by a prover is close to such an evaluation table without reading every entry? We introduce a framework that combines interaction with queries to a few table locations, then place a low-degree testing protocol in that framework.
+Section 3.4 showed that evaluating a low-degree polynomial over a finite field produces a Reed–Solomon codeword. How can a verifier check whether a large table sent by a prover is close to such an evaluation table without reading every entry? We introduce a framework that combines interaction with queries to a few table locations, then place a low-degree testing protocol in that framework.
 
 An **IOP (Interactive Oracle Proof)** is an interactive proof in which the prover and verifier exchange messages over several rounds. Here, an **oracle** is a long message fixed by the prover. Instead of receiving the whole message, the verifier can query only selected locations. Fixing each round's message before those queries lets the verifier use a few values to inspect a property of a large table. A **challenge** is a random value chosen by the verifier for a check; a **query** asks for the value at a selected position in the fixed table.
 
@@ -342,7 +350,7 @@ Figure 03-9 shows a two-round **public-coin** example, where the verifier also r
 
 FRI performs its table and challenge arithmetic over finite fields. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. An **evaluation domain** is the set of input points at which a polynomial is evaluated. A larger choice set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
 
-#### 3.5.1 Folding: reducing an evaluation table in FRI {#fri-polynomial-folding}
+#### 3.6.1 Folding: reducing an evaluation table in FRI {#fri-polynomial-folding}
 
 The previous section introduced FRI as an IOP that fixes an evaluation table, then uses random challenges and queries to test low-degree structure. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
 

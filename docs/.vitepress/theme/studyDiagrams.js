@@ -308,19 +308,19 @@ export const diagrams = {
     ]
   },
   "03-12": {
-    "section": "3.3",
+    "section": "3.4",
     "type": "rs-correction",
     "title": [
-      "Reed–Solomon符号で誤りと欠落を訂正する",
-      "Correcting errors and missing symbols with Reed–Solomon codes"
+      "Reed–Solomon符号で誤りと消失を訂正する",
+      "Correcting errors and erasures with Reed–Solomon codes"
     ],
     "lead": [
-      "別の例として，f(X)=X²+1 を F₇ 上の D={0,1,2,3,4} で評価する．符号語は [1,2,5,3,3] で，[5,3,3]₇ 符号の最小距離は3である．このため，位置の分からない誤りを1個，または位置の分かる欠落を2個まで一意に訂正できる．",
-      "As a second example, evaluate f(X)=X²+1 over F₇ at D={0,1,2,3,4}. The codeword is [1,2,5,3,3]. This [5,3,3]₇ code has minimum distance 3, so it can uniquely correct one error at an unknown position or up to two erasures at known positions."
+      "最小距離から得られる訂正能力を，位置不明の誤りと位置既知の消失の二つの場合で比べる．",
+      "The figure compares the correction capability implied by minimum distance for an error at an unknown position and erasures at known positions."
     ],
     "alt": [
-      "左図では正しい評価値と一箇所誤った受信値を異なる記号で示し，右図では三つの既知の評価値から二つの欠落値を補間で復元する．点は F₇ の値であり，線で結ばない．",
-      "The left graph shows the correct evaluations and one corrupted received value with different markers. The right graph reconstructs two missing values by interpolation from three known points. Values are in F₇ and are not connected by lines."
+      "左図は位置不明の誤りを含む受信列を符号語と比べ，右図は位置が既知の二つの消失を残りの評価値から補間して復元する．点は F₇ の値であり，線で結ばない．",
+      "The left panel compares a codeword with a received word containing an error at an unknown position. The right panel reconstructs two erasures at known positions by interpolating from the remaining evaluations. Values are in F₇ and are not connected by lines."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
@@ -347,10 +347,10 @@ export const diagrams = {
         ]
       },
       {
-        "title": ["2個の欠落：既知の位置を補間する", "Two erasures: interpolate the known missing positions"],
+        "title": ["2個の消失：既知の位置を補間する", "Two erasures: interpolate the known positions"],
         "description": [
-          "x=1 と x=3 の位置は分かるが値が欠けている．残る三つの相異なる評価点から次数2以下の多項式を補間し，f(1)=2 と f(3)=3 を復元する．",
-          "The locations x=1 and x=3 are known, but their values are missing. Interpolating the degree-at-most-2 polynomial from the three remaining distinct evaluations recovers f(1)=2 and f(3)=3."
+          "x=1 と x=3 の値が消失している．残る三つの相異なる評価点から次数2以下の多項式を補間し，二つの値を復元する．",
+          "The values at x=1 and x=3 are erased. Interpolating the degree-at-most-2 polynomial from the three remaining distinct evaluations recovers them."
         ],
         "series": [
           {

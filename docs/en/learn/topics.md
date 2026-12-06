@@ -2,7 +2,7 @@
 
 88 topics extracted from the current text of Sessions 1–15, organized into 11 subject areas. Each session link opens the relevant section, so you can follow a concept from its definition to its applications and comparisons.
 
-Updated: September 27, 2026
+Updated: December 6, 2026
 
 [New to the subject? Start with prerequisites and supplementary resources.](./foundations)
 
@@ -83,7 +83,7 @@ Updated: September 27, 2026
 
 | Topic | Lecture sections |
 | --- | --- |
-| Reed–Solomon codes, codewords and encoding | [Session 5 §2.1](./session-05#_2-1-definition) |
+| Reed–Solomon codes, codewords and encoding | [Session 3 §3.4](./session-03#reed-solomon-code) / [Session 5 §2.1](./session-05#_2-1-definition) |
 | Minimum distance, unique decoding and error correction | [Session 5 §2.2](./session-05#_2-2-minimum-distance) / [Session 5 §2.3](./session-05#_2-3-error-correcting-capability) |
 | The Singleton bound and MDS codes | [Session 5 §2.3](./session-05#_2-3-error-correcting-capability) |
 | Shannon and Hamming bounds; stochastic versus worst-case errors | [Session 5 §3.1](./session-05#_3-1-two-different-error-models) / [Session 5 §3.2](./session-05#_3-2-why-this-distinction-matters-for-proof-systems) |

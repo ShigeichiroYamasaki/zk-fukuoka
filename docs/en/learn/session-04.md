@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../../.vitepress/theme/Arithmetization
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 5, 2026
+Last updated: December 6, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -212,7 +212,7 @@ R1CS reuses the same variable across constraints, so equality of those occurrenc
 ### 4.1 From R1CS to QAP
 
 ::: tip Prerequisites for QAP
-Review the mathematical foundations of division with remainder, the factor theorem, and vanishing polynomials in [Session 3, Section 3.4](./session-03#qap-polynomial-prerequisites). For the QAP divisibility condition and quotient degree bounds that apply these ideas to arithmetic constraints, see [the QAP subsection](./session-03#qap-divisibility). Start at Section 3.1 for the distinction between a field and a polynomial ring.
+Review the mathematical foundations of division with remainder, the factor theorem, and vanishing polynomials in [Session 3, Section 3.5](./session-03#qap-polynomial-prerequisites). For the QAP divisibility condition and quotient degree bounds that apply these ideas to arithmetic constraints, see [the QAP subsection](./session-03#qap-divisibility). Start at Section 3.1 for the distinction between a field and a polynomial ring.
 :::
 
 R1CS represents constraints as matrix rows. Now assign distinct evaluation points to the rows and represent each column by a polynomial. Moving to QAP means reading the same constraints as polynomial evaluations. This is where Session 3’s [Lagrange interpolation](./terms/polynomials) is needed.

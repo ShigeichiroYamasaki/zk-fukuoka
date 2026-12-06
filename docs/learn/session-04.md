@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWor
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月5日
+最終更新日付：2026年12月6日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第4回](./#session-4) · [第4回の演習](../exercises/session-04)
 
@@ -219,7 +219,7 @@ R1CSは同じ変数を複数の制約で共有するため，その変数が同�
 ### 4.1 R1CSからQAPへ
 
 ::: tip QAPの前提を確認する
-商と剰余，因数定理，消失多項式の数学的基礎は[第3回・3.4節](./session-03#qap-polynomial-prerequisites)で，それを算術制約に使うQAPの整除性と商の次数上限は[同節のQAP小節](./session-03#qap-divisibility)で，具体例とともに確認できます．体と多項式環の違いは同じ第3節の3.1節から読んでください．
+商と剰余，因数定理，消失多項式の数学的基礎は[第3回・3.5節](./session-03#qap-polynomial-prerequisites)で，それを算術制約に使うQAPの整除性と商の次数上限は[同節のQAP小節](./session-03#qap-divisibility)で，具体例とともに確認できます．体と多項式環の違いは同じ第3節の3.1節から読んでください．
 :::
 
 R1CSでは，制約を行列の各行として表した．次に，行番号に相異なる評価点を対応させ，各列の値を[多項式で表してみよう](./terms/polynomials)．同じ制約を，多項式の値として読み直すのがQAPへの変換である．ここで，第3回のLagrange補間が必要になる．
