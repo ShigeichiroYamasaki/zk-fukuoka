@@ -206,7 +206,7 @@ The following fundamental fact holds for polynomials over a field:
 
 This theorem has two roles in the next topics. In the next section, it explains why there can be at most one interpolating polynomial; in Section 4, it helps bound the error probability of checking at a random point. The absence of zero divisors in a field supports the root bound.
 
-For example, suppose two polynomials of degree at most two over $\mathbb{F}_7$ both pass through $(0,1),(1,2),(2,5)$. Their difference $h=f-g$ has degree at most two, but has all three distinct elements $0,1,2$ as roots. A nonzero polynomial of degree at most two can have at most two roots, so $h$ must be the zero polynomial. Thus $f=g$: there is at most one such polynomial. The root theorem alone does not show that one exists. In the next section, Lagrange basis polynomials construct one, proving existence as well as uniqueness.
+For example, suppose two polynomials $f,g$ of degree at most two over $\mathbb{F}_7$ both pass through $(0,1),(1,2),(2,5)$. Passing through the same points means they take the same specified value at each input: $f(0)=g(0)=1$, $f(1)=g(1)=2$, and $f(2)=g(2)=5$. Their difference $h=f-g$ therefore satisfies $h(0)=1-1=0$, $h(1)=2-2=0$, and $h(2)=5-5=0$. So $h$ has three distinct roots. Since $f$ and $g$ have degree at most two, $h$ also has degree at most two. The root-count theorem says a nonzero polynomial of degree at most two has at most two roots. Therefore $h$ must be the zero polynomial, which means $f=g$. This proves there is at most one polynomial through the specified points. It does not yet prove existence; the Lagrange formula in the next section constructs one.
 
 ### 3.3 Lagrange interpolation
 
