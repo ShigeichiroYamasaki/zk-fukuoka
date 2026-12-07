@@ -323,17 +323,27 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 Section 1 represented each gate's computation by a constraint equation and checked the residual after substituting candidate values. Here, each gate condition is an **arithmetic constraint**, and the tuple of variable values substituted into it is a **candidate assignment**. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one polynomial divisibility condition. The candidate assignment itself is not turned directly into a single polynomial.
 
-Keep the wires separate from the polynomials $A,B,C$. A wire carries an input or an intermediate value through the circuit. In Figure 03-9, the candidate assignment, including the constant $1$, is the column vector
+**Constraint matrices** appear because we want to collect many gate equations in a uniform form. A single arithmetic constraint uses linear forms—weighted sums of wire values—on the two sides of a multiplication and on its right-hand side. For several constraints, list each form's coefficients in a row vector, then stack the row vectors for the same side into a matrix. In these matrices, **rows correspond to constraints and columns correspond to assignment coordinates**. A constraint matrix is therefore a table organizing the coefficients in the equations.
+
+A wire carries an input or an intermediate value through the circuit. In Figure 03-9, the candidate assignment, including the constant $1$, is the column vector
 
 $$\mathbf z=(1,r_0,r_1,r_2)^T=(1,3,9,10)^T.$$
 
-In a matrix representation, the rows of constraint matrices $\mathbf A,\mathbf B,\mathbf C$ form linear combinations of these wire values. The $j$th constraint has the form
+The three matrices $\mathbf A,\mathbf B,\mathbf C$ collect the coefficients of the linear forms used on the left factor, right factor, and right-hand side, respectively. In this example, those coefficients are
 
-$$ (\mathbf A\mathbf z)_j\,(\mathbf B\mathbf z)_j=(\mathbf C\mathbf z)_j. $$
+$$\mathbf A=\begin{bmatrix}0&1&0&0\\1&0&1&0\end{bmatrix},\qquad
+\mathbf B=\begin{bmatrix}0&1&0&0\\1&0&0&0\end{bmatrix},\qquad
+\mathbf C=\begin{bmatrix}0&0&1&0\\0&0&0&1\end{bmatrix}.$$
 
-The index $j$ identifies a constraint row; each parenthesized term is the value of that row's linear form applied to $\mathbf z$.
+For example, row 1 of $\mathbf A$ and $\mathbf B$ selects wire $r_0$, while row 1 of $\mathbf C$ selects $r_1$. In row 2, $\mathbf A$ adds the constant $1$ and $r_1$, $\mathbf B$ selects the constant $1$, and $\mathbf C$ selects $r_2$. Multiplying each matrix by the assignment vector returns the three values for every constraint row:
 
-For the first constraint, $r_0^2=r_1$, the $A$-side and $B$-side each select wire $r_0$, while the $C$-side selects wire $r_1$. Their values are therefore $3,3,9$, and $3\cdot3=9$. For the next constraint, $(r_1+1)\cdot1=r_2$, the $A$-side gives $r_1+1=10$, the $B$-side selects the constant $1$, and the $C$-side selects wire $r_2=10$, so $10\cdot1=10$. In this example, the $C$-side value happens to be the output wire of each gate. In general, each row of $A,B,C$ is a linear form that may combine several wires; $A,B,C$ do not name particular input or output wires.
+$$\mathbf A\mathbf z=(3,10)^T,\qquad \mathbf B\mathbf z=(3,1)^T,\qquad \mathbf C\mathbf z=(9,10)^T.$$
+
+Let $\circ$ denote entrywise multiplication (multiplying entries at matching positions). Then
+
+$$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z $$
+
+expresses both constraints, $r_0\cdot r_0=r_1$ and $(r_1+1)\cdot1=r_2$, in one vector equation. In general, $A,B,C$ do not name particular input or output wires; their rows are linear forms that may combine several wire values.
 
 The preceding $F,G$ example isolates the algebraic idea; Figure 03-9 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
 
