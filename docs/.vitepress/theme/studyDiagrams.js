@@ -684,6 +684,120 @@ export const diagrams = {
       {"kind": "verify", "label": ["整合性と最終次数を確認", "Check consistency and final degree"]}
     ]
   },
+  "03-15": {
+    "section": "3.5.1",
+    "type": "qap-example",
+    "title": [
+      "候補割当からQAPの整除性を確かめる",
+      "Check QAP divisibility from a candidate assignment"
+    ],
+    "lead": [
+      "各算術制約を別々の点に置き，候補割当から得た値を補間して多項式にする．各点での制約がすべて成立することは，残差多項式が消失多項式で割り切れることに対応する．",
+      "Place each arithmetic constraint at a distinct point, then interpolate the values obtained from a candidate assignment. All pointwise constraints hold exactly when the residual polynomial is divisible by the vanishing polynomial."
+    ],
+    "assignmentTitle": ["候補割当を用意する", "Choose a candidate assignment"],
+    "assignment": ["𝔽₁₇ 上で (x, y, t, z) = (2, 3, 6, 7)", "Over 𝔽₁₇: (x, y, t, z) = (2, 3, 6, 7)"],
+    "assignmentNote": [
+      "この割当で，制約 C₁: x·y=t と C₂: t+1=z を調べる．候補割当そのものを直接一本の多項式にするのではなく，各制約に代入して得た値を列ごとに補間する．",
+      "Check C₁: x·y=t and C₂: t+1=z under this assignment. The assignment itself is not directly turned into one polynomial; the values obtained by substituting it into each constraint are interpolated column by column."
+    ],
+    "constraintTitle": ["制約を別々の評価点に置く", "Place constraints at distinct evaluation points"],
+    "constraintIntro": [
+      "制約 C₁ を a₁=1，C₂ を a₂=2 に対応させる．表の各行で Aⱼ(z)Bⱼ(z)−Cⱼ(z)=0 なら，その点で残差が0である．",
+      "Assign C₁ to a₁=1 and C₂ to a₂=2. When Aⱼ(z)Bⱼ(z)−Cⱼ(z)=0 in a row, the residual vanishes at that point."
+    ],
+    "headers": [
+      ["算術制約", "Arithmetic constraint"],
+      ["対応点", "Point"],
+      ["Aⱼ(z)", "Aⱼ(z)"],
+      ["Bⱼ(z)", "Bⱼ(z)"],
+      ["Cⱼ(z)", "Cⱼ(z)"],
+      ["残差 AⱼBⱼ−Cⱼ", "Residual AⱼBⱼ−Cⱼ"]
+    ],
+    "rows": [
+      {"constraint": ["C₁: x·y=t", "C₁: x·y=t"], "values": ["a₁=1", "2", "3", "6", "0"]},
+      {"constraint": ["C₂: (t+1)·1=z", "C₂: (t+1)·1=z"], "values": ["a₂=2", "7", "1", "7", "0"]}
+    ],
+    "interpolationTitle": ["各列を補間し，QAP多項式を作る", "Interpolate each column to form the QAP polynomials"],
+    "interpolationIntro": [
+      "表の点を通る多項式を列ごとに求める．これらの多項式の評価値が，各制約行の値を再現する．",
+      "Find a polynomial through each column's table entries. Evaluating these polynomials reproduces the values in each constraint row."
+    ],
+    "polynomials": [
+      {"name": "A(X)", "value": "5X−3"},
+      {"name": "B(X)", "value": "−2X+5"},
+      {"name": "C(X)", "value": "X+5"}
+    ],
+    "checkTitle": ["点ごとの検査を多項式の整除性にまとめる", "Combine pointwise checks as polynomial divisibility"],
+    "residual": "F(X)=A(X)B(X)−C(X)=7X²+13X+14  (mod 17)",
+    "vanishing": "Z_D(X)=(X−1)(X−2)=X²+14X+2  (mod 17)",
+    "quotient": "H(X)=7 なので，F(X)=H(X)Z_D(X)",
+    "conclusion": [
+      "二つの制約点で残差が0であることは，F が Z_D で割り切れることと同値である．候補割当が有効なら剰余は0となる．",
+      "The residual vanishes at both constraint points exactly when F is divisible by Z_D. A valid candidate assignment gives zero remainder."
+    ],
+    "note": [
+      "以降の式はすべて 𝔽₁₇ 上で計算する．F は0多項式でなくてもよく，この例では F=7Z_D である．",
+      "All calculations are over 𝔽₁₇. F need not be the zero polynomial; in this example, F=7Z_D."
+    ]
+  },
+  "03-15": {
+    "section": "3.5.1",
+    "type": "qap-example",
+    "title": [
+      "候補割当からQAPの整除性を確かめる",
+      "Check QAP divisibility from a candidate assignment"
+    ],
+    "lead": [
+      "各算術制約を別々の点に置き，候補割当から得た値を補間して多項式にする．各点での制約がすべて成立することは，残差多項式が消失多項式で割り切れることに対応する．",
+      "Place each arithmetic constraint at a distinct point, then interpolate the values obtained from a candidate assignment. All pointwise constraints hold exactly when the residual polynomial is divisible by the vanishing polynomial."
+    ],
+    "assignmentTitle": ["候補割当を用意する", "Choose a candidate assignment"],
+    "assignment": ["𝔽₁₇ 上で (x, y, t, z) = (2, 3, 6, 7)", "Over 𝔽₁₇: (x, y, t, z) = (2, 3, 6, 7)"],
+    "assignmentNote": [
+      "この割当で，制約 C₁: x·y=t と C₂: t+1=z を調べる．候補割当そのものを直接一本の多項式にするのではなく，各制約に代入して得た値を列ごとに補間する．",
+      "Check C₁: x·y=t and C₂: t+1=z under this assignment. The assignment itself is not directly turned into one polynomial; the values obtained by substituting it into each constraint are interpolated column by column."
+    ],
+    "constraintTitle": ["制約を別々の評価点に置く", "Place constraints at distinct evaluation points"],
+    "constraintIntro": [
+      "制約 C₁ を a₁=1，C₂ を a₂=2 に対応させる．表の各行で Aⱼ(z)Bⱼ(z)−Cⱼ(z)=0 なら，その点で残差が0である．",
+      "Assign C₁ to a₁=1 and C₂ to a₂=2. When Aⱼ(z)Bⱼ(z)−Cⱼ(z)=0 in a row, the residual vanishes at that point."
+    ],
+    "headers": [
+      ["算術制約", "Arithmetic constraint"],
+      ["対応点", "Point"],
+      ["Aⱼ(z)", "Aⱼ(z)"],
+      ["Bⱼ(z)", "Bⱼ(z)"],
+      ["Cⱼ(z)", "Cⱼ(z)"],
+      ["残差 AⱼBⱼ−Cⱼ", "Residual AⱼBⱼ−Cⱼ"]
+    ],
+    "rows": [
+      {"constraint": ["C₁: x·y=t", "C₁: x·y=t"], "values": ["a₁=1", "2", "3", "6", "0"]},
+      {"constraint": ["C₂: (t+1)·1=z", "C₂: (t+1)·1=z"], "values": ["a₂=2", "7", "1", "7", "0"]}
+    ],
+    "interpolationTitle": ["各列を補間し，QAP多項式を作る", "Interpolate each column to form the QAP polynomials"],
+    "interpolationIntro": [
+      "表の点を通る多項式を列ごとに求める．これらの多項式の評価値が，各制約行の値を再現する．",
+      "Find a polynomial through each column's table entries. Evaluating these polynomials reproduces the values in each constraint row."
+    ],
+    "polynomials": [
+      {"name": "A(X)", "value": "5X−3"},
+      {"name": "B(X)", "value": "−2X+5"},
+      {"name": "C(X)", "value": "X+5"}
+    ],
+    "checkTitle": ["点ごとの検査を多項式の整除性にまとめる", "Combine pointwise checks as polynomial divisibility"],
+    "residual": "F(X)=A(X)B(X)−C(X)=7X²+13X+14  (mod 17)",
+    "vanishing": "Z_D(X)=(X−1)(X−2)=X²+14X+2  (mod 17)",
+    "quotient": "H(X)=7 なので，F(X)=H(X)Z_D(X)",
+    "conclusion": [
+      "二つの制約点で残差が0であることは，F が Z_D で割り切れることと同値である．候補割当が有効なら剰余は0となる．",
+      "The residual vanishes at both constraint points exactly when F is divisible by Z_D. A valid candidate assignment gives zero remainder."
+    ],
+    "note": [
+      "以降の式はすべて 𝔽₁₇ 上で計算する．F は0多項式でなくてもよく，この例では F=7Z_D である．",
+      "All calculations are over 𝔽₁₇. F need not be the zero polynomial; in this example, F=7Z_D."
+    ]
+  },
   "04-1": {
     "section": "3.3",
     "type": "flow",

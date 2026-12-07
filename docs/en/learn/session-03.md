@@ -325,7 +325,13 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 #### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
-A **QAP (Quadratic Arithmetic Program)** is an arithmetization method that assigns each arithmetic constraint (an equation over a finite field that variables must satisfy under addition or multiplication) to a distinct point and represents a candidate assignment (a proposed tuple of values for the computation's variables) with polynomials. Here we focus on why the condition for satisfying the constraints becomes polynomial divisibility, rather than constructing a full QAP. The preceding $F,G$ example isolates this algebraic mechanism; it is not itself a QAP for a program.
+A **QAP (Quadratic Arithmetic Program)** is an arithmetization method that assigns each arithmetic constraint (an equation over a finite field that variables must satisfy under addition or multiplication) to a distinct point. It substitutes a candidate assignment (a proposed tuple of values for the computation's variables) into each constraint, interpolates the resulting values, and checks them as polynomials. The candidate assignment itself is not turned directly into a single polynomial. Here we focus on why the condition for satisfying the constraints becomes polynomial divisibility, rather than constructing a full QAP. The preceding $F,G$ example isolates this algebraic mechanism; it is not itself a QAP for a program.
+
+Figure 03-9 uses two arithmetic constraints over $\mathbb F_{17}$ to show how a candidate assignment determines the values at constraint points, how those values are interpolated into polynomials $A,B,C$, and how the residual $F=AB-C$ is divisible by the vanishing polynomial $Z_D$ even though $F$ is not the zero polynomial.
+
+<StudyDiagram id="03-15" number="03-9" :en="true" />
+
+In the figure, the candidate values are substituted into each constraint row to compute $A_j(z),B_j(z),C_j(z)$. Each column is interpolated at the points $a_j$. Thus a zero residual in every row corresponds to the interpolated residual $F$ vanishing at every constraint point.
 
 In the construction used in Session 4, each constraint row $j$ corresponds to a distinct point $a_j$. The polynomials $A,B,C$ are built from the row coefficients and candidate assignment so that their evaluations at $a_j$ encode the values in that row. Thus the row condition $A(a_j)B(a_j)=C(a_j)$ says that the residual polynomial $F=AB-C$ vanishes there. All rows hold exactly when
 
@@ -344,13 +350,13 @@ Section 3.4 showed that evaluating a low-degree polynomial over a finite field p
 
 An **IOP (Interactive Oracle Proof)** is an interactive proof in which the prover and verifier exchange messages over several rounds. Here, an **oracle** is a long message fixed by the prover. Instead of receiving the whole message, the verifier can query only selected locations. Fixing each round's message before those queries lets the verifier use a few values to inspect a property of a large table. A **challenge** is a random value chosen by the verifier for a check; a **query** asks for the value at a selected position in the fixed table.
 
-Figure 03-9 shows a two-round **public-coin** example, where the verifier also reveals its random challenges to the prover. Queries in the diagram are the verifier's local reads from messages that have already been fixed.
+Figure 03-10 shows a two-round **public-coin** example, where the verifier also reveals its random challenges to the prover. Queries in the diagram are the verifier's local reads from messages that have already been fixed.
 
-<StudyDiagram id="03-13" number="03-9" :en="true" />
+<StudyDiagram id="03-13" number="03-10" :en="true" />
 
-**FRI (Fast Reed–Solomon IOP of Proximity)** is a low-degree testing protocol in the IOP framework. It checks whether the fraction of positions in a supplied evaluation table that differ from a low-degree polynomial's evaluation table is sufficiently small—in other words, whether the table is close to a Reed–Solomon codeword. A **proximity test** measures how close a supplied table is, by the fraction of differing positions, to a table with the required property. In FRI, after the prover fixes an evaluation table, the verifier uses random challenges to shrink the table in stages and checks consistency between stages with a few queries. Figure 03-10 gives an overview of this interaction and table reduction. The following subsection works through the reduction step; Session 6 covers the full protocol checks.
+**FRI (Fast Reed–Solomon IOP of Proximity)** is a low-degree testing protocol in the IOP framework. It checks whether the fraction of positions in a supplied evaluation table that differ from a low-degree polynomial's evaluation table is sufficiently small—in other words, whether the table is close to a Reed–Solomon codeword. A **proximity test** measures how close a supplied table is, by the fraction of differing positions, to a table with the required property. In FRI, after the prover fixes an evaluation table, the verifier uses random challenges to shrink the table in stages and checks consistency between stages with a few queries. Figure 03-11 gives an overview of this interaction and table reduction. The following subsection works through the reduction step; Session 6 covers the full protocol checks.
 
-<StudyDiagram id="03-14" number="03-10" :en="true" />
+<StudyDiagram id="03-14" number="03-11" :en="true" />
 
 FRI performs its table and challenge arithmetic over finite fields. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. An **evaluation domain** is the set of input points at which a polynomial is evaluated. A larger choice set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
 
@@ -358,9 +364,9 @@ FRI performs its table and challenge arithmetic over finite fields. Some constru
 
 The previous section introduced FRI as an IOP that fixes an evaluation table, then uses random challenges and queries to test low-degree structure. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
 
-FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-11 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
+FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-12 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
 
-<StudyDiagram id="03-11" number="03-11" :en="true" />
+<StudyDiagram id="03-11" number="03-12" :en="true" />
 
 Folding does not mean arbitrarily discarding half the table, and it is different from convolution in signal processing. Nor does the ability to compute a folded table prove that the original table came from a low-degree polynomial. This section explains the operation itself; Session 6 covers the complete FRI protocol, including post-commitment challenges, query consistency checks, and the final degree test.
 
@@ -382,11 +388,11 @@ $$\operatorname{Fold}_{\alpha}[f](x^2)
 
 For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{even}}(Y)+\alpha f_{\mathrm{odd}}(Y)$, with half the degree bound. Replacing $x$ by $-x$ gives the same value.
 
-Figure 03-12 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
+Figure 03-13 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" number="03-12" :en="true" />
+<StudyDiagram id="03-8" number="03-13" :en="true" />
 
-In the scatter plot in Figure 03-12, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
+In the scatter plot in Figure 03-13, circles mark values in the original table and squares mark values after folding. The axes show integer representatives of elements in $\mathbb F_{17}$; arithmetic is modulo 17. Since a finite field does not form a continuous real curve, the points are not connected. Table 03-3 works through all four pairs $(x,-x)$: it recovers the even and odd parts from the two evaluations, then combines them using the challenge $\alpha=2$. For example, for $(x,-x)=(2,15)$, $f(2)=1$ and $f(15)=11$ give 6 for both parts, so $f'(4)=6+2\cdot6=1$.
 
 In the table, let $E=f_{\mathrm{even}}(Y)$ and $O=f_{\mathrm{odd}}(Y)$. The last column is $E+2O$; every value is reduced modulo 17.
 
@@ -426,9 +432,9 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" number="03-13" :en="true" />
+<StudyDiagram id="03-9" number="03-14" :en="true" />
 
-Figure 03-13 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
+Figure 03-14 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -446,7 +452,7 @@ To compare two polynomials, take $h=f-g$. If they differ, $h$ is nonzero, so acc
 
 What becomes small here is the number of points checked. Computing an evaluation is not automatically cheap. The argument also fails if polynomials can be chosen after seeing the test point. A proof system must fix them first and authenticate the required evaluations.
 
-Figure 03-13 introduced this example as a graph. Here, Figure 03-14 and Table 03-4 count the candidate points where the difference is zero. Figure 03-15 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
+Figure 03-14 introduced this example as a graph. Here, Figure 03-15 and Table 03-4 count the candidate points where the difference is zero. Figure 03-16 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
 
 <PolynomialVisual kind="testing" number="14" :en="true" />
 
