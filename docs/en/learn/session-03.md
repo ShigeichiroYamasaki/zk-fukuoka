@@ -345,6 +345,8 @@ $$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z $$
 
 expresses both constraints, $r_0\cdot r_0=r_1$ and $(r_1+1)\cdot1=r_2$, in one vector equation. In general, $A,B,C$ do not name particular input or output wires; their rows are linear forms that may combine several wire values.
 
+The second row represents an **addition gate** in the original circuit. We write $r_1+1=r_2$ as $(r_1+1)\cdot1=r_2$ to put the constraint into the common form “product of two linear forms equals a linear form.” The factor $1$ is the constant wire already included in $\mathbf z$; this notation does not add a multiplication gate to the original computation.
+
 The preceding $F,G$ example isolates the algebraic idea; Figure 03-9 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
 
 <StudyDiagram id="03-15" number="03-9" :en="true" />
