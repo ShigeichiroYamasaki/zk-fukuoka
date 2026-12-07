@@ -321,19 +321,21 @@ $$Z_D=(X-1)(X-2)=X^2+4X+2$$
 
 $$F=X^3+6=(X+3)(X^2+4X+2)=(X+3)Z_D.$$
 
-Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. The conditions at all specified points correspond to a zero remainder after division by the vanishing polynomial. The next subsection applies this correspondence to arithmetic constraints.
+Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. The conditions at all specified points correspond to a zero remainder after division by the vanishing polynomial. The next subsection applies this correspondence to the equations that each computation gate must satisfy.
 
 #### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
-A **QAP (Quadratic Arithmetic Program)** is an arithmetization method that assigns each arithmetic constraint (an equation over a finite field that variables must satisfy under addition or multiplication) to a distinct point. It substitutes a candidate assignment (a proposed tuple of values for the computation's variables) into each constraint, interpolates the resulting values, and checks them as polynomials. The candidate assignment itself is not turned directly into a single polynomial. Here we focus on why the condition for satisfying the constraints becomes polynomial divisibility, rather than constructing a full QAP. The preceding $F,G$ example isolates this algebraic mechanism; it is not itself a QAP for a program.
+In the preceding subsection, we combined the condition that a polynomial vanishes at specified points into divisibility by a vanishing polynomial. Here we apply the same idea to the correctness of a computation.
 
-Figure 03-9 uses two arithmetic constraints over $\mathbb F_{17}$ to show how a candidate assignment determines the values at constraint points, how those values are interpolated into polynomials $A,B,C$, and how the residual $F=AB-C$ is divisible by the vanishing polynomial $Z_D$ even though $F$ is not the zero polynomial.
+An **arithmetic circuit** represents a computation using addition and multiplication gates over a finite field, connected by wires. Each gate requires a particular equation to hold among its input and output values; each such equation is an **arithmetic constraint**. For example, a circuit that computes $t=xy$ and then $z=t+1$ has two constraints: $xy=t$ and $(t+1)\cdot1=z$. A **candidate assignment** is a proposed tuple of values for the circuit's variables, including inputs and intermediate values. Substituting it into each constraint checks whether every gate computes correctly.
+
+The motivation for a **QAP (Quadratic Arithmetic Program)** is to combine many such arithmetic constraints into one polynomial-divisibility condition, instead of checking them one by one. Assign a distinct point to each constraint, substitute the candidate assignment, and interpolate the resulting values at those points. The candidate assignment itself is not turned directly into a single polynomial. The preceding $F,G$ example is not a QAP for a program; it isolates the algebraic idea of combining vanishing at specified points into divisibility.
+
+Figure 03-9 uses two arithmetic constraints over $\mathbb F_{17}$ to show how the candidate assignment determines values at constraint points, how those values are interpolated into polynomials $A,B,C$, and how the nonzero residual $F=AB-C$ is divisible by the vanishing polynomial $Z_D$.
 
 <StudyDiagram id="03-15" number="03-9" :en="true" />
 
-In the figure, the candidate values are substituted into each constraint row to compute $A_j(z),B_j(z),C_j(z)$. Each column is interpolated at the points $a_j$. Thus a zero residual in every row corresponds to the interpolated residual $F$ vanishing at every constraint point.
-
-In the construction used in Session 4, each constraint row $j$ corresponds to a distinct point $a_j$. The polynomials $A,B,C$ are built from the row coefficients and candidate assignment so that their evaluations at $a_j$ encode the values in that row. Thus the row condition $A(a_j)B(a_j)=C(a_j)$ says that the residual polynomial $F=AB-C$ vanishes there. All rows hold exactly when
+In general, assign each constraint row $j$ a distinct point $a_j$. Substitute the candidate assignment into the row's linear forms and interpolate the resulting values column by column to obtain polynomials $A,B,C$. The row condition $A(a_j)B(a_j)=C(a_j)$ is equivalent to the residual polynomial $F=AB-C$ vanishing at $a_j$. Thus all constraints hold exactly when
 
 $$AB-C=HZ_D.$$
 
