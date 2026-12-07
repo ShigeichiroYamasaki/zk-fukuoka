@@ -7,6 +7,9 @@ const tx = value => {
  if (Array.isArray(value) && value.length === 2 && value.every(item => typeof item === 'string')) return value[props.en ? 1 : 0];
  return Array.isArray(value) ? value.map(tx) : value;
 };
+const formatMathSubscripts = value => String(value ?? '')
+ .replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
+ .replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
 const px = x => 48 + x / d.value.maxX * 520;
 const py = y => 260 - y / d.value.maxY * 220;
 const chartX = round => 76 + round / 4 * 480;
@@ -391,8 +394,8 @@ const oracleSequenceHeight = computed(() => {
     <div class="sd-qap-arrow" aria-hidden="true">↓</div>
     <section class="sd-qap-card sd-qap-conclusion">
      <strong>{{ tx(d.checkTitle) }}</strong>
-     <div class="sd-qap-equations"><code>{{ d.residual }}</code><code>{{ d.vanishing }}</code><code>{{ d.quotient }}</code></div>
-     <p>{{ tx(d.conclusion) }}</p>
+     <div class="sd-qap-equations"><code v-html="formatMathSubscripts(d.residual)"></code><code v-html="formatMathSubscripts(d.vanishing)"></code><code v-html="formatMathSubscripts(d.quotient)"></code></div>
+     <p v-html="formatMathSubscripts(tx(d.conclusion))"></p>
     </section>
    </section>
   </template>
@@ -453,7 +456,8 @@ const oracleSequenceHeight = computed(() => {
    </div>
   </template>
   <!-- Keep notes in this shared location so each diagram displays its note only once. -->
-  <p class="sd-note">{{ tx(d.note) }}</p>
+  <p v-if="d.type === 'qap-example'" class="sd-note" v-html="formatMathSubscripts(tx(d.note))"></p>
+  <p v-else class="sd-note">{{ tx(d.note) }}</p>
  </figure>
 </template>
 <style scoped>
@@ -520,5 +524,5 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-oracle-mobile-decision{padding:7px 10px;border:1px solid var(--sd-accent);border-radius:8px;background:var(--sd-tint);font-size:14px;font-weight:700}
 @media(max-width:700px){.sd-oracle-sequence-desktop{display:none}.sd-oracle-sequence-mobile{display:block}}
 .sd-rs-distance{margin-top:18px;padding:16px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-rs-distance>strong{display:block;margin-bottom:6px;font-size:16px}.sd-rs-distance>p{margin:0 0 12px!important;font-size:14px;line-height:1.65}.sd-rs-distance-table{min-width:640px}.sd-rs-distance-table th:first-child{min-width:180px}.sd-rs-distance-table th,.sd-rs-distance-table td{text-align:center}.sd-rs-distance-table tbody th{text-align:left}.sd-rs-distance-table small{display:block;color:var(--sd-muted);font-size:11px;line-height:1.35}.sd-rs-distance-equal{background:var(--sd-tint)!important}.sd-rs-distance-different{background:#fff0d9!important}.sd-rs-distance-compare strong{font-size:18px}.sd-rs-distance-result{margin:12px 0 0!important;padding:10px 12px;border-left:4px solid var(--sd-accent);background:var(--sd-tint);font-weight:600}:global(.dark) .sd-rs-distance-different{background:#503a22!important}
-.sd-qap-example{display:grid;gap:0}.sd-qap-card{padding:15px 17px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-qap-card>strong{display:block;font-size:16px}.sd-qap-card>p{margin:6px 0 0!important;font-size:14px;line-height:1.65}.sd-qap-assignment{border:2px solid var(--sd-accent)}.sd-qap-assignment code{display:block;margin-top:8px;font-size:16px;font-weight:700}.sd-qap-arrow{text-align:center;color:var(--sd-accent);font-size:22px;line-height:1.5}.sd-qap-table-wrap{margin-top:10px;overflow-x:auto}.sd-qap-table{min-width:620px}.sd-qap-table th,.sd-qap-table td{text-align:center;white-space:nowrap}.sd-qap-table tbody th{text-align:left}.sd-qap-polynomials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.sd-qap-polynomials>div{display:grid;gap:5px;justify-items:center;padding:10px;background:var(--sd-tint);border-radius:8px}.sd-qap-polynomials code{font-size:15px;font-weight:700}.sd-qap-equations{display:grid;gap:7px;margin-top:10px}.sd-qap-equations code{padding:8px 10px;background:var(--sd-tint);border-radius:7px;text-align:center;font-size:14px;overflow-wrap:anywhere}.sd-qap-conclusion{border-color:var(--sd-accent);border-width:2px}.sd-qap-conclusion>p{font-weight:650}@media(max-width:700px){.sd-qap-polynomials{grid-template-columns:1fr}}
+.sd-qap-example{display:grid;gap:0}.sd-qap-card{padding:15px 17px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-qap-card>strong{display:block;font-size:16px}.sd-qap-card>p{margin:6px 0 0!important;font-size:14px;line-height:1.65}.sd-qap-assignment{border:2px solid var(--sd-accent)}.sd-qap-assignment code{display:block;margin-top:8px;font-size:16px;font-weight:700}.sd-qap-arrow{text-align:center;color:var(--sd-accent);font-size:22px;line-height:1.5}.sd-qap-table-wrap{margin-top:10px;overflow-x:auto}.sd-qap-table{min-width:620px}.sd-qap-table th,.sd-qap-table td{text-align:center;white-space:nowrap}.sd-qap-table tbody th{text-align:left}.sd-qap-polynomials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.sd-qap-polynomials>div{display:grid;gap:5px;justify-items:center;padding:10px;background:var(--sd-tint);border-radius:8px}.sd-qap-polynomials code{font-size:15px;font-weight:700}.sd-qap-equations{display:grid;gap:7px;margin-top:10px}.sd-qap-equations code{padding:8px 10px;background:var(--sd-tint);border-radius:7px;text-align:center;font-size:18px;overflow-wrap:anywhere}.sd-qap-conclusion{border-color:var(--sd-accent);border-width:2px}.sd-qap-conclusion>strong{font-size:18px}.sd-qap-conclusion>p{font-weight:650}:deep(.sd-qap-equations code sub){font-size:.72em;vertical-align:sub}@media(max-width:700px){.sd-qap-polynomials{grid-template-columns:1fr}.sd-qap-equations code{font-size:16px}}
 </style>
