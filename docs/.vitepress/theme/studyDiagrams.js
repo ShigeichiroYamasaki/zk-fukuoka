@@ -311,16 +311,16 @@ export const diagrams = {
     "section": "3.4",
     "type": "rs-correction",
     "title": [
-      "Reed–Solomon符号：値の置き換わりと消失から復元する",
-      "Reed–Solomon codes: recover from changed or erased values"
+      "Reed–Solomon符号：訂正例と最小距離",
+      "Reed–Solomon codes: correction examples and minimum distance"
     ],
     "lead": [
-      "位置の分からない値の置き換わりと，位置が分かる値の欠落を，それぞれどう復元するかを示す．",
-      "The figure shows how to recover from a changed value at an unknown position and from missing values at known positions."
+      "上の二図は値の復元を示す．下段では二つの次数2以下の多項式の評価列を位置ごとに比べ，異なる成分数を数える．",
+      "The upper graphs show value recovery. The lower table compares two evaluation sequences from degree-at-most-2 polynomials and counts their differing coordinates."
     ],
     "alt": [
-      "左図は一つの値が変わった受信列を元の評価列と比べ，右図は位置が分かる二つの欠落値を残りの評価値から補間して復元する．点は F₇ の値であり，線で結ばない．",
-      "The left panel compares a received sequence with one changed value to the original evaluation sequence. The right panel recovers two missing values at known positions by interpolating from the remaining evaluations. Values are in F₇ and are not connected by lines."
+      "左図は一つの値が変わった受信列を元の評価列と比べ，右図は位置が分かる二つの欠落値を残りの評価値から補間して復元する．下の表は f(X)=X²+1 と g(X)=f(X)+X(X−1) を F₇ 上で評価し，x=0,1 の二か所で一致，残る三か所で相違することを示す．",
+      "The left panel compares a received sequence with one changed value to the original evaluation sequence. The right panel recovers two missing values at known positions by interpolation. The table evaluates f(X)=X²+1 and g(X)=f(X)+X(X−1) over F₇: they agree at x=0,1 and differ at the other three points."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
@@ -368,9 +368,31 @@ export const diagrams = {
         ]
       }
     ],
+    "distance": {
+      "title": ["二つの評価列で最小距離を数える", "Count the distance between two evaluation sequences"],
+      "intro": [
+        "g(X)=f(X)+X(X−1) も次数2以下である．差 f(x)−g(x) が0の位置では列が一致し，0でない位置では異なる．",
+        "g(X)=f(X)+X(X−1) also has degree at most 2. The sequences agree where f(x)−g(x)=0 and differ where it is nonzero."
+      ],
+      "positionLabel": ["評価点／位置", "Evaluation point / position"],
+      "coordinates": [0, 1, 2, 3, 4],
+      "rows": [
+        { "label": ["f(X)=X²+1", "f(X)=X²+1"], "values": [1, 2, 5, 3, 3] },
+        { "label": ["g(X)=f(X)+X(X−1)", "g(X)=f(X)+X(X−1)"], "values": [1, 2, 0, 2, 1] },
+        { "label": ["差 f(x)−g(x) mod 7", "Difference f(x)−g(x) mod 7"], "values": [0, 0, 5, 1, 2] }
+      ],
+      "differences": [false, false, true, true, true],
+      "comparisonLabel": ["列どうしの比較", "Compare the sequences"],
+      "equalLabel": ["一致", "same"],
+      "differentLabel": ["相違", "different"],
+      "result": [
+        "x=0,1では一致し，x=2,3,4では相違する．異なる位置は3か所なので，この二つの列の距離は3である．",
+        "The sequences agree at x=0,1 and differ at x=2,3,4. They differ in three positions, so their distance is 3."
+      ]
+    },
     "note": [
-      "横軸は評価点，縦軸は F₇ の元を 0〜6 の代表元で表す．有限体の値は離散的なので点を線で結ばない．同じ評価点に重なる記号は，見分けやすいよう横方向に少しずらしている．",
-      "The horizontal axis gives evaluation points; the vertical axis shows the representatives 0–6 of F₇. These finite-field values are discrete, so the points are not joined. Markers at the same evaluation point are offset slightly for visibility."
+      "上部のグラフは，横軸が評価点，縦軸が F₇ の元の代表値（0〜6）である．有限体の値は離散的なので点を線で結ばない．下段の色分けは，一致する二成分と異なる三成分を区別する．",
+      "In the upper graphs, the horizontal axis is the evaluation point and the vertical axis shows representatives 0–6 of F₇. These values are discrete, so the points are not joined. In the lower table, shading distinguishes the two matching coordinates from the three differing ones."
     ]
   },
   "03-3": {

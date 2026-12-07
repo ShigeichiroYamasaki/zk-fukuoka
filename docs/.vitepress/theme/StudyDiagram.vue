@@ -98,6 +98,31 @@ const oracleSequenceHeight = computed(() => {
      </div>
     </section>
    </div>
+   <section v-if="d.distance" class="sd-rs-distance" :aria-label="tx(d.distance.title)">
+    <strong>{{ tx(d.distance.title) }}</strong>
+    <p>{{ tx(d.distance.intro) }}</p>
+    <div class="sd-table-wrap">
+     <table class="sd-table sd-rs-distance-table">
+      <thead>
+       <tr>
+        <th scope="col">{{ tx(d.distance.positionLabel) }}</th>
+        <th v-for="(x, index) in d.distance.coordinates" :key="x" scope="col">x={{ x }}<small>{{ en ? `position ${index + 1}` : `第${index + 1}成分` }}</small></th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr v-for="row in d.distance.rows" :key="tx(row.label)">
+        <th scope="row">{{ tx(row.label) }}</th>
+        <td v-for="(value, index) in row.values" :key="index" :class="d.distance.differences[index] ? 'sd-rs-distance-different' : 'sd-rs-distance-equal'">{{ value }}</td>
+       </tr>
+       <tr class="sd-rs-distance-compare">
+        <th scope="row">{{ tx(d.distance.comparisonLabel) }}</th>
+        <td v-for="(differs, index) in d.distance.differences" :key="index" :class="differs ? 'sd-rs-distance-different' : 'sd-rs-distance-equal'"><strong>{{ differs ? '≠' : '=' }}</strong><small>{{ differs ? tx(d.distance.differentLabel) : tx(d.distance.equalLabel) }}</small></td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="sd-rs-distance-result">{{ tx(d.distance.result) }}</p>
+   </section>
   </template>
   <template v-else-if="d.type === 'line-chart'">
    <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable line chart' : '横にスクロールできる折れ線グラフ'">
@@ -462,4 +487,5 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-oracle-mobile-event p{margin:7px 0 0!important;text-align:center;font-size:14px;line-height:1.55}
 .sd-oracle-mobile-decision{padding:7px 10px;border:1px solid var(--sd-accent);border-radius:8px;background:var(--sd-tint);font-size:14px;font-weight:700}
 @media(max-width:700px){.sd-oracle-sequence-desktop{display:none}.sd-oracle-sequence-mobile{display:block}}
+.sd-rs-distance{margin-top:18px;padding:16px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-rs-distance>strong{display:block;margin-bottom:6px;font-size:16px}.sd-rs-distance>p{margin:0 0 12px!important;font-size:14px;line-height:1.65}.sd-rs-distance-table{min-width:640px}.sd-rs-distance-table th:first-child{min-width:180px}.sd-rs-distance-table th,.sd-rs-distance-table td{text-align:center}.sd-rs-distance-table tbody th{text-align:left}.sd-rs-distance-table small{display:block;color:var(--sd-muted);font-size:11px;line-height:1.35}.sd-rs-distance-equal{background:var(--sd-tint)!important}.sd-rs-distance-different{background:#fff0d9!important}.sd-rs-distance-compare strong{font-size:18px}.sd-rs-distance-result{margin:12px 0 0!important;padding:10px 12px;border-left:4px solid var(--sd-accent);background:var(--sd-tint);font-weight:600}:global(.dark) .sd-rs-distance-different{background:#503a22!important}
 </style>

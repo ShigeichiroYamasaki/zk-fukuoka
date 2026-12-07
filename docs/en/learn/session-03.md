@@ -295,7 +295,9 @@ RS code parameters are written $[n,k,d]_q$: $n$ is the length, $k$ the dimension
 
 $$d=n-k+1.$$
 
-The difference between distinct codewords is the evaluation vector of a nonzero polynomial of degree at most $k-1$. By the root-count theorem in Section 3.2, it can vanish at no more than $k-1$ evaluation points, so two codewords differ in at least $n-k+1$ positions. Conversely, choose $k-1$ points from $D$ and form a degree-$(k-1)$ polynomial having exactly those roots. Its evaluation vector is nonzero at exactly $n-k+1$ positions. Hence the minimum distance is exactly $d=n-k+1$. A code with minimum distance $d$ uniquely corrects $t$ errors at unknown positions when $2t<d$, or up to $d-1$ erasures at known positions. This example is a $[5,3,3]_7$ code, so it corrects one error or two erasures. Session 5 develops error-correction capability in more detail.
+The lower part of Figure 03-8 shows the evaluation sequences of $f(X)=X^2+1$ and $g(X)=f(X)+X(X-1)$. They agree at $x=0,1$ and differ at the other three points. Here $n=5$ and $k=3$, so the number of differing coordinates is $n-k+1=3$.
+
+More generally, distinct codewords are evaluations of distinct polynomials of degree at most $k-1$. Their difference is nonzero, so by the root-count theorem it can vanish at no more than $k-1$ evaluation points. Thus two codewords differ in at least $n-k+1$ positions. Conversely, choose $k-1$ points from $D$ and form a degree-$(k-1)$ polynomial having exactly those roots. Its evaluation vector is nonzero at exactly $n-k+1$ positions. Hence the minimum distance is exactly $d=n-k+1$. A code with minimum distance $d$ uniquely corrects $t$ errors at unknown positions when $2t<d$, or up to $d-1$ erasures at known positions. This example is a $[5,3,3]_7$ code, so it corrects one error or two erasures. Session 5 develops error-correction capability in more detail.
 
 ### 3.5 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
 
