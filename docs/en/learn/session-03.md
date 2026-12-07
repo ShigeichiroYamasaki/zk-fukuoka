@@ -46,7 +46,7 @@ Why translate computation into polynomials? A polynomial is a finite sum of term
 
 The property to notice is that **distinct low-degree polynomials cannot agree at too many points**. The degree is the largest exponent with a nonzero coefficient. This suggests comparing values at random points instead of comparing every coefficient. An **evaluation table** lists the pairs $(x_i,f(x_i))$ obtained by evaluating a polynomial $f$ on a finite set $D=\{x_1,\ldots,x_m\}$. It represents the polynomial by its values at selected points rather than by its coefficients. Merely writing data as a polynomial does not compress it; it gives the data a structure useful for verification.
 
-Here is how this preparation connects to witnesses for general computations. In Session 4, we translate a program into either a circuit (a composition of small operations) or an execution trace (the states at each computation step listed in order). We arrange inputs kept private by the prover and intermediate values so that the computation’s conditions all hold. That collection of values is a witness for the circuit or trace. The polynomials in this session do not directly construct the witness. They prepare a way to represent the computation record containing it and efficiently check whether its conditions hold.
+To prove a general computation correct, we need a checkable representation of whether its inputs and intermediate values satisfy the computation's conditions. This session develops the algebraic tools for representing a computation record with polynomials and checking those conditions.
 
 <ExecutionTraceOverview number="03-1" :en="true" />
 
@@ -75,13 +75,9 @@ Each left-hand side is a **polynomial** in the wire values. Substituting those v
 
 The two kinds of polynomials have different roles. A **circuit constraint polynomial** takes wire values and returns a gate residual. The **trace interpolation polynomial** takes a step index and returns the recorded value. An incorrect trace can also be interpolated, so correctness still requires checking the constraints. Session 4 assigns a check point to each constraint and shows how polynomial divisibility can express that the residual is zero at all those points.
 
-Figure 03-4 illustrates these relationships with a computation over $\mathbb{F}_{17}$, the finite field of remainders 0 through 16 modulo 17. Let the private input, known to the prover but not disclosed, be $r_0=3$. Squaring it gives $r_1=9$, then adding 1 gives the public output $r_2=10$, which is also shown to the verifier. The constraints are $r_1-r_0^2=0$ and $r_2-r_1-1=0$. The execution trace lists the values $(3,9,10)$ at step indices $0,1,2$. The interpolating polynomial is $R(X)=6X^2+3$; over this field, $R(0)=3$, $R(1)=9$, and $R(2)=10$. Section 2 explains finite fields in more detail.
+Figure 03-4 uses a computation over $\mathbb{F}_{17}$ that squares a private input and adds 1 to show the relation between an arithmetic circuit, an execution trace, an evaluation table, and an interpolating polynomial.
 
 <WitnessPolynomialExample number="03-4" :en="true" />
-
-The upper half of the figure represents the same computation as an arithmetic circuit and as an execution trace; the lower half represents the trace values as an evaluation table and an interpolating polynomial. The private input $r_0=3$ and intermediate value $r_1=9$ form the witness, and together with the public output $r_2=10$ they satisfy both constraints. However, the fact that $R$ passes through the table values does not prove the computation is correct. We must check the constraints themselves. Session 4 develops this combination of representing a computation record with polynomials and checking its constraints.
-
-We will study concrete arithmetization techniques—how to turn computation into polynomial constraints—in Session 4. Today we prepare by developing the algebra of polynomials and the testing capabilities it provides.
 
 ---
 
@@ -315,27 +311,23 @@ $$\forall a\in D:\ F(a)=0\quad\Longleftrightarrow\quad Z_D\mid F\quad\Longleftri
 
 Call $Z_D$ the **vanishing polynomial**. Distinctness matters: listing point 1 twice does not make $F(1)=0$ imply $(X-1)^2\mid F$. A domain of $m$ distinct points also requires at least $m$ elements in the coefficient field. The quotient notation $K[X]/(Z_D)$ treats polynomials that differ by a multiple of $Z_D$ as equivalent.
 
-For $K=\mathbb F_7$ and $D=\{1,2\}$,
+For example, let $K=\mathbb F_7$ and $D=\{1,2\}$.
 
 $$Z_D=(X-1)(X-2)=X^2+4X+2$$
 
 $$F=X^3+6=(X+3)(X^2+4X+2)=(X+3)Z_D.$$
 
-Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. The conditions at all specified points correspond to a zero remainder after division by the vanishing polynomial. The next subsection applies this correspondence to the equations that each computation gate must satisfy.
+Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contrast, $G=F+1=X^3$ satisfies $G=(X+3)Z_D+1$: its remainder is 1 and $G(1)=G(2)=1$. The conditions at all specified points correspond to a zero remainder after division by the vanishing polynomial.
 
 #### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
-In the preceding subsection, we combined the condition that a polynomial vanishes at specified points into divisibility by a vanishing polynomial. Here we apply the same idea to the correctness of a computation.
+Section 1 represented each gate's computation by a constraint equation and checked the residual after substituting candidate values. Here, we call each gate's condition an **arithmetic constraint**. A **candidate assignment** is a tuple of variable values substituted into those equations. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one divisibility condition: it places each constraint at a distinct point and interpolates, column by column, the values obtained from the candidate assignment. The candidate assignment itself is not turned directly into a single polynomial.
 
-An **arithmetic circuit** represents a computation using addition and multiplication gates over a finite field, connected by wires. Each gate requires a particular equation to hold among its input and output values; each such equation is an **arithmetic constraint**. For example, a circuit that computes $t=xy$ and then $z=t+1$ has two constraints: $xy=t$ and $(t+1)\cdot1=z$. A **candidate assignment** is a proposed tuple of values for the circuit's variables, including inputs and intermediate values. Substituting it into each constraint checks whether every gate computes correctly.
-
-The motivation for a **QAP (Quadratic Arithmetic Program)** is to combine many such arithmetic constraints into one polynomial-divisibility condition, instead of checking them one by one. Assign a distinct point to each constraint, substitute the candidate assignment, and interpolate the resulting values at those points. The candidate assignment itself is not turned directly into a single polynomial. The preceding $F,G$ example is not a QAP for a program; it isolates the algebraic idea of combining vanishing at specified points into divisibility.
-
-Figure 03-9 uses two arithmetic constraints over $\mathbb F_{17}$ to show how the candidate assignment determines values at constraint points, how those values are interpolated into polynomials $A,B,C$, and how the nonzero residual $F=AB-C$ is divisible by the vanishing polynomial $Z_D$.
+The preceding $F,G$ example isolates the algebraic idea; Figure 03-9 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
 
 <StudyDiagram id="03-15" number="03-9" :en="true" />
 
-In general, assign each constraint row $j$ a distinct point $a_j$. Substitute the candidate assignment into the row's linear forms and interpolate the resulting values column by column to obtain polynomials $A,B,C$. The row condition $A(a_j)B(a_j)=C(a_j)$ is equivalent to the residual polynomial $F=AB-C$ vanishing at $a_j$. Thus all constraints hold exactly when
+In general, assign each arithmetic constraint $j$ a distinct point $a_j$. Substitute the candidate assignment into its row's linear forms and interpolate the resulting values column by column to obtain polynomials $A,B,C$. Each constraint is written $A(a_j)B(a_j)=C(a_j)$, so the residual polynomial $F=AB-C$ vanishes at $a_j$. Thus all constraints hold exactly when
 
 $$AB-C=HZ_D.$$
 
