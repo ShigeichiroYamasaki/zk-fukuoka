@@ -696,28 +696,28 @@ export const diagrams = {
       "第1節の二乗して1を足す計算を再利用する．二つのゲート条件を異なる点に置き，候補の値から補間した多項式でまとめて検査する．",
       "Reuse the square-and-add-one computation from Section 1. Place its two gate conditions at distinct points and combine them into a check on interpolated polynomials."
     ],
-    "assignmentTitle": ["第1節の計算例の候補割当", "Candidate assignment from the Section 1 example"],
-    "assignment": ["𝔽₁₇ 上で (r₀, r₁, r₂) = (3, 9, 10)", "Over 𝔽₁₇: (r₀, r₁, r₂) = (3, 9, 10)"],
+    "assignmentTitle": ["ワイヤへの候補割当", "Candidate assignment to the wires"],
+    "assignment": ["𝔽₁₇ 上で z=(1, r₀, r₁, r₂)=(1, 3, 9, 10)", "Over 𝔽₁₇: z=(1, r₀, r₁, r₂)=(1, 3, 9, 10)"],
     "assignmentNote": [
-      "第1節の図 03-4 と同じく，秘密入力 r₀=3 を二乗して r₁=9 を得て，1を足した公開出力が r₂=10 となる．QAPではこの値の組を各制約に代入する．",
-      "As in Figure 03-4, square the private input r₀=3 to obtain r₁=9, then add 1 to get public output r₂=10. The QAP substitutes this tuple into each constraint."
+      "z は定数1とワイヤ値 r₀, r₁, r₂ を並べた列ベクトルである．この同じ候補割当を，各制約行の線形形式に代入する．",
+      "The vector z contains the constant 1 and wire values r₀, r₁, r₂. Substitute this same candidate assignment into the linear forms of every constraint row."
     ],
     "constraintTitle": ["制約を別々の評価点に置く", "Place constraints at distinct evaluation points"],
     "constraintIntro": [
-      "制約 C₁ を a₁=1，C₂ を a₂=2 に対応させる．各行の残差 AⱼBⱼ−Cⱼ が0なら，対応する点で残差多項式が0となる．",
-      "Assign C₁ to a₁=1 and C₂ to a₂=2. If the row residual AⱼBⱼ−Cⱼ is zero, the residual polynomial vanishes at the corresponding point."
+      "制約 C₁ を a₁=1，C₂ を a₂=2 に対応させる．各行で (Aⱼ·z)(Bⱼ·z)−Cⱼ·z を計算し，残差が0かを確かめる．",
+      "Assign C₁ to a₁=1 and C₂ to a₂=2. For each row, compute (Aⱼ·z)(Bⱼ·z)−Cⱼ·z and check whether the residual is zero."
     ],
     "headers": [
       ["算術制約", "Arithmetic constraint"],
       ["対応点", "Point"],
-      ["Aⱼ(z)", "Aⱼ(z)"],
-      ["Bⱼ(z)", "Bⱼ(z)"],
-      ["Cⱼ(z)", "Cⱼ(z)"],
-      ["残差 AⱼBⱼ−Cⱼ", "Residual AⱼBⱼ−Cⱼ"]
+      ["Aⱼ·z", "Aⱼ·z"],
+      ["Bⱼ·z", "Bⱼ·z"],
+      ["Cⱼ·z", "Cⱼ·z"],
+      ["残差", "Residual"]
     ],
     "rows": [
-      {"constraint": ["C₁: r₀²=r₁", "C₁: r₀²=r₁"], "values": ["a₁=1", "3", "3", "9", "0"]},
-      {"constraint": ["C₂: (r₁+1)·1=r₂", "C₂: (r₁+1)·1=r₂"], "values": ["a₂=2", "10", "1", "10", "0"]}
+      {"constraint": ["C₁: r₀²=r₁", "C₁: r₀²=r₁"], "values": ["a₁=1", "r₀=3", "r₀=3", "r₁=9", "0"]},
+      {"constraint": ["C₂: (r₁+1)·1=r₂", "C₂: (r₁+1)·1=r₂"], "values": ["a₂=2", "r₁+1=10", "1", "r₂=10", "0"]}
     ],
     "interpolationTitle": ["各列を補間し，QAP多項式を作る", "Interpolate each column to form the QAP polynomials"],
     "interpolationIntro": [

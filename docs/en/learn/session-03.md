@@ -321,13 +321,31 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 #### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
-Section 1 represented each gate's computation by a constraint equation and checked the residual after substituting candidate values. Here, we call each gate's condition an **arithmetic constraint**. A **candidate assignment** is a tuple of variable values substituted into those equations. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one divisibility condition: it places each constraint at a distinct point and interpolates, column by column, the values obtained from the candidate assignment. The candidate assignment itself is not turned directly into a single polynomial.
+Section 1 represented each gate's computation by a constraint equation and checked the residual after substituting candidate values. Here, each gate condition is an **arithmetic constraint**, and the tuple of variable values substituted into it is a **candidate assignment**. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one polynomial divisibility condition. The candidate assignment itself is not turned directly into a single polynomial.
+
+Keep the wires separate from the polynomials $A,B,C$. A wire carries an input or an intermediate value through the circuit. In Figure 03-9, the candidate assignment, including the constant $1$, is the column vector
+
+$$\mathbf z=(1,r_0,r_1,r_2)^T=(1,3,9,10)^T.$$
+
+In a matrix representation, the rows of constraint matrices $\mathbf A,\mathbf B,\mathbf C$ form linear combinations of these wire values. The $j$th constraint has the form
+
+$$ (\mathbf A\mathbf z)_j\,(\mathbf B\mathbf z)_j=(\mathbf C\mathbf z)_j. $$
+
+The index $j$ identifies a constraint row; each parenthesized term is the value of that row's linear form applied to $\mathbf z$.
+
+For the first constraint, $r_0^2=r_1$, the $A$-side and $B$-side each select wire $r_0$, while the $C$-side selects wire $r_1$. Their values are therefore $3,3,9$, and $3\cdot3=9$. For the next constraint, $(r_1+1)\cdot1=r_2$, the $A$-side gives $r_1+1=10$, the $B$-side selects the constant $1$, and the $C$-side selects wire $r_2=10$, so $10\cdot1=10$. In this example, the $C$-side value happens to be the output wire of each gate. In general, each row of $A,B,C$ is a linear form that may combine several wires; $A,B,C$ do not name particular input or output wires.
 
 The preceding $F,G$ example isolates the algebraic idea; Figure 03-9 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
 
 <StudyDiagram id="03-15" number="03-9" :en="true" />
 
-In general, assign each arithmetic constraint $j$ a distinct point $a_j$. Substitute the candidate assignment into its row's linear forms and interpolate the resulting values column by column to obtain polynomials $A,B,C$. Each constraint is written $A(a_j)B(a_j)=C(a_j)$, so the residual polynomial $F=AB-C$ vanishes at $a_j$. Thus all constraints hold exactly when
+The figure uses a simple order: substitute $\mathbf z$ into each row's linear forms, then interpolate the resulting values at constraint points $a_j$ to obtain $A(X),B(X),C(X)$. In the standard QAP definition, first interpolate the columns of the constraint matrices to obtain per-wire polynomials $A_i(X),B_i(X),C_i(X)$, then combine them using the assignment coordinates $z_i$:
+
+$$A(X)=\sum_i z_iA_i(X),\qquad B(X)=\sum_i z_iB_i(X),\qquad C(X)=\sum_i z_iC_i(X).$$
+
+The polynomials $A_i(X)$ and so on are not wire values; they record each wire's coefficient in the corresponding linear form across constraints. By linearity of interpolation, combining the columns first and substituting row values first give the same result. Thus at each constraint point $a_j$, $A(a_j)=(\mathbf A\mathbf z)_j$, $B(a_j)=(\mathbf B\mathbf z)_j$, and $C(a_j)=(\mathbf C\mathbf z)_j$.
+
+If each constraint holds, the residual polynomial $F=AB-C$ vanishes at every $a_j$. Thus all constraints hold exactly when
 
 $$AB-C=HZ_D.$$
 
