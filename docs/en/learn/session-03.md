@@ -71,9 +71,9 @@ To verify a computation, we make its operations, the values at each step, and th
 $$\underbrace{r_1-r_0^2}_{\text{squaring gate}}=0,\qquad
   \underbrace{r_2-r_1-1}_{\text{addition gate}}=0.$$
 
-Each left-hand side is a **polynomial** in the wire values. Substituting those values gives the error, or residual, for that gate. For $(r_0,r_1,r_2)=(3,9,10)$ the residuals are $(0,0)$. Changing only the intermediate value to get $(3,8,10)$ produces $(-1,1)$. The gate equations expose the error even though the input and output stay the same.
+These polynomial equations expressing the input-output relation of each gate are called **arithmetic constraints**. A tuple assigning values to the wires, such as $(r_0,r_1,r_2)$, is a **candidate assignment**. Substituting a candidate assignment into the left-hand polynomials gives the **residuals**: a residual of $0$ means that constraint is satisfied; a nonzero residual means it is not. For $(r_0,r_1,r_2)=(3,9,10)$ the residuals are $(0,0)$. Changing only the intermediate value to get $(3,8,10)$ produces $(-1,1)$. Checking the arithmetic constraints one by one exposes the error even though the input and output stay the same.
 
-The two kinds of polynomials have different roles. A **circuit constraint polynomial** takes wire values and returns a gate residual. The **trace interpolation polynomial** takes a step index and returns the recorded value. An incorrect trace can also be interpolated, so correctness still requires checking the constraints. Session 4 assigns a check point to each constraint and shows how polynomial divisibility can express that the residual is zero at all those points.
+The two kinds of polynomials have different roles. A **circuit constraint polynomial** takes wire values and returns a gate residual. The **trace interpolation polynomial** takes a step index and returns the recorded value. An incorrect trace can also be interpolated, so correctness still requires checking the arithmetic constraints. Session 4 shows how to combine the gate constraints as polynomial divisibility instead of checking each one separately.
 
 Figure 03-4 uses a computation over $\mathbb{F}_{17}$ that squares a private input and adds 1 to show the relation between an arithmetic circuit, an execution trace, an evaluation table, and an interpolating polynomial.
 
@@ -323,7 +323,7 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 #### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
-Section 1 represented each gate's computation by a constraint equation and checked the residual after substituting candidate values. Here, each gate condition is an **arithmetic constraint**, and the tuple of variable values substituted into it is a **candidate assignment**. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one polynomial divisibility condition. The candidate assignment itself is not turned directly into a single polynomial.
+Section 1 defined an **arithmetic constraint** as a polynomial equation expressing the input-output relation of a gate, and a **candidate assignment** as the tuple of wire values substituted into those equations. We checked each constraint by its residual. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one polynomial divisibility condition instead of checking them individually. The candidate assignment itself is not turned directly into a single polynomial.
 
 **Constraint matrices** appear because we want to collect many gate equations in a uniform form. A single arithmetic constraint uses linear forms—weighted sums of wire values—on the two sides of a multiplication and on its right-hand side. For several constraints, list each form's coefficients in a row vector, then stack the row vectors for the same side into a matrix. In these matrices, **rows correspond to constraints and columns correspond to assignment coordinates**. A constraint matrix is therefore a table organizing the coefficients in the equations.
 

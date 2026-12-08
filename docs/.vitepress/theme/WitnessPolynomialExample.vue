@@ -109,7 +109,7 @@ const tx = (ja, en) => props.en ? en : ja;
       </g>
      </svg>
     </div>
-    <p class="wp-circuit-hint">{{ tx('矢印は値の流れる向きを示す．同じ入力 r₀ は二本のワイヤとして乗算ゲートに入る．', 'Arrows show the direction of value flow. The same input r₀ enters the multiplication gate on two wires.') }}</p>
+    <p class="wp-circuit-hint">{{ tx('矢印は値の流れる向きを示す．同じ入力 r₀ は二本のワイヤとして乗算ゲートに入る．各ゲートの入力と出力の関係を表す等式が算術制約で，計算の確認欄ではその残差が0かを調べる．', 'Arrows show the direction of value flow. The same input r₀ enters the multiplication gate on two wires. An equation expressing a gate’s input-output relation is an arithmetic constraint; the check panel shows whether its residual is zero.') }}</p>
     <p class="wp-small">{{ tx('秘密入力と中間値 r₀=3，r₁=9 がウィットネス．公開する出力は r₂=10．', 'The witness contains the private input and intermediate value r₀=3, r₁=9. The public output is r₂=10.') }}</p>
    </section>
    <section class="wp-card">
