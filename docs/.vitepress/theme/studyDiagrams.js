@@ -606,7 +606,7 @@ export const diagrams = {
     ]
   },
   "03-11": {
-    "section": "3.5",
+    "section": "3.7.1",
     "type": "line-chart",
     "title": [
       "FRIの各段階で評価表の大きさと次数上限が減る",
@@ -634,40 +634,40 @@ export const diagrams = {
     ]
   },
   "03-13": {
-    "section": "2.2",
+    "section": "3.6",
     "type": "oracle-sequence",
     "title": [
-      "IOP：固定表への局所問い合わせをラウンドで行う",
-      "IOP: query fixed tables locally across rounds"
+      "IOP：固定した評価表への局所問い合わせ",
+      "IOP: local queries to a fixed evaluation table"
     ],
     "note": [
-      "表のアイコンは証明者が固定したオラクルを表す．検証者から表への問い合わせと値の読み出しは局所アクセスであり，証明者への通信ではない．",
-      "The table icon represents an oracle fixed by the prover. Queries and value reads between the verifier and table are local oracle access, not messages to the prover."
+      "表のアイコンは証明者が固定した評価表（オラクル）を表す．検証者は指定位置の値だけを局所的に読む．この図は低次数性や近接性を判定するものではなく，後の近接性検査が使う局所アクセスを示す．",
+      "The table icon represents an evaluation table (oracle) fixed by the prover. The verifier locally reads only selected entries. This diagram does not decide low-degree structure or proximity; it shows the local access used by the later proximity test."
     ],
     "actors": [
       ["証明者 P", "Prover P"],
-      ["固定された表（オラクル）", "Fixed table (oracle)"],
+      ["固定された評価表（オラクル）", "Fixed evaluation table (oracle)"],
       ["検証者 V", "Verifier V"]
     ],
     "events": [
-      {"kind": "fix", "table": ["Π₁", "Π₁"], "label": ["証明者が大きな表を固定", "Prover fixes the large table"]},
-      {"kind": "query", "table": ["Π₁", "Π₁"], "query": ["指定位置 i, j を読む", "Read selected positions i, j"], "result": ["値 Π₁[i], Π₁[j]", "Values Π₁[i], Π₁[j]"]},
+      {"kind": "fix", "table": ["Π₁：候補評価表", "Π₁: candidate table"], "label": ["証明者が評価表を固定", "Prover fixes the evaluation table"]},
+      {"kind": "query", "table": ["Π₁", "Π₁"], "query": ["位置 i, j の値を読む", "Read entries at i, j"], "result": ["評価値 Π₁[i], Π₁[j]", "Values Π₁[i], Π₁[j]"]},
       {"kind": "challenge", "label": ["公開乱数 r₁ を証明者へ送る", "Send public random challenge r₁ to the prover"]},
-      {"kind": "fix", "table": ["Π₂", "Π₂"], "label": ["r₁ に応じた第2の表を固定", "Fix the second table based on r₁"]},
+      {"kind": "fix", "table": ["Π₂：第2の表", "Π₂: second table"], "label": ["r₁ に応じた第2の表を固定", "Fix the second table based on r₁"]},
       {"kind": "query", "table": ["Π₁, Π₂", "Π₁, Π₂"], "query": ["両方の表から少数の位置を読む", "Read a few positions in both tables"], "result": ["指定位置の値", "Values at the selected positions"]},
       {"kind": "verify", "label": ["受理または拒否を決める", "Accept or reject"]}
     ]
   },
   "03-14": {
-    "section": "2.2",
+    "section": "3.7",
     "type": "oracle-sequence",
     "title": [
-      "FRIのラウンド：表を固定し，問い合わせて整合性を調べる",
-      "FRI rounds: fix tables, query them, and check consistency"
+      "FRI：候補評価表の低次数多項式への近さを検査する",
+      "FRI: test a candidate table's proximity to low-degree polynomials"
     ],
     "note": [
-      "各段階で表を固定してから次のチャレンジを選ぶ．検証者は最後に表の指定位置を問い合わせ，フォールディングの整合性と最終次数を確認する．図の表アイコンは評価表を表し，Merkle木による認証経路は省略している．",
-      "Each table is fixed before the next challenge is chosen. The verifier later queries selected positions to check folding consistency and the final degree bound. Table icons represent evaluation tables; Merkle authentication paths are omitted."
+      "T₀は低次数多項式の評価表だとする候補表である．FRIはフォールディングの整合性と最終次数を少数の問い合わせで調べ，近接性を検査する．図は距離を直接計算せず，プロトコルの流れを示す．Merkle認証経路は省略している．",
+      "T₀ is a candidate claimed to be a low-degree polynomial evaluation table. FRI tests proximity with a few queries for folding consistency and the final degree bound. The diagram shows the protocol, not a direct distance calculation; Merkle authentication paths are omitted."
     ],
     "actors": [
       ["証明者 P", "Prover P"],
@@ -675,13 +675,13 @@ export const diagrams = {
       ["検証者 V", "Verifier V"]
     ],
     "events": [
-      {"kind": "fix", "table": ["f₀（大きな表）", "f₀ (large table)"], "label": ["初期の評価表を固定", "Fix the initial evaluation table"]},
+      {"kind": "fix", "table": ["T₀：候補評価表", "T₀: candidate table"], "label": ["候補の表を固定", "Fix the candidate table"]},
       {"kind": "challenge", "label": ["チャレンジ α₀ を送る", "Send challenge α₀"]},
-      {"kind": "fix", "table": ["f₁（縮小した表）", "f₁ (smaller table)"], "label": ["α₀ でフォールディングした表を固定", "Fix the table folded with α₀"]},
+      {"kind": "fix", "table": ["T₁：縮小表", "T₁: folded table"], "label": ["α₀によるフォールディング結果を固定", "Fix the table folded with α₀"]},
       {"kind": "challenge", "label": ["次のチャレンジ α₁ を送る", "Send the next challenge α₁"]},
-      {"kind": "fix", "table": ["f₂（さらに縮小）", "f₂ (smaller again)"], "label": ["同じ操作で次の表を固定", "Fix the next table using the same operation"]},
-      {"kind": "query", "table": ["f₀, f₁, f₂", "f₀, f₁, f₂"], "query": ["ランダムな位置を問い合わせる", "Query random positions"], "result": ["各段階の対応する値", "Corresponding values at each stage"]},
-      {"kind": "verify", "label": ["整合性と最終次数を確認", "Check consistency and final degree"]}
+      {"kind": "fix", "table": ["T₂：さらに縮小", "T₂: folded again"], "label": ["次のフォールディング結果を固定", "Fix the next folded table"]},
+      {"kind": "query", "table": ["T₀, T₁, T₂", "T₀, T₁, T₂"], "query": ["各表の対応位置を少数問い合わせ", "Query a few corresponding positions"], "result": ["フォールディング関係を照合", "Check the folding relation"]},
+      {"kind": "verify", "label": ["近接性検査", "Proximity test"]}
     ]
   },
 

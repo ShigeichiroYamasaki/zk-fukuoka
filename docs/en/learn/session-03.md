@@ -370,25 +370,41 @@ Two distinctions matter. First, $F\equiv0\pmod{Z_D}$ means zero remainder, not t
 A later random-point test checks whether $F-HZ_D$ is zero for fixed, degree-bounded $F,H$. It must not allow the quotient value to be chosen after seeing the point. Reuse this correspondence in [Session 4's QAP construction](./session-04#_4-1-from-r1cs-to-qap) and the [interpolation and divisibility guide](./terms/polynomials).
 
 
-### 3.6 IOP and FRI: checking evaluation tables with a few queries {#iop-fri-overview}
+### 3.6 IOP: locally querying a fixed message {#iop-fri-overview}
 
-Section 3.4 showed that evaluating a low-degree polynomial over a finite field produces a Reed–Solomon codeword. How can a verifier check whether a large table sent by a prover is close to such an evaluation table without reading every entry? We introduce a framework that combines interaction with queries to a few table locations, then place a low-degree testing protocol in that framework.
+There is a proof framework in which a verifier checks properties of a prover's large message by querying only a few locations instead of reading the entire message. An IOP incorporates these local queries into a multi-round interaction. The next section introduces a protocol that uses this framework to test low-degree structure.
 
 An **IOP (Interactive Oracle Proof)** is an interactive proof in which the prover and verifier exchange messages over several rounds. Here, an **oracle** is a long message fixed by the prover. Instead of receiving the whole message, the verifier can query only selected locations. Fixing each round's message before those queries lets the verifier use a few values to inspect a property of a large table. A **challenge** is a random value chosen by the verifier for a check; a **query** asks for the value at a selected position in the fixed table.
 
-Figure 03-10 shows a two-round **public-coin** example, where the verifier also reveals its random challenges to the prover. Queries in the diagram are the verifier's local reads from messages that have already been fixed.
+Figure 03-10 illustrates a **public-coin** IOP using an evaluation table. A query is not a request for the prover to send a new message; it is the verifier's local read from a fixed oracle. The figure does not decide whether the table came from a low-degree polynomial. The next section explains how a few queries can test that property.
 
 <StudyDiagram id="03-13" number="03-10" :en="true" />
 
-**FRI (Fast Reed–Solomon IOP of Proximity)** is a low-degree testing protocol in the IOP framework. It checks whether the fraction of positions in a supplied evaluation table that differ from a low-degree polynomial's evaluation table is sufficiently small—in other words, whether the table is close to a Reed–Solomon codeword. A **proximity test** measures how close a supplied table is, by the fraction of differing positions, to a table with the required property. In FRI, after the prover fixes an evaluation table, the verifier uses random challenges to shrink the table in stages and checks consistency between stages with a few queries. Figure 03-11 gives an overview of this interaction and table reduction. The following subsection works through the reduction step; Session 6 covers the full protocol checks.
+### 3.7 FRI: proximity testing for low-degree polynomial evaluation tables {#fri-proximity-testing}
+
+FRI stands for **Fast Reed–Solomon IOP of Proximity**. It is a protocol that uses interaction and oracle queries to test closeness to Reed–Solomon codewords. To make the meaning of “closeness” precise, first define a **low-degree polynomial evaluation table**. Let $K$ be the coefficient field, let $D\subseteq K$ be a set of distinct evaluation points, and assume $|D|>d$. For a polynomial $f(X)\in K[X]$ of degree less than $d$, the column of values $(f(x))_{x\in D}$ is a low-degree polynomial evaluation table. The set of all such tables is
+
+$$\mathcal C_{D,d}=\{(f(x))_{x\in D}: f\in K[X],\ \deg f<d\}.$$
+
+This is precisely the set of codewords in the Reed–Solomon code from Section 3.4. Thus a low-degree polynomial evaluation table is not just any list of values: it is obtained by evaluating one polynomial with the required degree bound at every point of $D$.
+
+A candidate table $t=(t_x)_{x\in D}$ sent by the prover need not belong to this set. We measure its difference from a low-degree evaluation table by the number of positions at which their entries disagree. The **Hamming distance** between tables $t$ and $u$ is $d_H(t,u)=|\{x\in D:t_x\ne u_x\}|$. Define the **relative distance** from $t$ to $\mathcal C_{D,d}$ by
+
+$$\Delta(t,\mathcal C_{D,d})=\min_{u\in\mathcal C_{D,d}}\frac{d_H(t,u)}{|D|}.$$
+
+In other words, relative distance is the fraction of entries that differ from the closest low-degree polynomial evaluation table. For example, if $|D|=5$ and a candidate differs from its closest low-degree evaluation table at just one position, the relative distance is $1/5$. This counts whether entries agree, not the size of their numeric difference. If $\Delta(t,\mathcal C_{D,d})\le\varepsilon$, then $t$ is said to be within relative distance $\varepsilon$ of such a table.
+
+A **proximity test** checks this kind of closeness without reading the entire table. The verifier queries a small number of randomly chosen locations and decides probabilistically whether the candidate table is close to one with the required property. FRI (Fast Reed–Solomon Interactive Oracle Proof of Proximity) is an IOP that tests proximity to Reed–Solomon codewords, that is, evaluation tables of low-degree polynomials. FRI does not reconstruct the closest polynomial; it tests the claim that the candidate table is within a specified distance of one.
+
+In FRI, after the prover fixes the candidate table, verifier challenges are used to reduce the tables in stages. The verifier queries a few entries to check that adjacent tables obey the folding relation, then checks the degree condition on the final small table. Figure 03-11 shows this interaction starting from a candidate evaluation table. It does not calculate the relative distance directly; it depicts the protocol used to test proximity. The following subsection works through the folding operation; Session 6 covers the full protocol checks.
 
 <StudyDiagram id="03-14" number="03-11" :en="true" />
 
-FRI performs its table and challenge arithmetic over finite fields. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. An **evaluation domain** is the set of input points at which a polynomial is evaluated. A larger choice set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
+FRI's evaluation tables and challenges use finite-field arithmetic. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. Here, the **evaluation domain** is the set $D$ of input points at which the polynomial is evaluated. A larger challenge set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
 
-#### 3.6.1 Folding: reducing an evaluation table in FRI {#fri-polynomial-folding}
+#### 3.7.1 Folding: reducing an evaluation table in FRI {#fri-polynomial-folding}
 
-The previous section introduced FRI as an IOP that fixes an evaluation table, then uses random challenges and queries to test low-degree structure. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
+The previous section introduced FRI as an IOP that tests the proximity of a candidate table to low-degree polynomial evaluation tables. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
 
 FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-12 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
 
