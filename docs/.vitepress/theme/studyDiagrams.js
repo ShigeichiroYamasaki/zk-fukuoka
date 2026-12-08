@@ -637,20 +637,20 @@ export const diagrams = {
     "section": "3.6",
     "type": "oracle-sequence",
     "title": [
-      "IOP：固定した評価表への局所問い合わせ",
-      "IOP: local queries to a fixed evaluation table"
+      "IOP：トレース由来の評価表への局所問い合わせ",
+      "IOP: local queries to a trace-derived evaluation table"
     ],
     "note": [
-      "表のアイコンは証明者が固定した評価表（オラクル）を表す．検証者は指定位置の値だけを局所的に読む．この図は低次数性や近接性を判定するものではなく，後の近接性検査が使う局所アクセスを示す．",
-      "The table icon represents an evaluation table (oracle) fixed by the prover. The verifier locally reads only selected entries. This diagram does not decide low-degree structure or proximity; it shows the local access used by the later proximity test."
+      "ここではオラクルを実行トレースまたはそこから作った多項式の評価表として例示する．問い合わせは固定表の一部を読む操作であり，数か所読むだけで実行制約をすべて検証できるわけではない．低次数性や近接性もこの図では判定しない．",
+      "The oracle is illustrated as an execution trace or a polynomial evaluation table derived from it. A query reads part of the fixed table; a few reads alone do not verify every execution constraint. This diagram does not test low-degree structure or proximity."
     ],
     "actors": [
       ["証明者 P", "Prover P"],
-      ["固定された評価表（オラクル）", "Fixed evaluation table (oracle)"],
+      ["トレース由来表", "Trace-derived table"],
       ["検証者 V", "Verifier V"]
     ],
     "events": [
-      {"kind": "fix", "table": ["Π₁：候補評価表", "Π₁: candidate table"], "label": ["証明者が評価表を固定", "Prover fixes the evaluation table"]},
+      {"kind": "fix", "table": ["Π₁：トレース表", "Π₁: trace table"], "label": ["証明者がトレース由来表を固定", "Prover fixes the trace-derived table"]},
       {"kind": "query", "table": ["Π₁", "Π₁"], "query": ["位置 i, j の値を読む", "Read entries at i, j"], "result": ["評価値 Π₁[i], Π₁[j]", "Values Π₁[i], Π₁[j]"]},
       {"kind": "challenge", "label": ["公開乱数 r₁ を証明者へ送る", "Send public random challenge r₁ to the prover"]},
       {"kind": "fix", "table": ["Π₂：第2の表", "Π₂: second table"], "label": ["r₁ に応じた第2の表を固定", "Fix the second table based on r₁"]},
