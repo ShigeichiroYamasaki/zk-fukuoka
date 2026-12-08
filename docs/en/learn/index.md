@@ -6,7 +6,7 @@ outline: [2, 3]
 
 * 2026/09/07
 * Shigeichiro Yamasaki
-* Last updated: October 18, 2026
+* Last updated: December 8, 2026
 
 ::: info Draft syllabus
 A proposed three-act, 15-session curriculum. Dates, instructors, and venues are to be determined. This is an English translation of the Japanese proposal.
@@ -69,7 +69,7 @@ By linking Act I with Act III, the curriculum maintains a sense of purpose throu
 
 Each session makes explicit both the cryptographic perspective (connections to security definitions and hardness assumptions) and the complexity-theoretic perspective (connections to complexity classes and the power of proofs), alongside the mathematical tools.
 
-### Session 3: Algebra of finite fields and polynomials; probabilistic checking {#session-3}
+### Session 3: Polynomials for Representing Computation and Probabilistic Checking {#session-3}
 
 [Session 3 lecture](./session-03) · [Exercise](../exercises/session-03)
 

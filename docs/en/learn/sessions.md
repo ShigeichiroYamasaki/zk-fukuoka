@@ -11,7 +11,7 @@ Browse all 15 sessions in curriculum order. All sessions link to their published
 
 ## Act II · Tools
 
-- [Session 3: Algebra of finite fields and polynomials; probabilistic checking](./session-03)
+- [Session 3: Polynomials for Representing Computation and Probabilistic Checking](./session-03)
 - [Session 4: Arithmetization techniques and complexity theory](./session-04)
 - [Session 5: Error-correcting codes and the information-theoretic perspective](./session-05)
 - [Session 6: Low-degree testing and soundness amplification](./session-06)

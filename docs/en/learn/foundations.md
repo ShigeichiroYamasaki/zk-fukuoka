@@ -21,7 +21,7 @@ Updated: November 16, 2026
   - [Polynomial terms and operations](./terms/polynomials)
   - [QAP: Combining R1CS constraints into a polynomial](./qap)
 - Related lectures
-  - [Session 3: Finite fields, polynomials, and probabilistic checks](./session-03)
+  - [Session 3: Polynomials for Representing Computation and Probabilistic Checking](./session-03)
   - [Session 4: Arithmetization and complexity theory](./session-04)
 
 ## Logic and proofs

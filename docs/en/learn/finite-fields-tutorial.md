@@ -2,9 +2,9 @@
 
 Author: Shigeichiro Yamasaki  
 Created: September 29, 2026  
-Last updated: October 18, 2026
+Last updated: December 8, 2026
 
-[Prerequisites and resources](./foundations) · [Session 3: Finite fields, polynomials and probabilistic testing](./session-03) · [Session 4: Arithmetization](./session-04)
+[Prerequisites and resources](./foundations) · [Session 3: Polynomials for Representing Computation and Probabilistic Checking](./session-03) · [Session 4: Arithmetization](./session-04)
 
 This tutorial introduces the finite-field and polynomial ideas used in the course. A zero-knowledge proof lets someone check a statement without revealing the secret information behind it. The tools here support interpolation and the Schwartz–Zippel lemma in Session 3, R1CS (Rank-1 Constraint System) and QAP (Quadratic Arithmetic Program, a polynomial encoding of constraints) in Session 4, Reed–Solomon codes in Session 5, and FRI (Fast Reed–Solomon Interactive Oracle of Proximity, a protocol for testing closeness to low-degree polynomials) in Session 6. The explanations and examples are original to this page; the scope is a practical subset of a much broader subject.
 
@@ -134,5 +134,5 @@ Evaluation turns a polynomial into a vector; coding theory explains how to recog
 ## References
 
 [1] Rudolf Lidl and Harald Niederreiter, *Finite Fields*, 2nd ed., Cambridge University Press. The [publisher's book information and contents](https://www.cambridge.org/core/books/finite-fields/75BDAA74ABAE713196E718392B9E5E72) include algebraic foundations, finite-field structure, and polynomials over finite fields. This tutorial uses that scope as a guide and rebuilds the material for this course with original explanations and examples.
-- [Session 3: Finite fields, polynomials and probabilistic testing](./session-03)
+- [Session 3: Polynomials for Representing Computation and Probabilistic Checking](./session-03)
 - [Session 4: QAP tutorial](./qap)

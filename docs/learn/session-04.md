@@ -1,7 +1,7 @@
 ---
 outline: [2, 3]
 prev:
-  text: 第3回 · 有限体・多項式の代数と確率的検査
+  text: 第3回 · 計算を表す多項式と確率的検査
   link: /learn/session-03
 next:
   text: 第5回 · 誤り訂正符号と情報理論的視点
@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWor
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月6日
+最終更新日付：2026年12月8日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第4回](./#session-4) · [第4回の演習](../exercises/session-04)
 

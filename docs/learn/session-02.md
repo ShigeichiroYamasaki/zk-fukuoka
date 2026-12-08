@@ -4,7 +4,7 @@ prev:
   text: 第1回 · 証明とは何か
   link: /learn/session-01
 next:
-  text: 第3回 · 有限体・多項式の代数と確率的検査
+  text: 第3回 · 計算を表す多項式と確率的検査
   link: /learn/session-03
 ---
 
@@ -19,7 +19,7 @@ import GraphIsoExample from "../.vitepress/theme/GraphIsoExample.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月2日
+最終更新日付：2026年12月8日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第2回](./#session-2) · [第2回の演習](../exercises/session-02)
 

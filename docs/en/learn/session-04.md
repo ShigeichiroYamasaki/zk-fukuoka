@@ -1,7 +1,7 @@
 ---
 outline: [2, 3]
 prev:
-  text: Session 3 · Finite fields, polynomials, and probabilistic checking
+  text: Session 3 · Polynomials for Representing Computation and Probabilistic Checking
   link: /en/learn/session-03
 next:
   text: Session 5 · Error-correcting codes and information theory
@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../../.vitepress/theme/Arithmetization
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 6, 2026
+Last updated: December 8, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 

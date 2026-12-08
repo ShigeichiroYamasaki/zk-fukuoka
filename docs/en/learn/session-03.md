@@ -16,11 +16,11 @@ import WitnessPolynomialExample from "../../.vitepress/theme/WitnessPolynomialEx
 import ExecutionTraceOverview from "../../.vitepress/theme/ExecutionTraceOverview.vue";
 </script>
 
-# Session 3: Algebra of finite fields and polynomials; probabilistic checking
+# Session 3: Polynomials for Representing Computation and Probabilistic Checking
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 7, 2026
+Last updated: December 8, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -81,49 +81,57 @@ Figure 03-4 uses a computation over $\mathbb{F}_{17}$ that squares a private inp
 
 ---
 
-## 2. Basics of finite fields
+<span id="_2-basics-of-finite-fields"></span>
 
-### 2.1 What is a finite field?
+## 2. Finite fields: from integer remainders to polynomial remainders
 
-For a prime $p$, $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ is a field. Here $\mathbb{Z}/p\mathbb{Z}$ identifies integers whose difference is divisible by $p$, so the elements can be represented by remainders $0,1,\ldots,p-1$. In addition to addition, subtraction, and multiplication, every nonzero element has a multiplicative inverse. In cryptography and proof systems, we generally work with finite fields of size $q=p^k$, where $k\ge1$ and $p$ is prime.
+A **finite field** has finitely many elements, and every nonzero element has a multiplicative inverse. To represent general computations with polynomials, we need a place where coefficients can be computed exactly. A finite field can be understood by extending integer remainder arithmetic to polynomial remainders. This section establishes that connection; the [finite-field and polynomial tutorial](./finite-fields-tutorial) covers detailed arithmetic.
 
-**Why use a finite field?** Ordinary floating-point arithmetic introduces rounding errors, while proof constraints require exact equalities. Finite fields support exact arithmetic on finite representations. The useful property is not merely having finitely many elements, but being able to divide by every nonzero element.
+<span id="_2-1-what-is-a-finite-field"></span>
+
+### 2.1 Division in the integers and polynomial rings
+
+A **Euclidean domain** is an algebraic structure with addition and multiplication, in which the product of two nonzero elements is nonzero and division can be expressed using a quotient and a remainder. For integers, the absolute value of the remainder is smaller than the absolute value of the divisor. For polynomials over a field $K$, division gives a remainder of lower degree than the divisor. Thus the integer ring $\mathbb Z$ and the polynomial ring $K[T]$ are both Euclidean domains.
+
+In the integers, a prime $p$ has no positive divisors other than 1 and $p$. Identify integers with the same remainder modulo $p$ to obtain $\mathbb Z/(p)$. If $p$ is prime, every nonzero remainder has a multiplicative inverse, so this is the finite field $\mathbb F_p$. For example, in $\mathbb F_7$, $3\cdot5\equiv1\pmod7$, so $3^{-1}=5$ and $2/3\equiv2\cdot5\equiv3\pmod7$.
+
+<span id="_2-2-a-brief-mention-of-extension-fields"></span>
+
+### 2.2 Constructing an extension field from an irreducible polynomial {#extension-field-construction}
+
+In the polynomial setting, an **irreducible polynomial** plays a role analogous to a prime integer. Just as a prime has no positive divisors other than 1 and itself, an irreducible polynomial cannot be factored into lower-degree polynomials over its coefficient field. Identifying polynomials with the same remainder modulo an irreducible polynomial $m(T)$ forms a quotient; every nonzero element of this quotient has a multiplicative inverse, so it is a field.
+
+For an irreducible polynomial $m(T)\in\mathbb F_p[T]$ of degree $k$, we obtain
+$$
+\mathbb F_p[T]/(m(T))\cong\mathbb F_{p^k}.
+$$
+This parallels the integer construction
+$$
+\mathbb Z/(p)\cong\mathbb F_p.
+$$
+The first uses polynomial remainders modulo the irreducible polynomial $m(T)$; the second uses integer remainders modulo the prime $p$.
 
 <div class="captioned-table" id="table-03-1" role="group" aria-labelledby="table-caption-03-1">
 
-<p class="table-caption" id="table-caption-03-1"><strong>Table 03-1：Arithmetic modulo 7: divide by multiplying an inverse</strong></p>
+<p class="table-caption" id="table-caption-03-1"><strong>Table 03-1: Corresponding constructions of finite fields from integers and polynomials</strong></p>
 
-| Step / stage | Explanation |
+| Integers | Polynomials |
 | --- | --- |
-| 1. Represent by remainders | 5 + 4 = 9 ≡ 2 mod 7 |
-| 2. Find a multiplier giving 1 | 3 × 5 = 15 ≡ 1 mod 7 → 3⁻¹ = 5 |
-| 3. Use the inverse for division | 2 ÷ 3 = 2 × 5 ≡ 3 mod 7 |
+| Choose a prime $p$ in the integer ring $\mathbb Z$ | Choose an irreducible polynomial $m(T)$ in the polynomial ring $\mathbb F_p[T]$ |
+| Use remainders modulo $p$ | Use remainders modulo $m(T)$ |
+| $\mathbb Z/(p)\cong\mathbb F_p$ | $\mathbb F_p[T]/(m(T))\cong\mathbb F_{p^k}$, where $k=\deg m$ |
 
 </div>
 
-### 2.2 A brief mention of extension fields
+For example, $m(T)=T^2+T+1$ is irreducible in $\mathbb F_2[T]$: neither 0 nor 1 is a root. Setting $\alpha=[T]$ gives $\alpha^2=\alpha+1$. The quotient has four elements, $0,1,\alpha,\alpha+1$, and forms $\mathbb F_4$. The polynomial $T^3+T+1$ is also irreducible over $\mathbb F_2$ and gives the eight-element field $\mathbb F_8$. Here the goal is to understand the construction; the [tutorial](./finite-fields-tutorial) provides practice with arithmetic in these fields.
 
-An **irreducible polynomial** over a field cannot be factored into lower-degree polynomials over that field. It can be used to define an **extension field**, a larger field that contains the original field, called the base field. A **polynomial ring** consists of polynomials over a coefficient field, with addition and multiplication defined for those polynomials. [Section 3.1](#_3-1-definitions-and-basic-operations) gives a concrete construction and distinguishes it from an extension field.
+<span id="_2-3-the-structure-of-the-multiplicative-group"></span>
 
-### 2.3 The structure of the multiplicative group
+### 2.3 Field elements and evaluation points
 
-The nonzero elements $\mathbb{F}_p^*$ form a **cyclic group** of order $p-1$: every element is a power of one generator. A subgroup is a subset closed under the group operation, and its order is its number of elements. Powers of a generator give structured evaluation points. A desired power-of-two subgroup requires its order to divide $p-1$. This condition matters when using an **NTT (number-theoretic transform)**, the finite-field analogue of a discrete Fourier transform, to accelerate multipoint evaluation and interpolation. The elements of this group are nonzero field elements; an exponent is an integer that specifies how many times to multiply a group element. Keep the two distinct.
+From here on, write $K=\mathbb F_q$ for the finite field used for coefficients. The nonzero elements of $K$ form a cyclic multiplicative group (all elements are powers of one element), so we can choose structured evaluation points. For example, a subgroup (a subset closed under multiplication) of order (number of elements) $2^r$ requires $2^r$ to divide $q-1$. This condition is used by the **NTT (number-theoretic transform)** to speed up multipoint evaluation and interpolation. The algorithm itself is outside this section.
 
-### 2.4 Constructing a finite field from an irreducible polynomial {#extension-field-construction}
-
-Here we construct a finite extension using an irreducible polynomial and work through arithmetic in it. Section 3.3 will show how polynomial evaluations can be used to recover the original polynomial.
-
-Over $\mathbb F_2$, choose $m(T)=T^3+T+1$. Both 0 and 1 give value 1, so it has no root (no field element at which the polynomial evaluates to zero). A reducible cubic has a linear factor; hence $m$ is irreducible. Set
-
-$$K=\mathbb F_2[T]/(T^3+T+1)=\mathbb F_8,\qquad \alpha=[T].$$
-
-Every element has a unique representation $a_0+a_1\alpha+a_2\alpha^2$ with $a_i\in\{0,1\}$. There are $2^3=8$ elements, so each element can be represented with three bits. Reduce higher powers using $\alpha^3=\alpha+1$.
-
-- Addition is coefficientwise modulo 2, or bitwise XOR (exclusive OR: different bits give 1, equal bits give 0): $(1+\alpha)+(\alpha+\alpha^2)=1+\alpha^2$.
-- Multiply by expansion followed by reduction modulo $m$: $\alpha^2(\alpha+1)=1+\alpha+\alpha^2$.
-- Compute inverses with the **extended Euclidean algorithm**, which extends the repeated-remainder method for finding a greatest common divisor to also find the coefficients in an identity expressing that divisor. Since nonzero $a(T)$ of degree less than 3 and irreducible $m(T)$ have no common nonconstant factor (their greatest common divisor is 1), there are polynomials $u,v$ such that $ua+vm=1$. Reducing modulo $m$ makes $[u]$ the inverse of $[a]$. For example, $\alpha(\alpha^2+1)=1$.
-
-This is not the integer ring $\mathbb Z/8\mathbb Z$, where $2\cdot4=0$ and 2 has no inverse. The **characteristic** of a field is the smallest positive number of times that 1 must be added to itself to get 0. The characteristic of $\mathbb F_8$ is 2, so $1+1=0$.
+> **Key idea:** $\mathbb Z/(p)$ is a finite field built from integer remainders, while $\mathbb F_p[T]/(m(T))$ is an extension field built from remainders of an irreducible polynomial. Next, we use the resulting field as the coefficient field of the polynomial ring $K[X]$, the language for expressing computations. The polynomial $m(T)$ constructs the coefficient field; computation polynomials use a separate indeterminate $X$.
 
 ---
 
@@ -131,7 +139,7 @@ This is not the integer ring $\mathbb Z/8\mathbb Z$, where $2\cdot4=0$ and 2 has
 
 ### 3.1 Definitions and basic operations
 
-$\mathbb{F}_p[X]$ is the set of univariate polynomials with finite-field coefficients, equipped with addition, subtraction, and multiplication; with these operations it forms a **ring** (an algebraic structure with these operations). Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ gives a quotient $q(X)$ and remainder $r(X)$:
+$K[X]$ is the set of univariate polynomials with coefficients in a finite field $K$, equipped with addition, subtraction, and multiplication; with these operations it forms a **ring** (an algebraic structure with these operations). Distinguish arithmetic on coefficients from arithmetic on expressions involving $X$. Besides addition and multiplication, division by a nonzero polynomial $g(X)$ gives a quotient $q(X)$ and remainder $r(X)$:
 
 $$f(X) = q(X) g(X) + r(X), \qquad \deg r < \deg g.$$
 
@@ -157,15 +165,9 @@ $$\deg(fg)=\deg f+\deg g.$$
 
 Thus a positive-degree polynomial cannot multiply another polynomial to give 1. Products of nonzero polynomials are also nonzero: the ring has **no zero divisors**.
 
-#### Distinguishing an extension field built from polynomials
+#### The extension-field polynomial and the computation polynomial
 
-Section 2.2 constructs an extension using a degree-$k$ irreducible polynomial $m(T)$:
-
-$$K=\mathbb F_p[T]/(m(T)).$$
-
-This quotient identifies expressions with the same remainder modulo $m(T)$; representatives have degree less than $k$. Irreducibility makes the quotient a field, so every nonzero element is invertible. In $\mathbb F_2[T]/(T^2+T+1)$, write $\alpha=[T]$. Then $\alpha^2=\alpha+1$ and $\alpha(\alpha+1)=1$.
-
-Polynomials to be tested belong to **$K[X]$ with a separate indeterminate $X$**. For $\alpha X^2+X+1$, use $\alpha^2=\alpha+1$ in coefficient arithmetic, but never replace $X^2$ with $X+1$. Reducing modulo $m(T)$ to construct coefficients and handling polynomials in $X$ serve different purposes.
+Section 2 constructed the coefficient field $K$ from remainders modulo an irreducible polynomial $m(T)$. The variable $T$ represents elements of that extension field. A computation polynomial instead uses a separate indeterminate $X$ and belongs to $K[X]$. For example, in $\alpha X^2+X+1$, the relation defined by $m(T)$ applies when calculating the coefficient $\alpha$; it does not replace $X^2$ with $X+1$. Keep these two polynomial roles distinct.
 
 #### Division with remainder does not require a polynomial inverse
 
@@ -437,7 +439,7 @@ Choose a domain $D$ excluding zero and closed under negation. Squaring maps each
 
 **Being able to fold a table does not establish that the original table has low degree.** The formula also works on arbitrary tables. FRI fixes each table before choosing a random challenge, then checks consistency between layers and the final degree condition. See the [worked example in Session 6](./session-06.md#fri-worked-example).
 
-The field $\mathbb F_8$ in [Section 2.4](#extension-field-construction) has characteristic 2, where $x=-x$ and $2=0$, so these divisions are unavailable. This discussion concerns multiplicative folding in odd characteristic; characteristic-two constructions require a different treatment, using additive evaluation domains.
+The field $\mathbb F_8$ in [Section 2.2](#extension-field-construction) has characteristic 2, where $x=-x$ and $2=0$, so these divisions are unavailable. This discussion concerns multiplicative folding in odd characteristic; characteristic-two constructions require a different treatment, using additive evaluation domains.
 
 
 ---

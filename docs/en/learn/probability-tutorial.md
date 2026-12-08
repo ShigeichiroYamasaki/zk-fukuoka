@@ -2,7 +2,7 @@
 
 Author: Shigeichiro Yamasaki  
 Created: September 29, 2026  
-Last updated: November 25, 2026
+Last updated: December 8, 2026
 
 Understanding a zero-knowledge proof (a way to check a statement without revealing the secret information behind it) requires specifying what is random, what information each party sees, and when each random choice is made. This page begins with events and random variables, then develops probability distributions, conditional probability, independence, the order of random choices in protocols, expectation, and probability inequalities. It explains how a procedure that tries to tell two probability distributions apart (a distinguisher) is evaluated by comparing its output probabilities, both theoretically and through sample experiments. This leads to comparing the verifier’s record of a real interaction with a record generated without the secret information. The final sections apply these ideas to randomized checks and to limiting the chance that a false statement is accepted.
 
@@ -824,7 +824,7 @@ When calculating a probability, first write down what is randomized, how success
 
 ## Continue learning
 
-- [Session 3: Finite fields, polynomial algebra, and randomized testing](./session-03): the Schwartz–Zippel lemma and error probability
+- [Session 3: Polynomials for Representing Computation and Probabilistic Checking](./session-03): the Schwartz–Zippel lemma and error probability
 - [Session 5: Error-correcting codes and information-theoretic perspective](./session-05): random errors versus adversarial errors
 - [Session 6: Low-degree testing and soundness amplification](./session-06): repetition and soundness error
 - [Session 9: Fiat–Shamir and the pros and cons of ROM](./session-09): deriving challenges from cryptographic hash-function outputs and the model that idealizes such a function as random

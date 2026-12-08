@@ -2,7 +2,7 @@
 
 Author: Shigeichiro Yamasaki  
 Created: September 29, 2026  
-Last updated: November 16, 2026
+Last updated: December 8, 2026
 
 This tutorial defines vectors and matrices not merely as computational notation, but as elements of vector spaces and linear maps between those spaces. This perspective makes it easier to understand how matrices translate computations into constraints in Session 4’s R1CS, and how QAP turns those constraints into polynomials.
 
@@ -345,4 +345,4 @@ This is a mathematical way to organize the QAP structure; it does not mean that 
 - [Session 4: Arithmetization and computational complexity](./session-04): follow the transformations from R1CS to QAP and AIR
 - [QAP: Combining R1CS constraints into a polynomial](./qap): see how matrix constraints are combined into polynomials
 - [Finite fields and polynomials: a compact tutorial for ZK](./finite-fields-tutorial): learn the finite field over which scalars are computed
-- [Session 3: Finite fields, polynomials, and probabilistic checks](./session-03): connect coefficient and evaluation representations using Vandermonde matrices and Lagrange interpolation
+- [Session 3: Polynomials for Representing Computation and Probabilistic Checking](./session-03): connect coefficient and evaluation representations using Vandermonde matrices and Lagrange interpolation

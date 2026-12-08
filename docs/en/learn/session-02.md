@@ -4,7 +4,7 @@ prev:
   text: Session 1 · What is a proof?
   link: /en/learn/session-01
 next:
-  text: Session 3 · Finite fields, polynomials, and probabilistic checking
+  text: Session 3 · Polynomials for Representing Computation and Probabilistic Checking
   link: /en/learn/session-03
 ---
 
@@ -19,7 +19,7 @@ import GraphIsoExample from "../../.vitepress/theme/GraphIsoExample.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 2, 2026
+Last updated: December 8, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 2 in the syllabus](./#session-2) · [Session 2 exercises](../exercises/session-02)
 
