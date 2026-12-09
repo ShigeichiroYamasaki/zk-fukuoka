@@ -796,3 +796,38 @@ button:focus-visible {
 .received-codeword{background:var(--vp-c-brand-soft);color:var(--vp-c-brand-1);font-weight:700}
 .code-neighborhood-conclusion{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--vp-c-brand-1);background:var(--vp-c-bg);font-weight:600}
 @media(max-width:640px){.code-neighborhood-figure{padding:16px}.code-neighborhoods{grid-template-columns:1fr}}
+
+/* Keep inline lesson diagrams near their authored text scale on desktop. */
+@media (min-width: 768px) {
+  .vp-doc figure {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .vp-doc figure.study-diagram,
+  .vp-doc figure.gi-figure { max-width: 760px; }
+  .vp-doc svg[viewBox^="0 0 320"] { max-width: 360px !important; }
+  .vp-doc .graph-pair svg[viewBox^="0 0 320"] { max-width: 300px !important; }
+  .vp-doc svg[viewBox^="0 0 360"] { max-width: 430px !important; }
+  .vp-doc svg[viewBox^="0 0 380"] { max-width: 456px !important; }
+  .vp-doc svg[viewBox^="0 0 400"] { max-width: 480px !important; }
+  .vp-doc svg[viewBox^="0 0 420"] { max-width: 500px !important; }
+  .vp-doc svg[viewBox^="0 0 620"] { max-width: 744px !important; }
+  .vp-doc svg[viewBox^="0 0 640"] { max-width: 760px !important; }
+  .vp-doc svg[viewBox^="0 0 680"] { max-width: 816px !important; }
+  .vp-doc svg[viewBox^="0 0 760"] { max-width: 912px !important; }
+  .vp-doc svg[viewBox^="0 0 820"] { max-width: 960px !important; }
+  .vp-doc svg[viewBox^="0 0 860"] { max-width: 900px !important; }
+  .vp-doc svg[viewBox^="0 0 900"] { max-width: 1000px !important; }
+  .vp-doc svg[viewBox^="0 0 960"] { max-width: 1020px !important; }
+  .vp-doc svg[viewBox^="0 0 1040"] { max-width: 1040px !important; }
+  .vp-doc svg[viewBox^="0 0 1080"] { max-width: 1080px !important; }
+}
+
+/* On phones, diagrams stay within the viewport. Component rules may use a
+   contained horizontal scroller when shrinking would make labels unreadable. */
+@media (max-width: 767px) {
+  .vp-doc figure { box-sizing: border-box; width: 100%; max-width: 100%; }
+  .vp-doc svg[viewBox] { max-width: 100%; height: auto; }
+}

@@ -188,6 +188,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-formula strong{font:700 20px/1.5 ui-monospace,monospace;color:var(--wp-accent);overflow-wrap:anywhere}
 .wp-conclusion{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--wp-accent);background:var(--wp-card)}
 .wp-conclusion strong{display:block;margin-bottom:4px;color:var(--wp-accent)}
+@media(min-width:768px){.wp-wire-labels{font-size:23px}.wp-source text,.wp-output text{font-size:21px}.wp-source .wp-node-note,.wp-output .wp-node-note{font-size:17px}.wp-gate-id{font-size:19px}.wp-gate-op{font-size:26px}.wp-circuit-hint,.wp-small{font-size:14px}.wp-checks{font-size:14px}.wp-checks small{font-size:13px}.wp-formula span,.wp-formula small{font-size:14px}}
 @media(max-width:700px){.witness-polynomial{padding:18px 14px}.wp-polynomial{grid-template-columns:1fr;gap:12px}.wp-circuit-desktop{display:none}.wp-circuit-mobile{display:block}}
 @media print{.witness-polynomial{break-inside:avoid}.wp-circuit-desktop{display:block}.wp-circuit-mobile{display:none}}
 </style>

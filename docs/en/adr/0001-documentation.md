@@ -17,6 +17,12 @@ When adding or replacing a figure or table, check figures and tables together on
 
 When a figure and a table have matching captions, keep the table by default. If the figure shows a process flow, keep the figure and remove the table. This includes sequence diagrams that show the order of protocol messages. Carry any explanation unique to the removed item into the retained figure or table, or into the surrounding text. Treat anchors kept for old links separately from displayed figures and tables.
 
+### Figure sizing and readability
+
+- On desktop, keep text inside diagrams, charts, and circuit drawings close to body-text size (about 1×, usually 14–18 CSS px). Normally keep the figure frame close to the prose column and use 760 CSS px as a practical maximum width. Size SVGs according to their `viewBox` and label sizes; do not enlarge a figure merely to fill a wide display. Titles and other purposeful emphasis may be slightly larger than body text.
+- On phones, fit figures to the viewport and preserve their aspect ratio. Reflow process flows and multi-panel layouts into vertical stacks where appropriate. If scaling would make labels hard to read, allow horizontal scrolling inside the figure’s own container; avoid page-level horizontal overflow and clipped text.
+- Check Japanese and English pages on a wide desktop display and a phone viewport around 390 CSS px, reviewing label size, fit, and the scroll area.
+
 ## Alternatives
 
 A CMS offers browser-based editing but adds another operational system. A custom application gives more freedom but requires additional maintenance for documentation features.

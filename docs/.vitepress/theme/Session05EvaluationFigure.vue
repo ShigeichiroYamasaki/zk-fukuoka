@@ -207,8 +207,8 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bott
 .s05-graph-scroll{overflow-x:auto}
 .s05-graph-scroll svg{display:block;width:100%;min-width:720px}
 .s05-grid line{stroke:var(--vp-c-divider);stroke-width:1}
-.s05-grid text,.s05-x-label,.s05-y-label{fill:var(--vp-c-text-2);font:12px system-ui,sans-serif}
-.s05-panel-title{fill:var(--vp-c-text-1);font:700 15px system-ui,sans-serif}
+.s05-grid text,.s05-x-label,.s05-y-label{fill:var(--vp-c-text-2);font:16px system-ui,sans-serif}
+.s05-panel-title{fill:var(--vp-c-text-1);font:700 17px system-ui,sans-serif}
 .s05-axes,.s05-divider{stroke:var(--vp-c-text-2);stroke-width:1.2;fill:none}
 .s05-divider{stroke:var(--vp-c-divider);stroke-dasharray:4 5}
 .s05-series circle{stroke-width:2.2}
