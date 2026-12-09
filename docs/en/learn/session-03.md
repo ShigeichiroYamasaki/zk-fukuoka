@@ -20,7 +20,7 @@ import ExecutionTraceOverview from "../../.vitepress/theme/ExecutionTraceOvervie
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 8, 2026
+Last updated: December 9, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -375,6 +375,17 @@ A later random-point test checks whether $F-HZ_D$ is zero for fixed, degree-boun
 There is a proof framework in which a verifier checks properties of a prover's large message by querying only a few locations instead of reading the entire message. An IOP incorporates these local queries into a multi-round interaction. The next section introduces a protocol that uses this framework to test low-degree structure.
 
 An **IOP (Interactive Oracle Proof)** is an interactive proof in which the prover and verifier exchange messages over several rounds. Here, an **oracle** is a long message fixed by the prover. Instead of receiving the whole message, the verifier can query only selected locations. Fixing each round's message before those queries lets the verifier use a few values to inspect a property of a large table. A **challenge** is a random value chosen by the verifier for a check; a **query** asks for the value at a selected position in the fixed table.
+
+#### 3.6.1 Completeness and soundness required of IOPs and FRI {#iop-fri-completeness-soundness}
+
+Local queries alone do not guarantee a correct proof. An IOP must also satisfy two requirements: accept correct claims and make false claims difficult to accept. The probabilities below are over the verifier's random challenges and query locations.
+
+- **Completeness:** If the claim being checked is true and an honest prover sends the correct oracles, the verifier accepts with high probability. If the completeness error is $\varepsilon_c$, the acceptance probability is at least $1-\varepsilon_c$.
+- **Soundness:** If the claim is false, then for any cheating prover and any oracles it sends, the verifier's acceptance probability is bounded by a small value. This upper bound is the **soundness error** $\varepsilon_s$.
+
+In an IOP, an oracle being tested must be fixed before the verifier chooses the randomness used to test it. If a prover could change table entries after seeing the query locations, it could tailor just those answers and soundness would fail. Thus, in each round, the prover fixes the message before the verifier chooses the random challenge or query locations for that message.
+
+FRI is an IOP that performs a **proximity test**. It tests whether a candidate table is close to a Reed–Solomon codeword, that is, an evaluation table of a low-degree polynomial; it does not itself test the execution trace's transition constraints. If the candidate table is an actual low-degree evaluation table, the honest prover's folded tables satisfy the folding relations and are accepted by completeness. If the candidate table is farther than the chosen proximity threshold from every low-degree evaluation table, soundness bounds the probability that a cheating prover can make it accepted by the soundness error. For a table between the exact-codeword case and the “far” threshold, these two requirements alone may not determine the acceptance result. To prove that a computation is correct, the protocol must also check separately that its execution trace satisfies the step-by-step constraints.
 
 For this session's motivating example, think of the oracle as the general computation's **execution trace** from Section 1, or an evaluation table obtained by encoding that trace as a polynomial. An execution trace records the state at each computation step. Given the public input and output, we want to check that the initial state matches the input, each step follows the program's transition rule, and the final state matches the output. Reading every step of a large computation is costly, so we use an IOP to query only selected entries of a trace-derived table. Reading a few entries of a raw table is not enough by itself to verify the whole computation; an encoding of the constraints and consistency checks are also needed. FRI, introduced next, tests whether a table is close to evaluations of a low-degree polynomial. It does not by itself check the computation's transition rules.
 
