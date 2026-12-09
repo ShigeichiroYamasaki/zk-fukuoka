@@ -14,8 +14,8 @@ export const lessons = [
   },
   {
     "number": 3,
-    "ja": "有限体・多項式の代数と確率的検査",
-    "en": "Algebra of finite fields and polynomials; probabilistic checking",
+    "ja": "計算を表す多項式と確率的検査",
+    "en": "Polynomials for Representing Computation and Probabilistic Checking",
     "material": "learn/session-03.html"
   },
   {
