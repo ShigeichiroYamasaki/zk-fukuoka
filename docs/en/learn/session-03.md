@@ -20,7 +20,7 @@ import ExecutionTraceOverview from "../../.vitepress/theme/ExecutionTraceOvervie
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 9, 2026
+Last updated: December 10, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 

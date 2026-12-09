@@ -20,7 +20,7 @@ import ExecutionTraceOverview from "../.vitepress/theme/ExecutionTraceOverview.v
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月9日
+最終更新日付：2026年12月10日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第3回](./#session-3) · [補助教材 · 有限体の導入演習](./foundations) · [第3回の演習](../exercises/session-03)
 

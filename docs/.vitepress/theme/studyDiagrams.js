@@ -318,9 +318,9 @@ export const diagrams = {
       "上の二図は値の復元を示す．下段では二つの次数2以下の多項式の評価列を位置ごとに比べ，異なる成分数を数える．",
       "The upper graphs show value recovery. The lower table compares two evaluation sequences from degree-at-most-2 polynomials and counts their differing coordinates."
     ],
-    "alt": [
-      "左図は一つの値が変わった受信列を元の評価列と比べ，右図は位置が分かる二つの欠落値を残りの評価値から補間して復元する．下の表は f(X)=X²+1 と g(X)=f(X)+X(X−1) を F₇ 上で評価し，x=0,1 の二か所で一致，残る三か所で相違することを示す．",
-      "The left panel compares a received sequence with one changed value to the original evaluation sequence. The right panel recovers two missing values at known positions by interpolation. The table evaluates f(X)=X²+1 and g(X)=f(X)+X(X−1) over F₇: they agree at x=0,1 and differ at the other three points."
+      "alt": [
+        "上段は一つの値が変わった受信列を元の評価列と比べ，下段は位置が分かる二つの欠落値を残りの評価値から補間して復元する．下の表は f(X)=X²+1 と g(X)=f(X)+X(X−1) を F₇ 上で評価し，x=0,1 の二か所で一致，残る三か所で相違することを示す．",
+        "The upper panel compares a received sequence with one changed value to the original evaluation sequence. The lower panel recovers two missing values at known positions by interpolation. The table evaluates f(X)=X²+1 and g(X)=f(X)+X(X−1) over F₇: they agree at x=0,1 and differ at the other three points."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
@@ -490,13 +490,13 @@ export const diagrams = {
     "evaluationChart": {
       "title": ["フォールディング前後の評価表：8点から4点へ", "Evaluation tables before and after folding: 8 points to 4"],
       "intro": [
-        "左は元の評価表の8点，右はフォールディング後の4点である．左の同じ色・番号の2点を組にし，右の同じ色・番号の1点へ対応づけている．",
-        "The left panel has the eight entries of the original evaluation table; the right has the four entries after folding. Two points with the same color and number on the left form a pair and map to the one point with that color and number on the right."
+        "上は元の評価表の8点，下はフォールディング後の4点である．上の同じ色・番号の2点を組にし，下の同じ色・番号の1点へ対応づけている．",
+        "The upper panel has the eight entries of the original evaluation table; the lower panel has the four entries after folding. Two points with the same color and number above form a pair and map to the one point with that color and number below."
       ],
-      "scrollLabel": ["フォールディング前後の評価表の散布図（横にスクロールできます）", "Scatter plots of evaluation tables before and after folding (scroll horizontally)"],
+      "chartLabel": ["画面幅に合わせて縦に並べたフォールディング前後の評価表", "Evaluation tables before and after folding, stacked and scaled to the screen width"],
       "alt": [
-        "左右二つの散布図．左は元の評価表にある8点で，右はフォールディング後の評価表にある4点．左の同じ色と番号の2つの丸印が，右の同じ色と番号の四角印1つに対応する．上に評価点数8から4への縮約と次数上限4未満から2未満への縮約を示す．",
-        "Two scatter plots side by side. The left has eight points in the original evaluation table; the right has four points after folding. Two circles with the same color and number on the left correspond to one square with that color and number on the right. The summary above shows the number of evaluation points shrinking from 8 to 4 and the degree bound changing from less than 4 to less than 2."
+        "縦に並んだ二つの散布図．上は元の評価表にある8点，下はフォールディング後の評価表にある4点．上の同じ色と番号の2つの丸印が，下の同じ色と番号の四角印1つに対応する．上に評価点数8から4への縮約と次数上限4未満から2未満への縮約を示す．",
+        "Two scatter plots stacked vertically. The top has eight points in the original evaluation table; the bottom has four points after folding. Two circles with the same color and number above correspond to one square with that color and number below. The summary shows the number of evaluation points shrinking from 8 to 4 and the degree bound changing from less than 4 to less than 2."
       ],
       "countSummary": ["評価点数：|D|=8 → |D′|=4", "Evaluation points: |D|=8 → |D′|=4"],
       "degreeSummary": ["次数上限：deg f < 4 → deg f′ < 2", "Degree bound: deg f < 4 → deg f′ < 2"],
@@ -560,7 +560,7 @@ export const diagrams = {
         "f(x)=x²+1とg(x)=4x−2は別の多項式だが，x=1とx=3では同じ値をとる．x=0を検査点にすると，二つの値の差が見える．",
         "The distinct polynomials f(x)=x²+1 and g(x)=4x−2 agree at x=1 and x=3. At the test point x=0, their values differ."
       ],
-      "scrollLabel": ["多項式の交点と検査点を示すグラフ（横にスクロールできます）", "Graph of polynomial intersections and a test point (scroll horizontally)"],
+      "chartLabel": ["画面幅に合わせた多項式の交点と検査点のグラフ", "Polynomial intersections and a test point, scaled to the screen width"],
       "alt": [
         "実数上のグラフ．青緑の放物線f(x)=x²+1と紫の直線g(x)=4x−2はx=1とx=3で交わる．x=0ではf(0)=1，g(0)=−2で，縦の破線が値の差3を示す．",
         "Real-number graph. The teal parabola f(x)=x²+1 and purple line g(x)=4x−2 intersect at x=1 and x=3. At x=0, f(0)=1 and g(0)=−2; a dashed vertical segment shows their difference of 3."

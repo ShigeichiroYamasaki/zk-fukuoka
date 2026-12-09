@@ -15,9 +15,10 @@ const py = y => 260 - y / d.value.maxY * 220;
 const chartX = round => 76 + round / 4 * 480;
 const chartY = count => 270 - Math.log2(count) / 6 * 220;
 const chartPath = series => series.points.map(([round, count], index) => `${index ? 'L' : 'M'}${chartX(round)},${chartY(count)}`).join(' ');
-const foldPanelStart = panel => panel === 'original' ? 34 : 404;
-const foldPlotX = (panel, value) => foldPanelStart(panel) + 18 + value / 16 * 260;
-const foldPlotY = value => 270 - value / 16 * 220;
+const foldPanelTop = panel => panel === 'original' ? 72 : 370;
+const foldPanelBottom = panel => foldPanelTop(panel) + 140;
+const foldPlotX = (_panel, value) => 52 + value / 16 * 276;
+const foldPlotY = (value, panel) => foldPanelBottom(panel) - value / 16 * 140;
 const comparePlotX = value => 64 + (value + 1) / 6 * 496;
 const comparePlotY = value => 280 - (value + 6) / 34 * 230;
 const comparePath = points => points.map(([x,y], index) => `${index ? 'L' : 'M'}${comparePlotX(x)},${comparePlotY(y)}`).join(' ');
@@ -35,8 +36,10 @@ const polynomialCurvePath = coefficients => {
  const c2y = y1 - dx * polynomialDerivative(coefficients, x1) / 3;
  return `M${crossingPlotX(x0)},${crossingPlotY(y0)} C${crossingPlotX(x0 + dx / 3)},${crossingPlotY(c1y)} ${crossingPlotX(x1 - dx / 3)},${crossingPlotY(c2y)} ${crossingPlotX(x1)},${crossingPlotY(y1)}`;
 };
-const rsPointX = (panelIndex, x, seriesIndex) => 72 + panelIndex * 375 + x * 54 + (seriesIndex === 0 ? -3 : 3);
-const rsPointY = value => 274 - value * 30;
+const rsPanelTop = panelIndex => 78 + panelIndex * 260;
+const rsPanelBottom = panelIndex => rsPanelTop(panelIndex) + 150;
+const rsPointX = (_panelIndex, x, seriesIndex) => 72 + x * 60 + (seriesIndex === 0 ? -3 : 3);
+const rsPointY = (value, panelIndex) => rsPanelBottom(panelIndex) - value * 25;
 const oracleEventGap = (event, next) => {
  if (event.kind === 'fix' && next.kind === 'challenge') return 60;
  if (event.kind === 'query' && next.kind === 'challenge') return 82;
@@ -56,7 +59,7 @@ const oracleSequenceHeight = computed(() => {
   <figcaption :id="`caption-${number || id}`"><span class="sd-number">{{ en ? 'Figure' : '図' }} {{ number || id }}</span><strong>{{ tx(d.title) }}</strong></figcaption>
   <p v-if="d.lead" class="sd-lead">{{ tx(d.lead) }}</p>
   <template v-if="d.type === 'scatter'">
-   <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable graph' : '横にスクロールできるグラフ'"><svg viewBox="0 0 620 310" role="img" :aria-label="tx(d.alt)">
+   <div class="sd-svg-scroll" :aria-label="en ? 'Graph scaled to the screen width' : '画面幅に合わせたグラフ'"><svg viewBox="0 0 620 310" role="img" :aria-label="tx(d.alt)">
     <g class="sd-grid"><template v-for="tick in d.ticksX" :key="'x'+tick"><line :x1="px(tick)" :x2="px(tick)" y1="40" y2="260"/><text :x="px(tick)" y="281" text-anchor="middle">{{ tick }}</text></template><template v-for="tick in d.ticksY" :key="'y'+tick"><line x1="48" x2="568" :y1="py(tick)" :y2="py(tick)"/><text x="35" :y="py(tick)+5" text-anchor="end">{{ tick }}</text></template></g>
     <path class="sd-axes" d="M48 30V260H580"/><text class="sd-axis-label" x="592" y="264">x</text><text class="sd-axis-label" x="44" y="20">y</text>
     <g v-for="(series,j) in d.series" :key="j" :class="['sd-series',`sd-series-${j}`]"><template v-for="([x,y],k) in series.points" :key="k"><circle v-if="j===0" :cx="px(x)" :cy="py(y)" r="5"/><rect v-else :x="px(x)-4" :y="py(y)-4" width="8" height="8"/></template></g>
@@ -65,32 +68,32 @@ const oracleSequenceHeight = computed(() => {
    <details><summary>{{ en ? 'Point coordinates (text version)' : '点の座標（テキスト版）' }}</summary><p v-for="(s,j) in d.series" :key="j">{{ tx(s.label) }}: {{ s.points.map(p=>`(${p.join(', ')})`).join(' · ') }}</p></details>
   </template>
   <template v-else-if="d.type === 'rs-correction'">
-   <div class="sd-svg-scroll sd-rs-scroll" tabindex="0" :aria-label="en ? 'Scrollable Reed–Solomon correction graphs' : '横にスクロールできるリード・ソロモン符号の訂正グラフ'">
-    <svg class="sd-rs-svg" viewBox="0 0 760 326" role="img" :aria-label="tx(d.alt)">
+   <div class="sd-svg-scroll sd-rs-scroll" :aria-label="en ? 'Reed–Solomon correction graphs' : 'リード・ソロモン符号の訂正グラフ'">
+    <svg class="sd-rs-svg" viewBox="0 0 380 550" role="img" :aria-label="tx(d.alt)">
      <g v-for="(panel, panelIndex) in d.panels" :key="panelIndex">
-      <text class="sd-rs-title" :x="190 + panelIndex * 375" y="28" text-anchor="middle">{{ tx(panel.title) }}</text>
+      <text class="sd-rs-title" x="190" :y="rsPanelTop(panelIndex)-50" text-anchor="middle">{{ tx(panel.title) }}</text>
       <g class="sd-rs-grid">
        <template v-for="value in [0,1,2,3,4,5,6]" :key="`y-${panelIndex}-${value}`">
-        <line :x1="48 + panelIndex * 375" :x2="328 + panelIndex * 375" :y1="rsPointY(value)" :y2="rsPointY(value)" />
-        <text :x="40 + panelIndex * 375" :y="rsPointY(value) + 4" text-anchor="end">{{ value }}</text>
+        <line x1="48" x2="332" :y1="rsPointY(value,panelIndex)" :y2="rsPointY(value,panelIndex)" />
+        <text x="40" :y="rsPointY(value,panelIndex) + 4" text-anchor="end">{{ value }}</text>
        </template>
        <template v-for="x in [0,1,2,3,4]" :key="`x-${panelIndex}-${x}`">
-        <line :x1="72 + panelIndex * 375 + x * 54" :x2="72 + panelIndex * 375 + x * 54" y1="94" y2="274" />
-        <text :x="72 + panelIndex * 375 + x * 54" y="294" text-anchor="middle">{{ x }}</text>
+        <line :x1="72 + x * 60" :x2="72 + x * 60" :y1="rsPanelTop(panelIndex)" :y2="rsPanelBottom(panelIndex)" />
+        <text :x="72 + x * 60" :y="rsPanelBottom(panelIndex)+22" text-anchor="middle">{{ x }}</text>
        </template>
       </g>
-      <path class="sd-rs-axes" :d="`M${48 + panelIndex * 375} 82V274H${328 + panelIndex * 375}`" />
-      <text class="sd-rs-axis-label" :x="45 + panelIndex * 375" y="74" text-anchor="middle">f(x)</text>
-      <text class="sd-rs-axis-label" :x="190 + panelIndex * 375" y="316" text-anchor="middle">{{ tx(d.xAxis) }}</text>
-      <line v-if="panel.errorAt" class="sd-rs-error-guide" :x1="72 + panelIndex * 375 + panel.errorAt.x * 54" :x2="72 + panelIndex * 375 + panel.errorAt.x * 54" :y1="rsPointY(panel.errorAt.from)" :y2="rsPointY(panel.errorAt.to)" />
+      <path class="sd-rs-axes" :d="`M48 ${rsPanelTop(panelIndex)}V${rsPanelBottom(panelIndex)}H332`" />
+      <text class="sd-rs-axis-label" x="48" :y="rsPanelTop(panelIndex)-4">f(x)</text>
+      <text class="sd-rs-axis-label" x="190" :y="rsPanelBottom(panelIndex)+48" text-anchor="middle">{{ tx(d.xAxis) }}</text>
+      <line v-if="panel.errorAt" class="sd-rs-error-guide" :x1="72 + panel.errorAt.x * 60" :x2="72 + panel.errorAt.x * 60" :y1="rsPointY(panel.errorAt.from,panelIndex)" :y2="rsPointY(panel.errorAt.to,panelIndex)" />
       <g v-for="(series, seriesIndex) in panel.series" :key="series.kind" :class="`sd-rs-${series.kind}`">
        <template v-for="(point, pointIndex) in series.points" :key="pointIndex">
-        <circle v-if="series.marker !== 'square'" :cx="rsPointX(panelIndex, point[0], seriesIndex)" :cy="rsPointY(point[1])" :r="series.marker === 'ring' ? 8 : 6" />
-        <rect v-else :x="rsPointX(panelIndex, point[0], seriesIndex) - 5" :y="rsPointY(point[1]) - 5" width="10" height="10" />
+        <circle v-if="series.marker !== 'square'" :cx="rsPointX(panelIndex, point[0], seriesIndex)" :cy="rsPointY(point[1],panelIndex)" :r="series.marker === 'ring' ? 8 : 6" />
+        <rect v-else :x="rsPointX(panelIndex, point[0], seriesIndex) - 5" :y="rsPointY(point[1],panelIndex) - 5" width="10" height="10" />
        </template>
       </g>
      </g>
-     <line class="sd-rs-divider" x1="380" x2="380" y1="14" y2="307" />
+     <line class="sd-rs-divider" x1="20" x2="360" y1="340" y2="340" />
     </svg>
    </div>
    <div class="sd-rs-descriptions">
@@ -129,8 +132,8 @@ const oracleSequenceHeight = computed(() => {
    </section>
   </template>
   <template v-else-if="d.type === 'line-chart'">
-   <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable line chart' : '横にスクロールできる折れ線グラフ'">
-    <svg viewBox="0 0 620 330" role="img" :aria-label="tx(d.alt)">
+   <div class="sd-svg-scroll" :aria-label="en ? 'Line chart scaled to the screen width' : '画面幅に合わせた折れ線グラフ'">
+    <svg viewBox="0 0 620 360" role="img" :aria-label="tx(d.alt)">
      <g class="sd-chart-grid">
       <template v-for="(count, index) in [1, 2, 4, 8, 16, 32, 64]" :key="`count-${count}`"><line x1="76" x2="556" :y1="chartY(count)" :y2="chartY(count)"/><text x="64" :y="chartY(count) + 5" text-anchor="end">{{ count }}</text></template>
       <template v-for="round in [0, 1, 2, 3, 4]" :key="`round-${round}`"><line :x1="chartX(round)" :x2="chartX(round)" y1="50" y2="270"/><text :x="chartX(round)" y="294" text-anchor="middle">{{ round }}</text></template>
@@ -147,7 +150,7 @@ const oracleSequenceHeight = computed(() => {
    <div class="sd-legend"><span v-for="(series, index) in d.series" :key="index">{{ index === 0 ? '●' : '■' }} {{ tx(series.label) }}</span></div>
   </template>
   <template v-else-if="d.type === 'polynomial-crossings'">
-   <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable polynomial graph' : '横にスクロールできる多項式のグラフ'">
+   <div class="sd-svg-scroll" :aria-label="en ? 'Polynomial graph scaled to the screen width' : '画面幅に合わせた多項式のグラフ'">
     <svg viewBox="0 0 620 330" role="img" :aria-label="tx(d.alt)">
      <g class="sd-poly-grid">
       <template v-for="x in d.ticksX" :key="`x-${x}`"><line :x1="crossingPlotX(x)" :x2="crossingPlotX(x)" y1="35" y2="275"/><text :x="crossingPlotX(x)" y="298" text-anchor="middle">{{ x }}</text></template>
@@ -164,7 +167,7 @@ const oracleSequenceHeight = computed(() => {
    </div>
   </template>
   <template v-else-if="d.type === 'merkle'">
-   <div class="sd-svg-scroll" tabindex="0" :aria-label="en ? 'Scrollable tree diagram' : '横にスクロールできる木構造図'"><svg viewBox="0 0 620 270" role="img" :aria-label="tx(d.alt)">
+   <div class="sd-svg-scroll" :aria-label="en ? 'Tree diagram scaled to the screen width' : '画面幅に合わせた木構造図'"><svg viewBox="0 0 620 270" role="img" :aria-label="tx(d.alt)">
     <g class="sd-tree-edges"><path d="M80 210L165 120L310 40M250 210L165 120M395 210L460 120L310 40M565 210L460 120"/></g>
     <g class="sd-tree-nodes"><rect x="245" y="16" width="130" height="48" rx="10"/><rect x="100" y="96" width="130" height="48" rx="10"/><rect x="395" y="96" width="130" height="48" rx="10"/><rect v-for="x in [20,190,335,505]" :key="x" :x="x" y="186" width="115" height="48" rx="10"/></g>
     <g class="sd-tree-labels" text-anchor="middle"><text x="310" y="46">root</text><text x="165" y="126">H(h₀ ∥ h₁)</text><text x="460" y="126">H(h₂ ∥ h₃)</text><text x="78" y="215">h₀ = H(v₀)</text><text x="248" y="215">h₁ = H(v₁)</text><text x="393" y="215">h₂ = H(v₂)</text><text x="563" y="215">h₃ = H(v₃)</text></g>
@@ -289,23 +292,23 @@ const oracleSequenceHeight = computed(() => {
     <h4>{{ tx(d.evaluationChart.title) }}</h4>
     <p>{{ tx(d.evaluationChart.intro) }}</p>
     <div class="sd-fold-scale-summary"><strong>{{ tx(d.evaluationChart.countSummary) }}</strong><span>{{ tx(d.evaluationChart.degreeSummary) }}</span></div>
-    <div class="sd-svg-scroll" tabindex="0" :aria-label="tx(d.evaluationChart.scrollLabel)">
-     <svg class="sd-fold-svg" viewBox="0 0 760 330" role="img" :aria-label="tx(d.evaluationChart.alt)">
+    <div class="sd-fold-chart-frame" :aria-label="tx(d.evaluationChart.chartLabel)">
+     <svg class="sd-fold-svg" viewBox="0 0 380 575" role="img" :aria-label="tx(d.evaluationChart.alt)">
       <g class="sd-fold-chart-grid">
        <g v-for="panel in ['original','folded']" :key="panel">
-        <text class="sd-fold-panel-title" :x="foldPanelStart(panel)+148" y="26" text-anchor="middle">{{ tx(panel === 'original' ? d.evaluationChart.originalPanelTitle : d.evaluationChart.foldedPanelTitle) }}</text>
-        <text class="sd-fold-panel-y-label" :x="foldPanelStart(panel)+18" y="46">{{ tx(panel === 'original' ? d.evaluationChart.originalYLabel : d.evaluationChart.foldedYLabel) }}</text>
-        <template v-for="tick in [0,4,8,12,16]" :key="`${panel}-y-${tick}`"><line :x1="foldPanelStart(panel)+18" :x2="foldPanelStart(panel)+278" :y1="foldPlotY(tick)" :y2="foldPlotY(tick)"/><text :x="foldPanelStart(panel)+10" :y="foldPlotY(tick)+5" text-anchor="end">{{ tick }}</text></template>
-        <template v-for="tick in [0,4,8,12,16]" :key="`${panel}-x-${tick}`"><line :x1="foldPlotX(panel,tick)" :x2="foldPlotX(panel,tick)" y1="50" y2="270"/><text :x="foldPlotX(panel,tick)" y="292" text-anchor="middle">{{ tick }}</text></template>
-        <path class="sd-axes" :d="`M${foldPanelStart(panel)+18} 50V270H${foldPanelStart(panel)+278}`"/>
-        <text class="sd-fold-axis-label" :x="foldPanelStart(panel)+148" y="318" text-anchor="middle">{{ tx(panel === 'original' ? d.evaluationChart.originalXAxis : d.evaluationChart.foldedXAxis) }}</text>
+        <text class="sd-fold-panel-title" x="190" :y="foldPanelTop(panel)-46" text-anchor="middle">{{ tx(panel === 'original' ? d.evaluationChart.originalPanelTitle : d.evaluationChart.foldedPanelTitle) }}</text>
+        <text class="sd-fold-panel-y-label" x="52" :y="foldPanelTop(panel)-12">{{ tx(panel === 'original' ? d.evaluationChart.originalYLabel : d.evaluationChart.foldedYLabel) }}</text>
+        <template v-for="tick in [0,4,8,12,16]" :key="`${panel}-y-${tick}`"><line x1="52" x2="328" :y1="foldPlotY(tick,panel)" :y2="foldPlotY(tick,panel)"/><text x="43" :y="foldPlotY(tick,panel)+4" text-anchor="end">{{ tick }}</text></template>
+        <template v-for="tick in [0,4,8,12,16]" :key="`${panel}-x-${tick}`"><line :x1="foldPlotX(panel,tick)" :x2="foldPlotX(panel,tick)" :y1="foldPanelTop(panel)" :y2="foldPanelBottom(panel)"/><text :x="foldPlotX(panel,tick)" :y="foldPanelBottom(panel)+18" text-anchor="middle">{{ tick }}</text></template>
+        <path class="sd-axes" :d="`M52 ${foldPanelTop(panel)}V${foldPanelBottom(panel)}H328`"/>
+        <text class="sd-fold-axis-label" x="190" :y="foldPanelBottom(panel)+43" text-anchor="middle">{{ tx(panel === 'original' ? d.evaluationChart.originalXAxis : d.evaluationChart.foldedXAxis) }}</text>
        </g>
       </g>
       <g v-for="(pair,pairIndex) in d.evaluationChart.pairs" :key="pair.number">
-       <circle v-for="([x,value],pointIndex) in pair.originalPoints" :key="`original-${pointIndex}`" class="sd-fold-point" :class="`sd-fold-pair-${pairIndex}`" :cx="foldPlotX('original',x)" :cy="foldPlotY(value)" r="6"/>
-       <text v-for="([x,value],pointIndex) in pair.originalPoints" :key="`original-label-${pointIndex}`" class="sd-fold-point-label" :class="`sd-fold-pair-${pairIndex}`" :x="foldPlotX('original',x)+8" :y="foldPlotY(value)-7">{{ pair.number }}</text>
-       <rect class="sd-fold-point" :class="`sd-fold-pair-${pairIndex}`" :x="foldPlotX('folded',pair.foldedPoint[0])-6" :y="foldPlotY(pair.foldedPoint[1])-6" width="12" height="12"/>
-       <text class="sd-fold-point-label" :class="`sd-fold-pair-${pairIndex}`" :x="foldPlotX('folded',pair.foldedPoint[0])+9" :y="foldPlotY(pair.foldedPoint[1])-7">{{ pair.number }}</text>
+       <circle v-for="([x,value],pointIndex) in pair.originalPoints" :key="`original-${pointIndex}`" class="sd-fold-point" :class="`sd-fold-pair-${pairIndex}`" :cx="foldPlotX('original',x)" :cy="foldPlotY(value,'original')" r="6"/>
+       <text v-for="([x,value],pointIndex) in pair.originalPoints" :key="`original-label-${pointIndex}`" class="sd-fold-point-label" :class="`sd-fold-pair-${pairIndex}`" :x="foldPlotX('original',x)+8" :y="foldPlotY(value,'original')-7">{{ pair.number }}</text>
+       <rect class="sd-fold-point" :class="`sd-fold-pair-${pairIndex}`" :x="foldPlotX('folded',pair.foldedPoint[0])-6" :y="foldPlotY(pair.foldedPoint[1],'folded')-6" width="12" height="12"/>
+       <text class="sd-fold-point-label" :class="`sd-fold-pair-${pairIndex}`" :x="foldPlotX('folded',pair.foldedPoint[0])+9" :y="foldPlotY(pair.foldedPoint[1],'folded')-7">{{ pair.number }}</text>
       </g>
      </svg>
     </div>
@@ -319,8 +322,8 @@ const oracleSequenceHeight = computed(() => {
    <section v-if="d.polynomialGraph" class="sd-compare-example" :aria-label="tx(d.polynomialGraph.title)">
     <h4>{{ tx(d.polynomialGraph.title) }}</h4>
     <p>{{ tx(d.polynomialGraph.intro) }}</p>
-    <div class="sd-svg-scroll" tabindex="0" :aria-label="tx(d.polynomialGraph.scrollLabel)">
-     <svg class="sd-compare-svg" viewBox="0 0 620 330" role="img" :aria-label="tx(d.polynomialGraph.alt)">
+     <div class="sd-svg-scroll" :aria-label="tx(d.polynomialGraph.chartLabel)">
+     <svg class="sd-compare-svg" viewBox="0 0 620 360" role="img" :aria-label="tx(d.polynomialGraph.alt)">
       <g class="sd-compare-grid">
        <template v-for="tick in d.polynomialGraph.ticksY" :key="`compare-y-${tick}`"><line x1="64" x2="560" :y1="comparePlotY(tick)" :y2="comparePlotY(tick)"/><text x="56" :y="comparePlotY(tick)+5" text-anchor="end">{{ tick }}</text></template>
        <template v-for="tick in d.polynomialGraph.ticksX" :key="`compare-x-${tick}`"><line :x1="comparePlotX(tick)" :x2="comparePlotX(tick)" y1="50" y2="280"/><text :x="comparePlotX(tick)" y="302" text-anchor="middle">{{ tick }}</text></template>
@@ -538,4 +541,17 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 @media(max-width:700px){.sd-oracle-sequence-desktop{display:none}.sd-oracle-sequence-mobile{display:block}}
 .sd-rs-distance{margin-top:18px;padding:16px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-rs-distance>strong{display:block;margin-bottom:6px;font-size:16px}.sd-rs-distance>p{margin:0 0 12px!important;font-size:14px;line-height:1.65}.sd-rs-distance-table{min-width:640px}.sd-rs-distance-table th:first-child{min-width:180px}.sd-rs-distance-table th,.sd-rs-distance-table td{text-align:center}.sd-rs-distance-table tbody th{text-align:left}.sd-rs-distance-table small{display:block;color:var(--sd-muted);font-size:11px;line-height:1.35}.sd-rs-distance-equal{background:var(--sd-tint)!important}.sd-rs-distance-different{background:#fff0d9!important}.sd-rs-distance-compare strong{font-size:18px}.sd-rs-distance-result{margin:12px 0 0!important;padding:10px 12px;border-left:4px solid var(--sd-accent);background:var(--sd-tint);font-weight:600}:global(.dark) .sd-rs-distance-different{background:#503a22!important}
 .sd-qap-example{display:grid;gap:0}.sd-qap-card{padding:15px 17px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-qap-card>strong{display:block;font-size:16px}.sd-qap-card>p{margin:6px 0 0!important;font-size:14px;line-height:1.65}.sd-qap-assignment{border:2px solid var(--sd-accent)}.sd-qap-assignment code{display:block;margin-top:8px;font-size:16px;font-weight:700}.sd-qap-arrow{text-align:center;color:var(--sd-accent);font-size:22px;line-height:1.5}.sd-qap-table-wrap{margin-top:10px;overflow-x:auto}.sd-qap-table{min-width:620px}.sd-qap-table th,.sd-qap-table td{text-align:center;white-space:nowrap}.sd-qap-table tbody th{text-align:left}.sd-qap-polynomials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.sd-qap-polynomials>div{display:grid;gap:5px;justify-items:center;padding:10px;background:var(--sd-tint);border-radius:8px}.sd-qap-polynomials code{font-size:15px;font-weight:700}.sd-qap-equations{display:grid;gap:7px;margin-top:10px}.sd-qap-equations code{padding:8px 10px;background:var(--sd-tint);border-radius:7px;text-align:center;font-size:18px;overflow-wrap:anywhere}.sd-qap-conclusion{border-color:var(--sd-accent);border-width:2px}.sd-qap-conclusion>strong{font-size:18px}.sd-qap-conclusion>p{font-weight:650}:deep(.sd-qap-equations code sub){font-size:.72em;vertical-align:sub}@media(max-width:700px){.sd-qap-polynomials{grid-template-columns:1fr}.sd-qap-equations code{font-size:16px}}
+@media(max-width:700px){
+ .sd-svg-scroll{overflow-x:hidden}
+ .sd-svg-scroll>svg{min-width:0!important;max-width:100%;width:100%}
+ .sd-fold-chart-frame{max-width:380px;margin:0 auto}
+ .sd-fold-svg,.sd-rs-svg,.sd-compare-svg{min-width:0!important}
+ .sd-grid text,.sd-axis-label,.sd-poly-grid text,.sd-poly-legend text,.sd-poly-crossing-label,.sd-chart-grid text,.sd-chart-axis-label,.sd-compare-grid text,.sd-compare-axis-label,.sd-compare-equalities text{font-size:22px}
+ .sd-tree-labels{font-size:18px}
+ .sd-fold-chart-grid text,.sd-fold-axis-label{font-size:16px}
+ .sd-fold-panel-title,.sd-fold-point-label{font-size:16px}
+ .sd-fold-panel-y-label{font-size:15px}
+ .sd-rs-grid text,.sd-rs-axis-label{font-size:17px}
+ .sd-rs-title{font-size:17px}
+}
 </style>
