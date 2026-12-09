@@ -488,26 +488,38 @@ export const diagrams = {
       }
     ],
     "evaluationChart": {
-      "title": ["元の評価表とフォールディング後の表", "Original and folded evaluation tables"],
+      "title": ["フォールディング前後の評価表：8点から4点へ", "Evaluation tables before and after folding: 8 points to 4"],
       "intro": [
-        "f(X)=3+2X+5X²+X³を定義域D={1,2,4,8,16,15,13,9}で評価し，α=2でフォールディングしたときの値を並べている．",
-        "The plot compares f(X)=3+2X+5X²+X³ on D={1,2,4,8,16,15,13,9} with the values obtained after folding using α=2."
+        "左は元の評価表の8点，右はフォールディング後の4点である．左の同じ色・番号の2点を組にし，右の同じ色・番号の1点へ対応づけている．",
+        "The left panel has the eight entries of the original evaluation table; the right has the four entries after folding. Two points with the same color and number on the left form a pair and map to the one point with that color and number on the right."
       ],
-      "scrollLabel": ["有限体の評価値を示すグラフ（横にスクロールできます）", "Finite-field evaluation graph (scroll horizontally)"],
+      "scrollLabel": ["フォールディング前後の評価表の散布図（横にスクロールできます）", "Scatter plots of evaluation tables before and after folding (scroll horizontally)"],
       "alt": [
-        "F17の元を0から16の整数代表で示した散布図．丸印は元の表 f(x)，四角印はフォールディング後の表 f′(Y) の評価値．点は有限個の値を示し，線で結んでいない．",
-        "Scatter plot of F17 elements using integer representatives 0 through 16. Circles show original values f(x); squares show folded values f′(Y). The finite values are not connected by lines."
+        "左右二つの散布図．左は元の評価表にある8点で，右はフォールディング後の評価表にある4点．左の同じ色と番号の2つの丸印が，右の同じ色と番号の四角印1つに対応する．上に評価点数8から4への縮約と次数上限4未満から2未満への縮約を示す．",
+        "Two scatter plots side by side. The left has eight points in the original evaluation table; the right has four points after folding. Two circles with the same color and number on the left correspond to one square with that color and number on the right. The summary above shows the number of evaluation points shrinking from 8 to 4 and the degree bound changing from less than 4 to less than 2."
       ],
-      "xAxis": ["F₁₇の元 x または Y（表示用代表値）", "Field element x or Y in F₁₇ (representative)"],
-      "yAxis": ["F₁₇での評価値（表示用代表値）", "Evaluation in F₁₇ (representative)"],
-      "originalLabel": ["元の評価表 f(x)", "Original table f(x)"],
-      "foldedLabel": ["フォールディング後 f′(Y)", "After folding f′(Y)"],
+      "countSummary": ["評価点数：|D|=8 → |D′|=4", "Evaluation points: |D|=8 → |D′|=4"],
+      "degreeSummary": ["次数上限：deg f < 4 → deg f′ < 2", "Degree bound: deg f < 4 → deg f′ < 2"],
+      "originalPanelTitle": ["フォールディング前：8点", "Before folding: 8 points"],
+      "foldedPanelTitle": ["フォールディング後：4点", "After folding: 4 points"],
+      "originalXAxis": ["評価点 x ∈ D", "Evaluation point x ∈ D"],
+      "foldedXAxis": ["新しい評価点 Y=x² ∈ D′", "New evaluation point Y=x² ∈ D′"],
+      "originalYLabel": ["値 f(x)", "Value f(x)"],
+      "foldedYLabel": ["新しい値 f′(Y)", "New value f′(Y)"],
+      "originalLegend": ["元の表：丸印", "Original table: circles"],
+      "foldedLegend": ["フォールディング後：四角印", "After folding: squares"],
+      "mappingTitle": ["元の評価表のペアとフォールディング後の点の対応", "Mapping from original evaluation pairs to folded points"],
+      "mappingExample": ["計算例（組2）：f(2)=1，f(15)=11から偶数次部分と奇数次部分の値は6，6となる．チャレンジα=2で結合すると，f′(4)=6+2·6=18≡1（mod 17）である．", "Example (pair 2): From f(2)=1 and f(15)=11, the even and odd parts both evaluate to 6. Combining them with challenge α=2 gives f′(4)=6+2·6=18≡1 (mod 17)."],
       "note": [
-        "有限体の元はここでは0〜16の整数で表示している．演算はすべて17を法として行う．有限体上には実数の連続曲線はないため，点を線で結んでいない．",
-        "Field elements are displayed as integers from 0 to 16; all arithmetic is modulo 17. A finite field has no continuous real curve, so the points are not connected."
+        "各点の座標は有限体F₁₇の元を0〜16の整数代表で表示したもの．演算は17を法として行う．二つのパネルの横軸はそれぞれxとY=x²で異なるため，重ねずに分けている．有限体上の値なので，点を線で結んでいない．",
+        "Coordinates display elements of F₁₇ by integer representatives from 0 to 16; arithmetic is modulo 17. The panels use different horizontal coordinates, x and Y=x², so they are shown separately. These are finite-field values, so the points are not connected."
       ],
-      "original": [[1,11],[2,1],[4,2],[8,1],[9,16],[13,11],[15,11],[16,5]],
-      "folded": [[1,14],[4,1],[13,13],[16,0]]
+      "pairs": [
+        {"number":"1","mapping":["(x,−x)=(1,16) → Y=1","(x,−x)=(1,16) → Y=1"],"originalPoints":[[1,11],[16,5]],"foldedPoint":[1,14]},
+        {"number":"2","mapping":["(x,−x)=(2,15) → Y=4","(x,−x)=(2,15) → Y=4"],"originalPoints":[[2,1],[15,11]],"foldedPoint":[4,1]},
+        {"number":"3","mapping":["(x,−x)=(4,13) → Y=16","(x,−x)=(4,13) → Y=16"],"originalPoints":[[4,2],[13,11]],"foldedPoint":[16,0]},
+        {"number":"4","mapping":["(x,−x)=(8,9) → Y=13","(x,−x)=(8,9) → Y=13"],"originalPoints":[[8,1],[9,16]],"foldedPoint":[13,13]}
+      ]
     },
     "bottom": [
       "入力表の半分の点数で次の表を作る操作がフォールディングである．低次数性そのものは，後続段階との整合性や次数条件を検査して確かめる．",
