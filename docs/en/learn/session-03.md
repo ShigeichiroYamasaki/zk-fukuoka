@@ -325,6 +325,23 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 Section 1 defined an **arithmetic constraint** as a polynomial equation expressing the input-output relation of a gate, and a **candidate assignment** as the tuple of wire values substituted into those equations. We checked each constraint by its residual. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one polynomial divisibility condition instead of checking them individually. The candidate assignment itself is not turned directly into a single polynomial.
 
+Section 2.1 compared two ways to work with remainders: integers modulo a prime $p$, written $\mathbb Z/(p)$, and polynomials modulo an irreducible polynomial $m(X)$, written $K[X]/(m(X))$. Both use a chosen modulus to treat objects through their remainders. QAP uses the same idea, but its moduli are not irreducible polynomials used to construct a finite field. Instead, each constraint point $a_j$ gives a linear polynomial $X-a_j$.
+
+This is the polynomial analogue of the **Chinese remainder theorem** from number theory. The integer theorem combines congruences modulo several pairwise coprime integers into one congruence modulo their product. The same algebraic pattern holds for polynomials: for distinct points $a_j$, the linear polynomials $X-a_j$ are pairwise coprime, so conditions at each point can be combined into one condition modulo their product $Z_D(X)$.
+
+| Integer congruences | Polynomial conditions in QAP |
+| --- | --- |
+| Individual modulus $p_j$ | Modulus $X-a_j$ for a constraint point |
+| Integer $n$ is divisible by each $p_j$ | Residual polynomial $F$ vanishes at each $a_j$, or $F\equiv0\pmod{X-a_j}$ |
+| Combined modulus $M=\prod_j p_j$ | Combined modulus $Z_D(X)=\prod_j(X-a_j)$ |
+| Check all zero remainders using one condition modulo the product | Check all constraint residuals using $F\equiv0\pmod{Z_D}$ |
+
+In QAP, we want the residual polynomial $F=AB-C$ formed from a candidate assignment to vanish at every constraint point. The polynomial Chinese remainder theorem can also be written as the isomorphism
+
+$$K[X]/(Z_D)\cong\prod_{j=1}^{m}K[X]/(X-a_j)\cong K^m.$$
+
+Thus, $F(a_j)=0$ for every constraint point exactly when the remainder of $F$ modulo the combined modulus $Z_D$ is zero. QAP checks this single **remainder condition for a common modulus**. The polynomial $Z_D$ is not a new arithmetic constraint; it is the modulus that collects the individual constraint points into one check.
+
 **Constraint matrices** appear because we want to collect many gate equations in a uniform form. A single arithmetic constraint uses linear forms—weighted sums of wire values—on the two sides of a multiplication and on its right-hand side. For several constraints, list each form's coefficients in a row vector, then stack the row vectors for the same side into a matrix. In these matrices, **rows correspond to constraints and columns correspond to assignment coordinates**. A constraint matrix is therefore a table organizing the coefficients in the equations.
 
 A wire carries an input or an intermediate value through the circuit. In Figure 03-9, the candidate assignment, including the constant $1$, is the column vector
