@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" role="img" aria-labelledby="title desc">
   <title id="title">Cook–Levin reduction to circuit satisfiability</title>
-  <desc id="desc">Compile the verifier computation for fixed input x into circuit C_x. The input belongs to L exactly when some witness w makes C_x(w) equal 1.</desc>
+  <desc id="desc">Compile the verifier computation for fixed input x into circuit Cₓ. The input belongs to L exactly when some witness w makes Cₓ(w) equal 1.</desc>
   <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#2456a6"/></marker></defs>
   <rect width="1080" height="310" rx="18" fill="#f5f8ff"/>
   <g font-family="system-ui, sans-serif" fill="#17243a" text-anchor="middle">

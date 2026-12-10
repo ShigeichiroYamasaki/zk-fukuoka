@@ -16,65 +16,21 @@ const tx = (ja, en) => props.en ? en : ja;
   <div class="wp-views">
    <section class="wp-card wp-circuit-card">
     <h3>{{ tx('算術回路', 'Arithmetic circuit') }}</h3>
-    <p>{{ tx('丸いノードが演算ゲート，有向エッジがワイヤである．エッジのラベルにはワイヤ名と値を記す．', 'Circular nodes are operation gates, and directed edges are wires. Each edge label gives the wire name and value.') }}</p>
+    <p>{{ tx('図は上から下へ読む．丸いノードが演算ゲート，有向エッジがワイヤであり，エッジのラベルにはワイヤ名と値を記す．ゲートの二つの入力を左右に置く場合も，左右は入力を区別する位置で，計算の流れは矢印で示す．', 'Read the diagram from top to bottom. Circular nodes are operation gates, and directed edges are wires labeled with wire names and values. When a gate’s two inputs are placed on the left and right, those positions distinguish the inputs; arrows show the computation flow.') }}</p>
     <div class="wp-circuit-wrap" role="group" :aria-label="tx('有向グラフとして示した算術回路．図全体を表示します．', 'Arithmetic circuit shown as a directed graph. The whole diagram is visible.')">
-     <svg class="wp-circuit-desktop" viewBox="0 0 860 250" role="img" :aria-label="tx('秘密入力 r₀=3 から二本のワイヤが乗算ゲートへ入り，出力ワイヤ r₁=9 が加算ゲートへ進む．定数ワイヤ c=1 と加算され，出力ワイヤ r₂=10 になる有向グラフ．', 'A directed graph: two wires from private input r₀=3 enter a multiplication gate; output wire r₁=9 enters an addition gate, where it is added to constant wire c=1 to produce output wire r₂=10.')">
+
+     <svg class="wp-circuit-vertical" viewBox="0 0 380 520" role="img" :aria-label="tx('縦向きの有向グラフ．秘密入力 r₀=3 が二本のワイヤで乗算ゲート G₁ に入り，r₁=9 を出す．加算ゲート G₂ は r₁ と定数 c=1 を受け取り，公開出力 r₂=10 を出す．', 'Vertical directed graph. Private input r₀=3 enters multiplication gate G₁ on two wires and produces r₁=9. Addition gate G₂ receives r₁ and constant c=1, then produces public output r₂=10.')">
       <defs>
-       <marker id="wp-arrow-head-desktop" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+       <marker id="wp-arrow-head-vertical" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
         <path d="M0 0 L8 4 L0 8 Z" />
        </marker>
       </defs>
       <g class="wp-edges">
-       <path d="M150 110 C196 110 222 102 275 112" marker-end="url(#wp-arrow-head-desktop)" />
-       <path d="M150 140 C196 140 222 150 275 140" marker-end="url(#wp-arrow-head-desktop)" />
-       <path d="M356 125 H504" marker-end="url(#wp-arrow-head-desktop)" />
-       <path d="M475 195 L529 158" marker-end="url(#wp-arrow-head-desktop)" />
-       <path d="M596 125 H720" marker-end="url(#wp-arrow-head-desktop)" />
-      </g>
-      <g class="wp-wire-labels">
-       <text x="178" y="94">r₀ = 3</text>
-       <text x="178" y="157">r₀ = 3</text>
-       <text x="394" y="113">r₁ = 9</text>
-       <text x="486" y="183">c = 1</text>
-       <text x="636" y="113">r₂ = 10</text>
-      </g>
-      <g class="wp-source">
-       <rect x="25" y="95" width="125" height="60" rx="10" />
-       <text x="42" y="121">r₀ = 3</text>
-       <text class="wp-node-note" x="42" y="142">{{ tx('秘密入力', 'private input') }}</text>
-      </g>
-      <g class="wp-gate-node">
-       <circle cx="314" cy="125" r="42" />
-       <text class="wp-gate-id" x="314" y="108">G₁</text>
-       <text class="wp-gate-op" x="314" y="151">×</text>
-      </g>
-      <g class="wp-gate-node">
-       <circle cx="554" cy="125" r="42" />
-       <text class="wp-gate-id" x="554" y="108">G₂</text>
-       <text class="wp-gate-op" x="554" y="151">+</text>
-      </g>
-      <g class="wp-source wp-constant">
-       <rect x="430" y="195" width="90" height="40" rx="8" />
-       <text x="445" y="220">c = 1</text>
-      </g>
-      <g class="wp-output">
-       <rect x="720" y="95" width="115" height="60" rx="10" />
-       <text x="737" y="121">r₂ = 10</text>
-       <text class="wp-node-note" x="737" y="142">{{ tx('公開出力', 'public output') }}</text>
-      </g>
-     </svg>
-     <svg class="wp-circuit-mobile" viewBox="0 0 380 520" role="img" :aria-label="tx('縦向きの有向グラフ．秘密入力 r₀=3 が二本のワイヤで乗算ゲート G₁ に入り，r₁=9 を出す．加算ゲート G₂ は r₁ と定数 c=1 を受け取り，公開出力 r₂=10 を出す．', 'Vertical directed graph. Private input r₀=3 enters multiplication gate G₁ on two wires and produces r₁=9. Addition gate G₂ receives r₁ and constant c=1, then produces public output r₂=10.')">
-      <defs>
-       <marker id="wp-arrow-head-mobile" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
-        <path d="M0 0 L8 4 L0 8 Z" />
-       </marker>
-      </defs>
-      <g class="wp-edges">
-       <path d="M137 80 C143 103 153 115 162 131" marker-end="url(#wp-arrow-head-mobile)" />
-       <path d="M243 80 C237 103 227 115 218 131" marker-end="url(#wp-arrow-head-mobile)" />
-       <path d="M190 202 V313" marker-end="url(#wp-arrow-head-mobile)" />
-       <path d="M260 358 H232" marker-end="url(#wp-arrow-head-mobile)" />
-       <path d="M190 397 V445" marker-end="url(#wp-arrow-head-mobile)" />
+       <path d="M137 80 C143 103 153 115 162 131" marker-end="url(#wp-arrow-head-vertical)" />
+       <path d="M243 80 C237 103 227 115 218 131" marker-end="url(#wp-arrow-head-vertical)" />
+       <path d="M190 202 V313" marker-end="url(#wp-arrow-head-vertical)" />
+       <path d="M260 358 H232" marker-end="url(#wp-arrow-head-vertical)" />
+       <path d="M190 397 V445" marker-end="url(#wp-arrow-head-vertical)" />
       </g>
       <g class="wp-wire-labels">
        <text x="45" y="111">r₀ = 3</text>
@@ -109,7 +65,7 @@ const tx = (ja, en) => props.en ? en : ja;
       </g>
      </svg>
     </div>
-    <p class="wp-circuit-hint">{{ tx('矢印は値の流れる向きを示す．同じ入力 r₀ は二本のワイヤとして乗算ゲートに入る．各ゲートの入力と出力の関係を表す等式が算術制約で，計算の確認欄ではその残差が0かを調べる．', 'Arrows show the direction of value flow. The same input r₀ enters the multiplication gate on two wires. An equation expressing a gate’s input-output relation is an arithmetic constraint; the check panel shows whether its residual is zero.') }}</p>
+    <p class="wp-circuit-hint">{{ tx('同じ入力 r₀ は二本のワイヤとして乗算ゲートに入る．各ゲートの入力と出力の関係を表す等式が算術制約で，計算の確認欄ではその残差が0かを調べる．', 'The same input r₀ enters the multiplication gate on two wires. An equation expressing a gate’s input-output relation is an arithmetic constraint; the check panel shows whether its residual is zero.') }}</p>
     <p class="wp-small">{{ tx('秘密入力と中間値 r₀=3，r₁=9 がウィットネス．公開する出力は r₂=10．', 'The witness contains the private input and intermediate value r₀=3, r₁=9. The public output is r₂=10.') }}</p>
    </section>
    <section class="wp-card">
@@ -161,8 +117,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-card h3,.wp-polynomial h3{margin:0 0 6px;font-size:16px}
 .wp-card>p{margin:0 0 12px;color:var(--wp-muted)}
 .wp-circuit-wrap{width:100%;max-width:100%}
-.wp-circuit-desktop,.wp-circuit-mobile{display:block;width:100%;height:auto;margin:12px 0}
-.wp-circuit-mobile{display:none;max-width:440px;margin:12px auto}
+.wp-circuit-vertical{display:block;width:100%;height:auto;max-width:440px;margin:12px auto}
 .wp-edges path{fill:none;stroke:var(--wp-accent);stroke-width:2.5}
 .wp-edges marker path{fill:var(--wp-accent)}
 .wp-wire-labels{fill:var(--wp-accent);font:700 18px ui-monospace,monospace;paint-order:stroke;stroke:var(--wp-card);stroke-width:6px;stroke-linejoin:round}
@@ -188,7 +143,12 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-formula strong{font:700 20px/1.5 ui-monospace,monospace;color:var(--wp-accent);overflow-wrap:anywhere}
 .wp-conclusion{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--wp-accent);background:var(--wp-card)}
 .wp-conclusion strong{display:block;margin-bottom:4px;color:var(--wp-accent)}
-@media(min-width:768px){.wp-wire-labels{font-size:23px}.wp-source text,.wp-output text{font-size:21px}.wp-source .wp-node-note,.wp-output .wp-node-note{font-size:17px}.wp-gate-id{font-size:19px}.wp-gate-op{font-size:26px}.wp-circuit-hint,.wp-small{font-size:14px}.wp-checks{font-size:14px}.wp-checks small{font-size:13px}.wp-formula span,.wp-formula small{font-size:14px}}
-@media(max-width:700px){.witness-polynomial{padding:18px 14px}.wp-polynomial{grid-template-columns:1fr;gap:12px}.wp-circuit-desktop{display:none}.wp-circuit-mobile{display:block}}
-@media print{.witness-polynomial{break-inside:avoid}.wp-circuit-desktop{display:block}.wp-circuit-mobile{display:none}}
+.wp-circuit-vertical .wp-wire-labels{font-size:18px}
+.wp-circuit-vertical .wp-source text,.wp-circuit-vertical .wp-output text{font-size:17px}
+.wp-circuit-vertical .wp-source .wp-node-note,.wp-circuit-vertical .wp-output .wp-node-note{font-size:14px}
+.wp-circuit-vertical .wp-gate-id{font-size:14px}
+.wp-circuit-vertical .wp-gate-op{font-size:32px}
+@media(min-width:768px){.wp-circuit-hint,.wp-small{font-size:14px}.wp-checks{font-size:14px}.wp-checks small{font-size:13px}.wp-formula span,.wp-formula small{font-size:14px}}
+@media(max-width:700px){.witness-polynomial{padding:18px 14px}.wp-polynomial{grid-template-columns:1fr;gap:12px}}
+@media print{.witness-polynomial{break-inside:avoid}.wp-circuit-vertical{display:block}}
 </style>

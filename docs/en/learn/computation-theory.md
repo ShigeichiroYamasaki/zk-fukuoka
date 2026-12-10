@@ -6,7 +6,7 @@ outline: [2, 3]
 
 This page organizes the language and computation theory needed for ZK Fukuoka through core terms, examples, and self-checks. Topics include formal languages, automata, Turing machines, complexity, and reductions.
 
-Updated: October 17, 2026
+Updated: December 10, 2026
 
 [Prerequisites and supplementary resources](./foundations) · [Session 1](./session-01) · [Session 4](./session-04) · [Session 10](./session-10) · [Topic index](./topics)
 
@@ -120,7 +120,7 @@ The formula is constructed so that its satisfying assignments correspond to vali
 
 The reduction can be viewed as follows. For an NP language $L$ and input $x$, compile the computation that verifies a witness into a circuit $C_x$.
 
-<img src="/figures/computation-cook-levin-en.svg" alt="Fix input x and compile its witness verifier into circuit C_x; x belongs to L exactly when some witness w makes C_x output 1">
+<img src="/figures/computation-cook-levin-en.svg" alt="Fix input x and compile its witness verifier into circuit Cₓ; x belongs to L exactly when some witness w makes Cₓ output 1">
 
 Figure 3. The reduction from witness verification to CircuitSAT. For fixed $x$, circuit $C_x$ is satisfiable exactly when $x\in L$.
 

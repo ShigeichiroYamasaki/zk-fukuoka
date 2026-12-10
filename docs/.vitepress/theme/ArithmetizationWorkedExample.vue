@@ -12,83 +12,28 @@ const t = (ja, en) => props.en ? en : ja;
 
     <section class="worked-lane">
       <h3>{{ t('A. 算術回路の例：x³+x+5=35（𝔽₁₀₁）', 'A. Arithmetic circuit: x³+x+5=35 (𝔽₁₀₁)') }}</h3>
-      <p>{{ t('丸いノードが演算ゲート，有向エッジがワイヤである．エッジのラベルにワイヤ名と値を記す．入力 x は複数のゲートへ分岐し，途中の値 t と s は次のゲートへ進む．', 'Circular nodes are operation gates, and directed edges are wires. Edge labels give each wire name and value. Input x branches to several gates, while intermediate values t and s flow to the next gate.') }}</p>
+      <p>{{ t('図は入力から出力へ上から下に読む．丸いノードが演算ゲート，有向エッジがワイヤであり，ラベルにワイヤ名と値を記す．ゲートに入るワイヤの左右位置は入力を区別するためのもので，計算の流れは矢印で示す．', 'Read the diagram from top to bottom, from input to output. Circular nodes are operation gates, and directed edges are wires labeled with wire names and values. The left and right positions of wires entering a gate distinguish its inputs; arrows show the computation flow.') }}</p>
 
       <div class="circuit-visual" role="group" :aria-label="t('有向グラフとして描いた算術回路図．図全体を表示します．', 'Arithmetic circuit shown as a directed graph. The whole diagram is visible.')">
-        <svg class="circuit-desktop" viewBox="0 0 1040 285" role="img" :aria-label="t('有向グラフとして描いた算術回路．入力ワイヤx=3が分岐し，乗算ゲートG1へ二度，G2と加算ゲートG3へそれぞれ入る．G1からt=9，G2からs=27，定数ワイヤc=5を加えるG3からy=35が出る．', 'Arithmetic circuit as a directed graph. Input wire x=3 branches to enter multiplication gate G1 twice, then G2, and addition gate G3. G1 outputs t=9, G2 outputs s=27, and G3 adds constant wire c=5 to produce y=35.')">
+
+        <svg class="circuit-vertical" viewBox="0 0 420 680" role="img" :aria-label="t('縦向きの算術回路．入力x=3の有向ワイヤが分岐し，G₁，G₂，G₃に入る．G1からt=9，G2からs=27，定数c=5と加算するG3から公開出力y=35が出る．', 'Vertical arithmetic circuit. Directed wires branch from input x=3 into G₁, G₂, and G₃. G₁ outputs t=9; G₂ outputs s=27; G₃ adds constant c=5 and produces public output y=35.')">
           <defs>
-            <marker id="arith-arrow-desktop-04-5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L6,3 z" class="arrow-head" />
-            </marker>
-          </defs>
-          <g class="wires">
-            <path d="M145 150 C190 150 215 123 258 131" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M145 160 C190 160 215 185 258 169" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M145 135 C205 100 265 88 481 127" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M145 130 C260 68 530 72 701 127" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M326 150 H474" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M548 150 H694" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M768 150 H914" marker-end="url(#arith-arrow-desktop-04-5)" />
-            <path d="M735 220 V188" marker-end="url(#arith-arrow-desktop-04-5)" />
-          </g>
-          <g class="wire-labels">
-            <text x="169" y="137">x=3</text>
-            <text x="169" y="174">x=3</text>
-            <text x="390" y="83">x=3</text>
-            <text x="606" y="76">x=3</text>
-            <text x="372" y="137">t=9</text>
-            <text x="594" y="137">s=27</text>
-            <text x="827" y="137">y=35</text>
-            <text x="746" y="211">c=5</text>
-          </g>
-          <g class="input-node">
-            <rect x="20" y="125" width="125" height="58" rx="10" />
-            <text x="39" y="150">x=3</text>
-            <text x="34" y="169">{{ t('秘密入力', 'private input') }}</text>
-          </g>
-          <g class="gate-node">
-            <circle cx="290" cy="150" r="37" />
-            <text class="gate-id" x="290" y="129">G₁</text>
-            <text class="gate-op" x="290" y="169">×</text>
-          </g>
-          <g class="gate-node">
-            <circle cx="511" cy="150" r="37" />
-            <text class="gate-id" x="511" y="129">G₂</text>
-            <text class="gate-op" x="511" y="169">×</text>
-          </g>
-          <g class="gate-node">
-            <circle cx="731" cy="150" r="37" />
-            <text class="gate-id" x="731" y="129">G₃</text>
-            <text class="gate-op" x="731" y="169">+</text>
-          </g>
-          <g class="constant-node">
-            <rect x="695" y="220" width="80" height="38" rx="8" />
-            <text x="715" y="244">5</text>
-          </g>
-          <g class="output-node">
-            <rect x="914" y="121" width="105" height="58" rx="10" />
-            <text x="922" y="146">y=35</text>
-            <text x="922" y="165">{{ t('公開出力', 'public output') }}</text>
-          </g>
-        </svg>
-        <svg class="circuit-mobile" viewBox="0 0 420 680" role="img" :aria-label="t('縦向きの算術回路．入力x=3の有向ワイヤが分岐し，G1，G2，G3に入る．G1からt=9，G2からs=27，定数c=5と加算するG3から公開出力y=35が出る．', 'Vertical arithmetic circuit. Directed wires branch from input x=3 into G1, G2, and G3. G1 outputs t=9; G2 outputs s=27; G3 adds constant c=5 and produces public output y=35.')">
-          <defs>
-            <marker id="arith-arrow-mobile-04-5" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+            <marker id="arith-arrow-vertical-04-5" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
               <path d="M0 0 L8 4 L0 8 Z" class="arrow-head" />
             </marker>
           </defs>
           <g class="wires">
-            <path d="M120 47 H48 V145" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M48 145 H110 L146 163" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M48 145 V195 H146" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M48 145 V340" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M48 340 H144" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M48 340 V505" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M48 505 H144" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M180 216 V304" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M180 376 V464" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M300 500 H216" marker-end="url(#arith-arrow-mobile-04-5)" />
-            <path d="M180 536 V610" marker-end="url(#arith-arrow-mobile-04-5)" />
+            <path d="M120 47 H48 V145" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 145 H110 L146 163" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 145 V195 H146" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 145 V340" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 340 H144" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 340 V505" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 505 H144" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M180 216 V304" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M180 376 V464" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M300 500 H216" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M180 536 V610" marker-end="url(#arith-arrow-vertical-04-5)" />
           </g>
           <g class="wire-junctions">
             <circle cx="48" cy="145" r="5" />
@@ -202,7 +147,7 @@ const t = (ja, en) => props.en ? en : ja;
 <style scoped>
 .arith-worked{--aw-bg:#f3f7fc;--aw-card:#fff;--aw-ink:#172d48;--aw-line:#91a7bf;--aw-accent:#07685f;margin:28px 0;padding:22px;border:1px solid var(--aw-line);border-radius:16px;background:var(--aw-bg);color:var(--aw-ink);scroll-margin-top:100px}
 :global(.dark) .arith-worked{--aw-bg:#19283b;--aw-card:#22364d;--aw-ink:#f1f6fc;--aw-line:#6f849d;--aw-accent:#99ebd8}
-figcaption{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:18px;line-height:1.6}figcaption span{white-space:nowrap;color:var(--aw-accent);font:700 16px/1.5 monospace}.worked-lane{padding:16px;border:1px solid var(--aw-line);border-radius:12px;background:var(--aw-card);margin-top:14px}.worked-lane h3{margin:0 0 8px;border:0;font-size:16px;line-height:1.6}.worked-lane p{font-size:14px;line-height:1.75;margin:8px 0}.circuit-visual{width:100%;max-width:100%}.circuit-desktop,.circuit-mobile{display:block;width:100%;height:auto}.circuit-mobile{display:none;max-width:460px;margin:8px auto}.wires path{fill:none;stroke:var(--aw-accent);stroke-width:2.5}.arrow-head{fill:var(--aw-accent)}.wire-labels{fill:var(--aw-accent);font:700 19px ui-monospace,monospace;paint-order:stroke;stroke:var(--aw-card);stroke-width:7px;stroke-linejoin:round}.input-node rect,.output-node rect,.constant-node rect{fill:var(--aw-bg);stroke:var(--aw-line);stroke-width:2}.input-node text,.output-node text,.constant-node text{fill:var(--aw-ink);font:600 17px system-ui,sans-serif}.gate-node circle{fill:var(--aw-bg);stroke:var(--aw-accent);stroke-width:2.5}.gate-node text{fill:var(--aw-ink);font:15px system-ui,sans-serif;text-anchor:middle}.gate-node .gate-id{fill:var(--aw-accent);font:600 15px ui-monospace,monospace}.gate-node .gate-op{fill:var(--aw-accent);font-size:34px;font-weight:700}.wire-junctions circle{fill:var(--aw-accent)}.translation-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:14px}.translation-card,.air-constraints{border-left:3px solid var(--aw-accent);padding:10px 12px;background:var(--aw-bg);border-radius:5px;min-width:0}.translation-card h4,.air-constraints h4{margin:0 0 6px;border:0;color:var(--aw-accent);font-size:15px}.translation-card p,.air-constraints p{margin:6px 0;font-size:14px;line-height:1.65}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}caption{text-align:left;font-weight:600;color:var(--aw-accent);padding:4px 0 6px}th,td{border:1px solid var(--aw-line);padding:5px 7px;text-align:left}th{background:var(--aw-card)}.formula{margin:6px 0;padding:7px 9px;border-radius:5px;background:var(--aw-card);font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}.note{font-size:13px!important}.air-lane{border-top:3px solid var(--aw-accent)}.air-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.trace-table{background:var(--aw-card)}
-@media(min-width:768px){.wire-labels{font-size:28px}.input-node text,.output-node text,.constant-node text,.gate-node text{font-size:24px}.gate-node .gate-id{font-size:24px}.gate-node .gate-op{font-size:26px}}
-@media(max-width:760px){.translation-grid,.air-layout{grid-template-columns:1fr}.arith-worked{padding:14px}.worked-lane{padding:12px}.circuit-desktop{display:none}.circuit-mobile{display:block}.circuit-mobile .wire-labels{font-size:22px;stroke-width:8px}.circuit-mobile .input-node text,.circuit-mobile .output-node text,.circuit-mobile .constant-node text{font-size:20px}.circuit-mobile .gate-node .gate-id{font-size:16px}.circuit-mobile .gate-node .gate-op{font-size:38px}}
+figcaption{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:18px;line-height:1.6}figcaption span{white-space:nowrap;color:var(--aw-accent);font:700 16px/1.5 monospace}.worked-lane{padding:16px;border:1px solid var(--aw-line);border-radius:12px;background:var(--aw-card);margin-top:14px}.worked-lane h3{margin:0 0 8px;border:0;font-size:16px;line-height:1.6}.worked-lane p{font-size:14px;line-height:1.75;margin:8px 0}.circuit-visual{width:100%;max-width:100%}.circuit-vertical{display:block;width:100%;height:auto;max-width:460px;margin:8px auto}.wires path{fill:none;stroke:var(--aw-accent);stroke-width:2.5}.arrow-head{fill:var(--aw-accent)}.wire-labels{fill:var(--aw-accent);font:700 19px ui-monospace,monospace;paint-order:stroke;stroke:var(--aw-card);stroke-width:7px;stroke-linejoin:round}.input-node rect,.output-node rect,.constant-node rect{fill:var(--aw-bg);stroke:var(--aw-line);stroke-width:2}.input-node text,.output-node text,.constant-node text{fill:var(--aw-ink);font:600 17px system-ui,sans-serif}.gate-node circle{fill:var(--aw-bg);stroke:var(--aw-accent);stroke-width:2.5}.gate-node text{fill:var(--aw-ink);font:15px system-ui,sans-serif;text-anchor:middle}.gate-node .gate-id{fill:var(--aw-accent);font:600 15px ui-monospace,monospace}.gate-node .gate-op{fill:var(--aw-accent);font-size:34px;font-weight:700}.wire-junctions circle{fill:var(--aw-accent)}.translation-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:14px}.translation-card,.air-constraints{border-left:3px solid var(--aw-accent);padding:10px 12px;background:var(--aw-bg);border-radius:5px;min-width:0}.translation-card h4,.air-constraints h4{margin:0 0 6px;border:0;color:var(--aw-accent);font-size:15px}.translation-card p,.air-constraints p{margin:6px 0;font-size:14px;line-height:1.65}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}caption{text-align:left;font-weight:600;color:var(--aw-accent);padding:4px 0 6px}th,td{border:1px solid var(--aw-line);padding:5px 7px;text-align:left}th{background:var(--aw-card)}.formula{margin:6px 0;padding:7px 9px;border-radius:5px;background:var(--aw-card);font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}.note{font-size:13px!important}.air-lane{border-top:3px solid var(--aw-accent)}.air-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}.trace-table{background:var(--aw-card)}
+
+@media(max-width:760px){.translation-grid,.air-layout{grid-template-columns:1fr}.arith-worked{padding:14px}.worked-lane{padding:12px}.circuit-vertical .wire-labels{font-size:22px;stroke-width:8px}.circuit-vertical .input-node text,.circuit-vertical .output-node text,.circuit-vertical .constant-node text{font-size:20px}.circuit-vertical .gate-node .gate-id{font-size:16px}.circuit-vertical .gate-node .gate-op{font-size:38px}}
 </style>

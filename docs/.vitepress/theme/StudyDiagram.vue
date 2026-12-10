@@ -276,13 +276,13 @@ const oracleSequenceHeight = computed(() => {
    </section>
   </template>
   <template v-else-if="d.type === 'flow'">
-   <div v-if="d.top || d.lead" class="sd-shared sd-intro">{{ tx(d.top || d.lead) }}</div>
+   <div v-if="d.top || d.lead" class="sd-shared sd-intro" v-html="formatMathSubscripts(tx(d.top || d.lead))"></div>
    <div class="sd-flow sd-flow-vertical" :aria-label="tx(d.title)">
     <template v-for="(node, index) in d.nodes" :key="index">
      <div class="sd-flow-item">
       <section class="sd-flow-node" role="group">
        <span class="sd-step-number">{{ index + 1 }}</span>
-       <div><strong>{{ tx(node.title) }}</strong><p v-if="node.body">{{ tx(node.body) }}</p><div v-if="node.formula" class="sd-formula">{{ node.formula }}</div><div v-if="node.formulaMath" class="sd-formula sd-math-formula" v-html="node.formulaMath"></div></div>
+       <div><strong v-html="formatMathSubscripts(tx(node.title))"></strong><p v-if="node.body" v-html="formatMathSubscripts(tx(node.body))"></p><div v-if="node.formula" class="sd-formula" v-html="formatMathSubscripts(node.formula)"></div><div v-if="node.formulaMath" class="sd-formula sd-math-formula" v-html="node.formulaMath"></div></div>
       </section>
       <div v-if="index < d.nodes.length - 1" class="sd-arrow" aria-hidden="true">↓</div>
      </div>
@@ -340,7 +340,7 @@ const oracleSequenceHeight = computed(() => {
     <div class="sd-legend"><span>━ {{ tx(d.polynomialGraph.fLabel) }}</span><span>━ {{ tx(d.polynomialGraph.gLabel) }}</span></div>
     <p class="sd-compare-note">{{ tx(d.polynomialGraph.note) }}</p>
    </section>
-   <div v-if="d.bottom" class="sd-shared sd-outro">{{ tx(d.bottom) }}</div>
+   <div v-if="d.bottom" class="sd-shared sd-outro" v-html="formatMathSubscripts(tx(d.bottom))"></div>
   </template>
   <template v-else-if="d.type === 'extractor'">
    <section class="sd-extractor-setup" role="group">
@@ -444,13 +444,13 @@ const oracleSequenceHeight = computed(() => {
    </div>
   </template>
   <template v-else-if="d.type === 'compare'">
-   <div v-if="d.top" class="sd-shared sd-intro">{{ tx(d.top) }}</div>
+   <div v-if="d.top" class="sd-shared sd-intro" v-html="formatMathSubscripts(tx(d.top))"></div>
    <div class="sd-panels">
     <section v-for="(node, index) in d.nodes" :key="index" class="sd-panel" role="group">
-     <strong>{{ tx(node.title) }}</strong><p v-if="node.body">{{ tx(node.body) }}</p><div v-if="node.formula" class="sd-formula">{{ node.formula }}</div>
+     <strong v-html="formatMathSubscripts(tx(node.title))"></strong><p v-if="node.body" v-html="formatMathSubscripts(tx(node.body))"></p><div v-if="node.formula" class="sd-formula" v-html="formatMathSubscripts(node.formula)"></div>
     </section>
    </div>
-   <div v-if="d.bottom" class="sd-shared sd-outro">{{ tx(d.bottom) }}</div>
+   <div v-if="d.bottom" class="sd-shared sd-outro" v-html="formatMathSubscripts(tx(d.bottom))"></div>
   </template>
   <template v-else-if="d.type === 'method-lanes'">
    <div v-if="d.top" class="sd-shared sd-intro">{{ tx(d.top) }}</div>
@@ -471,15 +471,14 @@ const oracleSequenceHeight = computed(() => {
   </template>
   <template v-else-if="d.type === 'matrix'">
    <div class="sd-role-table" role="table" :aria-label="tx(d.title)">
-    <div class="sd-role-row sd-role-head" role="row"><span v-for="(header, index) in d.headers" :key="index" role="columnheader">{{ tx(header) }}</span></div>
+    <div class="sd-role-row sd-role-head" role="row"><span v-for="(header, index) in d.headers" :key="index" role="columnheader" v-html="formatMathSubscripts(tx(header))"></span></div>
     <div v-for="(row, rowIndex) in d.rows" :key="rowIndex" class="sd-role-row" role="row">
-     <span v-for="(cell, cellIndex) in row" :key="cellIndex" :role="cellIndex === 0 ? 'rowheader' : 'cell'">{{ tx(cell) }}</span>
+     <span v-for="(cell, cellIndex) in row" :key="cellIndex" :role="cellIndex === 0 ? 'rowheader' : 'cell'" v-html="formatMathSubscripts(tx(cell))"></span>
     </div>
    </div>
   </template>
   <!-- Keep notes in this shared location so each diagram displays its note only once. -->
-  <p v-if="d.type === 'qap-example'" class="sd-note" v-html="formatMathSubscripts(tx(d.note))"></p>
-  <p v-else class="sd-note">{{ tx(d.note) }}</p>
+  <p v-if="d.note" class="sd-note" v-html="formatMathSubscripts(tx(d.note))"></p>
  </figure>
 </template>
 <style scoped>

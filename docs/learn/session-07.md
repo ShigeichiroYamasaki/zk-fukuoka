@@ -16,7 +16,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月4日
+最終更新日付：2026年12月10日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第7回](./#session-7) · [第7回の演習](../exercises/session-07)
 
@@ -191,7 +191,7 @@ $G_1,G_2$ は加法記法，$G_{T}$ は乗法記法で書く．点群では $[a]
 <figure id="figure-07-2" aria-labelledby="caption-07-2" style="margin:24px 0">
 <div style="overflow-x:auto"><svg viewBox="0 0 960 340" role="img" aria-labelledby="pairing-groups-title pairing-groups-desc" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;min-width:760px;height:auto;border:1px solid var(--vp-c-divider,#d1d5db);border-radius:12px;background:var(--vp-c-bg,#fff)">
 <title id="pairing-groups-title">ペアリングの三つの群と写像の型</title>
-<desc id="pairing-groups-desc">G1とG2は楕円曲線の点からなる位数qの部分群で，どちらも点の加法を使う。ペアリングeは二つの点群を入力に取り，拡大体の0でない元からなる位数qの乗法部分群Gₜへ出力する。</desc>
+<desc id="pairing-groups-desc">G₁とG₂は楕円曲線の点からなる位数qの部分群で，どちらも点の加法を使う。ペアリングeは二つの点群を入力に取り，拡大体の0でない元からなる位数qの乗法部分群Gₜへ出力する。</desc>
 <defs><marker id="pairing-arrow-07" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--vp-c-brand-1,#2563eb)"/></marker></defs>
 <g fill="var(--vp-c-bg-soft,#f8fafc)" stroke="var(--vp-c-divider,#94a3b8)" stroke-width="2">
 <rect x="24" y="28" width="320" height="112" rx="14"/><rect x="24" y="198" width="320" height="112" rx="14"/>
@@ -199,15 +199,15 @@ $G_1,G_2$ は加法記法，$G_{T}$ は乗法記法で書く．点群では $[a]
 <rect x="652" y="91" width="284" height="154" rx="14"/>
 </g>
 <g fill="var(--vp-c-text-1,#111827)" font-family="system-ui, sans-serif">
-<text x="48" y="63" font-size="24" font-weight="700">G_1：楕円曲線上の点</text><text x="48" y="94" font-size="17">素体上の曲線 E / Fₚ など</text><text x="48" y="121" font-size="17">演算：点の加法　｜　位数 q</text>
-<text x="48" y="233" font-size="24" font-weight="700">G_2：別の点群</text><text x="48" y="264" font-size="17">拡大体上の曲線・ツイスト表現など</text><text x="48" y="291" font-size="17">演算：点の加法　｜　位数 q</text>
+<text x="48" y="63" font-size="24" font-weight="700">G<tspan baseline-shift="sub" font-size="17">1</tspan>：楕円曲線上の点</text><text x="48" y="94" font-size="17">素体上の曲線 E / Fₚ など</text><text x="48" y="121" font-size="17">演算：点の加法　｜　位数 q</text>
+<text x="48" y="233" font-size="24" font-weight="700">G<tspan baseline-shift="sub" font-size="17">2</tspan>：別の点群</text><text x="48" y="264" font-size="17">拡大体上の曲線・ツイスト表現など</text><text x="48" y="291" font-size="17">演算：点の加法　｜　位数 q</text>
 <text x="495" y="151" text-anchor="middle" font-size="28" font-weight="700">e(P,Q)</text><text x="495" y="183" text-anchor="middle" font-size="16">ペアリング</text><text x="495" y="207" text-anchor="middle" font-size="15">点 × 点 → 元</text>
 <text x="677" y="128" font-size="24" font-weight="700">G<tspan baseline-shift="sub" font-size="17">T</tspan>：拡大体の乗法部分群</text><text x="677" y="164" font-size="17">Fₚᵏ の 0 でない元の一部</text><text x="677" y="194" font-size="17">演算：掛け算　｜　位数 q</text><text x="677" y="224" font-size="17">単位元：1</text>
 </g>
 <g fill="none" stroke="var(--vp-c-brand-1,#2563eb)" stroke-width="3" marker-end="url(#pairing-arrow-07)"><path d="M344 84 C380 84 390 130 420 144"/><path d="M344 254 C380 254 390 208 420 194"/><path d="M570 168 L640 168"/></g>
-<g fill="var(--vp-c-text-2,#4b5563)" font-family="system-ui, sans-serif" font-size="15"><text x="360" y="68">P ∈ G_1</text><text x="360" y="278">Q ∈ G_2</text><text x="579" y="151">出力</text></g>
+<g fill="var(--vp-c-text-2,#4b5563)" font-family="system-ui, sans-serif" font-size="15"><text x="360" y="68">P ∈ G<tspan baseline-shift="sub" font-size="11">1</tspan></text><text x="360" y="278">Q ∈ G<tspan baseline-shift="sub" font-size="11">2</tspan></text><text x="579" y="151">出力</text></g>
 </svg></div>
-<figcaption id="caption-07-2"><strong>図 07-2：点の加法群から体の乗法群へ写すペアリング</strong>．G_1，G_2は点を足す入力群，G<sub>T</sub>は拡大体の0でない元を掛ける出力群である．三つの群は同じ位数qを持つが，要素と演算は異なる．</figcaption>
+<figcaption id="caption-07-2"><strong>図 07-2：点の加法群から体の乗法群へ写すペアリング</strong>．G<sub>1</sub>，G<sub>2</sub>は点を足す入力群，G<sub>T</sub>は拡大体の0でない元を掛ける出力群である．三つの群は同じ位数qを持つが，要素と演算は異なる．</figcaption>
 </figure>
 
 小さな**抽象例**で双線形性を計算してみよう．位数 $q=7$ の群を考え，$P\in G_1,Q\in G_2$ を生成元，$g_{T}=e(P,Q)$ とする．非退化性より $g_{T}\ne1$ であり，位数7の巡回群では単位元以外の要素はすべて生成元なので，$g_{T}$ は $G_{T}$ の生成元である．$[2]P$ は $P+P$，$[3]Q$ は $Q+Q+Q$ である．すると
