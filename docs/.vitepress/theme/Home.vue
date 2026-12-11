@@ -43,7 +43,7 @@ const lastUpdated = computed(() => {
       <div class="hero-actions share-hero-actions">
         <a class="button primary" href="#lesson-materials">{{ t('授業資料を見る', 'Browse lecture materials') }} ↗</a>
         <a class="text-link" :href="link('events.html')">{{ t('イベントカレンダー', 'Event calendar') }} →</a>
-        <div class="latest-event">
+        <div class="latest-event" :aria-label="t('最新のイベントの案内', 'Latest event announcement')">
           <span class="latest-event-label">{{ t('最新のイベント', 'LATEST EVENT') }}</span>
           <a class="text-link" href="https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684" target="_blank" rel="noopener noreferrer">{{ t('12/11 初回キックオフミーティング', 'Dec 11 · Kickoff meeting') }} ↗</a>
         </div>
@@ -260,8 +260,8 @@ const lastUpdated = computed(() => {
         <p>
           {{
             t(
-              "福岡を拠点に、学びをひらく。開催日程・参加方法は準備が整い次第お知らせします。",
-              "Rooted in Fukuoka, open to learning together. Event dates and participation details will be announced when ready.",
+              "イベントの日程と参加方法はイベントカレンダーに掲載し、開催後の資料や記録はコミュニティ活動ページにまとめます。",
+              "Find event dates and participation details in the event calendar, and follow the activity log for reports and materials.",
             )
           }}
         </p>
