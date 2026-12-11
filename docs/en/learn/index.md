@@ -6,7 +6,7 @@ outline: [2, 3]
 
 * 2026/09/07
 * Shigeichiro Yamasaki
-* Last updated: December 8, 2026
+* Last updated: December 11, 2026
 
 ::: info Draft syllabus
 A proposed three-act, 15-session curriculum. Dates, instructors, and venues are to be determined. This is an English translation of the Japanese proposal.
@@ -42,21 +42,21 @@ By linking Act I with Act III, the curriculum maintains a sense of purpose throu
 
 [Session 1 lecture](./session-01) · [Exercise](../exercises/session-01)
 
-- Limits of the NP verifier paradigm: distinguish access to a witness from interaction and privacy. The definition does not require reading every bit or making only one pass.
-- Complexity-theoretic motivation: present Arthur–Merlin games and the IP = PSPACE theorem as results.
-- Cryptographic motivation: the problem setting of Goldwasser–Micali–Rackoff (1985), with password authentication and graph isomorphism as concrete examples.
-- Emphasize how these two motivations converge on the same framework of interactive proof systems.
-- Formalize completeness and soundness; distinguish proofs from arguments.
+- Define the NP verifier paradigm using a language $L$, the proposition $x\in L$, and a witness. Introduce P, NP, NP-hardness and NP-completeness, PSPACE and PSPACE-completeness, and many-one reductions; explain the class inclusions and the open questions.
+- Present Arthur–Merlin games and IP = PSPACE as results. Explain how interaction with an unrestricted prover can expand what a resource-bounded verifier can check without increasing the verifier's own computational resources.
+- Introduce the cryptographic motivation in the GMR problem setting, using password authentication and graph isomorphism. The concrete graph-isomorphism protocol is studied in Session 2.
+- Distinguish complexity-class relationships from cryptographic hardness assumptions, and note that P versus NP is unresolved and that classical and quantum computation can change hardness assessments.
+- Connect the two motivations through interactive proof systems; define completeness and soundness and distinguish proofs from arguments.
 
 ### Session 2: Zero-knowledge and the generalization of witnesses {#session-2}
 
 [Session 2 lecture](./session-02) · [Exercise](../exercises/session-02)
 
-- Define zero-knowledge formally through the simulator paradigm and introduce the hierarchy of indistinguishability notions.
-- Introduce knowledge soundness and extractors.
-- Examine the qualitative difference between simple witnesses (algebraic relations such as discrete logarithms) and general NP relations (arbitrary computations).
-- Confirm how Schnorr-type protocols rely directly on the homomorphic structure of groups → general computations need not come with the algebraic structure used by Schnorr → motivate the need for arithmetization.
-- Map expressiveness (generality of witnesses) against efficiency (interaction and succinctness), and discuss why succinctness is a goal for delegated computation.
+- Define a relation $R$, public input $x$, witness $w$, and proposition $x\in L_R$. Compare the verifier's view of a real interaction with a simulator's output as random variables, and define perfect, statistical, and computational zero-knowledge according to the distinguisher's capabilities.
+- Use the graph-isomorphism protocol to compare real and simulated views. In Schnorr identification, examine how the discrete-log witness and group operations support verification and extraction by rewinding accepted responses.
+- Explain knowledge soundness as a property that accepted proofs of knowledge yield a valid witness. An extractor is a hypothetical device used in a security proof; distinguish its purpose from that of a simulator.
+- Use the difference between Schnorr's algebraic relation and general computation to motivate arithmetization into checkable constraints or polynomials. Discuss verification cost and succinctness when computation is delegated.
+- Organize proof systems along expressiveness and efficiency. Distinguish interaction from non-interaction, introduce the purpose of Σ protocols, and position Fiat–Shamir as a transformation from interactive to non-interactive protocols, including its limits.
 
 | Relation | Interactive examples | Non-interactive examples | Reading succinctness |
 | --- | --- | --- | --- |
@@ -73,15 +73,17 @@ Each session makes explicit both the cryptographic perspective (connections to s
 
 [Session 3 lecture](./session-03) · [Exercise](../exercises/session-03)
 
-- Distinguish finite and extension fields from polynomial rings $K[X]$. Construct extension fields from irreducible polynomials and study division, remainders, roots, and Lagrange interpolation.
-- Represent polynomials by coefficient vectors and evaluation tables; connect even/odd decomposition to FRI folding.
-- **Probability and complexity:** Use concrete examples to compute Schwartz–Zippel error bounds as the sampling set changes. Relate one-sided error in PIT to soundness checks in PCPs and IOPs.
+- View a general computation as an arithmetic circuit or execution trace. Record its intermediate values, treat step-index/value pairs as an evaluation table, and motivate interpolation by a polynomial. Use integer and polynomial remainders to introduce finite fields and distinguish them from polynomial rings over those fields.
+- Study polynomial division and remainders, root bounds, Lagrange interpolation, and Vandermonde matrices; relate coefficient and evaluation representations. Introduce Reed–Solomon codes as polynomial-evaluation encodings, with basic examples of errors, erasures, and minimum distance.
+- Use roots, vanishing polynomials, and divisibility to preview how QAP combines pointwise arithmetic constraints into a polynomial condition. The full arithmetization of circuits using R1CS/QAP/AIR is covered in Session 4.
+- Introduce local queries in IOPs and their completeness and soundness requirements. Explain FRI as proximity testing to low-degree polynomial evaluation tables, using a 1024-point, degree-at-most-255 example and even/odd folding; develop the full protocol in Session 6.
+- **Probability and complexity:** Derive the error bound and one-sided error of polynomial identity testing (PIT) from Schwartz–Zippel; compare sampling-set size, number of tests, and computational cost. Connect the result to soundness checks in PCPs and IOPs.
 
 ### Session 4: Arithmetization techniques and complexity theory {#session-4}
 
 [Session 4 lecture](./session-04) · [Exercise](../exercises/session-04)
 
-- Use Cook–Levin and circuit complexity (NC, P, and uniformity) as background for translating computations with public inputs, witnesses, and intermediate values into constraints.
+- Build on Session 3's arithmetic-circuit, execution-trace, and polynomial foundations; use Cook–Levin and circuit complexity (NC, P, and uniformity) to translate computations with public inputs, witnesses, and intermediate values into constraints.
 - Derive R1CS as linear maps plus quadratic constraints over a finite field; study matrix dimensions, sparsity, Booleanity, and range constraints.
 - Compare R1CS-to-QAP interpolation and divisibility by a vanishing polynomial with AIR execution traces, transition constraints, and boundary constraints.
 - Trace a balance-of-deposits-and-withdrawals example through R1CS/QAP and AIR, including integer range constraints and wraparound modulo the field.
@@ -90,7 +92,7 @@ Each session makes explicit both the cryptographic perspective (connections to s
 
 [Session 5 lecture](./session-05) · [Exercise](../exercises/session-05)
 
-- Define Reed–Solomon codes as polynomial evaluation maps; derive rate, minimum distance, the Singleton bound, error correction, and erasure recovery.
+- Build on the Reed–Solomon code introduced in Session 3; derive rate, minimum distance, the Singleton bound, error correction, and erasure recovery.
 - **Information-theoretic perspective:** Compute the capacity of a q-ary symmetric channel using entropy and compare it with the Hamming sphere-packing bound for worst-case errors.
 - Work through a small-field Berlekamp–Welch decoding example, then distinguish unique-decoding and list-decoding guarantees.
 
@@ -98,7 +100,7 @@ Each session makes explicit both the cryptographic perspective (connections to s
 
 [Session 6 lecture](./session-06) · [Exercise](../exercises/session-06)
 
-- Formalize low-degree testing as proximity to a Reed–Solomon code. Use examples to see why interpolation or a Merkle commitment alone does not establish low degree.
+- Extend the Session 3 introduction by formalizing low-degree testing as proximity to a Reed–Solomon code. Use examples to see why interpolation or a Merkle commitment alone does not establish low degree.
 - Trace FRI’s even/odd decomposition, finite-field folds, consistency checks between layers, and final degree test. Distinguish query counts, proof communication, and authentication paths.
 - **Cryptographic perspective:** Study conditions for soundness amplification, the union bound, rewinding, and the forking lemma; do not multiply error probabilities without checking independence.
 
