@@ -42,7 +42,9 @@ const lastUpdated = computed(() => {
       <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="630" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．福岡で数学を学び，コードを書き，仲間とつくる．全15回の授業資料・演習・ZK rollup・ZKML．', 'ZK Fukuoka. Become a zero-knowledge engineer. Learn the math, write the code, and build together in Fukuoka. 15 lectures, exercises, ZK rollup and ZKML.')" />
       <div class="hero-actions share-hero-actions">
         <a class="button primary" href="#lesson-materials">{{ t('授業資料を見る', 'Browse lecture materials') }} ↗</a>
+        <a class="text-link" href="https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684" target="_blank" rel="noopener noreferrer">{{ t('12/11 キックオフのイベント案内（DoorKeeper）', 'Dec 11 kickoff event (DoorKeeper)') }} ↗</a>
         <a class="text-link" :href="link('learn/session-01.html')">{{ t('第1回の資料を読む', 'Read Session 1') }} →</a>
+        <a class="text-link" :href="link('community.html')">{{ t('コミュニティの活動記録', 'Community activity log') }} →</a>
         <a class="text-link share-download" :href="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" download>{{ t('案内用画像を保存', 'Download share image') }} ↓</a>
       </div>
     </section>

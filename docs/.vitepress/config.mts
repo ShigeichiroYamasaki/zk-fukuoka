@@ -83,6 +83,10 @@ const sidebar = (en: boolean) => {
       text: en ? "COMMUNITY" : "コミュニティ",
       items: [
         {
+          text: en ? "Community activity log" : "コミュニティの活動記録",
+          link: p + "community",
+        },
+        {
           text: en ? "Whitepaper" : "ホワイトペーパー",
           link: p + "whitepaper",
         },
@@ -122,6 +126,7 @@ export default defineConfig({
             { text: "トピック別インデックス", link: "/learn/topics" },
           ] },
           { text: "演習", link: "/exercises/" },
+          { text: "コミュニティ", link: "/community" },
           { text: "ホワイトペーパー", link: "/whitepaper" },
           { text: "ADR", link: "/adr/" },
         ],
@@ -144,6 +149,7 @@ export default defineConfig({
             { text: "Topic index", link: "/en/learn/topics" },
           ] },
           { text: "Exercises", link: "/en/exercises/" },
+          { text: "Community", link: "/en/community" },
           { text: "Whitepaper", link: "/en/whitepaper" },
           { text: "ADR", link: "/en/adr/" },
         ],
