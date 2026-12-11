@@ -1,12 +1,14 @@
 # Whitepaper
 
-**Status: proposal · v0.1 · September 24, 2026 · Last updated: October 12, 2026**
+**Status: proposal · v0.1 · September 24, 2026 · Last updated: December 11, 2026**
 
 This document is an initial proposal for discussion, not an announcement of an established organization or confirmed events.
 
 ## Purpose
 
-ZK Fukuoka is a planned community based in Fukuoka that aims to develop engineers who can apply zero-knowledge proofs to real-world problems. Learning the technology is not an end in itself: participants should be able to understand a problem, assess whether zero-knowledge proofs are an appropriate solution compared with alternatives, and carry the work through mathematical reasoning, design, implementation, and testing.
+ZK Fukuoka is an educational community based in Fukuoka, with the primary purpose of developing zero-knowledge proof engineers. The goal is not only to teach the technology as knowledge, but to prepare engineers who can apply it to real-world problems. Participants should be able to understand a problem, assess whether zero-knowledge proofs are an appropriate solution compared with alternatives, and carry the work through mathematical reasoning, design, implementation, and testing.
+
+The community combines practical work and research in support of its educational purpose. Practical work uses exercises, small implementations, and application examples to examine design choices and technical limitations. Research activities include reading papers and specifications, examining the security foundations and performance tradeoffs of proof systems, and following new developments. Findings and open questions are brought back into the learning materials and discussions.
 
 ## Applying the technology to real problems
 
@@ -21,7 +23,7 @@ We use scenarios where people need to verify a computation while protecting priv
 
 ## Proposed activities
 
-Use the [syllabus](./learn/) as the common learning path. Plan study sessions, implementation workshops, and project demonstrations, with retrospectives informing the next cycle. Frequency, venues, instructors, and remote participation are to be decided.
+Use the [syllabus](./learn/) as the common learning path. Publish lecture materials, exercises, prerequisite tutorials, basic operation manuals, and practical application examples on GitHub and GitHub Pages so participants and other readers can consult, review, and improve them. Feed session retrospectives and research reviews back into the materials. Plan study sessions, implementation workshops, and project demonstrations. Frequency, venues, instructors, and remote participation are to be decided.
 
 ## Community operations
 

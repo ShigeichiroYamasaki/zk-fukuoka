@@ -39,17 +39,17 @@ const lastUpdated = computed(() => {
   <main class="zk-home">
     <section class="share-hero">
       <h1 class="sr-only">{{ t('ZK Fukuoka ゼロ知識証明技術者になろう', 'ZK Fukuoka — Become a zero-knowledge engineer.') }}</h1>
-      <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="630" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．福岡で数学を学び，コードを書き，仲間とつくる．', 'ZK Fukuoka. Become a zero-knowledge engineer. Learn the math, write the code, and build together in Fukuoka.')" />
+      <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="540" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．福岡で数学を学び，コードを書き，仲間とつくる．', 'ZK Fukuoka. Become a zero-knowledge engineer. Learn the math, write the code, and build together in Fukuoka.')" />
       <div class="hero-actions share-hero-actions">
         <a class="button primary" href="#lesson-materials">{{ t('授業資料を見る', 'Browse lecture materials') }} ↗</a>
-        <a class="text-link" href="https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684" target="_blank" rel="noopener noreferrer">{{ t('12/11 キックオフのイベント案内（DoorKeeper）', 'Dec 11 kickoff event (DoorKeeper)') }} ↗</a>
+        <a class="text-link" :href="link('events.html')">{{ t('イベントカレンダー', 'Event calendar') }} →</a>
+        <div class="latest-event">
+          <span class="latest-event-label">{{ t('最新のイベント', 'LATEST EVENT') }}</span>
+          <a class="text-link" href="https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684" target="_blank" rel="noopener noreferrer">{{ t('12/11 初回キックオフミーティング', 'Dec 11 · Kickoff meeting') }} ↗</a>
+        </div>
         <a class="text-link" :href="link('community.html')">{{ t('コミュニティの活動記録', 'Community activity log') }} →</a>
       </div>
     </section>
-    <div class="manifesto-strip">
-      <span>LEARN THE MATH</span><b>✳</b><span>WRITE THE CODE</span><b>✳</b
-      ><span>SHARE THE PROOF</span><b>✳</b><span>BUILD WITH FRIENDS</span>
-    </div>
     <section class="foundation-section section-pad" aria-labelledby="foundation-title">
       <div class="section-heading">
         <div>

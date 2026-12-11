@@ -12,7 +12,7 @@ const sidebar = (en: boolean) => {
         { text: en ? "Topic index" : "トピック別", link: p + "learn/topics" },
         { text: en ? "Session 1 · What is a proof?" : "第1回 · 証明とは何か", link: p + "learn/session-01" },
         { text: en ? "Session 2 · Zero-knowledge and witnesses" : "第2回 · ゼロ知識性とウィットネス", link: p + "learn/session-02" },
-        { text: en ? "Session 3 · Finite fields and polynomials" : "第3回 · 有限体・多項式と確率的検査", link: p + "learn/session-03" },
+        { text: en ? "Session 3 · Polynomials for Representing Computation and Probabilistic Checking" : "第3回 · 計算を表す多項式と確率的検査", link: p + "learn/session-03" },
         { text: en ? "Session 4 · Arithmetization" : "第4回 · 算術化の技法と計算量理論", link: p + "learn/session-04" },
         { text: en ? "Session 5 · Error-correcting codes" : "第5回 · 誤り訂正符号と情報理論的視点", link: p + "learn/session-05" },
         { text: en ? "Session 6 · Low-degree testing and soundness amplification" : "第6回 · 低次数検定と健全性増幅", link: p + "learn/session-06" },
@@ -83,6 +83,10 @@ const sidebar = (en: boolean) => {
       text: en ? "COMMUNITY" : "コミュニティ",
       items: [
         {
+          text: en ? "Event calendar" : "イベントカレンダー",
+          link: p + "events",
+        },
+        {
           text: en ? "Community activity log" : "コミュニティの活動記録",
           link: p + "community",
         },
@@ -126,6 +130,7 @@ export default defineConfig({
             { text: "トピック別インデックス", link: "/learn/topics" },
           ] },
           { text: "演習", link: "/exercises/" },
+          { text: "イベント", link: "/events" },
           { text: "コミュニティ", link: "/community" },
           { text: "ホワイトペーパー", link: "/whitepaper" },
           { text: "ADR", link: "/adr/" },
@@ -149,6 +154,7 @@ export default defineConfig({
             { text: "Topic index", link: "/en/learn/topics" },
           ] },
           { text: "Exercises", link: "/en/exercises/" },
+          { text: "Events", link: "/en/events" },
           { text: "Community", link: "/en/community" },
           { text: "Whitepaper", link: "/en/whitepaper" },
           { text: "ADR", link: "/en/adr/" },

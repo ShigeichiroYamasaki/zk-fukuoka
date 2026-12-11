@@ -9,7 +9,7 @@ description: Dated records of ZK Fukuoka meetings, participants, study materials
 Created: December 11, 2026<br>
 Last updated: December 11, 2026
 
-[Home](./) · [Contribute](./contribute)
+[Home](./) · [Event calendar](./events) · [Contribute](./contribute)
 
 ## About this page
 

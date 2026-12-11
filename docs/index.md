@@ -14,7 +14,7 @@ head:
   - [meta, {"property": "og:image", "content": "https://shigeichiroyamasaki.github.io/zk-fukuoka/social/zk-fukuoka-ja.png"}]
   - [meta, {"property": "og:image:type", "content": "image/png"}]
   - [meta, {"property": "og:image:width", "content": "1200"}]
-  - [meta, {"property": "og:image:height", "content": "630"}]
+  - [meta, {"property": "og:image:height", "content": "540"}]
   - [meta, {"property": "og:image:alt", "content": "ZK Fukuoka ゼロ知識証明技術者になろう"}]
   - [meta, {"name": "twitter:card", "content": "summary_large_image"}]
   - [meta, {"name": "twitter:title", "content": "ZK Fukuoka ゼロ知識証明技術者になろう"}]
