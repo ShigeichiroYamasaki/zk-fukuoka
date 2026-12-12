@@ -37,5 +37,5 @@ description: ZK Fukuokaの活動記録とイベント資料を掲載します．
 | 資料名 | 種別・内容 | リンク |
 | --- | --- | --- |
 | キックオフ勉強会 | コミュニティの目的（発表資料PDF） | [キックオフ勉強会 PDF](/community/2026-12-11/kickoff-study-session.pdf) |
-| ゼロ知識証明チュートリアル | 第1〜3回の授業資料 | [授業資料 PDF](/community/2026-12-11/zk-fukuoka-tutorial-vol-1.pdf) · [第1回オンライン版](./learn/session-01) |
+| ゼロ知識証明チュートリアル | 第1回の授業資料 | [第1回授業資料 PDF](/community/2026-12-11/zk-fukuoka-tutorial-vol-1.pdf) · [第1回オンライン版](./learn/session-01) |
 | 開催案内 | 参加案内・イベント情報 | [DoorKeeper](https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684) |
