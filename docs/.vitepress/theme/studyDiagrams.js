@@ -698,23 +698,23 @@ export const diagrams = {
       {"constraint": ["C₁: r₀²=r₁", "C₁: r₀²=r₁"], "values": ["a₁=1", "r₀=3", "r₀=3", "r₁=9", "0"]},
       {"constraint": ["C₂: (r₁+1)·1=r₂", "C₂: (r₁+1)·1=r₂"], "values": ["a₂=2", "r₁+1=10", "1", "r₂=10", "0"]}
     ],
-    "interpolationTitle": ["各列を補間し，QAP多項式を作る", "Interpolate each column to form the QAP polynomials"],
+    "interpolationTitle": ["各列を補間し，制約点の値を再現する", "Interpolate each column to reproduce the values at constraint points"],
     "interpolationIntro": [
-      "表の点を通る多項式を列ごとに求める．これらの多項式の評価値が，各制約行の値を再現する．",
-      "Find a polynomial through each column's table entries. Evaluating these polynomials reproduces the values in each constraint row."
+      "各列の値を補間して A，B，C を作る．F(X)=A(X)B(X)−C(X) とすると，各制約点では F(aⱼ)=(Aⱼ·z)(Bⱼ·z)−Cⱼ·z となる．つまり，F の評価値は表の残差欄の値に一致する．",
+      "Interpolate each column to obtain A, B, and C. For F(X)=A(X)B(X)−C(X), each constraint point satisfies F(aⱼ)=(Aⱼ·z)(Bⱼ·z)−Cⱼ·z. Thus F's evaluations equal the residuals in the table."
     ],
     "polynomials": [
       {"name": "A(X)", "value": "7X−4"},
       {"name": "B(X)", "value": "−2X+5"},
       {"name": "C(X)", "value": "X+8"}
     ],
-    "checkTitle": ["点ごとの検査を多項式の整除性にまとめる", "Combine pointwise checks as polynomial divisibility"],
+    "checkTitle": ["残差多項式の整除性でまとめて検査", "Combine the checks through residual-polynomial divisibility"],
     "residual": "F(X)=A(X)B(X)−C(X)=3X²+8X+6  (mod 17)",
     "vanishing": "Z_D(X)=(X−1)(X−2)=X²+14X+2  (mod 17)",
     "quotient": "H(X)=3 なので，F(X)=H(X)Z_D(X)",
     "conclusion": [
-      "二つの制約点で残差が0であることは，F が Z_D で割り切れることと同値である．候補割当が有効なら剰余は0となる．",
-      "The residual vanishes at both constraint points exactly when F is divisible by Z_D. A valid candidate assignment gives zero remainder."
+      "この例では F(1)=ρ₁=0，F(2)=ρ₂=0 なので，F は0多項式でなくても Z_D で割り切れる．",
+      "Here F(1)=ρ₁=0 and F(2)=ρ₂=0, so F is divisible by Z_D even though it is not the zero polynomial."
     ],
     "note": [
       "以降の式はすべて 𝔽₁₇ 上で計算する．F は0多項式ではないが，F=3Z_D である．",

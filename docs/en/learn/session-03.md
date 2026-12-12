@@ -317,7 +317,13 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 #### 3.5.1 QAP (Quadratic Arithmetic Program): collecting constraints as divisibility {#qap-divisibility}
 
-Section 1 defined an **arithmetic constraint** as a polynomial equation expressing the input-output relation of a gate, and a **candidate assignment** as the tuple of wire values substituted into those equations. We checked each constraint by its residual. A **QAP (Quadratic Arithmetic Program)** combines many arithmetic constraints into one polynomial divisibility condition instead of checking them individually. The candidate assignment itself is not turned directly into a single polynomial.
+Section 1 defined an **arithmetic constraint** as a polynomial equation expressing a gate's input-output relation, and a **candidate assignment** as the tuple of wire values substituted into those equations. Substituting the candidate assignment gives one number for each constraint. This number is its **residual**; the constraint is satisfied when the residual is zero. For example, if the values of the left factor, right factor, and right-hand side of constraint $j$ are $\lambda_j$, $\mu_j$, and $\nu_j$, then its residual is $\rho_j=\lambda_j\mu_j-\nu_j$.
+
+A **QAP (Quadratic Arithmetic Program)** assigns a distinct evaluation point $a_j$ to each arithmetic constraint. Interpolate the left-factor values, right-factor values, and right-hand-side values across the constraints to obtain polynomials $A(X),B(X),C(X)$, and set $F(X)=A(X)B(X)-C(X)$. Then
+
+$$F(a_j)=A(a_j)B(a_j)-C(a_j)=\lambda_j\mu_j-\nu_j=\rho_j.$$
+
+Thus the **residual polynomial** is a polynomial whose values at the assigned evaluation points encode the numerical residuals of the arithmetic constraints. $F$ need not be the zero polynomial. A valid candidate assignment requires $F(a_j)=0$ at every constraint point. QAP combines these separate conditions into one polynomial divisibility condition; it does not turn the candidate assignment itself into a single polynomial.
 
 Section 2.1 compared two ways to work with remainders: integers modulo a prime $p$, written $\mathbb Z/(p)$, and polynomials modulo an irreducible polynomial $m(X)$, written $K[X]/(m(X))$. Both use a chosen modulus to treat objects through their remainders. QAP uses the same idea, but its moduli are not irreducible polynomials used to construct a finite field. Instead, each constraint point $a_j$ gives a linear polynomial $X-a_j$.
 
@@ -330,7 +336,7 @@ This is the polynomial analogue of the **Chinese remainder theorem** from number
 | Combined modulus $M=\prod_j p_j$ | Combined modulus $Z_D(X)=\prod_j(X-a_j)$ |
 | Check all zero remainders using one condition modulo the product | Check all constraint residuals using $F\equiv0\pmod{Z_D}$ |
 
-In QAP, we want the residual polynomial $F=AB-C$ formed from a candidate assignment to vanish at every constraint point. The polynomial Chinese remainder theorem can also be written as the isomorphism
+The mechanism for combining conditions at several constraint points can also be expressed by the polynomial Chinese remainder theorem as the isomorphism
 
 $$K[X]/(Z_D)\cong\prod_{j=1}^{m}K[X]/(X-a_j)\cong K^m.$$
 
@@ -363,6 +369,8 @@ The second row represents an **addition gate** in the original circuit. We write
 The preceding $F,G$ example isolates the algebraic idea; Figure 03-8 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
 
 <StudyDiagram id="03-15" number="03-8" :en="true" />
+
+In Figure 03-8, each table row is one arithmetic constraint, and the final column gives its residual after substituting the candidate assignment. Here, $\rho_1=3\cdot3-9=0$ and $\rho_2=10\cdot1-10=0$. Interpolating the values at the constraint points and combining them as $F(X)=A(X)B(X)-C(X)$ gives $F(X)=3X^2+8X+6$. This polynomial is not identically zero, but it evaluates to zero at the constraint points 1 and 2 and is divisible by the vanishing polynomial $Z_D(X)$. The residual polynomial records the residuals at the constraint points.
 
 The figure uses a simple order: substitute $\mathbf z$ into each row's linear forms, then interpolate the resulting values at constraint points $a_j$ to obtain $A(X),B(X),C(X)$. In the standard QAP definition, first interpolate the columns of the constraint matrices to obtain per-wire polynomials $A_i(X),B_i(X),C_i(X)$, then combine them using the assignment coordinates $z_i$:
 
