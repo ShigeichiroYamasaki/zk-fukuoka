@@ -426,39 +426,6 @@ export const diagrams = {
       }
     ]
   },
-  "03-7": {
-    "section": "3.1",
-    "type": "flow",
-    "title": [
-      "係数・多項式・評価値を区別する",
-      "Distinguish coefficients, a polynomial, and an evaluation"
-    ],
-    "note": [
-      "K[X]のXは不定元であり，まだ特定の値ではない．評価点を代入すると一つの値になる．次数上限と十分な相異なる点があれば，評価表から元の多項式を復元できる．",
-      "X in K[X] is an indeterminate, not a chosen value. Substitution at a point produces one value. With a degree bound and enough distinct points, the polynomial can be recovered from its evaluation table."
-    ],
-    "nodes": [
-      {
-        "title": ["係数の列", "Coefficient list"],
-        "body": ["係数は体 K の元．", "Coefficients are elements of the field K."],
-        "formula": "(a₀, a₁, …, a_d)"
-      },
-      {
-        "title": ["多項式という設計図", "Polynomial as a blueprint"],
-        "body": ["不定元 X を含む形式的な式．", "A formal expression in the indeterminate X."],
-        "formula": "f(X) = a₀ + a₁X + … + a_dXᵈ"
-      },
-      {
-        "title": ["評価点で実行", "Evaluate at a point"],
-        "body": ["r ∈ K を代入すると，一つの体要素を得る．", "Substitute r ∈ K to obtain one field element."],
-        "formula": "f(r) ∈ K"
-      }
-    ],
-    "bottom": [
-      "一つの評価値だけでは多項式全体は決まらない．次数が高々2なら，相異なる3点での評価値から一意に復元できる．",
-      "One evaluation does not determine the whole polynomial. If the degree is at most 2, values at three distinct points determine it uniquely."
-    ]
-  },
   "03-8": {
     "section": "3.5",
     "type": "flow",
