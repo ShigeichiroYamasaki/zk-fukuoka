@@ -5,8 +5,6 @@ description: Find upcoming ZK Fukuoka events by year and month.
 
 # Upcoming event calendar
 
-**Author: Shigeichiro Yamasaki**<br>
-Created: December 11, 2026<br>
 Last updated: December 12, 2026
 
 [Home](./)
