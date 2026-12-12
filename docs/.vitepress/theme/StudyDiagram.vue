@@ -560,6 +560,7 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-qap-mobile-constraint dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;padding-top:6px;border-top:1px solid var(--sd-line)}
 .sd-qap-mobile-constraint dt{color:var(--sd-muted);font-size:13px}
 .sd-qap-mobile-constraint dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.study-diagram-qap .sd-qap-table th[scope=row],.study-diagram-qap .sd-qap-table td,.study-diagram-qap .sd-qap-mobile-constraint>strong,.study-diagram-qap .sd-qap-mobile-constraint dd,.study-diagram-qap .sd-qap-polynomials>div>strong,.study-diagram-qap .sd-qap-polynomials code,.study-diagram-qap .sd-qap-equations code{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-style:italic}
 @media(max-width:700px){.study-diagram-qap{padding:16px 12px}.sd-qap-table{display:none!important}.sd-qap-mobile-constraints{display:grid;gap:8px}.sd-qap-mobile-constraint dd{text-align:left}}
 @media(max-width:700px){
  .sd-svg-scroll{overflow-x:hidden}
