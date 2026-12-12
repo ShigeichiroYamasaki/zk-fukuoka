@@ -23,6 +23,10 @@ When a figure and a table have matching captions, keep the table by default. If 
 - On phones, fit figures to the viewport and preserve their aspect ratio. Reflow process flows and multi-panel layouts into vertical stacks where appropriate. If scaling would make labels hard to read, allow horizontal scrolling inside the figure’s own container; avoid page-level horizontal overflow and clipped text.
 - Check Japanese and English pages on a wide desktop display and a phone viewport around 390 CSS px, reviewing label size, fit, and the scroll area.
 
+### Mathematical notation in figures
+
+Use a math font for equations in figures so they match the mathematical notation in the lesson text, and render variables and functions in italics. Keep prose, titles, and legends upright so readers can distinguish explanations from equations. Do not render equations in a monospaced code font. If MathJax font files are redistributed, retain their license notice (`/licenses/mathjax-full-LICENSE.txt`).
+
 ## Alternatives
 
 A CMS offers browser-based editing but adds another operational system. A custom application gives more freedom but requires additional maintenance for documentation features.

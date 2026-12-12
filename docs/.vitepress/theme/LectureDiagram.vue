@@ -20,19 +20,19 @@ const numbers = {witness:1,interaction:2,ipPspace:3,gmr:4,graphs:5,motives:6,pro
     <figcaption :id="`diagram-${kind}`"><span class="figure-number">{{ t('図', 'Figure') }} 01-{{ numbers[kind] }}</span><strong>{{ t(...titles[kind]) }}</strong></figcaption>
     <template v-if="kind === 'witness'">
       <div class="shared">{{ t('公開されている問題の入力 x', 'Public instance x') }}</div>
-      <div class="flow"><div class="node"><b>{{ t('証明者 P', 'Prover P') }}</b><span>{{ t('ウィットネス w を用意', 'Provides a witness w') }}</span></div><div class="arrow"><span>w</span>→</div><div class="node teal"><b>{{ t('検証者 V', 'Verifier V') }}</b><span>{{ t('V(x, w) を計算', 'Computes V(x, w)') }}</span></div></div>
+      <div class="flow"><div class="node"><b>{{ t('証明者 P', 'Prover P') }}</b><span>{{ t('ウィットネス ', 'Provides a witness ') }}<i class="zk-math-label">w</i>{{ t(' を用意', '') }}</span></div><div class="arrow"><span class="zk-math-label">w</span>→</div><div class="node teal"><b>{{ t('検証者 V', 'Verifier V') }}</b><span>{{ t('検証計算：', 'Computes ') }}<i class="zk-math-label">V(x,w)</i></span></div></div>
       <div class="result">{{ t('検査の結果：受理 / 拒否', 'Check result: accept / reject') }}</div>
       <p class="note">{{ t('この方法では w そのものを渡す．正しさの検査と，秘密を守ることは別の要求．', 'This procedure sends w itself. Checking correctness and protecting a secret are separate requirements.') }}</p>
     </template>
     <template v-else-if="kind === 'interaction'">
-      <div class="shared">{{ t('共通入力 x：確かめる命題「x ∈ L」', 'Common input x: the proposition “x ∈ L” to be checked') }}</div>
+      <div class="shared">{{ t('共通入力 ', 'Common input ') }}<i class="zk-math-label">x</i>{{ t('：確かめる命題「', ': the proposition “') }}<i class="zk-math-label">x ∈ L</i>」</div>
       <div class="lanes"><div class="lane-role"><b>{{ t('証明者 P（Merlin）', 'Prover P (Merlin)') }}</b><span>{{ t('必要な情報を持ち，応答を作る', 'Has relevant information and prepares responses') }}</span></div><div class="lane-role"><b>{{ t('検証者 V（Arthur）', 'Verifier V (Arthur)') }}</b><span>{{ t('確率的多項式時間で判定する', 'Decides in probabilistic polynomial time') }}</span></div></div>
       <div class="interaction-flow">
-        <div class="exchange-step"><span class="step-tag">{{ t('1 先行メッセージ a を送る', '1 Send an initial message a') }}</span><span class="exchange-arrow">a ─────→</span><span class="step-detail">{{ t('a を受け取る', 'receives a') }}</span></div>
-        <div class="exchange-step"><span class="step-detail">{{ t('質問 c を受け取る', 'receives challenge c') }}</span><span class="exchange-arrow">←───── c</span><span class="step-tag">{{ t('2 a を見た後で乱数から質問 c を選ぶ', '2 After seeing a, sample a random challenge c') }}</span></div>
-        <div class="exchange-step"><span class="step-tag">{{ t('3 a と c に整合する応答 z を返す', '3 Return a response z consistent with a and c') }}</span><span class="exchange-arrow">z ─────→</span><span class="step-detail">{{ t('z を受け取る', 'receives z') }}</span></div>
+        <div class="exchange-step"><span class="step-tag">{{ t('1 先行メッセージ a を送る', '1 Send an initial message a') }}</span><span class="exchange-arrow zk-math-label">a ─────→</span><span class="step-detail">{{ t('a を受け取る', 'receives a') }}</span></div>
+        <div class="exchange-step"><span class="step-detail">{{ t('質問 c を受け取る', 'receives challenge c') }}</span><span class="exchange-arrow zk-math-label">←───── c</span><span class="step-tag">{{ t('2 a を見た後で乱数から質問 c を選ぶ', '2 After seeing a, sample a random challenge c') }}</span></div>
+        <div class="exchange-step"><span class="step-tag">{{ t('3 a と c に整合する応答 z を返す', '3 Return a response z consistent with a and c') }}</span><span class="exchange-arrow zk-math-label">z ─────→</span><span class="step-detail">{{ t('z を受け取る', 'receives z') }}</span></div>
       </div>
-      <div class="result">{{ t('V は x と対話記録 (a, c, z) を調べ，命題「x ∈ L」を受理するか拒否するか判定する', 'V examines x and the transcript (a, c, z), then accepts or rejects the proposition “x ∈ L”') }}</div>
+      <div class="result">{{ t('V は ', 'V examines ') }}<i class="zk-math-label">x</i>{{ t(' と対話記録 ', ' and the transcript ') }}<i class="zk-math-label">(a, c, z)</i>{{ t(' を調べ，命題「', ', then accepts or rejects the proposition “') }}<i class="zk-math-label">x ∈ L</i>{{ t('」を受理するか拒否するか判定する', '”') }}</div>
       <p class="note">{{ t('重要なのは送信回数ではなく順序である．証明者は質問 c を見る前に a を送るため，質問を見てから a を都合よく選び直すことはできない．応答 z は，先に送った a と質問 c の両方に整合しなければならない．この図では質問 c を証明者にも見せる公開コイン型を描いている（公開コイン型とは，検証者のランダムな質問が証明者にも公開される方式）．一般の対話型証明では，質問の見せ方や発言順は方式によって異なる．後のグラフ同型性の例では，a・c・z がそれぞれ何に当たるかを具体的に見る．', 'The key is the order, not the number of messages. The prover sends a before seeing challenge c, so it cannot choose a afterward to fit the question. Its response z must be consistent with both the earlier a and the challenge c. This diagram shows a public-coin protocol, where the verifier reveals its random challenge to the prover. Interactive proofs can use different visibility rules and speaking orders. The later graph-isomorphism example will instantiate a, c and z with concrete objects.') }}</p>
     </template>
     <template v-else-if="kind === 'ipPspace'">
@@ -40,7 +40,7 @@ const numbers = {witness:1,interaction:2,ipPspace:3,gmr:4,graphs:5,motives:6,pro
         <section class="class-inclusions" :aria-label="t('計算量クラスの包含関係', 'Complexity-class inclusions')">
           <b class="panel-title">{{ t('計算量クラスの包含', 'Complexity-class inclusions') }}</b>
           <div class="class-oval pspace"><span>PSPACE</span><div class="class-oval np"><span>NP</span><div class="class-oval p"><span>P</span></div></div></div>
-          <p class="class-equation">P ⊆ NP ⊆ PSPACE</p>
+          <p class="class-equation zk-math-label">P ⊆ NP ⊆ PSPACE</p>
           <div class="complete-markers"><div><b>{{ t('NP完全', 'NP-complete') }}</b><span>{{ t('NPに属し，NP困難', 'in NP and NP-hard') }}</span></div><div><b>{{ t('PSPACE完全', 'PSPACE-complete') }}</b><span>{{ t('PSPACEに属し，PSPACE困難', 'in PSPACE and PSPACE-hard') }}</span></div></div>
           <p class="hardness-note"><b>{{ t('NP困難', 'NP-hard') }}</b>：{{ t('NPの全問題から還元可能．NPに属するとは限らない．', 'Every NP problem reduces to it; it need not be in NP.') }}</p>
           <p class="class-note">{{ t('円は包含関係の模式図であり，大きさはクラスの大きさを表さない．真の包含かどうかは未解決．', 'The circles schematically show inclusion, not class size. Whether either inclusion is strict is open.') }}</p>
@@ -48,8 +48,8 @@ const numbers = {witness:1,interaction:2,ipPspace:3,gmr:4,graphs:5,motives:6,pro
         <section class="ip-interaction" :aria-label="t('対話証明で判定できる問題', 'Problems decidable by interactive proofs')">
           <b class="panel-title">{{ t('対話で判定できる問題のクラス：IP', 'Class of problems decidable by interaction: IP') }}</b>
           <div class="ip-parties"><div><b>{{ t('検証者 V', 'Verifier V') }}</b><span>{{ t('確率的多項式時間', 'Probabilistic polynomial time') }}</span></div><div class="ip-exchange"><span>質問 ↔ 応答</span><small>{{ t('多項式回の対話', 'Polynomially many rounds') }}</small></div><div><b>{{ t('証明者 P*', 'Prover P*') }}</b><span>{{ t('計算時間に上限なし', 'Unbounded computation time') }}</span></div></div>
-          <div class="ip-result">IP = PSPACE</div>
-          <p class="class-equation">P ⊆ NP ⊆ IP = PSPACE</p>
+          <div class="ip-result zk-math-label">IP = PSPACE</div>
+          <p class="class-equation zk-math-label">P ⊆ NP ⊆ IP = PSPACE</p>
           <p class="class-note">{{ t('検証者が一人でPSPACEの計算を実行するのではない．証明者との対話で，PSPACEの問題を確率的多項式時間の検証者が判定できる．', 'The verifier does not run a PSPACE computation alone. Interaction lets a probabilistic polynomial-time verifier decide PSPACE problems.') }}</p>
         </section>
       </div>
@@ -58,7 +58,7 @@ const numbers = {witness:1,interaction:2,ipPspace:3,gmr:4,graphs:5,motives:6,pro
     <template v-else-if="kind === 'gmr'">
       <div class="shared">{{ t('確認したいこと：命題「x ∈ L」は真か？　／　秘密の情報：ウィットネス w', 'Question: Is the proposition “x ∈ L” true?  /  Private information: witness w') }}</div>
       <div class="gmr-flow">
-        <section class="gmr-party prover"><b>{{ t('証明者 P', 'Prover P') }}</b><strong>{{ t('ウィットネス w を知っている', 'Knows the witness w') }}</strong><span>{{ t('w をそのまま渡さず，知っていることを納得させたい', 'Wants to convince V without handing over w') }}</span><div class="risk">{{ t('懸念：本当は知らないのに，知っているふりをする', 'Risk: claims to know w without actually knowing it') }}</div></section>
+        <section class="gmr-party prover"><b>{{ t('証明者 P', 'Prover P') }}</b><strong>{{ t('ウィットネス ', 'Knows the witness ') }}<i class="zk-math-label">w</i>{{ t(' を知っている', '') }}</strong><span><i class="zk-math-label">w</i>{{ t(' をそのまま渡さず，知っていることを納得させたい', ' should remain secret while convincing V of knowledge') }}</span><div class="risk">{{ t('懸念：本当は知らないのに，知っているふりをする', 'Risk: claims to know w without actually knowing it') }}</div></section>
         <div class="gmr-exchange"><span>{{ t('対話のメッセージ', 'Interactive messages') }}</span><b>↔</b><small>{{ t('質問と応答', 'questions and responses') }}</small></div>
         <section class="gmr-party verifier"><b>{{ t('検証者 V', 'Verifier V') }}</b><strong>{{ t('命題の真偽を確かめたい', 'Wants to check whether the proposition is true') }}</strong><span>{{ t('受け取った情報を調べ，受理／拒否を決める', 'Checks the transcript and accepts or rejects') }}</span><div class="risk">{{ t('懸念：対話から w について余計な情報を得る', 'Risk: learns extra information about w from the exchange') }}</div></section>
       </div>

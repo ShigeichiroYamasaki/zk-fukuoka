@@ -13,7 +13,7 @@ const t = (ja, en) => props.en ? en : ja;
         <div><b>{{ t('公開する言明 x', 'Public statement x') }}</b><p>{{ t('公開入力a・期待する出力y．PとTも固定し，検証対象に結び付ける．', 'Public input a and claimed output y. Bind verification to the fixed P and T.') }}</p></div>
         <div><b>{{ t('秘密のウィットネス w', 'Private witness w') }}</b><p>{{ t('秘密入力b．制約用には中間値・実行トレースuも用意する．', 'Private input b. Intermediate values or an execution trace u also supply the constraint assignment.') }}</p></div>
       </div>
-      <div class="ao-equation">R(x,w)=1 ⇔ P(a,b)=y {{ t('（規定の範囲・T以内で正常終了）', '(valid ranges; successful termination within T)') }}</div>
+      <div class="ao-equation"><span class="zk-math-label">R(x,w)=1 ⇔ P(a,b)=y</span> {{ t('（規定の範囲・T以内で正常終了）', '(valid ranges; successful termination within T)') }}</div>
     </section>
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
@@ -23,18 +23,18 @@ const t = (ja, en) => props.en ? en : ja;
         <div class="ao-route">
           <b>{{ t('理論上の一般性：ブール回路', 'Generality: Boolean circuit') }}</b>
           <p>{{ t('NP関係の検証器を回路に展開し，公開入力 x を固定した Cₓ を作る．ウィットネス w を入力したとき，受理すれば出力は1になる．Cook–Levin定理を使う議論はこちらにつながる．', 'Expand an NP-relation verifier into a circuit Cₓ with public input x fixed. On witness w, acceptance produces output 1. This is the route used in the Cook–Levin complexity argument.') }}</p>
-          <div class="ao-equation">R(x,w)=1 ⇔ Cₓ(w)=1</div>
+          <div class="ao-equation zk-math-label">R(x,w)=1 ⇔ Cₓ(w)=1</div>
           <p class="ao-small">{{ t('これは一般性を説明するための正規形であり，算術回路を必ずブール回路に変換するという意味ではない．', 'This is a normal form for explaining generality; it does not mean arithmetic circuits must first be converted to Boolean circuits.') }}</p>
         </div>
         <div class="ao-route">
           <b>{{ t('実装の直接経路：算術回路', 'Direct implementation: arithmetic circuit') }}</b>
           <p>{{ t('加算・乗算を有限体上で行う計算は，その演算ゲートをそのまま制約にできる．ブール回路への変換は要らない．', 'A computation using addition and multiplication over a finite field can encode those arithmetic gates directly as constraints. No Boolean-circuit conversion is needed.') }}</p>
-          <div class="ao-equation">t=x²,　s=tx,　y=s+x+5</div>
+          <div class="ao-equation zk-math-label">t=x²,　s=tx,　y=s+x+5</div>
         </div>
         <div class="ao-route">
           <b>{{ t('実装の直接経路：実行トレース', 'Direct implementation: execution trace') }}</b>
           <p>{{ t('反復計算などは，各時点の状態を行に並べ，隣り合う行の関係を記録できる．これはAIRの出発点になる．', 'For iterative computations, list each state as a row and record the relation between neighboring rows. This is the starting point for AIR.') }}</p>
-          <div class="ao-equation">u₀　→　u₁　→　u₂　→　…</div>
+          <div class="ao-equation zk-math-label">u₀　→　u₁　→　u₂　→　…</div>
         </div>
       </div>
     </section>

@@ -12,13 +12,13 @@ defineProps({ en: Boolean });
     <div class="time">{{ en ? 'Time ↓' : '時間 ↓' }}</div>
     <div class="actor verifier">{{ en ? 'Honest verifier V' : '正直な検証者 V' }}<small>{{ en ? 'Follows the prescribed procedure' : '指定された手順に従う' }}</small></div>
     <div class="step prover">{{ en ? 'Choose fresh randomness; create the initial message' : '新しい乱数を選び，最初のメッセージを作る' }}</div>
-    <div class="message"><b>{{ en ? '① Commitment t' : '① コミット t' }}</b><span aria-hidden="true">⟶</span><small>{{ en ? 'P → V' : '証明者 → 検証者' }}</small></div>
+    <div class="message"><b>{{ en ? '① Commitment ' : '① コミット ' }}<i class="zk-math-label">t</i></b><span aria-hidden="true">⟶</span><small>{{ en ? 'P → V' : '証明者 → 検証者' }}</small></div>
     <div class="step verifier">{{ en ? 'Receive t first' : '先に t を受け取る' }}</div>
     <div class="step prover">{{ en ? 'Receive c after sending t' : 't を送った後で c を受け取る' }}</div>
-    <div class="message"><b>{{ en ? '② Challenge c' : '② チャレンジ c' }}</b><span aria-hidden="true">⟵</span><small>{{ en ? 'V → P' : '検証者 → 証明者' }}</small></div>
+    <div class="message"><b>{{ en ? '② Challenge ' : '② チャレンジ ' }}<i class="zk-math-label">c</i></b><span aria-hidden="true">⟵</span><small>{{ en ? 'V → P' : '検証者 → 証明者' }}</small></div>
     <div class="step verifier emphasized">{{ en ? 'Sample c uniformly from the specified set' : '指定された集合から c を一様ランダムに選ぶ' }}</div>
     <div class="step prover">{{ en ? 'Compute s using the witness, randomness and c' : 'ウィットネス・乱数・c を使って応答 s を計算する' }}</div>
-    <div class="message"><b>{{ en ? '③ Response s' : '③ 応答 s' }}</b><span aria-hidden="true">⟶</span><small>{{ en ? 'P → V' : '証明者 → 検証者' }}</small></div>
+    <div class="message"><b>{{ en ? '③ Response ' : '③ 応答 ' }}<i class="zk-math-label">s</i></b><span aria-hidden="true">⟶</span><small>{{ en ? 'P → V' : '証明者 → 検証者' }}</small></div>
     <div class="step verifier emphasized">{{ en ? 'Apply the prescribed verification equation → accept / reject' : '所定の検証式で確認 → 受理 / 拒否' }}</div>
    </div>
   </div>

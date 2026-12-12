@@ -10,6 +10,10 @@ const tx = value => {
 const formatMathSubscripts = value => String(value ?? '')
  .replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
  .replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
+const isMathOnly = value => {
+ const text = String(value ?? '').trim();
+ return /[=<>∈∑]/u.test(text) && !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text) && !/[A-Za-z]{5}/u.test(text);
+};
 const px = x => 48 + x / d.value.maxX * 520;
 const py = y => 260 - y / d.value.maxY * 220;
 const chartX = round => 76 + round / 4 * 480;
@@ -61,7 +65,7 @@ const oracleSequenceHeight = computed(() => {
   <template v-if="d.type === 'scatter'">
    <div class="sd-svg-scroll" :aria-label="en ? 'Graph scaled to the screen width' : '画面幅に合わせたグラフ'"><svg viewBox="0 0 620 310" role="img" :aria-label="tx(d.alt)">
     <g class="sd-grid"><template v-for="tick in d.ticksX" :key="'x'+tick"><line :x1="px(tick)" :x2="px(tick)" y1="40" y2="260"/><text :x="px(tick)" y="281" text-anchor="middle">{{ tick }}</text></template><template v-for="tick in d.ticksY" :key="'y'+tick"><line x1="48" x2="568" :y1="py(tick)" :y2="py(tick)"/><text x="35" :y="py(tick)+5" text-anchor="end">{{ tick }}</text></template></g>
-    <path class="sd-axes" d="M48 30V260H580"/><text class="sd-axis-label" x="592" y="264">x</text><text class="sd-axis-label" x="44" y="20">y</text>
+    <path class="sd-axes" d="M48 30V260H580"/><text class="sd-axis-label zk-math-label" x="592" y="264">x</text><text class="sd-axis-label zk-math-label" x="44" y="20">y</text>
     <g v-for="(series,j) in d.series" :key="j" :class="['sd-series',`sd-series-${j}`]"><template v-for="([x,y],k) in series.points" :key="k"><circle v-if="j===0" :cx="px(x)" :cy="py(y)" r="5"/><rect v-else :x="px(x)-4" :y="py(y)-4" width="8" height="8"/></template></g>
    </svg></div>
    <div class="sd-legend"><span v-for="(s,j) in d.series" :key="j">{{ j === 0 ? '●' : '■' }} {{ tx(s.label) }}</span></div>
@@ -83,7 +87,7 @@ const oracleSequenceHeight = computed(() => {
        </template>
       </g>
       <path class="sd-rs-axes" :d="`M48 ${rsPanelTop(panelIndex)}V${rsPanelBottom(panelIndex)}H332`" />
-      <text class="sd-rs-axis-label" x="48" :y="rsPanelTop(panelIndex)-4">f(x)</text>
+      <text class="sd-rs-axis-label zk-math-label" x="48" :y="rsPanelTop(panelIndex)-4">f(x)</text>
       <text class="sd-rs-axis-label" x="190" :y="rsPanelBottom(panelIndex)+48" text-anchor="middle">{{ tx(d.xAxis) }}</text>
       <line v-if="panel.errorAt" class="sd-rs-error-guide" :x1="72 + panel.errorAt.x * 60" :x2="72 + panel.errorAt.x * 60" :y1="rsPointY(panel.errorAt.from,panelIndex)" :y2="rsPointY(panel.errorAt.to,panelIndex)" />
       <g v-for="(series, seriesIndex) in panel.series" :key="series.kind" :class="`sd-rs-${series.kind}`">
@@ -157,12 +161,12 @@ const oracleSequenceHeight = computed(() => {
       <template v-for="y in d.ticksY" :key="`y-${y}`"><line x1="60" x2="560" :y1="crossingPlotY(y)" :y2="crossingPlotY(y)"/><text x="47" :y="crossingPlotY(y)+5" text-anchor="end">{{ y }}</text></template>
      </g>
      <path class="sd-axes" :d="`M60 ${crossingPlotY(0)}H560M${crossingPlotX(0)} 35V275`"/>
-     <text class="sd-axis-label" x="570" :y="crossingPlotY(0)+5">x</text><text class="sd-axis-label" :x="crossingPlotX(0)+5" y="25">y</text>
+     <text class="sd-axis-label zk-math-label" x="570" :y="crossingPlotY(0)+5">x</text><text class="sd-axis-label zk-math-label" :x="crossingPlotX(0)+5" y="25">y</text>
      <path class="sd-poly-curve-a" :d="polynomialCurvePath(d.curveACoefficients)"/>
      <path class="sd-poly-curve-b" :d="polynomialCurvePath(d.curveBCoefficients)"/>
      <g class="sd-poly-crossings"><circle v-for="point in d.intersections" :key="point.x" :cx="crossingPlotX(point.x)" :cy="crossingPlotY(point.y)" r="6"/></g>
-     <g class="sd-poly-crossing-labels"><text v-for="point in d.intersections" :key="`label-${point.x}`" class="sd-poly-crossing-label" :x="crossingPlotX(point.x)+8" :y="crossingPlotY(point.y)-8">{{ tx(point.label) }}</text></g>
-     <g class="sd-poly-legend"><line x1="95" y1="52" x2="125" y2="52" class="sd-poly-curve-a"/><text x="132" y="57">{{ tx(d.curveA) }}</text><line x1="300" y1="52" x2="330" y2="52" class="sd-poly-curve-b"/><text x="337" y="57">{{ tx(d.curveB) }}</text></g>
+     <g class="sd-poly-crossing-labels"><text v-for="point in d.intersections" :key="`label-${point.x}`" class="sd-poly-crossing-label zk-math-label" :x="crossingPlotX(point.x)+8" :y="crossingPlotY(point.y)-8">{{ tx(point.label) }}</text></g>
+     <g class="sd-poly-legend"><line x1="95" y1="52" x2="125" y2="52" class="sd-poly-curve-a"/><text class="zk-math-label" x="132" y="57">{{ tx(d.curveA) }}</text><line x1="300" y1="52" x2="330" y2="52" class="sd-poly-curve-b"/><text class="zk-math-label" x="337" y="57">{{ tx(d.curveB) }}</text></g>
     </svg>
    </div>
   </template>
@@ -170,7 +174,7 @@ const oracleSequenceHeight = computed(() => {
    <div class="sd-svg-scroll" :aria-label="en ? 'Tree diagram scaled to the screen width' : '画面幅に合わせた木構造図'"><svg viewBox="0 0 620 270" role="img" :aria-label="tx(d.alt)">
     <g class="sd-tree-edges"><path d="M80 210L165 120L310 40M250 210L165 120M395 210L460 120L310 40M565 210L460 120"/></g>
     <g class="sd-tree-nodes"><rect x="245" y="16" width="130" height="48" rx="10"/><rect x="100" y="96" width="130" height="48" rx="10"/><rect x="395" y="96" width="130" height="48" rx="10"/><rect v-for="x in [20,190,335,505]" :key="x" :x="x" y="186" width="115" height="48" rx="10"/></g>
-    <g class="sd-tree-labels" text-anchor="middle"><text x="310" y="46">root</text><text x="165" y="126">H(h₀ ∥ h₁)</text><text x="460" y="126">H(h₂ ∥ h₃)</text><text x="78" y="215">h₀ = H(v₀)</text><text x="248" y="215">h₁ = H(v₁)</text><text x="393" y="215">h₂ = H(v₂)</text><text x="563" y="215">h₃ = H(v₃)</text></g>
+    <g class="sd-tree-labels" text-anchor="middle"><text x="310" y="46">root</text><text class="zk-math-label" x="165" y="126">H(h₀ ∥ h₁)</text><text class="zk-math-label" x="460" y="126">H(h₂ ∥ h₃)</text><text class="zk-math-label" x="78" y="215">h₀ = H(v₀)</text><text class="zk-math-label" x="248" y="215">h₁ = H(v₁)</text><text class="zk-math-label" x="393" y="215">h₂ = H(v₂)</text><text class="zk-math-label" x="563" y="215">h₃ = H(v₃)</text></g>
    </svg></div>
    <div class="sd-shared">{{ tx(d.bottom) }}</div>
   </template>
@@ -282,7 +286,7 @@ const oracleSequenceHeight = computed(() => {
      <div class="sd-flow-item">
       <section class="sd-flow-node" role="group">
        <span class="sd-step-number">{{ index + 1 }}</span>
-       <div><strong v-html="formatMathSubscripts(tx(node.title))"></strong><p v-if="node.body" v-html="formatMathSubscripts(tx(node.body))"></p><div v-if="node.formula" class="sd-formula" v-html="formatMathSubscripts(node.formula)"></div><div v-if="node.formulaMath" class="sd-formula sd-math-formula" v-html="node.formulaMath"></div></div>
+       <div><strong v-html="formatMathSubscripts(tx(node.title))"></strong><p v-if="node.body" v-html="formatMathSubscripts(tx(node.body))"></p><div v-if="node.formula" class="sd-formula" :class="{'zk-math-label': isMathOnly(tx(node.formula))}" v-html="formatMathSubscripts(node.formula)"></div><div v-if="node.formulaMath" class="sd-formula sd-math-formula" v-html="node.formulaMath"></div></div>
       </section>
       <div v-if="index < d.nodes.length - 1" class="sd-arrow" aria-hidden="true">↓</div>
      </div>
@@ -333,7 +337,7 @@ const oracleSequenceHeight = computed(() => {
       <text class="sd-compare-axis-label" x="68" y="30">{{ tx(d.polynomialGraph.yAxis) }}</text>
       <path class="sd-compare-curve-f" :d="comparePath(d.polynomialGraph.fPoints)"/>
       <path class="sd-compare-curve-g" :d="comparePath(d.polynomialGraph.gPoints)"/>
-      <g class="sd-compare-equalities"><template v-for="(point,index) in d.polynomialGraph.equalities" :key="index"><circle :cx="comparePlotX(point.x)" :cy="comparePlotY(point.y)" r="6"/><text :x="comparePlotX(point.x)+8" :y="comparePlotY(point.y)-9">{{ tx(point.label) }}</text></template></g>
+      <g class="sd-compare-equalities"><template v-for="(point,index) in d.polynomialGraph.equalities" :key="index"><circle :cx="comparePlotX(point.x)" :cy="comparePlotY(point.y)" r="6"/><text class="zk-math-label" :x="comparePlotX(point.x)+8" :y="comparePlotY(point.y)-9">{{ tx(point.label) }}</text></template></g>
       <g class="sd-compare-sample"><line :x1="comparePlotX(d.polynomialGraph.sample.x)" :x2="comparePlotX(d.polynomialGraph.sample.x)" :y1="comparePlotY(d.polynomialGraph.sample.f)" :y2="comparePlotY(d.polynomialGraph.sample.g)"/><circle :cx="comparePlotX(d.polynomialGraph.sample.x)" :cy="comparePlotY(d.polynomialGraph.sample.f)" r="4"/><circle :cx="comparePlotX(d.polynomialGraph.sample.x)" :cy="comparePlotY(d.polynomialGraph.sample.g)" r="4"/></g>
      </svg>
     </div>
@@ -362,9 +366,9 @@ const oracleSequenceHeight = computed(() => {
      </g>
      <g class="sd-extractor-maps">
       <line x1="210" y1="96" x2="312" y2="96" :marker-end="`url(#extractor-arrow-${id})`" />
-      <text x="261" y="84" text-anchor="middle">f₀</text>
+      <text class="zk-math-label" x="261" y="84" text-anchor="middle">f₀</text>
       <line x1="610" y1="96" x2="508" y2="96" :marker-end="`url(#extractor-arrow-${id})`" />
-      <text x="559" y="84" text-anchor="middle">f₁</text>
+      <text class="zk-math-label" x="559" y="84" text-anchor="middle">f₁</text>
      </g>
     </svg>
    </div>
@@ -379,7 +383,7 @@ const oracleSequenceHeight = computed(() => {
    <div class="sd-extractor-join" aria-hidden="true">↓</div>
    <section class="sd-extractor-result" role="group">
     <strong>{{ tx(d.result.title) }}</strong>
-    <div class="sd-extractor-formula">{{ d.result.formula }}</div>
+    <div class="sd-extractor-formula zk-math-label">{{ d.result.formula }}</div>
     <p>{{ tx(d.result.body) }}</p>
    </section>
   </template>
@@ -387,7 +391,7 @@ const oracleSequenceHeight = computed(() => {
    <section class="sd-qap-example" :aria-label="tx(d.assignmentTitle)">
     <section class="sd-qap-card sd-qap-assignment">
      <strong>{{ tx(d.assignmentTitle) }}</strong>
-     <code>{{ tx(d.assignment) }}</code>
+     <code class="zk-math-label">{{ tx(d.assignment) }}</code>
      <p>{{ tx(d.assignmentNote) }}</p>
     </section>
     <div class="sd-qap-arrow" aria-hidden="true">↓</div>
@@ -396,13 +400,13 @@ const oracleSequenceHeight = computed(() => {
      <p>{{ tx(d.constraintIntro) }}</p>
      <div class="sd-table-wrap sd-qap-table-wrap">
       <table class="sd-table sd-qap-table">
-       <thead><tr><th v-for="(header, index) in d.headers" :key="index" scope="col">{{ tx(header) }}</th></tr></thead>
-       <tbody><tr v-for="(row, index) in d.rows" :key="index"><th scope="row">{{ tx(row.constraint) }}</th><td v-for="(value, cellIndex) in row.values" :key="cellIndex">{{ tx(value) }}</td></tr></tbody>
+       <thead><tr><th v-for="(header, index) in d.headers" :key="index" class="zk-math-label" scope="col">{{ tx(header) }}</th></tr></thead>
+       <tbody><tr v-for="(row, index) in d.rows" :key="index"><th class="zk-math-label" scope="row">{{ tx(row.constraint) }}</th><td v-for="(value, cellIndex) in row.values" :key="cellIndex" class="zk-math-label">{{ tx(value) }}</td></tr></tbody>
       </table>
       <div class="sd-qap-mobile-constraints" role="list" :aria-label="tx(d.constraintTitle)">
        <article v-for="(row, index) in d.rows" :key="index" class="sd-qap-mobile-constraint" role="listitem">
-        <strong>{{ tx(row.constraint) }}</strong>
-        <dl><div v-for="(value, cellIndex) in row.values" :key="cellIndex"><dt>{{ tx(d.headers[cellIndex + 1]) }}</dt><dd>{{ tx(value) }}</dd></div></dl>
+        <strong class="zk-math-label">{{ tx(row.constraint) }}</strong>
+        <dl><div v-for="(value, cellIndex) in row.values" :key="cellIndex"><dt>{{ tx(d.headers[cellIndex + 1]) }}</dt><dd class="zk-math-label">{{ tx(value) }}</dd></div></dl>
        </article>
       </div>
      </div>
@@ -411,12 +415,12 @@ const oracleSequenceHeight = computed(() => {
     <section class="sd-qap-card">
      <strong>{{ tx(d.interpolationTitle) }}</strong>
      <p>{{ tx(d.interpolationIntro) }}</p>
-     <div class="sd-qap-polynomials"><div v-for="(polynomial, index) in d.polynomials" :key="index"><strong>{{ polynomial.name }}</strong><code>{{ polynomial.value }}</code></div></div>
+     <div class="sd-qap-polynomials"><div v-for="(polynomial, index) in d.polynomials" :key="index"><strong class="zk-math-label">{{ polynomial.name }}</strong><code class="zk-math-label">{{ polynomial.value }}</code></div></div>
     </section>
     <div class="sd-qap-arrow" aria-hidden="true">↓</div>
     <section class="sd-qap-card sd-qap-conclusion">
      <strong>{{ tx(d.checkTitle) }}</strong>
-     <div class="sd-qap-equations"><code v-html="formatMathSubscripts(d.residual)"></code><code v-html="formatMathSubscripts(d.vanishing)"></code><code v-html="formatMathSubscripts(d.quotient)"></code></div>
+     <div class="sd-qap-equations"><code class="zk-math-label" v-html="formatMathSubscripts(d.residual)"></code><code class="zk-math-label" v-html="formatMathSubscripts(d.vanishing)"></code><code class="zk-math-label" v-html="formatMathSubscripts(d.quotient)"></code></div>
      <p v-html="formatMathSubscripts(tx(d.conclusion))"></p>
     </section>
    </section>
@@ -447,7 +451,7 @@ const oracleSequenceHeight = computed(() => {
    <div v-if="d.top" class="sd-shared sd-intro" v-html="formatMathSubscripts(tx(d.top))"></div>
    <div class="sd-panels">
     <section v-for="(node, index) in d.nodes" :key="index" class="sd-panel" role="group">
-     <strong v-html="formatMathSubscripts(tx(node.title))"></strong><p v-if="node.body" v-html="formatMathSubscripts(tx(node.body))"></p><div v-if="node.formula" class="sd-formula" v-html="formatMathSubscripts(node.formula)"></div>
+     <strong v-html="formatMathSubscripts(tx(node.title))"></strong><p v-if="node.body" v-html="formatMathSubscripts(tx(node.body))"></p><div v-if="node.formula" class="sd-formula" :class="{'zk-math-label': isMathOnly(tx(node.formula))}" v-html="formatMathSubscripts(node.formula)"></div>
     </section>
    </div>
    <div v-if="d.bottom" class="sd-shared sd-outro" v-html="formatMathSubscripts(tx(d.bottom))"></div>

@@ -166,7 +166,7 @@ const xTicks = computed(() => Array.from({ length: figure.value.n }, (_, index) 
             </template>
           </g>
           <path class="s05-axes" :d="'M' + plotLeft(panelIndex) + ' 70V270H' + plotRight(panelIndex)" />
-          <text class="s05-y-label" :x="plotLeft(panelIndex) - 1" y="58" text-anchor="start">f(x)</text>
+          <text class="s05-y-label zk-math-label" :x="plotLeft(panelIndex) - 1" y="58" text-anchor="start">f(x)</text>
           <text class="s05-x-label" :x="(plotLeft(panelIndex) + plotRight(panelIndex)) / 2" y="314" text-anchor="middle">{{ tx(figure.xAxis) }}</text>
           <g v-for="(series, seriesIndex) in panel.series" :key="series.label[0]" :class="'s05-series s05-' + series.kind">
             <template v-for="([x, y], pointIndex) in series.points" :key="pointIndex">
@@ -190,7 +190,7 @@ const xTicks = computed(() => Array.from({ length: figure.value.n }, (_, index) 
         <details>
           <summary>{{ en ? 'Evaluation points and values' : '評価点と値を確認する' }}</summary>
           <p v-for="series in panel.series" :key="series.label[0]">
-            {{ tx(series.label) }}: {{ series.points.map(point => '(' + point[0] + ', ' + point[1] + ')').join('， ') }}
+            {{ tx(series.label) }}: <span class="zk-math-label">{{ series.points.map(point => '(' + point[0] + ', ' + point[1] + ')').join('， ') }}</span>
           </p>
         </details>
       </section>

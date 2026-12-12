@@ -17,25 +17,25 @@ const points = [0, 1, 2].map(x => ({ x, y: x * x + 1 }));
    <span class="pr-number">{{ tx('図', 'Figure') }} {{ number }}</span>
    <strong>{{ tx('係数・多項式・評価表・グラフの関係', 'How coefficients, a polynomial, an evaluation table, and a graph are related') }}</strong>
   </figcaption>
-  <p class="pr-intro">{{ tx('実数上の f(X)=X²+1 を例に，同じ情報を異なる形で表す関係を見てみよう．', 'Use f(X)=X²+1 over the real numbers to see how the same information can be represented in different forms.') }}</p>
+  <p class="pr-intro">{{ tx('実数上の ', 'Over the real numbers, ') }}<i class="zk-math-label">f(X)=X²+1</i>{{ tx(' を例に，同じ情報を異なる形で表す関係を見てみよう．', ' shows how the same information can be represented in different forms.') }}</p>
   <div class="pr-formula-row">
    <section class="pr-card">
     <strong>{{ tx('係数の列', 'Coefficient list') }}</strong>
-    <code>(a₀, a₁, a₂) = (1, 0, 1)</code>
+    <code class="zk-math-label">(a₀, a₁, a₂) = (1, 0, 1)</code>
    </section>
    <span class="pr-equivalence" aria-hidden="true">⇄</span>
    <section class="pr-card">
     <strong>{{ tx('多項式', 'Polynomial') }}</strong>
-    <code>f(X) = a₀ + a₁X + a₂X² = X² + 1</code>
+    <code class="zk-math-label">f(X) = a₀ + a₁X + a₂X² = X² + 1</code>
    </section>
   </div>
-  <p class="pr-evaluate"><span aria-hidden="true">↓</span> {{ tx('評価点 x = 0, 1, 2 を代入して値を求める', 'Substitute the evaluation points x = 0, 1, 2 to obtain values') }}</p>
+  <p class="pr-evaluate"><span aria-hidden="true">↓</span> {{ tx('評価点 ', 'Substitute the evaluation points ') }}<i class="zk-math-label">x = 0, 1, 2</i>{{ tx(' を代入して値を求める', ' to obtain values') }}</p>
   <div class="pr-output-row">
    <section class="pr-card pr-table-card">
     <h3>{{ tx('評価表', 'Evaluation table') }}</h3>
     <table>
-     <thead><tr><th>{{ tx('評価点 x', 'Point x') }}</th><th>{{ tx('評価値 f(x)', 'Value f(x)') }}</th><th>{{ tx('点の座標', 'Graph point') }}</th></tr></thead>
-     <tbody><tr v-for="point in points" :key="point.x"><th>{{ point.x }}</th><td>{{ point.y }}</td><td>({{ point.x }}, {{ point.y }})</td></tr></tbody>
+      <thead><tr><th>{{ tx('評価点 ', 'Point ') }}<i class="zk-math-label">x</i></th><th>{{ tx('評価値 ', 'Value ') }}<i class="zk-math-label">f(x)</i></th><th>{{ tx('点の座標', 'Graph point') }}</th></tr></thead>
+      <tbody><tr v-for="point in points" :key="point.x"><th>{{ point.x }}</th><td>{{ point.y }}</td><td class="zk-math-label">({{ point.x }}, {{ point.y }})</td></tr></tbody>
     </table>
    </section>
    <section class="pr-card pr-graph-card">
@@ -49,14 +49,14 @@ const points = [0, 1, 2].map(x => ({ x, y: x * x + 1 }));
      <path class="pr-curve" :d="curve"/>
      <g v-for="point in points" :key="`point-${point.x}`">
       <circle class="pr-point" :cx="px(point.x)" :cy="py(point.y)" r="5.5"/>
-      <text class="pr-point-label" :x="px(point.x) + (point.x === 2 ? -8 : 9)" :y="py(point.y) - 9" :text-anchor="point.x === 2 ? 'end' : 'start'">({{ point.x }}, {{ point.y }})</text>
+      <text class="pr-point-label zk-math-label" :x="px(point.x) + (point.x === 2 ? -8 : 9)" :y="py(point.y) - 9" :text-anchor="point.x === 2 ? 'end' : 'start'">({{ point.x }}, {{ point.y }})</text>
      </g>
-     <text class="pr-axis-label" :x="plot.left + plot.width + 9" :y="py(0) + 4">x</text>
-     <text class="pr-axis-label" :x="px(0) - 7" y="20" text-anchor="end">f(x)</text>
+     <text class="pr-axis-label zk-math-label" :x="plot.left + plot.width + 9" :y="py(0) + 4">x</text>
+     <text class="pr-axis-label zk-math-label" :x="px(0) - 7" y="20" text-anchor="end">f(x)</text>
     </svg>
    </section>
   </div>
-  <p class="pr-note">{{ tx('表の各行 (x, f(x)) がグラフ上の点に対応する．この図は実数上の例なので曲線を描く．有限体上では評価値は離散的であり，点を連続曲線で結ばない．', 'Each table row (x, f(x)) corresponds to a point on the graph. This real-number example uses a continuous curve. Over a finite field, evaluation values are discrete and are not joined by a continuous curve.') }}</p>
+  <p class="pr-note">{{ tx('表の各行 ', 'Each table row ') }}<i class="zk-math-label">(x, f(x))</i>{{ tx(' がグラフ上の点に対応する．この図は実数上の例なので曲線を描く．有限体上では評価値は離散的であり，点を連続曲線で結ばない．', ' corresponds to a point on the graph. This real-number example uses a continuous curve. Over a finite field, evaluation values are discrete and are not joined by a continuous curve.') }}</p>
  </figure>
 </template>
 

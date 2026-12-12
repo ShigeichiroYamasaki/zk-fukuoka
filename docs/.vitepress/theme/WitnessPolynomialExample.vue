@@ -9,8 +9,8 @@ const tx = (ja, en) => props.en ? en : ja;
    <span class="wp-number">{{ tx('図', 'Figure') }} {{ number }}</span>
    <strong>{{ tx('計算のウィットネスを多項式で表して検査する', 'Representing a computation witness with a polynomial and checking it') }}</strong>
   </figcaption>
-  <p class="wp-intro">
-   {{ tx('有限体 F₁₇ 上で，次の計算を考える．入力は秘密にし，出力が10になることを確かめる．', 'Consider this computation over F₁₇. Keep the input private and check that the output is 10.') }}
+    <p class="wp-intro">
+   {{ tx('有限体 ', 'Consider this computation over ') }}<i class="zk-math-label">F₁₇</i>{{ tx(' 上で，次の計算を考える．入力は秘密にし，出力が10になることを確かめる．', '. Keep the input private and check that the output is 10.') }}
    <code>r ← r × r;　r ← r + 1</code>
   </p>
   <div class="wp-views">
@@ -32,7 +32,7 @@ const tx = (ja, en) => props.en ? en : ja;
        <path d="M260 358 H232" marker-end="url(#wp-arrow-head-vertical)" />
        <path d="M190 397 V445" marker-end="url(#wp-arrow-head-vertical)" />
       </g>
-      <g class="wp-wire-labels">
+      <g class="wp-wire-labels zk-math-label">
        <text x="45" y="111">r₀ = 3</text>
        <text x="245" y="111">r₀ = 3</text>
        <text x="202" y="273">r₁ = 9</text>
@@ -41,26 +41,26 @@ const tx = (ja, en) => props.en ? en : ja;
       </g>
       <g class="wp-source">
        <rect x="105" y="18" width="170" height="62" rx="10" />
-       <text x="123" y="44">r₀ = 3</text>
+       <text class="zk-math-label" x="123" y="44">r₀ = 3</text>
        <text class="wp-node-note" x="123" y="66">{{ tx('秘密入力', 'private input') }}</text>
       </g>
       <g class="wp-gate-node">
-       <circle cx="190" cy="160" r="42" />
-       <text class="wp-gate-id" x="190" y="146">G₁</text>
+       <circle cx="190" cy="160" r="34" />
+       <text class="wp-gate-id zk-math-label" x="190" y="146">G₁</text>
        <text class="wp-gate-op" x="190" y="183">×</text>
       </g>
       <g class="wp-gate-node">
-       <circle cx="190" cy="355" r="42" />
-       <text class="wp-gate-id" x="190" y="341">G₂</text>
+       <circle cx="190" cy="355" r="34" />
+       <text class="wp-gate-id zk-math-label" x="190" y="341">G₂</text>
        <text class="wp-gate-op" x="190" y="378">+</text>
       </g>
       <g class="wp-source wp-constant">
        <rect x="260" y="336" width="100" height="44" rx="8" />
-       <text x="275" y="365">c = 1</text>
+       <text class="zk-math-label" x="275" y="365">c = 1</text>
       </g>
       <g class="wp-output">
        <rect x="105" y="445" width="170" height="56" rx="10" />
-       <text x="123" y="470">r₂ = 10</text>
+       <text class="zk-math-label" x="123" y="470">r₂ = 10</text>
        <text class="wp-node-note" x="123" y="491">{{ tx('公開出力', 'public output') }}</text>
       </g>
      </svg>
@@ -73,11 +73,11 @@ const tx = (ja, en) => props.en ? en : ja;
     <p>{{ tx('各計算段階の状態を順に並べた記録．', 'A record listing the state at each computation step.') }}</p>
     <table class="wp-trace">
      <thead><tr><th>{{ tx('段階 i', 'Step i') }}</th><th>0</th><th>1</th><th>2</th></tr></thead>
-     <tbody><tr><th>rᵢ</th><td>3</td><td>9</td><td>10</td></tr></tbody>
+     <tbody><tr><th class="zk-math-label">rᵢ</th><td>3</td><td>9</td><td>10</td></tr></tbody>
     </table>
     <div class="wp-checks">
-     <span>9 − 3² = 0</span>
-     <span>10 − 9 − 1 = 0</span>
+     <span class="zk-math-label">9 − 3² = 0</span>
+     <span class="zk-math-label">10 − 9 − 1 = 0</span>
      <small>{{ tx('どちらも F₁₇ で成り立つ', 'Both hold in F₁₇') }}</small>
     </div>
    </section>
@@ -88,13 +88,13 @@ const tx = (ja, en) => props.en ? en : ja;
     <h3>{{ tx('実行トレースの評価表', 'Evaluation table for the execution trace') }}</h3>
     <table class="wp-trace">
      <thead><tr><th>{{ tx('段階 i', 'Step i') }}</th><th>0</th><th>1</th><th>2</th></tr></thead>
-     <tbody><tr><th>R(i)</th><td>3</td><td>9</td><td>10</td></tr></tbody>
+     <tbody><tr><th class="zk-math-label">R(i)</th><td>3</td><td>9</td><td>10</td></tr></tbody>
     </table>
    </div>
    <div class="wp-formula">
     <span>{{ tx('F₁₇ 上の補間多項式', 'Interpolating polynomial over F₁₇') }}</span>
-    <strong>R(X) = 6X² + 3</strong>
-    <small>R(0)=3， R(1)=9， R(2)=10</small>
+    <strong class="zk-math-label">R(X) = 6X² + 3</strong>
+    <small class="zk-math-label">R(0)=3， R(1)=9， R(2)=10</small>
    </div>
   </section>
   <p class="wp-conclusion">
@@ -117,22 +117,22 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-card h3,.wp-polynomial h3{margin:0 0 6px;font-size:16px}
 .wp-card>p{margin:0 0 12px;color:var(--wp-muted)}
 .wp-circuit-wrap{width:100%;max-width:100%}
-.wp-circuit-vertical{display:block;width:100%;height:auto;max-width:440px;margin:12px auto}
+.wp-circuit-vertical{display:block;width:min(100%,360px);height:auto;max-width:360px;margin:12px auto}
 .wp-edges path{fill:none;stroke:var(--wp-accent);stroke-width:2.5}
 .wp-edges marker path{fill:var(--wp-accent)}
-.wp-wire-labels{fill:var(--wp-accent);font:700 18px ui-monospace,monospace;paint-order:stroke;stroke:var(--wp-card);stroke-width:6px;stroke-linejoin:round}
+.wp-wire-labels{fill:var(--wp-accent);font:15px serif;paint-order:stroke;stroke:var(--wp-card);stroke-width:5px;stroke-linejoin:round}
 .wp-source rect,.wp-output rect{fill:var(--vp-c-bg,#fff);stroke:var(--wp-line);stroke-width:2}
-.wp-source text,.wp-output text{fill:var(--wp-ink);font:700 17px ui-monospace,monospace}
+.wp-source text,.wp-output text{fill:var(--wp-ink);font:15px serif}
 .wp-source .wp-node-note,.wp-output .wp-node-note{font:14px system-ui,sans-serif;fill:var(--wp-muted)}
 .wp-gate-node circle{fill:var(--vp-c-bg,#fff);stroke:var(--wp-accent);stroke-width:2.5}
-.wp-gate-id{fill:var(--wp-muted);font:600 14px ui-monospace,monospace;text-anchor:middle}
-.wp-gate-op{fill:var(--wp-accent);font:700 32px system-ui,sans-serif;text-anchor:middle}
+.wp-gate-id{fill:var(--wp-muted);font:13px serif;text-anchor:middle}
+.wp-gate-op{fill:var(--wp-accent);font:700 26px system-ui,sans-serif;text-anchor:middle}
 .wp-circuit-hint{margin:0 0 10px;font-size:12px;color:var(--wp-muted)}
 .wp-small{margin:12px 0 0!important;font-size:12px!important;color:var(--wp-muted)}
 .wp-trace{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
 .wp-trace th,.wp-trace td{padding:7px 8px;border:1px solid var(--wp-line);background:var(--vp-c-bg,#fff);color:var(--wp-ink)}
 .wp-trace thead th{background:var(--wp-card);font-weight:700}
-.wp-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:12px;font:600 13px/1.5 ui-monospace,monospace;color:var(--wp-accent)}
+.wp-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:12px;font:13px/1.5 serif;color:var(--wp-accent)}
 .wp-checks small{flex-basis:100%;text-align:center;font:12px system-ui,sans-serif;color:var(--wp-muted)}
 .wp-down{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;color:var(--wp-accent);font-size:14px;font-weight:700}
 .wp-down span{font-size:22px}
@@ -140,14 +140,14 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;line-height
 .wp-polynomial h3{margin-bottom:10px}
 .wp-formula{display:grid;justify-items:center;gap:7px;text-align:center}
 .wp-formula span,.wp-formula small{font-size:13px;color:var(--wp-muted)}
-.wp-formula strong{font:700 20px/1.5 ui-monospace,monospace;color:var(--wp-accent);overflow-wrap:anywhere}
+.wp-formula strong{font:20px/1.5 serif;color:var(--wp-accent);overflow-wrap:anywhere}
 .wp-conclusion{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--wp-accent);background:var(--wp-card)}
 .wp-conclusion strong{display:block;margin-bottom:4px;color:var(--wp-accent)}
-.wp-circuit-vertical .wp-wire-labels{font-size:18px}
-.wp-circuit-vertical .wp-source text,.wp-circuit-vertical .wp-output text{font-size:17px}
+.wp-circuit-vertical .wp-wire-labels{font-size:15px}
+.wp-circuit-vertical .wp-source text,.wp-circuit-vertical .wp-output text{font-size:15px}
 .wp-circuit-vertical .wp-source .wp-node-note,.wp-circuit-vertical .wp-output .wp-node-note{font-size:14px}
-.wp-circuit-vertical .wp-gate-id{font-size:14px}
-.wp-circuit-vertical .wp-gate-op{font-size:32px}
+.wp-circuit-vertical .wp-gate-id{font-size:13px}
+.wp-circuit-vertical .wp-gate-op{font-size:26px}
 @media(min-width:768px){.wp-circuit-hint,.wp-small{font-size:14px}.wp-checks{font-size:14px}.wp-checks small{font-size:13px}.wp-formula span,.wp-formula small{font-size:14px}}
 @media(max-width:700px){.witness-polynomial{padding:18px 14px}.wp-polynomial{grid-template-columns:1fr;gap:12px}}
 @media print{.witness-polynomial{break-inside:avoid}.wp-circuit-vertical{display:block}}

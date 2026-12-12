@@ -1,12 +1,42 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap");
+@font-face {
+  font-family: "ZK MathJax";
+  src: url("../../../node_modules/mathjax-full/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ZK MathJax";
+  src: url("../../../node_modules/mathjax-full/es5/output/chtml/fonts/woff-v2/MathJax_Main-Italic.woff") format("woff");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ZK MathJax";
+  src: url("../../../node_modules/mathjax-full/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   --vp-font-family-base: "DM Sans", "Noto Sans JP", sans-serif;
+  --zk-math-font-family: "ZK MathJax", "Times New Roman", serif;
   --vp-c-brand-1: #3f6520;
   --vp-c-brand-2: #517d2b;
   --vp-c-brand-3: #527e30;
   --vp-c-brand-soft: #d9efbe;
   --vp-c-bg: #fafbf7;
   --vp-nav-height: 80px;
+}
+
+/* Reuse the MathJax TeX fonts used by lesson formulas in hand-written diagrams. */
+.zk-math-label {
+  font-family: var(--zk-math-font-family) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
 }
 .dark {
   /* Keep document surfaces dark when the OS selects dark mode. */

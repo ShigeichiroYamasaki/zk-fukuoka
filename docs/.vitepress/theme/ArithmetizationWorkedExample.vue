@@ -11,7 +11,7 @@ const t = (ja, en) => props.en ? en : ja;
     </figcaption>
 
     <section class="worked-lane">
-      <h3>{{ t('A. 算術回路の例：x³+x+5=35（𝔽₁₀₁）', 'A. Arithmetic circuit: x³+x+5=35 (𝔽₁₀₁)') }}</h3>
+      <h3>{{ t('A. 算術回路の例：', 'A. Arithmetic circuit: ') }}<i class="zk-math-label">x³+x+5=35（𝔽₁₀₁）</i></h3>
       <p>{{ t('図は入力から出力へ上から下に読む．丸いノードが演算ゲート，有向エッジがワイヤであり，ラベルにワイヤ名と値を記す．ゲートに入るワイヤの左右位置は入力を区別するためのもので，計算の流れは矢印で示す．', 'Read the diagram from top to bottom, from input to output. Circular nodes are operation gates, and directed edges are wires labeled with wire names and values. The left and right positions of wires entering a gate distinguish its inputs; arrows show the computation flow.') }}</p>
 
       <div class="circuit-visual" role="group" :aria-label="t('有向グラフとして描いた算術回路図．図全体を表示します．', 'Arithmetic circuit shown as a directed graph. The whole diagram is visible.')">
@@ -57,17 +57,17 @@ const t = (ja, en) => props.en ? en : ja;
             <text x="137" y="64">{{ t('秘密入力', 'private input') }}</text>
           </g>
           <g class="gate-node">
-            <circle cx="180" cy="180" r="36" />
+            <circle cx="180" cy="180" r="31" />
             <text class="gate-id" x="180" y="169">G₁</text>
             <text class="gate-op" x="180" y="198">×</text>
           </g>
           <g class="gate-node">
-            <circle cx="180" cy="340" r="36" />
+            <circle cx="180" cy="340" r="31" />
             <text class="gate-id" x="180" y="329">G₂</text>
             <text class="gate-op" x="180" y="358">×</text>
           </g>
           <g class="gate-node">
-            <circle cx="180" cy="500" r="36" />
+            <circle cx="180" cy="500" r="31" />
             <text class="gate-id" x="180" y="489">G₃</text>
             <text class="gate-op" x="180" y="518">+</text>
           </g>
@@ -124,12 +124,12 @@ const t = (ja, en) => props.en ? en : ja;
       <div class="air-layout">
         <table class="trace-table">
           <caption>{{ t('状態を時刻ごとに並べた実行トレース', 'Execution trace: state listed at each time') }}</caption>
-          <thead><tr><th>i</th><th>rᵢ</th><th>{{ t('確認', 'Check') }}</th></tr></thead>
+          <thead><tr><th>i</th><th class="zk-math-label">rᵢ</th><th>{{ t('確認', 'Check') }}</th></tr></thead>
           <tbody>
-            <tr><td>0</td><td>3</td><td>{{ t('初期境界 r₀=3', 'initial boundary r₀=3') }}</td></tr>
-            <tr><td>1</td><td>9</td><td>9 ≡ 3² (mod 17)</td></tr>
-            <tr><td>2</td><td>13</td><td>13 ≡ 9² (mod 17)</td></tr>
-            <tr><td>3</td><td>16</td><td>{{ t('16 ≡ 13² (mod 17)，最終境界 r₃=16', '16 ≡ 13² (mod 17), final boundary r₃=16') }}</td></tr>
+            <tr><td>0</td><td class="zk-math-label">3</td><td>{{ t('初期境界 ', 'initial boundary ') }}<span class="zk-math-label">r₀=3</span></td></tr>
+            <tr><td>1</td><td class="zk-math-label">9</td><td class="zk-math-label">9 ≡ 3² (mod 17)</td></tr>
+            <tr><td>2</td><td class="zk-math-label">13</td><td class="zk-math-label">13 ≡ 9² (mod 17)</td></tr>
+            <tr><td>3</td><td class="zk-math-label">16</td><td><span class="zk-math-label">16 ≡ 13² (mod 17)</span>{{ t('，最終境界 ', ', final boundary ') }}<span class="zk-math-label">r₃=16</span></td></tr>
           </tbody>
         </table>
         <div class="air-constraints">

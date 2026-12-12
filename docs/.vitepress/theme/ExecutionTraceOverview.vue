@@ -13,18 +13,18 @@ const tx = (ja, en) => props.en ? en : ja;
    {{ tx('プログラムを実行すると，計算の状態が一歩ずつ移り変わる．状態 σᵢ はステップ i の計算に必要な値をまとめたもので，T は次の状態を作る規則を表す．', 'When a program runs, its computation state changes one step at a time. State σᵢ collects the values needed at step i, and T denotes the rule that produces the next state.') }}
   </p>
   <div class="trace-flow" role="img" :aria-label="tx('初期状態シグマ0から，遷移規則Tを繰り返し適用して，状態シグマ1，シグマ2，省略，最終状態シグマtへ進む．', 'Starting at state sigma zero, repeatedly apply transition rule T to reach states sigma one, sigma two, and finally sigma t.')">
-   <div class="trace-state"><strong>σ₀</strong><span>{{ tx('初期状態', 'initial state') }}</span></div>
-   <div class="trace-arrow"><span>T</span><b aria-hidden="true">→</b></div>
-   <div class="trace-state"><strong>σ₁</strong><span>{{ tx('状態', 'state') }}</span></div>
-   <div class="trace-arrow"><span>T</span><b aria-hidden="true">→</b></div>
-   <div class="trace-state"><strong>σ₂</strong><span>{{ tx('状態', 'state') }}</span></div>
+   <div class="trace-state"><strong class="zk-math-label">σ₀</strong><span>{{ tx('初期状態', 'initial state') }}</span></div>
+   <div class="trace-arrow"><span class="zk-math-label">T</span><b aria-hidden="true">→</b></div>
+   <div class="trace-state"><strong class="zk-math-label">σ₁</strong><span>{{ tx('状態', 'state') }}</span></div>
+   <div class="trace-arrow"><span class="zk-math-label">T</span><b aria-hidden="true">→</b></div>
+   <div class="trace-state"><strong class="zk-math-label">σ₂</strong><span>{{ tx('状態', 'state') }}</span></div>
    <div class="trace-ellipsis" aria-hidden="true">…</div>
-   <div class="trace-arrow"><span>T</span><b aria-hidden="true">→</b></div>
-   <div class="trace-state"><strong>σₜ</strong><span>{{ tx('終了状態', 'final state') }}</span></div>
+   <div class="trace-arrow"><span class="zk-math-label">T</span><b aria-hidden="true">→</b></div>
+   <div class="trace-state"><strong class="zk-math-label">σₜ</strong><span>{{ tx('終了状態', 'final state') }}</span></div>
   </div>
   <p class="trace-rule">
    {{ tx('隣り合う状態で確かめる規則：', 'Rule checked between consecutive states:') }}
-   <code>σᵢ₊₁ = T(σᵢ)</code>
+   <code class="zk-math-label">σᵢ₊₁ = T(σᵢ)</code>
   </p>
   <div class="trace-record-arrow" aria-hidden="true">↓ {{ tx('各ステップの状態を順に記録', 'record each step in order') }} ↓</div>
   <div class="trace-table-wrap">
@@ -38,11 +38,11 @@ const tx = (ja, en) => props.en ? en : ja;
      </tr>
     </thead>
     <tbody>
-     <tr><td>0</td><td>σ₀</td><td>{{ tx('初期条件', 'initial condition') }}</td></tr>
-     <tr><td>1</td><td>σ₁</td><td>σ₁ = T(σ₀)</td></tr>
-     <tr><td>2</td><td>σ₂</td><td>σ₂ = T(σ₁)</td></tr>
+     <tr><td>0</td><td class="zk-math-label">σ₀</td><td>{{ tx('初期条件', 'initial condition') }}</td></tr>
+     <tr><td>1</td><td class="zk-math-label">σ₁</td><td class="zk-math-label">σ₁ = T(σ₀)</td></tr>
+     <tr><td>2</td><td class="zk-math-label">σ₂</td><td class="zk-math-label">σ₂ = T(σ₁)</td></tr>
      <tr><td>…</td><td>…</td><td>{{ tx('遷移規則を繰り返す', 'repeat the transition rule') }}</td></tr>
-     <tr><td>t</td><td>σₜ</td><td>{{ tx('終了条件', 'final condition') }}</td></tr>
+     <tr><td>t</td><td class="zk-math-label">σₜ</td><td>{{ tx('終了条件', 'final condition') }}</td></tr>
     </tbody>
    </table>
   </div>

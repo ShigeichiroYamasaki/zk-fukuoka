@@ -23,17 +23,17 @@ const tx = (ja, en) => props.en ? en : ja;
           <circle cx="380" cy="54" r="18"/><circle cx="438" cy="98" r="18"/><circle cx="416" cy="166" r="18"/><circle cx="344" cy="166" r="18"/><circle cx="322" cy="98" r="18"/>
           <circle cx="645" cy="54" r="18"/><circle cx="703" cy="98" r="18"/><circle cx="681" cy="166" r="18"/><circle cx="609" cy="166" r="18"/><circle cx="587" cy="98" r="18"/>
         </g>
-        <g class="gi-label" text-anchor="middle">
+        <g class="gi-label zk-math-label" text-anchor="middle">
           <text x="115" y="59">a</text><text x="173" y="103">b</text><text x="151" y="171">c</text><text x="79" y="171">d</text><text x="57" y="103">e</text>
           <text x="380" y="59">u</text><text x="438" y="103">v</text><text x="416" y="171">w</text><text x="344" y="171">x</text><text x="322" y="103">y</text>
           <text x="645" y="59">3</text><text x="703" y="103">1</text><text x="681" y="171">5</text><text x="609" y="171">2</text><text x="587" y="103">4</text>
         </g>
-        <text class="gi-graph-title" x="115" y="218" text-anchor="middle">G₀</text><text class="gi-graph-title" x="380" y="218" text-anchor="middle">H = ρ(G₀)</text><text class="gi-graph-title" x="645" y="218" text-anchor="middle">G₁</text>
+        <text class="gi-graph-title zk-math-label" x="115" y="218" text-anchor="middle">G₀</text><text class="gi-graph-title zk-math-label" x="380" y="218" text-anchor="middle">H = ρ(G₀)</text><text class="gi-graph-title zk-math-label" x="645" y="218" text-anchor="middle">G₁</text>
         <g class="gi-maps" marker-end="url(#gi-arrowhead)">
           <line x1="200" y1="104" x2="294" y2="104" />
           <line x1="560" y1="104" x2="466" y2="104" />
         </g>
-        <text class="gi-map-sub" x="247" y="91" text-anchor="middle">ρ</text><text class="gi-map-sub" x="513" y="91" text-anchor="middle">ρ∘π⁻¹</text>
+        <text class="gi-map-sub zk-math-label" x="247" y="91" text-anchor="middle">ρ</text><text class="gi-map-sub zk-math-label" x="513" y="91" text-anchor="middle">ρ∘π⁻¹</text>
       </svg>
     </div>
     <p class="gi-map-caption">{{ tx('矢印はチャレンジ b に応じて返す H への写像を表す．π は G₀ と G₁ の同型を示す秘密のウィットネスで，a→3，b→1，c→5，d→2，e→4 と対応づける．', 'The arrows show the map to H returned for each challenge b. The secret witness π is an isomorphism from G₀ to G₁, mapping a→3, b→1, c→5, d→2, e→4.') }}</p>
