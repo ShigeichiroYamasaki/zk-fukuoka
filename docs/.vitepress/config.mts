@@ -83,11 +83,11 @@ const sidebar = (en: boolean) => {
       text: en ? "COMMUNITY" : "コミュニティ",
       items: [
         {
-          text: en ? "Event calendar" : "イベントカレンダー",
+          text: en ? "Upcoming events" : "今後のイベント",
           link: p + "events",
         },
         {
-          text: en ? "Community activity log" : "コミュニティの活動記録",
+          text: en ? "Activity history" : "コミュニティの活動履歴",
           link: p + "community",
         },
         {
@@ -130,9 +130,9 @@ export default defineConfig({
             { text: "トピック別インデックス", link: "/learn/topics" },
           ] },
           { text: "演習", link: "/exercises/" },
-          { text: "イベント", link: "/events" },
+          { text: "今後のイベント", link: "/events" },
           { text: "コミュニティ", items: [
-            { text: "活動記録", link: "/community" },
+            { text: "活動履歴", link: "/community" },
             { text: "ホワイトペーパー", link: "/whitepaper" },
             { text: "ADR・意思決定の記録", link: "/adr/" },
             { text: "参加・貢献する", link: "/contribute" },
@@ -157,9 +157,9 @@ export default defineConfig({
             { text: "Topic index", link: "/en/learn/topics" },
           ] },
           { text: "Exercises", link: "/en/exercises/" },
-          { text: "Events", link: "/en/events" },
+          { text: "Upcoming events", link: "/en/events" },
           { text: "Community", items: [
-            { text: "Activity log", link: "/en/community" },
+            { text: "Activity history", link: "/en/community" },
             { text: "Whitepaper", link: "/en/whitepaper" },
             { text: "ADRs and decisions", link: "/en/adr/" },
             { text: "Contribute", link: "/en/contribute" },

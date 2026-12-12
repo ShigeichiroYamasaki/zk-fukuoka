@@ -42,12 +42,12 @@ const lastUpdated = computed(() => {
       <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="540" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．福岡で数学を学び，コードを書き，仲間とつくる．', 'ZK Fukuoka. Become a zero-knowledge engineer. Learn the math, write the code, and build together in Fukuoka.')" />
       <div class="hero-actions share-hero-actions">
         <a class="button primary" href="#lesson-materials">{{ t('授業資料を見る', 'Browse lecture materials') }} ↗</a>
-        <a class="text-link" :href="link('events.html')">{{ t('イベントカレンダー', 'Event calendar') }} →</a>
-        <div class="latest-event" :aria-label="t('最新のイベントの案内', 'Latest event announcement')">
-          <span class="latest-event-label">{{ t('最新のイベント', 'LATEST EVENT') }}</span>
-          <a class="text-link" href="https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684" target="_blank" rel="noopener noreferrer">{{ t('12/11 初回キックオフミーティング', 'Dec 11 · Kickoff meeting') }} ↗</a>
+        <a class="text-link" :href="link('events.html')">{{ t('今後のイベントカレンダー', 'Upcoming events') }} →</a>
+        <div class="latest-event" :aria-label="t('最新の活動履歴', 'Latest activity record')">
+          <span class="latest-event-label">{{ t('最新の活動履歴', 'LATEST ACTIVITY') }}</span>
+          <a class="text-link" :href="link('community.html#2026-12-11-kickoff')">{{ t('12/11 ZK Fukuoka キックオフ勉強会', 'Dec 11 · ZK Fukuoka kickoff study session') }} →</a>
         </div>
-        <a class="text-link" :href="link('community.html')">{{ t('コミュニティの活動記録', 'Community activity log') }} →</a>
+        <a class="text-link" :href="link('community.html')">{{ t('コミュニティの活動履歴', 'Community activity history') }} →</a>
       </div>
     </section>
     <section class="foundation-section section-pad" aria-labelledby="foundation-title">
@@ -260,8 +260,8 @@ const lastUpdated = computed(() => {
         <p>
           {{
             t(
-              "イベントの日程と参加方法はイベントカレンダーに掲載し、開催後の資料や記録はコミュニティ活動ページにまとめます。",
-              "Find event dates and participation details in the event calendar, and follow the activity log for reports and materials.",
+              "今後のイベント日程と参加方法はイベントカレンダーに掲載し、開催後の資料や実績はコミュニティの活動履歴にまとめます。",
+              "Find upcoming event dates and participation details in the calendar; past event records and materials are in the community activity history.",
             )
           }}
         </p>
