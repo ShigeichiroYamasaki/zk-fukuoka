@@ -7,7 +7,7 @@ description: Dated records of ZK Fukuoka meetings, participants, study materials
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: December 11, 2026<br>
-Last updated: December 11, 2026
+Last updated: December 12, 2026
 
 [Home](./) · [Event calendar](./events) · [Contribute](./contribute)
 
@@ -42,11 +42,7 @@ Publish participant names and photos only with the person's consent. Check with 
 
 #### Photos
 
-Place approved photos in the date-specific folder `docs/public/community/2026-12-11/`, then add them in this format. Leave this section without an image until one is available.
-
-```md
-![Brief description of the photo](/community/2026-12-11/photo-01.jpg)
-```
+![Group photo from the ZK Fukuoka kickoff meeting on December 11, 2026](/community/2026-12-11/zk-fukuoka-kickoff.png)
 
 #### Decisions and next actions
 

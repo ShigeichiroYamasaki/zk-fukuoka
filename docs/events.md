@@ -7,7 +7,7 @@ description: ZK Fukuokaの勉強会やコミュニティイベントの日程と
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年12月11日<br>
-最終更新日付：2026年12月11日
+最終更新日付：2026年12月12日
 
 [トップページ](./) · [コミュニティの活動記録](./community)
 
@@ -25,6 +25,12 @@ ZK Fukuokaの活動を始めるためのキックオフミーティングです�
 | 参加方法 | DoorKeeperの案内を確認 |
 
 [DoorKeeperでイベントの詳細・参加方法を確認する](https://65a6cf4bfd5d7de5e8e1979939.doorkeeper.jp/events/200684) ↗
+
+#### 開催記録
+
+[コミュニティの活動記録を見る](./community#2026-12-11-kickoff)
+
+![2026年12月11日のZK Fukuoka初回キックオフミーティングの集合写真](/community/2026-12-11/zk-fukuoka-kickoff.png)
 
 ## イベント一覧
 
