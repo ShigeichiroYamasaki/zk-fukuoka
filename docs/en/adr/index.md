@@ -11,6 +11,7 @@ Keep the context and reasoning behind important decisions, including alternative
 | [0005](./0005-project-terminology) | Project-wide terminology and Japanese translations | Proposed and reflected on the site; community ratification pending |
 | [0006](./0006-ruby-version) | Ruby version for exercises and applied examples | Proposed and implemented on the site; community ratification pending |
 | [0007](./0007-education-practice-research) | An education-first community combining practice and research | Proposed |
+| [0008](./0008-lesson-writing-style) | Concise, definition-first prose in lesson materials | Proposed and reflected on the site; community ratification pending |
 
 ## Adding a record
 

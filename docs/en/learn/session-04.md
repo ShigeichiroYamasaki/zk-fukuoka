@@ -47,6 +47,8 @@ Arithmetization expresses the conditions that intermediate values must satisfy f
 
 The constraint system includes conditions that fix the public input, compute intermediate values, and require the expected output. Listing only the equations for intermediate values, without the output condition, would not establish that the intended computation was performed correctly. Two possible starting representations are an **arithmetic circuit**, a directed graph whose wires connect operation gates, and an **execution trace**, a table of the state at each computation step.
 
+An **NP relation** is a relation $R(x,w)$ that can be checked in polynomial time on a public input $x$ and a witness $w$. This session shows how to express that verification computation as constraints.
+
 | Term | Starts from | Role and relation to the other terms |
 | --- | --- | --- |
 | R1CS (Rank-1 Constraint System) | Arithmetic-circuit gates and variables | Turns a computation into matrix rows of constraints. Each row requires the product of two linear combinations to equal a third linear combination. |
@@ -105,7 +107,9 @@ Can the same approach handle general NP problems, rather than just one program? 
 
 Here, Boolean circuits serve as a theoretical normal form for showing that general NP verification can be represented by a circuit. When encoding a Boolean circuit over a finite field, add constraints requiring each wire to be 0 or 1 (Section 3.2). This is one route from CircuitSAT to arithmetization. An implementation that starts from the arithmetic circuits in Session 3 can encode arithmetic gates directly, without first converting them to Boolean gates. AIR also starts directly from an execution trace.
 
-NP-completeness concerns decision-problem reductions. To prove knowledge of a witness, also check how witnesses correspond. Expanding the polynomial-time verifier for an NP relation $R(x,w)$ into a circuit and fixing public input $x$ gives $C_x(w)=1$ exactly when $R(x,w)=1$. Introducing variables for intermediate values gives a satisfying assignment for the accepting computation. This explicit correspondence supports the translation into constraints.
+An **NP-complete problem** belongs to NP, and every problem in NP can be reduced to it in polynomial time. This captures hardness among decision problems. For witness statements, also check how the reduction maps witnesses.
+
+Expand the polynomial-time verifier for $R(x,w)$ into a circuit and fix public input $x$ to obtain $C_x$. Then $C_x(w)=1$ exactly when $R(x,w)=1$. Variables for intermediate values give a satisfying assignment for an accepting computation. This correspondence supports the translation into constraints.
 
 The theorem justifies concentrating the design of arithmetization techniques on one task: translating circuits, or comparable computation models, into polynomial constraints. There is no need to create a separate proof system for each individual program.
 
@@ -132,6 +136,8 @@ $$(A \mathbf{z}) \circ (B \mathbf{z}) = (C \mathbf{z}).$$
 
 Read this equation row by row. Since $\circ$ is entrywise multiplication, each row requires that the product of two [linear combinations](./terms/linear-algebra) equal a third. Choosing the matrices specifies how the variables are combined for checking.
 
+A **residual** is the left-hand side minus the right-hand side of a constraint. A satisfying assignment makes every residual zero.
+
 **Specify the field and dimensions.** Let $K=\mathbb F_p$, let $N=1+n+m$ be the number of coordinates, and let $M$ be the number of constraints. The assignment $\mathbf z\in K^N$ is a column vector and $A,B,C\in K^{M\times N}$. All three matrix products therefore have $M$ entries. More precisely, the ordering above is written $(1,x_1,\dots,x_n,w_1,\dots,w_m)^T$.
 
 Write the rows as $a_i^T,b_i^T,c_i^T$, with coefficient column vectors in $K^N$. Define the dot product by
@@ -148,9 +154,9 @@ Each matrix multiplication is linear, but multiplying the resulting entries make
 
 ### 3.2 Why “rank-1”? A concrete example
 
-For $z_3=z_1\cdot z_2$, select $z_1$ and $z_2$ in the two input linear combinations and $z_3$ in the result. The quadratic part comes from an outer product of two coefficient vectors, explaining “Rank-1.” Addition and constant multiplication can be absorbed into linear combinations, but equalities for separately stored values and output conditions still need constraints where required.
+For $z_3=z_1\cdot z_2$, select $z_1$ and $z_2$ in the two input linear combinations and $z_3$ in the result. The quadratic part comes from an outer product of two coefficient vectors. This explains “Rank-1.” Addition and constant multiplication can be absorbed into linear combinations. Equalities for separately stored values and output conditions still need constraints where required.
 
-Also check the **circuit correspondence**. Multiplication gates fit this constraint form, while addition uses linear combinations. Boolean circuits represented over a field also need values constrained to zero or one. Translating input, intermediate, and output conditions as well as gate equations preserves the correspondence with circuit satisfiability.
+Also check the **circuit correspondence**. Multiplication gates fit this constraint form. Addition uses linear combinations. A finite-field variable can take values other than zero and one, so a Boolean wire $b$ needs the constraint $b(b-1)=0$. Since a field has no zero divisors, this restricts $b$ to 0 or 1. For Boolean inputs $a,b$, AND is $ab$, OR is $a+b-ab$, and NOT is $1-a$. Translating input, intermediate, and output conditions as well as gate equations preserves the correspondence with circuit satisfiability.
 
 To see the outer-product explanation algebraically, write
 
@@ -356,7 +362,13 @@ Example trace over F₁₇ with sₜ₊₁=sₜ² and s₀=3. Transition constra
 
 ### 5.3 Understanding AIR through comparison with R1CS/QAP
 
-R1CS/QAP and AIR pursue the same goal but choose different units of computation. The former emphasizes variables and gates; the latter emphasizes states and transitions. In Act III, compare Groth16’s QAP, PLONK’s own gate and copy constraints, and representative AIR-based STARKs. Do not classify PLONK itself as an R1CS/QAP construction.
+R1CS/QAP and AIR choose different units for expressing computation. R1CS and QAP start from circuit constraints; QAP combines those constraints as polynomials. AIR starts directly from time-ordered states, without first making a circuit matrix. In Act III, compare Groth16’s QAP, PLONK’s gate and copy constraints, and STARK’s AIR. PLONK is not itself an R1CS/QAP construction.
+
+- **R1CS:** checks whether the product of two linear combinations equals a third in each constraint row.
+- **QAP:** assigns evaluation points to R1CS rows and combines their conditions into divisibility by a vanishing polynomial.
+- **AIR:** checks transition rules between adjacent trace rows and boundary conditions at specified rows.
+
+No representation is always best. Ask which unit makes the computation's constraints natural and easier to connect to the proof system. Arithmetization alone does not provide zero knowledge or cryptographic security.
 
 ### 5.4 A worked trace-to-polynomial example {#air-worked-math}
 
@@ -381,7 +393,7 @@ $$T(X)=16X^3+2X^2+13X+6,$$
 
 with $T(1)=3$, $T(4)=9$, $T(16)=13$, and $T(13)=16$. The variable represents evaluation points assigned to times, not time itself.
 
-Define the transition numerator
+Define the polynomial residual for the transition constraint:
 
 $$N_{\mathrm{tr}}(X)=T(4X)-T(X)^2.$$
 
@@ -389,13 +401,13 @@ It must vanish at the first three points, $1,4,16$. Their vanishing polynomial i
 
 $$Z_{\mathrm{tr}}(X)=(X-1)(X-4)(X-16)=X^3+13X^2+16X+4.$$
 
-A valid trace satisfies $Z_{\mathrm{tr}}\mid N_{\mathrm{tr}}$. Here direct computation gives
+A valid trace makes $N_{\mathrm{tr}}$ divisible by $Z_{\mathrm{tr}}$. Direct computation gives
 
 $$N_{\mathrm{tr}}(X)=(16X^3+4X+1)Z_{\mathrm{tr}}(X),$$
 
 so the transition quotient is $Q_{\mathrm{tr}}=16X^3+4X+1$.
 
-**Excluding the final row is essential.** Since $4\cdot13=1\pmod{17}$, enforcing the same constraint there would impose a wraparound transition back to the initial state, which the program never requested. Indeed, $N_{\mathrm{tr}}(13)=3-16^2=2\ne0$. This is why we use only the constrained points, rather than dividing by the full-domain vanishing polynomial $X^4-1$.
+**Do not apply a transition constraint to the final row.** Since $4\cdot13=1\pmod{17}$, doing so would make the final state transition back to the initial state. The program does not require this. Indeed, $N_{\mathrm{tr}}(13)=3-16^2=2\ne0$. The vanishing polynomial should therefore use only the points where a constraint applies.
 
 ### 5.5 Boundary conditions, degree bounds, and FRI {#air-quotients}
 
@@ -410,13 +422,13 @@ For a length-$n$ trace with $n\ge2$, interpolate $T$ with degree below $n$. For 
 
 For multiple columns, interpolate each as $T_j$ and substitute $T_j(X)$ and $T_j(\omega X)$ into multivariate transition constraints. Addition or conditional transitions have different equations; quotient degree bounds must be calculated from their constraint degrees.
 
-STARK constructions combine such quotients using random coefficients. In this example,
+An **aggregate polynomial** is a random linear combination of constraint quotients. STARKs use it for checking. In this example,
 
 $$Q_{\mathrm{comp}}=\rho_{\mathrm{tr}}Q_{\mathrm{tr}}+\rho_{\mathrm{in}}Q_{\mathrm{in}}+\rho_{\mathrm{out}}Q_{\mathrm{out}}$$
 
-has degree at most three. Merely supplying a low-degree table does not establish that it was derived from the original trace. Fix trace commitments before choosing coefficients, check trace-to-quotient consistency at evaluation points, and combine these checks with degree/proximity tests. This connects to FRI in Session 6 and STARK in Session 13.
+has degree at most three. A low-degree table alone does not show that it came from the original trace. First fix the trace commitment. Then choose the coefficients and check trace-to-quotient consistency at evaluation points. Also check degree and proximity. This connects to FRI in Session 6 and STARK in Session 13.
 
-When evaluating quotients by division, use a domain avoiding the denominator's roots; do not compute $0/0$ at constraint points. Also, every table on $n$ distinct points has an interpolant of degree below $n$. **Testing degree only on the original trace domain is therefore insufficient.** Low-degree extension to a larger domain and consistency with constraints are essential.
+When evaluating quotients, use a domain that avoids denominator roots. Do not compute $0/0$ at constraint points. Every table on $n$ distinct points has an interpolant of degree below $n$. **Testing degree only on the original trace domain is therefore insufficient.** Check a low-degree extension to a larger domain and its consistency with the constraints.
 
 Keep the costs separate. For fixed trace width and a constant number of field operations per row, checking all rows directly costs $O(n)$ field operations. Straightforward interpolation costs $O(n^2)$ per column; suitable multiplicative subgroups and fast transforms allow $O(n\log n)$. These are trace-processing costs, not FRI query counts or total STARK verification costs. This small example includes no mechanism for hiding secret values.
 
