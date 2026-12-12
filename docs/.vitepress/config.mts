@@ -171,7 +171,6 @@ export default defineConfig({
     },
   },
   themeConfig: {
-    logo: "/favicon.svg",
     siteTitle: "ZK Fukuoka",
     search: { provider: "local" },
     ...(repo
