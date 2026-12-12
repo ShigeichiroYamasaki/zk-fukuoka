@@ -342,13 +342,23 @@ $$K[X]/(Z_D)\cong\prod_{j=1}^{m}K[X]/(X-a_j)\cong K^m.$$
 
 Thus, $F(a_j)=0$ for every constraint point exactly when the remainder of $F$ modulo the combined modulus $Z_D$ is zero. QAP checks this single **remainder condition for a common modulus**. The polynomial $Z_D$ is not a new arithmetic constraint; it is the modulus that collects the individual constraint points into one check.
 
-**Constraint matrices** appear because we want to collect many gate equations in a uniform form. A single arithmetic constraint uses linear forms—weighted sums of wire values—on the two sides of a multiplication and on its right-hand side. For several constraints, list each form's coefficients in a row vector, then stack the row vectors for the same side into a matrix. In these matrices, **rows correspond to constraints and columns correspond to assignment coordinates**. A constraint matrix is therefore a table organizing the coefficients in the equations.
+Here, a **constraint matrix** means a matrix that collects the coefficients appearing across several arithmetic constraints. In the standard QAP form, constraint $j$ is written as the product of two linear forms equaling a third linear form. A linear form is a weighted sum of candidate-assignment coordinates:
 
-A wire carries an input or an intermediate value through the circuit. In Figure 03-8, the candidate assignment, including the constant $1$, is the column vector
+$$\left(\sum_{i=0}^{n-1}a_{j,i}z_i\right)\left(\sum_{i=0}^{n-1}b_{j,i}z_i\right)=\sum_{i=0}^{n-1}c_{j,i}z_i.$$
+
+Here $\mathbf z=(z_0,\ldots,z_{n-1})^T$ is the candidate assignment. The coefficients $a_{j,i}$, $b_{j,i}$, and $c_{j,i}$ belong to the first factor, second factor, and right-hand side, respectively. Stack the coefficient row vectors for each of these three positions across all constraints to form three matrices, $\mathbf A=(a_{j,i})$, $\mathbf B=(b_{j,i})$, and $\mathbf C=(c_{j,i})$. Rows correspond to constraints and columns to assignment coordinates, so each matrix has dimensions $m\times n$. All constraints can then be expressed in one vector equation:
+
+$$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z,$$
+
+where $\circ$ multiplies entries at matching positions.
+
+There are three matrices because each constraint in this **standard form** has three coefficient lists: one for the first factor, one for the second factor, and one for the right-hand side. This is not specific to the two gates in Figure 03-8; it is shared by QAP constraints expressed in this form. It does not mean that every arithmetization must use three matrices. A computation that does not fit the form directly may first be split into several constraints by introducing intermediate values.
+
+A wire carries an input or an intermediate value through the circuit. The next example applies the general form above to the square-and-add-one computation in Figure 03-8. Its candidate assignment, including the constant $1$, is the column vector
 
 $$\mathbf z=(1,r_0,r_1,r_2)^T=(1,3,9,10)^T.$$
 
-The three matrices $\mathbf A,\mathbf B,\mathbf C$ collect the coefficients of the linear forms used on the left factor, right factor, and right-hand side, respectively. In this example, those coefficients are
+The three coefficient matrices for this example are
 
 $$\mathbf A=\begin{bmatrix}0&1&0&0\\1&0&1&0\end{bmatrix},\qquad
 \mathbf B=\begin{bmatrix}0&1&0&0\\1&0&0&0\end{bmatrix},\qquad
