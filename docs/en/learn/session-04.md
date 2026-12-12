@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../../.vitepress/theme/Arithmetization
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 10, 2026
+Last updated: December 12, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -27,19 +27,43 @@ Preparation: [program meaning](./program-semantics)—read computation as inputs
 New to NP relations, circuits or constraints? Open the [Session 4 term guide](./terms/). Each of its eight explanations includes a worked example and a self-check. Links in the lecture also lead directly to the relevant page.
 :::
 
-[Worked example: balanced deposits and withdrawals → R1CS, QAP and AIR](../exercises/session-04#program) — matrices, interpolated polynomials, traces and a runnable Ruby example.
+[Worked example: express balanced deposits and withdrawals with constraints and polynomials](../exercises/session-04#program) — matrices, interpolated polynomials, traces and a runnable Ruby example.
 
 ## Context and learning objectives
 
-Last time, we learned to test polynomial identities at random points. What must we prepare to apply that test to a program’s execution? Today we study **arithmetization: translating general computation into polynomial constraints**. Compare R1CS, QAP, and AIR by asking what we will verify after the translation.
+Last time, we learned to test polynomial identities at random points. What must we prepare to apply that test to a program’s execution? Today we study **arithmetization**. Arithmetization expresses computational correctness as constraints over a finite field so that a satisfying witness exists for the original computation if and only if there is an assignment to the witness and intermediate values that satisfies all translated constraints. In this session, we call expressing the computation as constraints while preserving that meaning a **translation**. We compare representations suited to different forms of computation and ask what each lets us verify.
 
 Our three objectives are:
 
-1. Learn to view general computation, or [NP relations](./terms/np-relations), as [constraint satisfaction problems](./terms/constraints).
-2. Understand three representative arithmetization techniques: R1CS, QAP, and AIR.
+1. Learn to view general computation, or [NP relations](./terms/np-relations), as constraint satisfaction problems.
+2. Understand how circuit relationships become matrix constraints, how those constraints are combined into polynomials, and how this differs from a trace-based representation.
 3. Understand the complexity-theoretic justification for this translation through the Cook–Levin theorem and its relationship to circuit complexity classes such as NC and P.
 
 This session turns the shift identified in Session 2—from using a group homomorphism to translating computation itself into polynomials—into concrete techniques.
+
+### First, clarify how the terms relate
+
+Arithmetization expresses the conditions that intermediate values must satisfy for a computation to be correct as equations over a finite field. A **constraint** is an equation that a correct computation must satisfy. A **constraint satisfaction problem** asks whether values can be assigned to variables so that all specified constraints hold at once. In this session, we fix the public input and ask whether finite-field values can be assigned to the witness and intermediate computations to satisfy them all.
+
+The constraint system includes conditions that fix the public input, compute intermediate values, and require the expected output. Listing only the equations for intermediate values, without the output condition, would not establish that the intended computation was performed correctly. Two possible starting representations are an **arithmetic circuit**, a directed graph whose wires connect operation gates, and an **execution trace**, a table of the state at each computation step.
+
+| Term | Starts from | Role and relation to the other terms |
+| --- | --- | --- |
+| R1CS (Rank-1 Constraint System) | Arithmetic-circuit gates and variables | Turns a computation into matrix rows of constraints. Each row requires the product of two linear combinations to equal a third linear combination. |
+| QAP (Quadratic Arithmetic Program) | An R1CS constraint list | Associates each R1CS row with polynomials and combines all row conditions into one polynomial divisibility condition. This is a polynomial form of the R1CS constraints, suited to checking. |
+| AIR (Algebraic Intermediate Representation) | An execution trace | Represents state transitions between steps and the initial/final state conditions as polynomial constraints. It is built directly from the trace, not converted from R1CS. |
+
+Thus, **arithmetic circuit → R1CS → QAP** is a sequence of representations of the same computation, while **execution trace → AIR** is a separate route that starts from states ordered over time. All three translate correctness into constraints, but they start from different representations and organize the constraints differently.
+
+### How the discussion proceeds
+
+Use this relationship as a map. First, use a small computation to see what arithmetization is for. Then use the Cook–Levin theorem to establish why general NP verification can be handled as a circuit. Next, express an arithmetic circuit as R1CS matrices and combine those same constraints into QAP polynomial divisibility. Finally, construct AIR from an execution trace and compare it with the circuit-based route.
+
+- **Establish the purpose:** Translate the computational claim that a valid witness exists into constraints that can be checked.
+- **Establish generality:** Use the Cook–Levin theorem as background for representing general NP verification as a Boolean circuit. This does not mean every arithmetic circuit must first be converted into a Boolean circuit.
+- **Move from circuit to matrices:** R1CS expresses relationships between gates and variables as constraints over a finite field.
+- **Move from matrices to polynomials:** QAP combines the conditions of individual constraint rows into one divisibility condition.
+- **Build constraints from a time sequence:** AIR represents state transitions and initial/final conditions in an execution trace.
 
 ---
 
