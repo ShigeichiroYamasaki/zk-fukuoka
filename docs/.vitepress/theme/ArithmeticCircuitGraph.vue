@@ -13,8 +13,8 @@ const t = (ja, en) => props.en ? en : ja;
 <template>
   <div class="arith-circuit-graph">
     <svg viewBox="0 0 380 510" role="img" :aria-label="t(
-      `ウィットネス ${inputName}=3 から，乗算ゲート G₁ が t=9，G₂ が s=27 を計算する．加算ゲート G₃ は s，${inputName}=3，定数5を受け取り，公開出力 y=35 を計算する曲線を使った有向グラフ．`,
-      `A curved directed graph: witness ${inputName}=3 feeds multiplication gates G₁ and G₂, producing t=9 and s=27. Addition gate G₃ receives s, ${inputName}=3 and constant 5, then computes public output y=35.`
+      `ウィットネス ${inputName}=3 から，乗算ゲート G₁ が t=9，G₂ が s=27 を計算する．加算ゲート G₃ は s，${inputName}=3，定数5を受け取り，公開出力 y=35 を計算する．ゲート間の縦方向のワイヤを直線で示した有向グラフ．`,
+      `A directed graph in which straight vertical wires connect gates. Witness ${inputName}=3 feeds multiplication gates G₁ and G₂, producing t=9 and s=27. Addition gate G₃ receives s, ${inputName}=3 and constant 5, then computes public output y=35.`
     )">
       <defs>
         <marker :id="markerId" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
@@ -23,31 +23,29 @@ const t = (ja, en) => props.en ? en : ja;
       </defs>
 
       <g class="wires">
-        <path d="M190 68 C190 77 190 82 190 90" />
-        <path d="M190 90 C181 96 169 106 165 119" :marker-end="`url(#${markerId})`" />
-        <path d="M190 90 C199 96 211 106 215 119" :marker-end="`url(#${markerId})`" />
-        <path d="M190 170 C182 186 175 203 173 221" :marker-end="`url(#${markerId})`" />
-        <path d="M275 42 C311 42 344 53 344 90 L344 202" />
-        <path d="M344 202 C328 215 286 221 208 221" :marker-end="`url(#${markerId})`" />
-        <path d="M344 202 C347 254 341 302 298 319 C272 330 236 331 190 334" :marker-end="`url(#${markerId})`" />
-        <path d="M190 270 C185 303 177 323 166 354" :marker-end="`url(#${markerId})`" />
-        <path d="M278 365 C258 365 241 365 220 365" :marker-end="`url(#${markerId})`" />
-        <path d="M190 396 C190 414 190 430 190 445" :marker-end="`url(#${markerId})`" />
+        <path d="M190 68 V90" />
+        <path d="M190 90 L166 112" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 L214 112" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 H48 V365 H160" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 H344 V240 H220" :marker-end="`url(#${markerId})`" />
+        <path d="M190 170 V210" :marker-end="`url(#${markerId})`" />
+        <path d="M190 270 V335" :marker-end="`url(#${markerId})`" />
+        <path d="M278 365 H220" :marker-end="`url(#${markerId})`" />
+        <path d="M190 395 V445" :marker-end="`url(#${markerId})`" />
       </g>
 
       <g class="junctions" aria-hidden="true">
         <circle cx="190" cy="90" r="3.5" />
-        <circle cx="344" cy="202" r="3.5" />
+        <circle cx="344" cy="240" r="3.5" />
       </g>
 
       <g class="wire-labels zk-math-label">
-        <text x="108" y="108">{{ inputName }} = 3</text>
-        <text x="222" y="108">{{ inputName }} = 3</text>
-        <text x="120" y="198">t = 9</text>
-        <text x="304" y="184">{{ inputName }} = 3</text>
-        <text x="118" y="317">s = 27</text>
-        <text x="304" y="286">{{ inputName }} = 3</text>
-        <text x="254" y="350">5</text>
+        <text x="104" y="106">{{ inputName }} = 3</text>
+        <text x="220" y="108">{{ inputName }} = 3</text>
+        <text x="201" y="202">t = 9</text>
+        <text x="292" y="222">{{ inputName }} = 3</text>
+        <text x="201" y="327">s = 27</text>
+        <text x="58" y="253">{{ inputName }} = 3</text>
         <text x="202" y="430">y = 35</text>
       </g>
 
