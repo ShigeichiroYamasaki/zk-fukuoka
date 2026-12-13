@@ -56,9 +56,9 @@ In this example, the public input $x$ consists of the computation rule $P$ and o
 
 ### Define program meaning in two ways
 
-**Program semantics** is the mathematical framework that assigns meaning to a program description and specifies which results or executions count as correct. **Denotational semantics** assigns a mathematical object $\llbracket P\rrbracket$ to a program $P$. In the simple case of deterministic computation, this object is a function from inputs to outputs. For example, over $\mathbb F_{101}$, the program `t := x × x; y := t + 1` has the meaning
+**Program semantics** is the mathematical framework that assigns meaning to a program description and specifies which results or executions count as correct. **Denotational semantics** assigns a mathematical object $\lbrack\!\lbrack P\rbrack\!\rbrack$ to a program $P$. In the simple case of deterministic computation, this object is a function from inputs to outputs. For example, over $\mathbb F_{101}$, the program `t := x × x; y := t + 1` has the meaning
 
-$$\llbracket P\rrbracket(x)=x^2+1,\qquad \llbracket P\rrbracket(3)=10.$$
+$$\lbrack\!\lbrack P\rbrack\!\rbrack(x)=x^2+1,\qquad \lbrack\!\lbrack P\rbrack\!\rbrack(3)=10.$$
 
 Denotational semantics specifies the input-output meaning, not the execution steps. Nonterminating or stateful computations require richer semantic objects, such as partial functions or state transformations.
 
