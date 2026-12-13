@@ -9,7 +9,7 @@ next:
 ---
 
 <script setup>
-import ArithmetizationOverview from "../../.vitepress/theme/ArithmetizationOverview.vue";
+import ArithmetizationPaths from "../../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
 </script>
@@ -54,7 +54,15 @@ The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies every constraint. The assignmen
 
 In this example, the public input $x$ consists of the computation rule $P$ and output $y=35$, while the witness $w$ is the secret input $a$. In general, fix the public input and make the secret witness and intermediate values variables. The prover, who holds a witness, constructs a satisfying assignment. With a zero-knowledge proof system, the verifier can check from the public input and proof without receiving the witness itself. Arithmetization alone does not hide the witness or provide completeness, soundness, or zero knowledge. Those guarantees come from a proof system built on the constraints.
 
-Figure 04-4 shows the relation between public information and the private witness, a concrete CSP, and the path from arithmetization to verification. Two possible starting representations are an **arithmetic circuit**, a directed graph whose wires connect operation gates, and an **execution trace**, a table of the state at each computation step.
+### Two ways to describe what a program means
+
+**Program semantics** is the mathematical description of what a program means. **Denotational semantics** describes a program as a mapping from inputs to outputs. For example, the result of `t := x × x; y := t + 1` is $y=x^2+1$ for input $x$. This view asks, “What output does this input produce?”
+
+**Operational semantics** describes execution as a sequence of changing states. A state records the current computation, such as the instruction being executed and the values of variables. For the same example with $x=3$, execution moves from the initial state with input $x=3$, to a state recording the intermediate value $t=9$, and then to a state recording the output $y=10$. This view asks, “Which steps lead to the output?”
+
+These views connect to two starting points for arithmetization. An arithmetic circuit represents value dependencies with operation gates and wires. R1CS turns the correctness of each gate into constraints, and QAP combines those constraints into polynomials. This is close to the denotational view of the input-output relation. An execution trace lists the state at each step; AIR constrains transitions between neighboring states and the initial and final states. This is close to the operational view.
+
+However, **denotational semantics is not the same thing as an arithmetic circuit, nor is operational semantics the same thing as an execution trace**. They are two ways to describe one program: by its input-output behavior or by its execution steps. Arithmetic circuits and traces are different representations used to arithmetize the computation. For more background, see the [program meaning guide](./program-semantics).
 
 An **NP relation** is a relation $R(x,w)$ that can be checked in polynomial time on a public input $x$ and a witness $w$. This session shows how to express that verification computation as constraints.
 
@@ -86,9 +94,9 @@ Arithmetization expresses the computation from input to output as constraints th
 
 The three techniques we study today—R1CS, QAP, and AIR—are different implementations of the same translation: computation → polynomial constraints.
 
-Separate the theoretical route to generality from the implementation routes for concrete arithmetization. Arithmetic computations can go directly from an arithmetic circuit to R1CS constraints. An execution trace can go directly to AIR constraints. To explain why the approach covers general NP relations, however, we expand a verifier into a Boolean circuit. This is not a required step that converts every arithmetic circuit into a Boolean one. Figure 04-4 separates these three starting points and their constraint translations. Also distinguish checking a satisfying assignment from searching for an unknown witness.
+Separate the theoretical route to generality from the implementation routes for concrete arithmetization. Arithmetic computations can go directly from an arithmetic circuit to R1CS constraints. An execution trace can go directly to AIR constraints. To explain why the approach covers general NP relations, however, we expand a verifier into a Boolean circuit. This is not a required step that converts every arithmetic circuit into a Boolean one. Figures 04-4 and 04-5 show the two implementation routes. Also distinguish checking a satisfying assignment from searching for an unknown witness.
 
-<ArithmetizationOverview :en="true" />
+<ArithmetizationPaths en />
 
 ### A small computation to preview the whole process
 
@@ -99,8 +107,6 @@ $$x=3\;\longrightarrow\;t=3\times3=9\;\longrightarrow\;s=9\times3=27\;\longright
 R1CS expresses it as three constraints: $x\cdot x=t$, $t\cdot x=s$, and $(s+x+5)\cdot1=y$. It checks whether the assignment $(x,t,s,y)=(3,9,27,35)$ satisfies every row. Section 3.3 works this out with matrices, and Section 4.3 carries the same example into QAP polynomials. The arithmetic is over $\mathbb F_{101}$; these values happen to match ordinary integer arithmetic.
 
 AIR instead records the relationship between states at successive times, rather than organizing constraints by circuit rows. Section 5.4 uses a different short example, repeated squaring $3\to9\to13\to16$ over $\mathbb F_{17}$, to make the state transition uniform. These examples serve different purposes: R1CS/QAP constraints and AIR state transitions.
-
-The figures now appear beside the explanations they support. Figure 04-5 in Section 3 maps the arithmetic circuit to R1CS constraint rows. Figure 04-6 in Section 4 maps those same rows to QAP evaluation points and polynomials. Section 5 uses a separate computation and its execution trace table to explain AIR.
 
 ---
 
@@ -143,7 +149,13 @@ For example, sum $n$ values using a balanced binary tree. Each layer adds pairs 
 
 Therefore, a complexity-class label alone does not determine implementation speed. For a concrete computation, identify which parts can run at once and which must wait for an earlier state. Then decide whether wiring or time-ordered states provide the more useful representation.
 
-**Uniformity of a circuit family** means the circuits can be generated efficiently from the input length. The standard correspondence between P and polynomial-size circuit families assumes an appropriate uniformity condition; circuits without uniformity define P/poly. For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
+**Uniformity of a circuit family** means the circuits can be generated efficiently from the input length. The circuit characterization of P uses a suitably uniform family; NC also uses uniform circuit families.
+
+**P/poly** is the class of languages decidable by polynomial-size Boolean circuit families without a uniformity requirement. Formally, a language $L$ is in P/poly if there is a polynomial $p$ and a family of circuits $(C_n)_{n\ge0}$ such that each $C_n$ has size at most $p(n)$ and, for every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$.
+
+A circuit family has one circuit $C_n$ for each input length $n$. P/poly does not require an efficient algorithm that generates $C_n$ from $n$. This is the difference from P, which uses one efficient algorithm, and from NC as defined here, which uses a uniform circuit family. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the circuit family can be generated efficiently.
+
+For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
 
 ---
 
@@ -221,7 +233,7 @@ This identifies which relationships fail when an intermediate value is changed.
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-5 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
+Figure 04-6 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 <ArithmetizationWorkedExample :en="true" />
 
@@ -261,7 +273,7 @@ $$\left(\sum_i z_i A_i(X)\right) \left(\sum_i z_i B_i(X)\right) - \left(\sum_i z
 
 Here, $Z(X)$ is the polynomial whose roots are the constraint evaluation points.
 
-Figure 04-6 uses the same three constraint rows as Figure 04-5. Assign a distinct point $r_i$ to each row; the linear-combination values in that row become evaluations of the polynomials $\mathcal A,\mathcal B,\mathcal C$. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Figure 04-7 uses the same three constraint rows as Figure 04-6. Assign a distinct point $r_i$ to each row; the linear-combination values in that row become evaluations of the polynomials $\mathcal A,\mathcal B,\mathcal C$. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
