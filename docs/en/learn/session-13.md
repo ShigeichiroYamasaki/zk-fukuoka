@@ -16,7 +16,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 27, 2026<br>
-Last updated: December 3, 2026
+Last updated: December 13, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 13 in the syllabus](./#session-13) · [Session 13 exercises](../exercises/session-13)
 
@@ -139,12 +139,12 @@ The [model CSV](/data/stark-cost/model.csv) contains additional query counts. Th
 
 <figure id="figure-13-4" aria-labelledby="caption-13-4">
 <figcaption id="caption-13-4"><strong>Figure 13-4: Trace length, query count, and proof payload in a simplified model</strong></figcaption>
-<img src="/figures/stark-size-model.svg" alt="Simplified model of proof payload versus trace length, with separate lines for query counts; these are not measurements.">
+<img src="/figures/stark-size-model.svg" alt="Simplified model of proof payload versus trace length, with separate lines for query counts; these are not measurements." style="display:block;width:100%;max-width:760px;height:auto;margin-inline:auto">
 </figure>
 
 <figure id="figure-13-5" aria-labelledby="caption-13-5">
 <figcaption id="caption-13-5"><strong>Figure 13-5: Merkle authentication digests and FRI fold checks for 30 queries</strong></figcaption>
-<img src="/figures/stark-verifier-model.svg" alt="For 30 queries, the model's Merkle authentication digest counts and FRI fold checks versus trace length; these are work counts, not time.">
+<img src="/figures/stark-verifier-model.svg" alt="For 30 queries, the model's Merkle authentication digest counts and FRI fold checks versus trace length; these are work counts, not time." style="display:block;width:100%;max-width:760px;height:auto;margin-inline:auto">
 </figure>
 
 ### 3.4 Example of a published implementation benchmark
@@ -167,7 +167,7 @@ Separately from the model, consider a benchmark published in Winterfell's README
 
 <figure id="figure-13-6" aria-labelledby="caption-13-6">
 <figcaption id="caption-13-6"><strong>Figure 13-6: Historical Winterfell Lamport+ verification example</strong></figcaption>
-<img src="/figures/stark-winterfell-published.svg" alt="Published historical Winterfell Lamport+ example: signature count, proof size, and verification time.">
+<img src="/figures/stark-winterfell-published.svg" alt="Published historical Winterfell Lamport+ example: signature count, proof size, and verification time." style="display:block;width:100%;max-width:760px;height:auto;margin-inline:auto">
 </figure>
 
 Source: [Winterfell README Performance section at a pinned GitHub commit](https://github.com/meta/winterfell/blob/2f78ee9bf667a561bdfcdfa68668d0f9b18b8315/README.md#performance). The [CSV](/data/stark-cost/winterfell-lamport.csv) preserves the data. KB is retained as reported and not converted to KiB. This benchmark does not empirically validate the model assumptions; it illustrates how proof size and verifier time can be reported together for a specified computation, implementation, and environment.

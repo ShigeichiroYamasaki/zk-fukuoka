@@ -141,6 +141,9 @@ const plotRight = index => panelLeft(index) + 342;
 const pointX = (index, x, seriesIndex, seriesCount) =>
   plotLeft(index) + x / (figure.value.n - 1) * (plotRight(index) - plotLeft(index)) + (seriesIndex - (seriesCount - 1) / 2) * 5;
 const pointY = y => 270 - y / 6 * 200;
+const mobilePointX = (x, seriesIndex, seriesCount) =>
+  48 + x / (figure.value.n - 1) * 312 + (seriesIndex - (seriesCount - 1) / 2) * 6;
+const mobilePointY = y => 228 - y / 6 * 180;
 const xTicks = computed(() => Array.from({ length: figure.value.n }, (_, index) => index));
 </script>
 
@@ -151,7 +154,7 @@ const xTicks = computed(() => Array.from({ length: figure.value.n }, (_, index) 
       <strong>{{ tx(figure.title) }}</strong>
     </figcaption>
     <p class="s05-lead">{{ tx(figure.lead) }}</p>
-    <div class="s05-graph-scroll" tabindex="0" :aria-label="en ? 'Scrollable finite-field evaluation-point graphs' : '横にスクロールできる有限体の評価点グラフ'">
+    <div class="s05-graph-scroll" :aria-label="en ? 'Finite-field evaluation-point graphs' : '有限体の評価点グラフ'">
       <svg viewBox="0 0 760 320" role="img" :aria-label="tx(figure.title) + ' — ' + tx(figure.xAxis)">
         <g v-for="(panel, panelIndex) in figure.panels" :key="panel.title[0]">
           <text class="s05-panel-title" :x="panelLeft(panelIndex) + 180" y="26" text-anchor="middle">{{ tx(panel.title) }}</text>
@@ -181,6 +184,27 @@ const xTicks = computed(() => Array.from({ length: figure.value.n }, (_, index) 
     <div class="s05-panels">
       <section v-for="(panel, panelIndex) in figure.panels" :key="panel.title[0]">
         <strong>{{ tx(panel.title) }}</strong>
+        <svg class="s05-mobile-plot" viewBox="0 0 380 290" role="img" :aria-label="tx(panel.title) + ' — ' + tx(figure.xAxis)">
+          <g class="s05-grid">
+            <template v-for="tick in [0,1,2,3,4,5,6]" :key="'mobile-y-' + tick">
+              <line x1="48" x2="360" :y1="mobilePointY(tick)" :y2="mobilePointY(tick)" />
+              <text x="39" :y="mobilePointY(tick) + 5" text-anchor="end">{{ tick }}</text>
+            </template>
+            <template v-for="tick in xTicks" :key="'mobile-x-' + tick">
+              <line :x1="mobilePointX(tick, 0, 1)" :x2="mobilePointX(tick, 0, 1)" y1="48" y2="228" />
+              <text :x="mobilePointX(tick, 0, 1)" y="250" text-anchor="middle">{{ tick }}</text>
+            </template>
+          </g>
+          <path class="s05-axes" d="M48 48V228H360" />
+          <text class="s05-y-label zk-math-label" x="49" y="39">f(x)</text>
+          <text class="s05-x-label" x="204" y="279" text-anchor="middle">{{ tx(figure.xAxis) }}</text>
+          <g v-for="(series, seriesIndex) in panel.series" :key="series.label[0]" :class="'s05-series s05-' + series.kind">
+            <template v-for="([x, y], pointIndex) in series.points" :key="pointIndex">
+              <circle v-if="series.marker === 'circle' || series.marker === 'ring'" :cx="mobilePointX(x, seriesIndex, panel.series.length)" :cy="mobilePointY(y)" :r="series.marker === 'ring' ? 7 : 5.5" />
+              <rect v-else :x="mobilePointX(x, seriesIndex, panel.series.length) - 5" :y="mobilePointY(y) - 5" width="10" height="10" />
+            </template>
+          </g>
+        </svg>
         <p>{{ tx(panel.description) }}</p>
         <div class="s05-legend">
           <span v-for="series in panel.series" :key="series.label[0]" :class="'s05-key s05-key-' + series.kind">
@@ -204,12 +228,14 @@ const xTicks = computed(() => Array.from({ length: figure.value.n }, (_, index) 
 figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bottom:14px;line-height:1.7;font-size:17px}
 .s05-number{font:700 16px/1.5 ui-monospace,monospace;color:var(--vp-c-brand-1);white-space:nowrap}
 .s05-lead,.s05-note{line-height:1.8;font-size:14px}
-.s05-graph-scroll{overflow-x:auto}
-.s05-graph-scroll svg{display:block;width:100%;min-width:720px}
+.s05-graph-scroll{max-width:100%;overflow:hidden}
+.s05-graph-scroll>svg{display:block;width:100%;max-width:760px;height:auto;margin-inline:auto}
+.s05-mobile-plot{display:none;width:100%;height:auto;margin:10px 0}
 .s05-grid line{stroke:var(--vp-c-divider);stroke-width:1}
 .s05-grid text,.s05-x-label,.s05-y-label{fill:var(--vp-c-text-2);font:16px system-ui,sans-serif}
 .s05-panel-title{fill:var(--vp-c-text-1);font:700 17px system-ui,sans-serif}
 .s05-axes,.s05-divider{stroke:var(--vp-c-text-2);stroke-width:1.2;fill:none}
+.s05-mobile-plot .s05-axes{stroke:var(--vp-c-text-2);stroke-width:1.2;fill:none}
 .s05-divider{stroke:var(--vp-c-divider);stroke-dasharray:4 5}
 .s05-series circle{stroke-width:2.2}
 .s05-codeword circle{fill:var(--vp-c-brand-1);stroke:var(--vp-c-brand-1)}
@@ -230,6 +256,6 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bott
 .s05-panels details{font-size:13px}
 .s05-panels details p{overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:12px}
 .s05-note{padding-top:10px;border-top:1px solid var(--vp-c-divider)}
-@media(max-width:700px){.s05-panels{grid-template-columns:1fr}.session05-figure{padding:16px 12px}}
-@media print{.session05-figure{break-inside:avoid}.s05-graph-scroll{overflow:visible}.s05-graph-scroll svg{min-width:0}}
+@media(max-width:700px){.s05-panels{grid-template-columns:1fr}.session05-figure{padding:16px 12px}.s05-graph-scroll{display:none}.s05-mobile-plot{display:block}.s05-grid text,.s05-mobile-plot .s05-x-label,.s05-mobile-plot .s05-y-label{font-size:15px}}
+@media print{.session05-figure{break-inside:avoid}.s05-graph-scroll{overflow:visible}.s05-graph-scroll svg{min-width:0}.s05-mobile-plot{display:none}}
 </style>

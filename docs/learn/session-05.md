@@ -17,7 +17,7 @@ import Session05EvaluationFigure from "../.vitepress/theme/Session05EvaluationFi
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月4日
+最終更新日付：2026年12月13日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第5回](./#session-5) · [第5回の演習](../exercises/session-05)
 

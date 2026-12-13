@@ -27,7 +27,7 @@ const t = (english, japanese) => props.en ? english : japanese;
       <div class="down-arrow" aria-hidden="true">↓</div>
       <section class="card circuit-card">
         <b>{{ t('Arithmetic circuit: gates compute and wires carry values', '算術回路：ゲートが計算し，ワイヤが値を運ぶ') }}</b>
-        <div class="svg-scroll" :aria-label="t('Scrollable arithmetic-circuit diagram', '横にスクロールできる算術回路図')">
+        <div class="svg-scroll" :aria-label="t('Arithmetic-circuit diagram fitted to the screen width', '画面幅に合わせた算術回路図')">
           <svg class="circuit-svg" viewBox="0 0 420 470" role="img" :aria-label="t('The witness a=3 feeds two multiplication gates. Their intermediate auxiliary values are t=9 and s=27; an addition gate then computes public output y=35.', 'ウィットネス a=3 を二つの乗算ゲートへ送り，補助値 t=9 と s=27 を経て，加算ゲートで公開出力 y=35 を計算する．')">
             <defs>
               <marker id="path-arrow-circuit" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
@@ -168,8 +168,9 @@ figcaption strong{font-size:16px}
 .public{border-top:3px solid var(--p-accent)}.private{border-top:3px solid #a66b16}
 .down-arrow{height:28px;color:var(--p-accent);font-size:23px;line-height:28px;text-align:center}
 .circuit-card{text-align:center}
-.svg-scroll,.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-.circuit-svg{display:block;width:420px;min-width:380px;height:auto;margin:8px auto 0;overflow:visible}
+.svg-scroll{max-width:100%;overflow:hidden}
+.table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.circuit-svg{display:block;width:min(100%,420px);min-width:0;height:auto;margin:8px auto 0;overflow:visible}
 .wires path{fill:none;stroke:var(--p-accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .arrow-head{fill:var(--p-accent)}
 .junctions circle{fill:var(--p-accent);stroke:var(--p-card);stroke-width:1.5}
@@ -189,5 +190,5 @@ figcaption strong{font-size:16px}
 table{width:100%;min-width:560px;margin-top:10px;border-collapse:collapse;background:var(--p-card);font-size:14px;line-height:1.5}
 th,td{padding:7px 8px;border:1px solid var(--p-line);text-align:center;white-space:nowrap}
 thead th{background:var(--p-bg);color:var(--p-ink)}
-@media(max-width:600px){.path-figure{padding:12px}.input-grid,.constraint-list{grid-template-columns:1fr}.card{padding:11px}figcaption{gap:5px 8px}.circuit-svg{margin-left:0;margin-right:0}}
+@media(max-width:600px){.path-figure{padding:12px}.input-grid,.constraint-list{grid-template-columns:1fr}.card{padding:11px}figcaption{gap:5px 8px}.circuit-svg{margin-inline:auto}.wire-labels,.math{font-size:17px}.wire-labels .value-kind{font-size:15px}.node-kind,.gate-symbol,.constraint-id{font-size:15px}.gate-op{font-size:22px}.constraint-formula{font-size:15px}}
 </style>

@@ -16,7 +16,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月27日<br>
-最終更新日付：2026年12月3日
+最終更新日付：2026年12月13日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第13回](./#session-13) · [第13回の演習](../exercises/session-13)
 
@@ -139,12 +139,12 @@ $$S \approx q(2wB+cE+2rE)+qH\left(3\log_2N+\sum_{j=1}^{r}(\log_2N-j)\right)+TE+(
 
 <figure id="figure-13-4" aria-labelledby="caption-13-4">
 <figcaption id="caption-13-4"><strong>図 13-4：単純化したモデルにおける，トレース長・問い合わせ数と証明通信量</strong></figcaption>
-<img src="/figures/stark-size-model.svg" alt="問い合わせ回数別に示した，トレース長と単純化モデルの証明通信量．これは実測値ではない．">
+<img src="/figures/stark-size-model.svg" alt="問い合わせ回数別に示した，トレース長と単純化モデルの証明通信量．これは実測値ではない．" style="display:block;width:100%;max-width:760px;height:auto;margin-inline:auto">
 </figure>
 
 <figure id="figure-13-5" aria-labelledby="caption-13-5">
 <figcaption id="caption-13-5"><strong>図 13-5：問い合わせ30回でのMerkle認証ハッシュ数とFRIフォールディング検査数</strong></figcaption>
-<img src="/figures/stark-verifier-model.svg" alt="問い合わせ30回のモデルについて，トレース長に対するMerkle認証ハッシュ数とFRIフォールディング検査数を示す．時間ではなく作業量の数え上げ．">
+<img src="/figures/stark-verifier-model.svg" alt="問い合わせ30回のモデルについて，トレース長に対するMerkle認証ハッシュ数とFRIフォールディング検査数を示す．時間ではなく作業量の数え上げ．" style="display:block;width:100%;max-width:760px;height:auto;margin-inline:auto">
 </figure>
 
 ### 3.4 公開された実装ベンチマークの例
@@ -167,7 +167,7 @@ $$S \approx q(2wB+cE+2rE)+qH\left(3\log_2N+\sum_{j=1}^{r}(\log_2N-j)\right)+TE+(
 
 <figure id="figure-13-6" aria-labelledby="caption-13-6">
 <figcaption id="caption-13-6"><strong>図 13-6：Winterfell公開資料の過去のLamport+検証例</strong></figcaption>
-<img src="/figures/stark-winterfell-published.svg" alt="Winterfell公開資料の過去のLamport+検証例について，署名数と証明サイズ・検証時間を示す．">
+<img src="/figures/stark-winterfell-published.svg" alt="Winterfell公開資料の過去のLamport+検証例について，署名数と証明サイズ・検証時間を示す．" style="display:block;width:100%;max-width:760px;height:auto;margin-inline:auto">
 </figure>
 
 出典は[Winterfell READMEのPerformance節（固定したGitHubコミット）](https://github.com/meta/winterfell/blob/2f78ee9bf667a561bdfcdfa68668d0f9b18b8315/README.md#performance)．データを[CSV](/data/stark-cost/winterfell-lamport.csv)でも公開する．証明サイズのKB表記は原資料のままとし，KiBへ読み替えていない．この例はモデルの前提を実測で裏付けるものではなく，特定の計算・実装・環境で証明サイズと検証時間を一緒に報告する形式の例である．
