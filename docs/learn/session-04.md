@@ -11,6 +11,7 @@ next:
 <script setup>
 import ArithmetizationOverview from "../.vitepress/theme/ArithmetizationOverview.vue";
 import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWorkedExample.vue";
+import ArithmetizationQAPMap from "../.vitepress/theme/ArithmetizationQAPMap.vue";
 </script>
 
 # 第4回:算術化の技法と計算量理論
@@ -109,9 +110,7 @@ $$x\cdot x=t,\qquad t\cdot x=s,\qquad (s+x+5)\cdot1=y$$
 
 AIRでは，回路の制約行ではなく，各時刻の状態と次の状態の関係を表す．第5.4節では，別の短い例 $3\to9\to13\to16$ を使う．これは $\mathbb F_{17}$ 上で二乗を繰り返す計算である．前の例はR1CS/QAPの制約を示す．後の例はAIRの状態遷移を示す．
 
-図 04-5は，算術回路のゲートをR1CSの各行に対応づける．さらに，QAPが行ごとの条件を多項式の整除性へまとめる流れを示す．下段のAIRでは，別の計算例を実行トレースで表す．遷移制約と境界制約で検査する．
-
-<ArithmetizationWorkedExample />
+この先は，図を各説明の近くに置く．第3節の図 04-5では，算術回路とR1CSの制約行を対応づける．第4節の図 04-6では，同じ制約行をQAPの評価点と多項式へ移す．第5節では，別の計算例を使い，AIRの実行トレースを表 04-1で確認する．
 
 ---
 
@@ -230,22 +229,9 @@ $$\mathbf r(\mathbf z)=(A\mathbf z)\circ(B\mathbf z)-C\mathbf z
 
 この例で検査するのは，有限体上の等式である．整数の金額を扱う場合は，[入出金の例](../exercises/session-04#program)のように範囲制約と剰余による回り込みも検討する．
 
-<span id="figure-04-1"></span>
-<span id="caption-04-1"></span>
+図 04-5では，$G_1$ と $G_2$ の乗算関係がR1CSの第1・第2行になることを確認する．第3行は加算ゲート一つに対応するのではない．出力条件 $s+x+5=y$ を，線形結合と定数1の積として一行にまとめている．同じワイヤ $x$ や $t$ は，行をまたいでも同じ割当ベクトルの座標を参照する．
 
-<div class="captioned-table" id="table-04-3" role="group" aria-labelledby="table-caption-04-3">
-
-<p class="table-caption" id="table-caption-04-3"><strong>表 04-3：x³+x+5=35を，途中の値の制約へ分ける</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. 二乗を作る | u = x × x → u = 9 |
-| 2. 三乗を作る | v = u × x → v = 27 |
-| 3. 出力を固定する | (v + x + 5) × 1 = 35 |
-
-</div>
-
-x=3の計算例．加算も出力条件も含めて制約を満たす必要がある．実際のR1CSでは各式を二つの線形結合の積の形へ書く．
+<ArithmetizationWorkedExample />
 
 [入出金の具体例でR1CSへの変換を追う](../exercises/session-04#r1cs)
 
@@ -285,26 +271,15 @@ $$\left(\sum_i z_i A_i(X)\right) \left(\sum_i z_i B_i(X)\right) - \left(\sum_i z
 
 という[多項式の整除性](./terms/polynomials)で表す．ここで $Z(X)$ は，すべての制約点を根とする消失多項式である．
 
+図 04-6は，図 04-5と同じ三つの制約行を使う．各行に異なる点 $r_i$ を割り当てると，その行での線形結合の値が，多項式 $\mathcal A,\mathcal B,\mathcal C$ の評価値になる．例えば，$r_1=1$ では $\mathcal A(1)=3$，$\mathcal B(1)=3$，$\mathcal C(1)=9$ であり，$3\cdot3-9=0$ が第1行の検査に対応する．同じことを三つの点で同時に表すのがQAPである．
+
+<ArithmetizationQAPMap />
+
 ### 4.2 この変換の意義
 
 変換の前後で，確認したい計算は変わらない．変わるのは検査の形である．各制約点で差が0になる条件を，消失多項式による整除性にまとめる．
 
 商を含む次数制限と，多項式が固定されていることがあれば，ランダムな点で検査できる．ただし，式を一本にまとめることと，安全な証明系を完成させることは別である．
-
-<span id="figure-04-2"></span>
-<span id="caption-04-2"></span>
-
-<div class="captioned-table" id="table-04-4" role="group" aria-labelledby="table-caption-04-4">
-
-<p class="table-caption" id="table-caption-04-4"><strong>表 04-4：R1CSからQAPへ：行の検査を整除性へ</strong></p>
-
-| 手順・段階 | 説明 |
-| --- | --- |
-| 1. R1CSの行 | 各行jで A(z)ⱼ B(z)ⱼ = C(z)ⱼ |
-| 2. 評価点に対応づける | 相異なるrⱼで列をLagrange補間する |
-| 3. 一つの多項式関係へ | A(X)B(X) − C(X) = H(X)Z(X)<br>Z(X) = ∏ⱼ(X − rⱼ) |
-
-</div>
 
 整除性の表現だけでは，暗号学的な証明は完成しない．次数の制限が必要である．評価値が固定された多項式に対応する保証も必要である．
 

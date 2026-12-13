@@ -11,6 +11,7 @@ next:
 <script setup>
 import ArithmetizationOverview from "../../.vitepress/theme/ArithmetizationOverview.vue";
 import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
+import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
 </script>
 
 # Session 4: Arithmetization techniques and complexity theory
@@ -99,9 +100,7 @@ R1CS expresses it as three constraints: $x\cdot x=t$, $t\cdot x=s$, and $(s+x+5)
 
 AIR instead records the relationship between states at successive times, rather than organizing constraints by circuit rows. Section 5.4 uses a different short example, repeated squaring $3\to9\to13\to16$ over $\mathbb F_{17}$, to make the state transition uniform. These examples serve different purposes: R1CS/QAP constraints and AIR state transitions.
 
-Figure 04-5 maps the arithmetic circuit's gates to R1CS rows and shows QAP combining those same row conditions into polynomial divisibility. The AIR lane uses a separate computation, represented as an execution trace and checked with transition and boundary constraints.
-
-<ArithmetizationWorkedExample :en="true" />
+The figures now appear beside the explanations they support. Figure 04-5 in Section 3 maps the arithmetic circuit to R1CS constraint rows. Figure 04-6 in Section 4 maps those same rows to QAP evaluation points and polynomials. Section 5 uses a separate computation and its execution trace table to explain AIR.
 
 ---
 
@@ -208,22 +207,9 @@ This identifies which relationships fail when an intermediate value is changed.
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-<span id="figure-04-1"></span>
-<span id="caption-04-1"></span>
+Figure 04-5 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
-<div class="captioned-table" id="table-04-3" role="group" aria-labelledby="table-caption-04-3">
-
-<p class="table-caption" id="table-caption-04-3"><strong>Table 04-3：Split x³+x+5=35 into constraints on intermediate values</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. Square | u = x × x → u = 9 |
-| 2. Cube | v = u × x → v = 27 |
-| 3. Constrain the output | (v + x + 5) × 1 = 35 |
-
-</div>
-
-Worked example with x=3. Addition and the output condition must also hold. Each relation is written as a product of linear combinations in R1CS.
+<ArithmetizationWorkedExample :en="true" />
 
 [Follow the deposit/withdrawal example: R1CS](../exercises/session-04#r1cs)
 
@@ -261,24 +247,13 @@ $$\left(\sum_i z_i A_i(X)\right) \left(\sum_i z_i B_i(X)\right) - \left(\sum_i z
 
 Here, $Z(X)$ is the polynomial whose roots are the constraint evaluation points.
 
+Figure 04-6 uses the same three constraint rows as Figure 04-5. Assign a distinct point $r_i$ to each row; the linear-combination values in that row become evaluations of the polynomials $\mathcal A,\mathcal B,\mathcal C$. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+
+<ArithmetizationQAPMap :en="true" />
+
 ### 4.2 Why this transformation matters
 
 The computation to be checked has not changed; the form of the check has. Vanishing at every constraint point becomes divisibility by a vanishing polynomial. With degree bounds, including on the quotient, and fixed polynomials, one can test this relation at a random point. Combining conditions into one equation is a step toward a proof system, not the entire security argument.
-
-<span id="figure-04-2"></span>
-<span id="caption-04-2"></span>
-
-<div class="captioned-table" id="table-04-4" role="group" aria-labelledby="table-caption-04-4">
-
-<p class="table-caption" id="table-caption-04-4"><strong>Table 04-4：R1CS to QAP: row checks become divisibility</strong></p>
-
-| Step / stage | Explanation |
-| --- | --- |
-| 1. R1CS rows | For each row j: A(z)ⱼ B(z)ⱼ = C(z)ⱼ |
-| 2. Assign evaluation points | Interpolate columns at distinct points rⱼ |
-| 3. One polynomial relation | A(X)B(X) − C(X) = H(X)Z(X)<br>Z(X) = ∏ⱼ(X − rⱼ) |
-
-</div>
 
 Divisibility alone is not a cryptographic proof. Degree bounds and guarantees tying evaluations to fixed polynomials are also needed.
 
