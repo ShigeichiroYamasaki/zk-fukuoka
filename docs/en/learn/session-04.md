@@ -477,6 +477,43 @@ When evaluating quotients, use a domain that avoids denominator roots. Do not co
 
 Keep the costs separate. For fixed trace width and a constant number of field operations per row, checking all rows directly costs $O(n)$ field operations. Straightforward interpolation costs $O(n^2)$ per column; suitable multiplicative subgroups and fast transforms allow $O(n\log n)$. These are trace-processing costs, not FRI query counts or total STARK verification costs. This small example includes no mechanism for hiding secret values.
 
+## 6. From abstract specifications to constraints: what is being proved?
+
+### 6.1 Separate abstraction levels when checking correctness
+
+An **abstract specification** states what a system must do without prescribing its implementation. For signature verification, for example, the specification may say that the verification procedure accepts the public key $pk$, message $m$, and signature $\sigma$. What people usually need to understand is whether this specification captures the intended behavior, not the meaning of every individual multiplication gate.
+
+An implementation refines the specification into a circuit and constraints. A **gadget** is a group of constraints that represents a particular operation in a circuit. It constrains a relationship between its inputs and outputs. We check that valid inputs and witnesses can be extended with auxiliary values that satisfy the constraints (completeness), and that a satisfying assignment implies the specified operation was performed correctly (soundness). We then check that composing the components preserves the intended property of the whole circuit. With these component-level correspondences, a person can reason at the higher-level specification while implementation details are checked at their boundaries.
+
+A zero-knowledge proof system directly verifies the relation that a satisfying assignment for the public input exists. Knowledge soundness adds a separate guarantee: an extractor can obtain a witness from a prover that convinces the verifier. An extractor is an algorithm that runs the prover as a virtual subroutine and extracts the witness. Either way, the proof system does not establish that the constraints correctly express the original specification. If a signature-verification circuit omits a required range check or exceptional case, the proof certifies satisfaction of that incomplete constraint system. Thus, **correct translation from specification to constraints** and **proof that the constraints are satisfied** are separate obligations.
+
+| Abstraction level | Representation | What must be checked |
+| --- | --- | --- |
+| Specification | A property of inputs and outputs | What counts as correct behavior |
+| Computation model | An arithmetic circuit or state-transition rules | How the specification is implemented as a computation |
+| Arithmetization | R1CS/QAP or AIR | Which finite-field constraints represent the computation model |
+| Proof system | A zk-SNARK, zk-STARK, or similar system | How to verify that a satisfying assignment exists for the public input; a zero-knowledge system does so without revealing the assignment |
+
+QAP combines an already defined R1CS into polynomial divisibility; it does not interpret a high-level specification. AIR makes state transitions explicit, so it can describe a computation in a form close to operational semantics. But the designer must still define the transition rules, initial state, and termination conditions. Either route requires checking the correspondence between the abstract specification and its constraints.
+
+### 6.2 Fixed-point semantics and finite execution traces
+
+A **fixed point** is a value that does not change when a function is applied to it: $y$ is a fixed point of $F$ when $F(y)=y$. Denotational semantics can define the meaning of a loop as a fixed point. Consider a simple deterministic loop, `while B do C`. Let $s$ be a program state, let $\mathcal C(s)$ be the state after executing the body $C$ once, and let $g$ be the state transformation for the whole loop. Define a functional $\Phi$ for the loop rule by
+
+$$
+\Phi(g)(s)=
+\begin{cases}
+s & B(s)=\mathrm{false},\\
+g(\mathcal C(s)) & B(s)=\mathrm{true}.
+\end{cases}
+$$
+
+Then the meaning of the loop, $\mathcal W$, is defined as $\mathcal W=\operatorname{lfp}(\Phi)$. Here $\operatorname{lfp}$ means the **least fixed point**. State transformations are treated as partial functions, ordered so that a function defined on fewer inputs is smaller, provided it agrees with the larger function wherever both are defined. Thus, terminating inputs receive a result, while nonterminating inputs remain undefined.
+
+This definition can be understood by starting from $\bot$, the undefined state transformation that produces no result for any input, and successively approximating the loop after zero, one, two, and more iterations. These approximations define results for inputs that terminate in a finite number of steps. For example, `while x > 0 do x := x - 1`, started at $x=3$, has the execution $3\to2\to1\to0$ and terminates. **The fixed-point semantics gives the meaning of the whole program, including such executions.** An AIR trace represents only one finite execution from that program. AIR constrains each row to follow the transition rule and the first row to satisfy the initial condition; when needed, it also constrains the final row to meet a termination condition.
+
+Therefore, proving a finite trace does not prove the fixed point itself or termination for every input. It proves that one execution, for a specified input and finite length, follows the constraints. Implementations set a loop bound, target a finite-step virtual-machine execution, or provide separate invariants or termination arguments. A program-semantics fixed point is also different from a recursive proof: the former defines loops and recursive programs, while the latter wraps proof verification inside another proof.
+
 
 ---
 
@@ -488,6 +525,7 @@ Today we expressed the same computation through different constraints. Review wh
 - R1CS: representing circuit gates as linear-algebraic constraints.
 - QAP: combining R1CS constraints into a single polynomial divisibility condition, putting the Schwartz–Zippel lemma to work.
 - AIR: arithmetizing execution traces through transition and boundary constraints, with a natural fit for sequential computation.
+- Correct translation from a high-level specification to constraints and satisfaction of those constraints are separate matters. Fixed-point semantics defines the meaning of a loop as a whole; AIR constrains a finite execution trace from it.
 
 In Session 5, we examine how to treat these polynomial representations as codes and make them robust to errors. We introduce Reed–Solomon error-correcting codes and information-theoretic perspectives, including the Shannon and Hamming bounds.
 
