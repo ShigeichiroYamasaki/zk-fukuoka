@@ -124,19 +124,37 @@ AIR instead records the relationship between states at successive times, rather 
 
 ## 2. Complexity-theoretic background: the Cook–Levin theorem
 
-### 2.1 Why this theorem underpins arithmetization
+### 2.1 How Cook–Levin supports the generality of arithmetization
 
-Can the same approach handle general NP problems, rather than just one program? The background is the Cook–Levin theorem establishing NP-completeness of SAT. Here we reason using the corresponding NP-completeness of CircuitSAT.
+First, **NP** is the class of problems for which a witness $w$ of length polynomially bounded in the input length can be checked by a deterministic verifier in polynomial time. For a relation $R(x,w)$ describing that check, an input $x$ is accepted exactly when there exists a witness $w$ such that $R(x,w)=1$.
 
-> **Circuit formulation corresponding to Cook–Levin:** [CircuitSAT](./terms/reductions), the problem of determining whether a [Boolean circuit](./terms/circuits) is satisfiable, is NP-complete.
+**SAT (the Boolean satisfiability problem)** asks whether 0/1 values can be assigned to Boolean variables so that a logical formula is true. The **Cook–Levin theorem** says that any general NP verification problem can be transformed into SAT in polynomial time. More precisely, for any problem $L$ in NP and input $x$, one can construct a Boolean formula $\varphi_x$ in polynomial time such that
 
-Here, Boolean circuits serve as a theoretical normal form for showing that general NP verification can be represented by a circuit. When encoding a Boolean circuit over a finite field, add constraints requiring each wire to be 0 or 1 (Section 3.2). This is one route from CircuitSAT to arithmetization. An implementation that starts from the arithmetic circuits in Session 3 can encode arithmetic gates directly, without first converting them to Boolean gates. AIR also starts directly from an execution trace.
+$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
 
-An **NP-complete problem** belongs to NP, and every problem in NP can be reduced to it in polynomial time. This captures hardness among decision problems. For witness statements, also check how the reduction maps witnesses.
+A problem $B$ is **NP-complete** if it belongs to NP and, for every $L\in\mathrm{NP}$, there is a polynomial-time transformation $f$ such that $x\in L\Longleftrightarrow f(x)\in B$. Cook–Levin establishes that SAT has this property.
 
-Expand the polynomial-time verifier for $R(x,w)$ into a circuit and fix public input $x$ to obtain $C_x$. Then $C_x(w)=1$ exactly when $R(x,w)=1$. Variables for intermediate values give a satisfying assignment for an accepting computation. This correspondence supports the translation into constraints.
+The construction encodes the verifier's computation history as a Boolean formula. Suppose the verifier halts within $T$ steps, where $T$ is polynomial in the input length. Arrange its machine configurations from the initial state through the halting time as rows. Boolean variables describe the tape symbols, head position, and control state in each row. In $T$ steps the head can visit at most $T$ new tape cells, so only polynomially many cells need to be represented. The formula requires the first row to contain $x$ and a candidate witness $w$, each row to follow the verifier's transition rule, and the final row to be accepting. If the verifier halts before step $T$, keep the halting configuration in the remaining rows. Therefore, the number of variables and conditions is polynomial and the formula can be constructed in polynomial time. A satisfying assignment describes an accepting computation history; conversely, every accepting history gives a satisfying assignment. This is how acceptance of $x$ becomes satisfiability of a formula.
 
-The theorem justifies concentrating the design of arithmetization techniques on one task: translating circuits, or comparable computation models, into polynomial constraints. There is no need to create a separate proof system for each individual program.
+For arithmetization, it is convenient to use the circuit version, **CircuitSAT**: given a Boolean circuit, can its input bits be chosen so that its output is 1? CircuitSAT is also NP-complete. The same generality is visible by expanding a verifier $V(x,w)$ into a circuit and fixing the public input $x$ to obtain $C_x$:
+
+$$C_x(w)=1\quad\Longleftrightarrow\quad V(x,w)=1.$$
+
+Because the verifier runs for only polynomially many steps in its input length, the expanded circuit has only polynomially many gates. CircuitSAT asks whether some choice of the circuit's input bits makes its output 1. Thus, instead of designing a separate circuit from scratch for each NP problem, we can represent its general verification procedure as a circuit.
+
+**Cook–Levin alone does not produce an arithmetization over a finite field.** It provides the generality result: an arbitrary NP problem can be treated as SAT or an equivalent circuit-satisfiability problem. Arithmetization then requires another construction: replace each Boolean gate with finite-field constraints while preserving the correspondence between accepting inputs and satisfying assignments.
+
+For example, for every input and intermediate wire bit $b$, imposing
+
+$$b(b-1)=0$$
+
+restricts $b$ to 0 or 1, even when the constraints are evaluated in a finite field. An AND gate with input bits $a,b$ and output $c$ is expressed by $ab=c$; NOT by $c=1-a$; and OR by $ab=a+b-c$. Each can be written in R1CS form: the product of two linear combinations equals a third linear combination. Fix the public input bits, impose Boolean constraints on every input and intermediate wire, and require the final output to be 1. Then
+
+$$x\in L\quad\Longleftrightarrow\quad \exists w\;V(x,w)=1\quad\Longleftrightarrow\quad \exists w\;C_x(w)=1\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}^{m}q_i(x,w,\mathbf z)=0\;\land\;o=1\right)$$
+
+where $\mathbf z$ contains the intermediate wire values, $q_i$ are the finite-field gate constraints, and $o$ is the output wire. This equality of existence—an accepting witness exists exactly when a satisfying assignment exists—is the correctness condition for translating the circuit into constraints.
+
+Keep the roles separate. Cook–Levin shows that **general NP verification can be reduced to satisfiability**. The verifier-to-circuit route makes that generality concrete in the circuit formulation. Gate-by-gate constraint encoding then **represents the circuit's acceptance condition over a finite field**. QAP later combines an already constructed R1CS system into a polynomial divisibility condition; it is not a conclusion of Cook–Levin. Practical implementations can encode arithmetic gates directly as R1CS, without first converting them to Boolean gates. AIR can also build constraints directly from an execution trace. Cook–Levin prescribes none of these implementation routes; it provides the theoretical basis for treating general computation through arithmetization.
 
 ### 2.2 Connections to circuit complexity classes
 
