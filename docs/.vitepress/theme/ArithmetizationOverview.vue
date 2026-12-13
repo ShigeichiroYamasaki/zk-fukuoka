@@ -10,10 +10,10 @@ const t = (ja, en) => props.en ? en : ja;
       <h3>{{ t('① 何を確認するかを固定する', '① Fix the computation and its claim') }}</h3>
       <p>{{ t('プログラムP，入力長，実行ステップ上限T，整数のビット幅・オーバーフロー規則を決める．', 'Fix program P, input length, step bound T, integer widths, and overflow rules.') }}</p>
       <div class="ao-columns">
-        <div><b>{{ t('公開する言明 x', 'Public statement x') }}</b><p>{{ t('公開入力a・期待する出力y．PとTも固定し，検証対象に結び付ける．', 'Public input a and claimed output y. Bind verification to the fixed P and T.') }}</p></div>
-        <div><b>{{ t('秘密のウィットネス w', 'Private witness w') }}</b><p>{{ t('秘密入力b．制約用には中間値・実行トレースuも用意する．', 'Private input b. Intermediate values or an execution trace u also supply the constraint assignment.') }}</p></div>
+        <div><b>{{ t('公開情報 x=(P,y)', 'Public information x=(P,y)') }}</b><p>{{ t('例：計算規則 P(a)=a³+a+5 と期待する出力 y=35．この計算規則と出力を，証明者と検証者の双方が知る．', 'Example: the computation P(a)=a³+a+5 and its expected output y=35. Both prover and verifier know this computation and output.') }}</p></div>
+        <div><b>{{ t('秘密のウィットネス w', 'Private witness w') }}</b><p>{{ t('例：証明者が持つ入力 a=3．算術化では，中間値 t=9，s=27 も制約を満たす割当の一部として使う．', 'Example: the prover holds input a=3. Arithmetization also uses intermediate values t=9 and s=27 as part of the satisfying assignment.') }}</p></div>
       </div>
-      <div class="ao-equation"><span class="zk-math-label">R(x,w)=1 ⇔ P(a,b)=y</span> {{ t('（規定の範囲・T以内で正常終了）', '(valid ranges; successful termination within T)') }}</div>
+      <div class="ao-equation"><span class="zk-math-label">R(x,w)=1 ⇔ P(w)=y</span> {{ t('（例では x=(P,35)，w=3）', '(in the example, x=(P,35), w=3)') }}</div>
     </section>
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
@@ -29,7 +29,7 @@ const t = (ja, en) => props.en ? en : ja;
         <div class="ao-route">
           <b>{{ t('実装の直接経路：算術回路', 'Direct implementation: arithmetic circuit') }}</b>
           <p>{{ t('加算・乗算を有限体上で行う計算は，その演算ゲートをそのまま制約にできる．ブール回路への変換は要らない．', 'A computation using addition and multiplication over a finite field can encode those arithmetic gates directly as constraints. No Boolean-circuit conversion is needed.') }}</p>
-          <div class="ao-equation zk-math-label">t=x²,　s=tx,　y=s+x+5</div>
+          <div class="ao-equation zk-math-label">t=a²,　s=ta,　y=s+a+5</div>
         </div>
         <div class="ao-route">
           <b>{{ t('実装の直接経路：実行トレース', 'Direct implementation: execution trace') }}</b>
@@ -55,6 +55,11 @@ const t = (ja, en) => props.en ? en : ja;
           <p>{{ t('各行の状態に，行間の遷移制約と初期・最終状態の境界制約を課す．R1CSやQAPを経由しなくてよい．', 'Constrain each row with transition relations and initial/final boundary conditions. This route need not pass through R1CS or QAP.') }}</p>
         </div>
       </div>
+      <div class="ao-example">
+        <b>{{ t('具体例：制約充足問題（𝔽₁₀₁上）', 'Concrete CSP example (over 𝔽₁₀₁)') }}</b>
+        <div class="ao-equation zk-math-label">a·a=t,　t·a=s,　(s+a+5)·1=y,　y=35</div>
+        <p>{{ t('割当 (a,t,s,y)=(3,9,27,35) は全条件を満たす．算術化では，回路を起点にR1CSを作り，その制約をQAPの多項式にまとめる方法がある．実行トレースを起点にAIRを作る方法もある．いずれも，対応する制約が元の計算の正しさを表すようにする．', 'The assignment (a,t,s,y)=(3,9,27,35) satisfies every condition. One route starts from a circuit, forms R1CS constraints, and combines them as QAP polynomials. Another starts from an execution trace and forms AIR. Each route must make its constraints express the correctness of the original computation.') }}</p>
+      </div>
       <div class="ao-equation">{{ t('いずれも：正しい実行 ⇔ 対応するすべての制約が成立', 'In each route: correct execution ⇔ all corresponding constraints hold') }}</div>
       <p class="ao-small">{{ t('整数計算を有限体で表す場合は，範囲・桁上がり・比較・分岐の条件も必要に応じて制約化する．mod pで等しいことだけでは，整数として等しいとは限らない．', 'When encoding integer computation in a finite field, constrain ranges, carries, comparisons, and branches as needed. Equality modulo p alone does not imply integer equality.') }}</p>
     </section>
@@ -70,9 +75,20 @@ const t = (ja, en) => props.en ? en : ja;
     <div class="ao-arrow" aria-hidden="true">↓</div>
     <section class="ao-box">
       <h3>{{ t('⑤ 割当を使って証明し，公開情報で検証する', '⑤ Prove with the assignment; verify against public information') }}</h3>
-      <div class="ao-equation">{{ t('証明者：x, w, u → 証明π　→　検証者：x, π, 検証鍵・パラメータ', 'Prover: x, w, u → proof π → Verifier: x, π, verification key / parameters') }}</div>
-      <p>{{ t('制約・プログラムと公開入力への結び付けを保証する．多項式検査を使う構成では，次数上限や評価値の正しさも保証し，ランダムなチャレンジを使う場合はその前に多項式を固定する．', 'Bind the proof to the constraints, program, and public inputs. Polynomial tests also need degree bounds and authentic evaluations; when random challenges are used, fix the polynomials beforehand.') }}</p>
-      <p class="ao-small">{{ t('充足割当を検査することと，未知の割当を探索することは別である．算術化だけでは，ゼロ知識性・知識の健全性・簡潔性は得られない．それらを満たす証明系が別途必要になる．', 'Checking an assignment differs from searching for one. Arithmetization alone gives neither zero knowledge, knowledge soundness, nor succinctness; these require a suitable proof system.') }}</p>
+      <div class="ao-shared-input"><b>{{ t('両者が共有する公開情報', 'Public information known to both') }}</b><span class="zk-math-label">x=(P,y=35)</span></div>
+      <div class="ao-proof-flow">
+        <div class="ao-proof-actor">
+          <b>{{ t('証明者', 'Prover') }}</b>
+          <p>{{ t('秘密のウィットネス a=3 と中間値 t=9，s=27 を使い，制約を満たす割当を準備する．', 'Uses the private witness a=3 and intermediate values t=9 and s=27 to prepare a satisfying assignment.') }}</p>
+        </div>
+        <div class="ao-proof-arrow" :aria-label="t('証明 π を検証者へ送る', 'Send proof π to verifier')">{{ t('証明 π →', 'proof π →') }}</div>
+        <div class="ao-proof-actor">
+          <b>{{ t('検証者', 'Verifier') }}</b>
+          <p>{{ t('公開情報 x，証明 π，公開検証情報を使って確認する．ゼロ知識証明系では，a，t，sそのものは受け取らない．', 'Checks using public information x, proof π, and public verification data. In a zero-knowledge proof system, it does not receive a, t, or s themselves.') }}</p>
+        </div>
+      </div>
+      <p>{{ t('充足割当から証明 π を作るのは，その算術化を使う証明系である．検証者は未知の割当を探索するのではなく，提示された証明を公開情報に照らして検査する．', 'A proof system built on the arithmetization turns a satisfying assignment into proof π. The verifier does not search for an unknown assignment; it checks the submitted proof against the public information.') }}</p>
+      <p class="ao-small">{{ t('算術化だけではウィットネスを隠せず，ゼロ知識性・知識の健全性・簡潔性も得られない．それらを保証する証明系が別途必要である．', 'Arithmetization alone neither hides the witness nor provides zero knowledge, knowledge soundness, or succinctness. A proof system must provide those guarantees.') }}</p>
     </section>
   </figure>
 </template>
@@ -84,4 +100,98 @@ figcaption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bott
 .ao-box{padding:16px;border:1px solid var(--ao-line);border-radius:10px;background:var(--ao-card)}.ao-box h3{margin:0 0 10px;border:0;font-size:16px;line-height:1.6}.ao-box p{font-size:14px;line-height:1.8;margin:8px 0}.ao-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ao-columns>div{border-left:3px solid var(--ao-accent);padding-left:12px}.ao-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}.ao-route{border-left:3px solid var(--ao-accent);padding:4px 0 4px 12px;min-width:0}.ao-route>b{display:block;color:var(--ao-accent);line-height:1.6}.ao-equation{padding:10px;background:var(--ao-bg);border-radius:6px;font-size:14px;overflow-wrap:anywhere;line-height:1.8}.ao-arrow{text-align:center;color:var(--ao-accent);font-size:25px}.ao-small{font-size:13px!important}
 @media(max-width:850px){.ao-routes{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.arith-overview{padding:14px}.ao-box{padding:12px}.ao-columns,.ao-routes{grid-template-columns:1fr}figcaption{font-size:15px}}
+.ao-example {
+  margin: 12px 0;
+  padding: 12px;
+  border-left: 3px solid var(--ao-accent);
+  border-radius: 6px;
+  background: var(--ao-bg);
+}
+
+.ao-example > b {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ao-accent);
+}
+
+.ao-example p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ao-shared-input {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  align-items: baseline;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid var(--ao-line);
+  border-radius: 8px;
+  background: var(--ao-bg);
+  font-size: 15px;
+}
+
+.ao-shared-input b {
+  color: var(--ao-accent);
+}
+
+.ao-proof-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ao-proof-actor {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ao-line);
+  border-radius: 8px;
+  background: var(--ao-card);
+}
+
+.ao-proof-actor > b {
+  color: var(--ao-accent);
+  font-size: 15px;
+}
+
+.ao-proof-actor p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ao-proof-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--ao-accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ao-box p {
+  font-size: 15px;
+}
+
+.ao-equation {
+  font-size: 15px;
+}
+
+.ao-small {
+  font-size: 14px !important;
+}
+
+@media (max-width: 600px) {
+  .ao-proof-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .ao-proof-arrow {
+    min-height: 32px;
+  }
+}
 </style>

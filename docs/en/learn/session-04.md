@@ -17,7 +17,7 @@ import ArithmetizationWorkedExample from "../../.vitepress/theme/Arithmetization
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 12, 2026
+Last updated: December 13, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -43,9 +43,17 @@ This session turns the shift identified in Session 2—from using a group homomo
 
 ### First, clarify how the terms relate
 
-Arithmetization expresses the conditions that intermediate values must satisfy for a computation to be correct as equations over a finite field. A **constraint** is an equation that a correct computation must satisfy. A **constraint satisfaction problem** asks whether values can be assigned to variables so that all specified constraints hold at once. In this session, we fix the public input and ask whether finite-field values can be assigned to the witness and intermediate computations to satisfy them all.
+Arithmetization expresses the conditions that intermediate values must satisfy for a computation to be correct as equations over a finite field. A **constraint** is a condition that a correct computation must satisfy. A **constraint satisfaction problem** (CSP) consists of variables and constraints; it asks whether there is an assignment that satisfies all constraints at once. Satisfying each equation with unrelated values is not enough: the same assignment must satisfy the entire system.
 
-The constraint system includes conditions that fix the public input, compute intermediate values, and require the expected output. Listing only the equations for intermediate values, without the output condition, would not establish that the intended computation was performed correctly. Two possible starting representations are an **arithmetic circuit**, a directed graph whose wires connect operation gates, and an **execution trace**, a table of the state at each computation step.
+For example, suppose the public output is $y=35$ and we want to check whether it is the result of computing $a^3+a+5$ on a secret input $a$. Let $t=a^2$ and $s=ta$ be intermediate values, and impose these constraints over $\mathbb F_{101}$:
+
+$$a\cdot a=t,\qquad t\cdot a=s,\qquad (s+a+5)\cdot1=y,\qquad y=35.$$
+
+The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies every constraint. The assignment $(2,4,8,35)$ satisfies the first two, but not the complete system: $8+2+5=15\ne35$. Thus, a CSP asks whether there exists a tuple of values satisfying all the conditions. When modeling integer computation, equality in a finite field does not by itself imply equality as integers; add range constraints as needed.
+
+In this example, the public input $x$ consists of the computation rule $P$ and output $y=35$, while the witness $w$ is the secret input $a$. In general, fix the public input and make the secret witness and intermediate values variables. The prover, who holds a witness, constructs a satisfying assignment. With a zero-knowledge proof system, the verifier can check from the public input and proof without receiving the witness itself. Arithmetization alone does not hide the witness or provide completeness, soundness, or zero knowledge. Those guarantees come from a proof system built on the constraints.
+
+Figure 04-4 shows the relation between public information and the private witness, a concrete CSP, and the path from arithmetization to verification. Two possible starting representations are an **arithmetic circuit**, a directed graph whose wires connect operation gates, and an **execution trace**, a table of the state at each computation step.
 
 An **NP relation** is a relation $R(x,w)$ that can be checked in polynomial time on a public input $x$ and a witness $w$. This session shows how to express that verification computation as constraints.
 
@@ -360,15 +368,21 @@ Example trace over F₁₇ with sₜ₊₁=sₜ² and s₀=3. Transition constra
 
 [Follow the deposit/withdrawal example: AIR](../exercises/session-04#air)
 
-### 5.3 Understanding AIR through comparison with R1CS/QAP
+### 5.3 Shared structure and different starting points
 
-R1CS/QAP and AIR choose different units for expressing computation. R1CS and QAP start from circuit constraints; QAP combines those constraints as polynomials. AIR starts directly from time-ordered states, without first making a circuit matrix. In Act III, compare Groth16’s QAP, PLONK’s gate and copy constraints, and STARK’s AIR. PLONK is not itself an R1CS/QAP construction.
+R1CS and AIR divide a computation into different units. But both **represent computational correctness as an assignment of values that satisfies constraints over a finite field**. Starting with this shared structure makes their differences easier to place.
 
-- **R1CS:** checks whether the product of two linear combinations equals a third in each constraint row.
-- **QAP:** assigns evaluation points to R1CS rows and combines their conditions into divisibility by a vanishing polynomial.
-- **AIR:** checks transition rules between adjacent trace rows and boundary conditions at specified rows.
+In either method, fix the public input and introduce variables for the witness and intermediate values. Then express as constraints the conditions that a correct computation must satisfy. The constraints must cover not only the computation itself, but also any necessary input, value-range, and output conditions, so that an invalid computation cannot satisfy them. The shared outline is: **represent the computation’s values; constrain the relationships those values must obey; check whether one assignment satisfies every constraint.**
 
-No representation is always best. Ask which unit makes the computation's constraints natural and easier to connect to the proof system. Arithmetization alone does not provide zero knowledge or cryptographic security.
+The difference is the unit from which the constraints are built:
+
+- **R1CS:** starts from arithmetic-circuit gates and wires. Wire values become shared variables, and each constraint row checks whether the product of two linear combinations equals a third.
+- **QAP:** is not a separate computation representation; it transforms R1CS constraints into polynomials. It assigns an evaluation point to each constraint row and combines all row conditions into divisibility by a vanishing polynomial.
+- **AIR:** starts from an execution trace. Each row represents a state at a point in time; constraints check transition rules between adjacent rows and boundary conditions at specified rows. It need not pass through a circuit matrix.
+
+Thus, R1CS and AIR differ in **what they use as a unit of constraint**, but share the algebraic approach: connect computation values through constraints and represent correctness by a satisfying assignment. QAP is the polynomial representation that combines R1CS constraints for more compact checking.
+
+No method is always best. Ask which unit makes a computation’s constraints natural and easier to connect to the proof system. This session covers computation representations and constraint checking; writing constraints alone does not provide zero knowledge or cryptographic security. In Act III, compare Groth16’s QAP, PLONK’s gate and copy constraints, and STARK’s AIR construction. PLONK is not itself an R1CS/QAP construction.
 
 ### 5.4 A worked trace-to-polynomial example {#air-worked-math}
 
