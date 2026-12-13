@@ -28,40 +28,50 @@ const t = (english, japanese) => props.en ? english : japanese;
       <section class="card circuit-card">
         <b>{{ t('Arithmetic circuit: gates compute and wires carry values', '算術回路：ゲートが計算し，ワイヤが値を運ぶ') }}</b>
         <div class="svg-scroll" :aria-label="t('Scrollable arithmetic-circuit diagram', '横にスクロールできる算術回路図')">
-          <svg class="circuit-svg" viewBox="0 0 420 370" role="img" :aria-label="t('The private input a=3 feeds multiplication gates that compute t=9 and s=27, then an addition gate computes public output y=35.', '秘密入力 a=3 から乗算ゲートで t=9 と s=27 を計算し，加算ゲートで公開出力 y=35 を計算する．')">
+          <svg class="circuit-svg" viewBox="0 0 420 470" role="img" :aria-label="t('The witness a=3 feeds two multiplication gates. Their intermediate auxiliary values are t=9 and s=27; an addition gate then computes public output y=35.', 'ウィットネス a=3 を二つの乗算ゲートへ送り，補助値 t=9 と s=27 を経て，加算ゲートで公開出力 y=35 を計算する．')">
             <defs>
-              <marker id="path-arrow-circuit" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <marker id="path-arrow-circuit" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
                 <path d="M0 0 L8 4 L0 8 Z" class="arrow-head" />
               </marker>
             </defs>
+            <g class="nodes">
+              <rect x="120" y="5" width="140" height="52" rx="8" class="input-node" />
+              <circle cx="190" cy="125" r="24" class="gate-node" />
+              <circle cx="190" cy="229" r="24" class="gate-node" />
+              <rect x="130" y="337" width="120" height="48" rx="8" class="gate-node" />
+              <rect x="140" y="425" width="100" height="36" rx="8" class="input-node" />
+            </g>
             <g class="wires">
-              <path d="M190 46 V62 H153 V80" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 46 V62 H227 V80" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 46 H355 V181 H213" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 46 H355 V267 H250" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 127 V158" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 205 V245" marker-end="url(#path-arrow-circuit)" />
-              <path d="M51 267 H130" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 290 V329" marker-end="url(#path-arrow-circuit)" />
+              <path d="M190 57 V70" />
+              <path d="M190 70 H180 V103" marker-end="url(#path-arrow-circuit)" />
+              <path d="M190 70 H200 V103" marker-end="url(#path-arrow-circuit)" />
+              <path d="M190 70 H360 V361 H250" marker-end="url(#path-arrow-circuit)" />
+              <path d="M190 149 V205" marker-end="url(#path-arrow-circuit)" />
+              <path d="M360 229 H214" marker-end="url(#path-arrow-circuit)" />
+              <path d="M190 253 V337" marker-end="url(#path-arrow-circuit)" />
+              <path d="M54 361 H130" marker-end="url(#path-arrow-circuit)" />
+              <path d="M190 385 V425" marker-end="url(#path-arrow-circuit)" />
+            </g>
+            <g class="junctions">
+              <circle cx="190" cy="70" r="3.5" />
+              <circle cx="360" cy="229" r="3.5" />
             </g>
             <g class="wire-labels math">
-              <text x="198" y="148">t = 9</text>
-              <text x="198" y="237">s = 27</text>
-              <text x="361" y="172">a = 3</text>
-              <text x="361" y="226">a = 3</text>
-              <text x="58" y="259">5</text>
+              <text x="204" y="178">t = 9</text>
+              <text x="204" y="196" class="value-kind">{{ t('auxiliary value', '補助値') }}</text>
+              <text x="204" y="286">s = 27</text>
+              <text x="204" y="304" class="value-kind">{{ t('auxiliary value', '補助値') }}</text>
+              <text x="63" y="353">5</text>
             </g>
-            <g class="nodes">
-              <rect x="140" y="8" width="100" height="38" rx="8" class="input-node" />
-              <text x="190" y="32" text-anchor="middle" class="math">a = 3</text>
-              <circle cx="190" cy="104" r="23" class="gate-node" />
-              <text x="190" y="110" text-anchor="middle" class="gate-symbol">×</text>
-              <circle cx="190" cy="181" r="23" class="gate-node" />
-              <text x="190" y="187" text-anchor="middle" class="gate-symbol">×</text>
-              <rect x="130" y="245" width="120" height="45" rx="8" class="gate-node" />
-              <text x="190" y="274" text-anchor="middle" class="gate-symbol">+</text>
-              <rect x="140" y="329" width="100" height="34" rx="8" class="input-node" />
-              <text x="190" y="351" text-anchor="middle" class="math">y = 35</text>
+            <g class="node-labels">
+              <text x="190" y="28" text-anchor="middle" class="math">a = 3</text>
+              <text x="190" y="47" text-anchor="middle" class="node-kind">{{ t('private witness', '秘密のウィットネス') }}</text>
+              <text x="190" y="122" text-anchor="middle" class="gate-symbol">G₁</text>
+              <text x="190" y="139" text-anchor="middle" class="gate-op">×</text>
+              <text x="190" y="226" text-anchor="middle" class="gate-symbol">G₂</text>
+              <text x="190" y="243" text-anchor="middle" class="gate-op">×</text>
+              <text x="190" y="369" text-anchor="middle" class="gate-op">+</text>
+              <text x="190" y="448" text-anchor="middle" class="math">y = 35</text>
             </g>
           </svg>
         </div>
@@ -162,11 +172,16 @@ figcaption strong{font-size:16px}
 .circuit-svg{display:block;width:420px;min-width:380px;height:auto;margin:8px auto 0;overflow:visible}
 .wires path{fill:none;stroke:var(--p-accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .arrow-head{fill:var(--p-accent)}
+.junctions circle{fill:var(--p-accent);stroke:var(--p-card);stroke-width:1.5}
 .input-node{fill:var(--p-bg);stroke:var(--p-accent);stroke-width:2}
 .gate-node{fill:var(--p-card);stroke:var(--p-accent);stroke-width:2}
 .math,.wire-labels{font-family:var(--zk-math-font-family,"Times New Roman",serif);font-size:15px;font-style:italic}
 .wire-labels{fill:var(--p-ink)}
-.gate-symbol{fill:var(--p-ink);font-size:23px;font-weight:700}
+.wire-labels .value-kind{font-family:inherit;font-size:14px;font-style:normal}
+.node-labels{fill:var(--p-ink)}
+.node-kind{font-size:14px}
+.gate-symbol{fill:var(--p-ink);font-size:14px;font-weight:700}
+.gate-op{fill:var(--p-ink);font-size:20px;font-weight:700}
 .note{margin-top:9px!important;color:var(--p-ink);font-size:14px!important;line-height:1.65}
 .constraint-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .constraint-list>span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px;border:1px solid var(--p-line);border-radius:7px;background:var(--p-bg);font-size:15px;text-align:center}

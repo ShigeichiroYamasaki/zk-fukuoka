@@ -54,15 +54,27 @@ The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies every constraint. The assignmen
 
 In this example, the public input $x$ consists of the computation rule $P$ and output $y=35$, while the witness $w$ is the secret input $a$. In general, fix the public input and make the secret witness and intermediate values variables. The prover, who holds a witness, constructs a satisfying assignment. With a zero-knowledge proof system, the verifier can check from the public input and proof without receiving the witness itself. Arithmetization alone does not hide the witness or provide completeness, soundness, or zero knowledge. Those guarantees come from a proof system built on the constraints.
 
-### Two ways to describe what a program means
+### Define program meaning in two ways
 
-**Program semantics** is the mathematical description of what a program means. **Denotational semantics** describes a program as a mapping from inputs to outputs. For example, the result of `t := x × x; y := t + 1` is $y=x^2+1$ for input $x$. This view asks, “What output does this input produce?”
+**Program semantics** is the mathematical framework that assigns meaning to a program description and specifies which results or executions count as correct. **Denotational semantics** assigns a mathematical object $\llbracket P\rrbracket$ to a program $P$. In the simple case of deterministic computation, this object is a function from inputs to outputs. For example, over $\mathbb F_{101}$, the program `t := x × x; y := t + 1` has the meaning
 
-**Operational semantics** describes execution as a sequence of changing states. A state records the current computation, such as the instruction being executed and the values of variables. For the same example with $x=3$, execution moves from the initial state with input $x=3$, to a state recording the intermediate value $t=9$, and then to a state recording the output $y=10$. This view asks, “Which steps lead to the output?”
+$$\llbracket P\rrbracket(x)=x^2+1,\qquad \llbracket P\rrbracket(3)=10.$$
 
-These views connect to two starting points for arithmetization. An arithmetic circuit represents value dependencies with operation gates and wires. R1CS turns the correctness of each gate into constraints, and QAP combines those constraints into polynomials. This is close to the denotational view of the input-output relation. An execution trace lists the state at each step; AIR constrains transitions between neighboring states and the initial and final states. This is close to the operational view.
+Denotational semantics specifies the input-output meaning, not the execution steps. Nonterminating or stateful computations require richer semantic objects, such as partial functions or state transformations.
 
-However, **denotational semantics is not the same thing as an arithmetic circuit, nor is operational semantics the same thing as an execution trace**. They are two ways to describe one program: by its input-output behavior or by its execution steps. Arithmetic circuits and traces are different representations used to arithmetize the computation. For more background, see the [program meaning guide](./program-semantics).
+**Operational semantics** defines program meaning with transition rules between configurations. A configuration $\langle Q,\sigma\rangle$ consists of the remaining commands $Q$ and a store $\sigma$ recording variable values. The arrow $\to$ means that one rule application advances to the next configuration. For the same program with $x=3$,
+
+$$\langle P_0,\sigma_0\rangle\to\langle P_1,\sigma_1\rangle\to\langle\mathrm{halt},\sigma_2\rangle,$$
+
+where $P_0$ is the full two-command program, $P_1$ is `y := t + 1`, $\sigma_0$ records $x=3$, $\sigma_1$ records $x=3,t=9$, and $\sigma_2$ records $x=3,t=9,y=10$. Such a sequence of configurations is an execution trace. Operational semantics specifies which state changes are permitted at each step.
+
+### Connecting the two semantics to arithmetization
+
+An arithmetic circuit is a finite representation of a computation using operation gates and wires. The function it computes corresponds to the input-output meaning described by denotational semantics. R1CS constrains the consistency of each gate and wire value; QAP combines those R1CS constraints into polynomials. The circuit is not itself denotational semantics; it is one structural representation that implements the specified meaning.
+
+An execution trace is a table of configurations that follow the transition rules of an operational semantics. AIR constrains neighboring rows to obey those rules and constrains the initial and final rows to meet specified conditions. The trace is not operational semantics itself; it records the values in one execution.
+
+For an arithmetization to be correct, a semantically valid execution for the public input and output must exist exactly when a corresponding assignment satisfies the constraints. Therefore, constraints must preserve initial states, output conditions, value ranges, branches, and execution bounds. Denotational semantics specifies “what computation counts as correct”; operational semantics specifies “which state transitions are allowed.” Arithmetic circuits with R1CS/QAP and execution traces with AIR are representations for encoding these requirements as constraints. A computation is not restricted to only one of these arithmetization routes. See the [program meaning guide](./program-semantics) for more detail.
 
 An **NP relation** is a relation $R(x,w)$ that can be checked in polynomial time on a public input $x$ and a witness $w$. This session shows how to express that verification computation as constraints.
 
