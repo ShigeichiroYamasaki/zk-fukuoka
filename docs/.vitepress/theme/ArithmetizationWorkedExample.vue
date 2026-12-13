@@ -24,16 +24,16 @@ const t = (ja, en) => props.en ? en : ja;
           </defs>
           <g class="wires">
             <path d="M120 47 H48 V145" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M48 145 H110 L146 163" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M48 145 V195 H146" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 145 H110 L157 168" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 145 V195 H159" marker-end="url(#arith-arrow-vertical-04-5)" />
             <path d="M48 145 V340" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M48 340 H144" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 340 H149" marker-end="url(#arith-arrow-vertical-04-5)" />
             <path d="M48 340 V505" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M48 505 H144" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M180 216 V304" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M180 376 V464" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M300 500 H216" marker-end="url(#arith-arrow-vertical-04-5)" />
-            <path d="M180 536 V610" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M48 505 H149" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M180 211 V304" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M180 371 V464" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M300 500 H211" marker-end="url(#arith-arrow-vertical-04-5)" />
+            <path d="M180 531 V610" marker-end="url(#arith-arrow-vertical-04-5)" />
           </g>
           <g class="wire-junctions">
             <circle cx="48" cy="145" r="5" />
@@ -57,17 +57,17 @@ const t = (ja, en) => props.en ? en : ja;
             <text x="137" y="64">{{ t('秘密入力', 'private input') }}</text>
           </g>
           <g class="gate-node">
-            <circle cx="180" cy="180" r="31" />
+            <circle cx="180" cy="180" r="26" />
             <text class="gate-id" x="180" y="169">G₁</text>
             <text class="gate-op" x="180" y="198">×</text>
           </g>
           <g class="gate-node">
-            <circle cx="180" cy="340" r="31" />
+            <circle cx="180" cy="340" r="26" />
             <text class="gate-id" x="180" y="329">G₂</text>
             <text class="gate-op" x="180" y="358">×</text>
           </g>
           <g class="gate-node">
-            <circle cx="180" cy="500" r="31" />
+            <circle cx="180" cy="500" r="26" />
             <text class="gate-id" x="180" y="489">G₃</text>
             <text class="gate-op" x="180" y="518">+</text>
           </g>
@@ -229,10 +229,10 @@ figcaption span {
 
 .wire-labels {
   fill: var(--aw-accent);
-  font: 700 16px ui-monospace, monospace;
+  font: 600 14px ui-monospace, monospace;
   paint-order: stroke;
   stroke: var(--aw-card);
-  stroke-width: 6px;
+  stroke-width: 4px;
   stroke-linejoin: round;
 }
 
@@ -248,29 +248,29 @@ figcaption span {
 .output-node text,
 .constant-node text {
   fill: var(--aw-ink);
-  font: 600 15px system-ui, sans-serif;
+  font: 500 14px system-ui, sans-serif;
 }
 
 .gate-node circle {
   fill: var(--aw-bg);
   stroke: var(--aw-accent);
-  stroke-width: 2.5;
+  stroke-width: 2;
 }
 
 .gate-node text {
   fill: var(--aw-ink);
-  font: 14px system-ui, sans-serif;
+  font: 13px system-ui, sans-serif;
   text-anchor: middle;
 }
 
 .gate-node .gate-id {
   fill: var(--aw-accent);
-  font: 600 14px ui-monospace, monospace;
+  font: 600 13px ui-monospace, monospace;
 }
 
 .gate-node .gate-op {
   fill: var(--aw-accent);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
 }
 
@@ -403,22 +403,22 @@ th {
   }
 
   .circuit-vertical .wire-labels {
-    font-size: 19px;
-    stroke-width: 7px;
+    font-size: 18px;
+    stroke-width: 5px;
   }
 
   .circuit-vertical .input-node text,
   .circuit-vertical .output-node text,
   .circuit-vertical .constant-node text {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .circuit-vertical .gate-node .gate-id {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .circuit-vertical .gate-node .gate-op {
-    font-size: 32px;
+    font-size: 27px;
   }
 }
 </style>
