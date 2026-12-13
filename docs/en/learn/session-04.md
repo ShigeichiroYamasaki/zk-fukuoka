@@ -32,107 +32,67 @@ New to NP relations, circuits or constraints? Open the [Session 4 term guide](./
 
 ## Context and learning objectives
 
-Last time, we learned to test polynomial identities at random points. What must we prepare to apply that test to a program’s execution? Today we study **arithmetization**. Arithmetization expresses computational correctness as constraints over a finite field so that a satisfying witness exists for the original computation if and only if there is an assignment to the witness and intermediate values that satisfies all translated constraints. In this session, we call expressing the computation as constraints while preserving that meaning a **translation**. We compare representations suited to different forms of computation and ask what each lets us verify.
+Last session introduced a way to test polynomial identities at random points. This session asks how to express a computation so that such checks can be applied to its correctness. **Arithmetization** represents the values and relationships in a computation as constraints over a [finite field](./session-03).
 
-Our three objectives are:
+We compare two routes: from an arithmetic circuit to R1CS and QAP, and from an execution trace to AIR. We also examine why general computation can be represented by circuits and constraints, using the Cook–Levin theorem and circuit complexity.
 
-1. Learn to view general computation, or [NP relations](./terms/np-relations), as constraint satisfaction problems.
-2. Understand how circuit relationships become matrix constraints, how those constraints are combined into polynomials, and how this differs from a trace-based representation.
-3. Understand the complexity-theoretic justification for this translation through the Cook–Levin theorem and its relationship to circuit complexity classes such as NC and P.
+By the end of this session, you should be able to:
 
-This session turns the shift identified in Session 2—from using a group homomorphism to translating computation itself into polynomials—into concrete techniques.
+1. Express computational correctness as an assignment that satisfies constraints.
+2. Distinguish the starting point and role of R1CS, QAP, and AIR.
+3. Explain why general computation can be represented by circuits and constraints.
 
-### First, clarify how the terms relate
+## 1. What is arithmetization?
 
-Arithmetization expresses the conditions that intermediate values must satisfy for a computation to be correct as equations over a finite field. A **constraint** is a condition that a correct computation must satisfy. A **constraint satisfaction problem** (CSP) consists of variables and constraints; it asks whether there is an assignment that satisfies all constraints at once. Satisfying each equation with unrelated values is not enough: the same assignment must satisfy the entire system.
+### 1.1 Expressing correctness as constraints
 
-For example, suppose the public output is $y=35$ and we want to check whether it is the result of computing $a^3+a+5$ on a secret input $a$. Let $t=a^2$ and $s=ta$ be intermediate values, and impose these constraints over $\mathbb F_{101}$:
+A **constraint** is a condition that values used in a computation must satisfy. An equation over a finite field is an **arithmetic constraint**. A **constraint satisfaction problem (CSP)** asks whether one assignment of values satisfies every constraint at once.
+
+For example, check whether a public output $y=35$ is the result of computing $a^3+a+5$ on a secret input $a$. Let $t=a^2$ and $s=ta$. Over $\mathbb F_{101}$, impose
 
 $$a\cdot a=t,\qquad t\cdot a=s,\qquad (s+a+5)\cdot1=y,\qquad y=35.$$
 
-The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies every constraint. The assignment $(2,4,8,35)$ satisfies the first two, but not the complete system: $8+2+5=15\ne35$. Thus, a CSP asks whether there exists a tuple of values satisfying all the conditions. When modeling integer computation, equality in a finite field does not by itself imply equality as integers; add range constraints as needed.
+The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies all four conditions. The assignment $(2,4,8,35)$ satisfies the first two but fails the output equation: $8+2+5=15\ne35$. The same assignment must satisfy the whole system. For integer computations, finite-field equality alone does not ensure integer equality; range constraints may also be needed.
 
-In this example, the public input $x$ consists of the computation rule $P$ and output $y=35$, while the witness $w$ is the secret input $a$. In general, fix the public input and make the secret witness and intermediate values variables. The prover, who holds a witness, constructs a satisfying assignment. With a zero-knowledge proof system, the verifier can check from the public input and proof without receiving the witness itself. Arithmetization alone does not hide the witness or provide completeness, soundness, or zero knowledge. Those guarantees come from a proof system built on the constraints.
+Here, the public input is the computation rule and output $y=35$. The witness is the secret input $a$; $t$ and $s$ are intermediate values in the satisfying assignment. A **zero-knowledge proof** lets a verifier check that the public input has a satisfying witness without revealing that witness. **Completeness** means an honest prover with a correct witness is accepted with high probability. **Soundness** means the probability of accepting an invalid public input is kept small. Arithmetization alone provides none of these proof-system guarantees.
 
-### Define program meaning in two ways
+### 1.2 Program meaning and computation representations
 
-**Program semantics** is the mathematical framework that assigns meaning to a program description and specifies which results or executions count as correct. **Denotational semantics** assigns a mathematical object $\lbrack\!\lbrack P\rbrack\!\rbrack$ to a program $P$. In the simple case of deterministic computation, this object is a function from inputs to outputs. For example, over $\mathbb F_{101}$, the program `t := x × x; y := t + 1` has the meaning
+**Program semantics** is a mathematical account of what a program computes and which executions count as correct. **Denotational semantics** assigns a mathematical object to a program. For a simple deterministic program, this object is a function from inputs to outputs. Over $\mathbb F_{101}$, the program `t := x × x; y := t + 1` denotes
 
-$$\lbrack\!\lbrack P\rbrack\!\rbrack(x)=x^2+1,\qquad \lbrack\!\lbrack P\rbrack\!\rbrack(3)=10.$$
+$$\llbracket P\rrbracket(x)=x^2+1,\qquad \llbracket P\rrbracket(3)=10.$$
 
-Denotational semantics specifies the input-output meaning, not the execution steps. Nonterminating or stateful computations require richer semantic objects, such as partial functions or state transformations.
-
-**Operational semantics** defines program meaning with transition rules between configurations. A configuration $\langle Q,\sigma\rangle$ consists of the remaining commands $Q$ and a store $\sigma$ recording variable values. The arrow $\to$ means that one rule application advances to the next configuration. For the same program with $x=3$,
+**Operational semantics** defines program meaning through rules for changing execution states. A **configuration** combines the remaining commands and the current variable values. For the same program with $x=3$,
 
 $$\langle P_0,\sigma_0\rangle\to\langle P_1,\sigma_1\rangle\to\langle\mathrm{halt},\sigma_2\rangle,$$
 
-where $P_0$ is the full two-command program, $P_1$ is `y := t + 1`, $\sigma_0$ records $x=3$, $\sigma_1$ records $x=3,t=9$, and $\sigma_2$ records $x=3,t=9,y=10$. Such a sequence of configurations is an execution trace. Operational semantics specifies which state changes are permitted at each step.
+where $P_0$ is the two-command program, $P_1$ is `y := t + 1`, and the stores record $(x=3)$, $(x=3,t=9)$, and $(x=3,t=9,y=10)$. The sequence of configurations is an **execution trace**.
 
-### Connecting the two semantics to arithmetization
+An **arithmetic circuit** is a directed graph of operation gates connected by wires that carry values. **R1CS (Rank-1 Constraint System)** expresses relationships between circuit values as finite-field constraints. **QAP (Quadratic Arithmetic Program)** converts R1CS constraints into polynomials. **AIR (Algebraic Intermediate Representation)** expresses the transition and initial/final-state conditions of an execution trace as polynomial constraints.
 
-An arithmetic circuit is a finite representation of a computation using operation gates and wires. The function it computes corresponds to the input-output meaning described by denotational semantics. R1CS constrains the consistency of each gate and wire value; QAP combines those R1CS constraints into polynomials. The circuit is not itself denotational semantics; it is one structural representation that implements the specified meaning.
-
-An execution trace is a table of configurations that follow the transition rules of an operational semantics. AIR constrains neighboring rows to obey those rules and constrains the initial and final rows to meet specified conditions. The trace is not operational semantics itself; it records the values in one execution.
-
-For an arithmetization to be correct, a semantically valid execution for the public input and output must exist exactly when a corresponding assignment satisfies the constraints. Therefore, constraints must preserve initial states, output conditions, value ranges, branches, and execution bounds. Denotational semantics specifies “what computation counts as correct”; operational semantics specifies “which state transitions are allowed.” Arithmetic circuits with R1CS/QAP and execution traces with AIR are representations for encoding these requirements as constraints. A computation is not restricted to only one of these arithmetization routes. See the [program meaning guide](./program-semantics) for more detail.
-
-An **NP relation** is a relation $R(x,w)$ that can be checked in polynomial time on a public input $x$ and a witness $w$. This session shows how to express that verification computation as constraints.
-
-| Term | Starts from | Role and relation to the other terms |
+| Representation | Starts from | Role |
 | --- | --- | --- |
-| R1CS (Rank-1 Constraint System) | Arithmetic-circuit gates and variables | Turns a computation into matrix rows of constraints. Each row requires the product of two linear combinations to equal a third linear combination. |
-| QAP (Quadratic Arithmetic Program) | An R1CS constraint list | Associates each R1CS row with polynomials and combines all row conditions into one polynomial divisibility condition. This is a polynomial form of the R1CS constraints, suited to checking. |
-| AIR (Algebraic Intermediate Representation) | An execution trace | Represents state transitions between steps and the initial/final state conditions as polynomial constraints. It is built directly from the trace, not converted from R1CS. |
+| Arithmetic circuit → R1CS | Gates and wires | Expresses each circuit condition as finite-field constraints. |
+| R1CS → QAP | R1CS constraint rows | Assigns a distinct point to each row and combines the conditions into one polynomial condition. |
+| Execution trace → AIR | States ordered by time | Expresses adjacent-row transitions and initial/final conditions as polynomial constraints. |
 
-Thus, **arithmetic circuit → R1CS → QAP** is a sequence of representations of the same computation, while **execution trace → AIR** is a separate route that starts from states ordered over time. All three translate correctness into constraints, but they start from different representations and organize the constraints differently.
+Denotational semantics specifies what the computation means. Operational semantics specifies which state transitions are allowed. An arithmetic circuit or execution trace records a concrete computation. Correct arithmetization makes a valid execution correspond to a satisfying assignment. Input, output, range, branch, and execution-bound conditions must be preserved. The circuit route and trace route start differently, but both express computation values and relationships as constraints. See the [program semantics guide](./program-semantics) for details.
 
-### How the discussion proceeds
-
-Use this relationship as a map. First, use a small computation to see what arithmetization is for. Then use the Cook–Levin theorem to establish why general NP verification can be handled as a circuit. Next, express an arithmetic circuit as R1CS matrices and combine those same constraints into QAP polynomial divisibility. Finally, construct AIR from an execution trace and compare it with the circuit-based route.
-
-- **Establish the purpose:** Translate the computational claim that a valid witness exists into constraints that can be checked.
-- **Establish generality:** Use the Cook–Levin theorem as background for representing general NP verification as a Boolean circuit. This does not mean every arithmetic circuit must first be converted into a Boolean circuit.
-- **Move from circuit to matrices:** R1CS expresses relationships between gates and variables as constraints over a finite field.
-- **Move from matrices to polynomials:** QAP combines the conditions of individual constraint rows into one divisibility condition.
-- **Build constraints from a time sequence:** AIR represents state transitions and initial/final conditions in an execution trace.
-
----
-
-## 1. What is arithmetization? — Revisiting the motivation
-
-Programs include branches, loops, and comparisons. Schnorr’s verification equation from Session 2 need not apply directly to such descriptions. First identify which values must satisfy which conditions for the computation to be correct.
-
-Arithmetization expresses the computation from input to output as constraints that include intermediate values. The translation must make satisfying assignments correspond to valid executions. **The goal is not merely to write equations, but to check execution correctness through their satisfaction.** Conditions such as degree and value ranges must survive the translation.
-
-The three techniques we study today—R1CS, QAP, and AIR—are different implementations of the same translation: computation → polynomial constraints.
-
-Separate the theoretical route to generality from the implementation routes for concrete arithmetization. Arithmetic computations can go directly from an arithmetic circuit to R1CS constraints. An execution trace can go directly to AIR constraints. To explain why the approach covers general NP relations, however, we expand a verifier into a Boolean circuit. This is not a required step that converts every arithmetic circuit into a Boolean one. Figures 04-4 and 04-5 show the two implementation routes. Also distinguish checking a satisfying assignment from searching for an unknown witness.
+Figure 04-4 shows the arithmetic-circuit route to R1CS; Figure 04-5 shows the execution-trace route to AIR. Both fix the public input and ask whether an assignment containing the witness and intermediate values satisfies every constraint. The computation $y=a^3+a+5$ is expanded into matrices and polynomials in Sections 3.3 and 4.3. Section 5.4 uses repeated squaring to make the state transitions in AIR concrete.
 
 <ArithmetizationPaths en />
-
-### A small computation to preview the whole process
-
-Suppose the public output is $y=35$ and the private input is $x=3$, with $y=x^3+x+5$. Name the intermediate values $t=x^2$ and $s=tx$. The computation is
-
-$$x=3\;\longrightarrow\;t=3\times3=9\;\longrightarrow\;s=9\times3=27\;\longrightarrow\;y=27+3+5=35.$$
-
-R1CS expresses it as three constraints: $x\cdot x=t$, $t\cdot x=s$, and $(s+x+5)\cdot1=y$. It checks whether the assignment $(x,t,s,y)=(3,9,27,35)$ satisfies every row. Section 3.3 works this out with matrices, and Section 4.3 carries the same example into QAP polynomials. The arithmetic is over $\mathbb F_{101}$; these values happen to match ordinary integer arithmetic.
-
-AIR instead records the relationship between states at successive times, rather than organizing constraints by circuit rows. Section 5.4 uses a different short example, repeated squaring $3\to9\to13\to16$ over $\mathbb F_{17}$, to make the state transition uniform. These examples serve different purposes: R1CS/QAP constraints and AIR state transitions.
-
----
 
 ## 2. Complexity-theoretic background: the Cook–Levin theorem
 
 ### 2.1 How Cook–Levin supports the generality of arithmetization
 
-First, **NP** is the class of problems for which a witness $w$ of length polynomially bounded in the input length can be checked by a deterministic verifier in polynomial time. For a relation $R(x,w)$ describing that check, an input $x$ is accepted exactly when there exists a witness $w$ such that $R(x,w)=1$.
+First, a **decision problem** asks for a yes-or-no answer. It can be represented by a **language** $L$, the set of inputs whose answer is yes. **NP** is the class of decision problems for which a witness $w$ of polynomially bounded length can be checked by a deterministic verifier in polynomial time. For a relation $R(x,w)$ describing that check, $x\in L$ exactly when some witness $w$ satisfies $R(x,w)=1$.
 
 **SAT (the Boolean satisfiability problem)** asks whether 0/1 values can be assigned to Boolean variables so that a logical formula is true. The **Cook–Levin theorem** says that any general NP verification problem can be transformed into SAT in polynomial time. More precisely, for any problem $L$ in NP and input $x$, one can construct a Boolean formula $\varphi_x$ in polynomial time such that
 
 $$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
 
-A problem $B$ is **NP-complete** if it belongs to NP and, for every $L\in\mathrm{NP}$, there is a polynomial-time transformation $f$ such that $x\in L\Longleftrightarrow f(x)\in B$. Cook–Levin establishes that SAT has this property.
+A **polynomial-time many-one reduction** from problem $L$ to problem $B$ is a polynomial-time computable transformation $f$ such that $x\in L$ exactly when $f(x)\in B$. A problem $B$ is **NP-complete** if it belongs to NP and every problem in NP has such a reduction to $B$. Cook–Levin establishes that SAT has this property.
 
 The construction encodes the verifier's computation history as a Boolean formula. Suppose the verifier halts within $T$ steps, where $T$ is polynomial in the input length. Arrange its machine configurations from the initial state through the halting time as rows. Boolean variables describe the tape symbols, head position, and control state in each row. In $T$ steps the head can visit at most $T$ new tape cells, so only polynomially many cells need to be represented. The formula requires the first row to contain $x$ and a candidate witness $w$, each row to follow the verifier's transition rule, and the final row to be accepting. If the verifier halts before step $T$, keep the halting configuration in the remaining rows. Therefore, the number of variables and conditions is polynomial and the formula can be constructed in polynomial time. A satisfying assignment describes an accepting computation history; conversely, every accepting history gives a satisfying assignment. This is how acceptance of $x$ becomes satisfiability of a formula.
 
@@ -144,7 +104,7 @@ Because the verifier runs for only polynomially many steps in its input length, 
 
 **Cook–Levin alone does not produce an arithmetization over a finite field.** It provides the generality result: an arbitrary NP problem can be treated as SAT or an equivalent circuit-satisfiability problem. Arithmetization then requires another construction: replace each Boolean gate with finite-field constraints while preserving the correspondence between accepting inputs and satisfying assignments.
 
-For example, for every input and intermediate wire bit $b$, imposing
+A **linear combination** is a sum of variables multiplied by coefficients. For example, for every input and intermediate wire bit $b$, imposing
 
 $$b(b-1)=0$$
 
@@ -213,11 +173,11 @@ $$\langle a_i,\mathbf z\rangle\langle b_i,\mathbf z\rangle-\langle c_i,\mathbf z
 
 This dot product is a sum of products over a finite field, not a measure of real-vector lengths or angles. Fixing $z_0=1$ lets us represent affine expressions such as $5+x+s$ by $(5,1,0,1,0)\mathbf z$. The constant coordinate must not be freely chosen.
 
-Each matrix multiplication is linear, but multiplying the resulting entries makes **R1CS a system of polynomial equations of degree at most two, not a system of linear equations**. Its solution set need not be a vector subspace, and Gaussian elimination alone does not generally solve it.
+Each matrix multiplication is linear, but multiplying the resulting entries makes **R1CS a system of polynomial equations of degree at most two, not a system of linear equations**.
 
 ### 3.2 Why “rank-1”? A concrete example
 
-For $z_3=z_1\cdot z_2$, select $z_1$ and $z_2$ in the two input linear combinations and $z_3$ in the result. The quadratic part comes from an outer product of two coefficient vectors. This explains “Rank-1.” Addition and constant multiplication can be absorbed into linear combinations. Equalities for separately stored values and output conditions still need constraints where required.
+For $z_3=z_1\cdot z_2$, select $z_1$ and $z_2$ in the two input linear combinations and $z_3$ in the result. The quadratic part comes from the **outer product** of two coefficient vectors: the matrix whose $(j,k)$ entry is the product of their $j$th and $k$th coefficients. This explains “Rank-1.” Addition and constant multiplication can be absorbed into linear combinations. Equalities for separately stored values and output conditions still need constraints where required.
 
 Also check the **circuit correspondence**. Multiplication gates fit this constraint form. Addition uses linear combinations. A finite-field variable can take values other than zero and one, so a Boolean wire $b$ needs the constraint $b(b-1)=0$. Since a field has no zero divisors, this restricts $b$ to 0 or 1. For Boolean inputs $a,b$, AND is $ab$, OR is $a+b-ab$, and NOT is $1-a$. Translating input, intermediate, and output conditions as well as gate equations preserves the correspondence with circuit satisfiability.
 
@@ -225,15 +185,11 @@ To see the outer-product explanation algebraically, write
 
 $$(a_i^T\mathbf z)(b_i^T\mathbf z)=\mathbf z^TQ_i\mathbf z,\qquad Q_i=a_i b_i^T.$$
 
-Column $j$ of $Q_i$ is $b_{ij}a_i$, a multiple of one vector. Thus $\operatorname{rank}Q_i\le1$, with equality when both vectors are nonzero. **Rank-1 refers to this factorized left-hand side of each constraint, not to the ranks of the entire matrices $A,B,C$.** The matrix $Q_i$ need not be symmetric. If the right-hand side is also absorbed into a quadratic form using the constant coordinate, that whole coefficient matrix need not have rank one.
-
-A linear equality $u+v=t$ fits as $(u+v)\cdot1=t$. A Boolean coordinate can be constrained by $b(b-1)=0$: since a field has no zero divisors, this is equivalent to $b\in\{0,1\}$.
+The **rank** of a matrix is the maximum number of linearly independent columns. Column $j$ of $Q_i$ is $b_{ij}a_i$, a multiple of one vector. Thus $\operatorname{rank}Q_i\le1$, with equality when both vectors are nonzero. **Rank-1 refers to this factorized left-hand side of each constraint, not to the ranks of the entire matrices $A,B,C$.** If the right-hand side is also absorbed into a quadratic form using the constant coordinate, that whole coefficient matrix need not have rank one.
 
 ### 3.3 A worked exercise
 
-Use the relation “I know $x$ satisfying $x^3+x+5=35$.” Rather than only substituting $x=3$, name intermediate values such as its square and cube, and write down which relationships must be checked. Include the final output condition of 35 to work through the full translation from computation to constraints.
-
-
+Use the relation “I know $x$ satisfying $x^3+x+5=35$.” Name the intermediate values and express their relationships as constraints. Include the output condition of 35.
 Work over $K=\mathbb F_{101}$ and set $t=x^2$, $s=tx$, and $y=s+x+5$. Take $y=35$ as the public input and $(x,t,s)$ as the witness. For readability, reorder the coordinates as $\mathbf z=(1,x,t,s,y)^T$. Coordinate order is a convention, but the proof system must fix which coordinates are public.
 
 $$
@@ -271,14 +227,14 @@ Figure 04-6 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 
 
 ### 3.4 Checking cost and the bridge to QAP {#r1cs-linear-algebra}
 
-Given the matrices and an assignment, compute three matrix products and $M$ products and differences to check whether the residual is zero. Dense matrices require $O(MN)$ field operations. Circuit matrices are often sparse because each gate references few variables. If the three matrices contain $s_0$ nonzero entries in total, sparse checking takes $O(s_0+M)$ field operations. This is assignment-checking cost, not witness-search cost or SNARK verification cost.
+Given the matrices and an assignment, compute three matrix products and $M$ products and differences to check whether the residual is zero. A **dense matrix** has many nonzero entries; a **sparse matrix** has few. Big-O notation, such as $O(g)$, describes how a computation's operation count grows, ignoring constant factors. Dense matrices require $O(MN)$ field operations. Circuit matrices are often sparse because each gate references few variables. If the three matrices contain $s_0$ nonzero entries in total, sparse checking takes $O(s_0+M)$ field operations. A field operation here is addition, subtraction, multiplication, or division in the field. This is assignment-checking cost, not witness-search cost or proof verification cost.
 
 QAP preserves the correspondence **rows are constraints, columns are variables**. Assign distinct points $r_i$ to rows and interpolate each column so that $A_j(r_i)=A_{ij}$. Then
 
 $$\mathcal A(X)=\sum_j z_jA_j(X)\quad\Longrightarrow\quad
 \mathcal A(r_i)=\sum_j A_{ij}z_j=(A\mathbf z)_i.$$
 
-Polynomial evaluations reproduce the entries of the matrix product. Doing the same for $B,C$ turns zero residuals into vanishing of $\mathcal A\mathcal B-\mathcal C$ at every constraint point. This is the bridge from linear-algebra notation to divisibility in a polynomial ring.
+Polynomial evaluations reproduce the entries of the matrix product. Doing the same for $B,C$ turns zero residuals into vanishing of $\mathcal A\mathcal B-\mathcal C$ at every constraint point. **Polynomial divisibility** means that division leaves a zero remainder. This is the bridge from linear-algebra notation to divisibility in a polynomial ring.
 
 
 ---
@@ -359,7 +315,7 @@ $$E(X)=\mathcal A(X)\mathcal B(X)-\mathcal C(X)-H(X)Z(X)$$
 
 is a nonzero polynomial of degree at most $2M-2$. Fix the polynomials before choosing uniform $r$ from a finite nonempty $S\subseteq K$. Then the chance of a false match $E(r)=0$ is at most $\min(1,(2M-2)/|S|)$. In our example, $S=\mathbb F_{101}$ gives the upper bound $4/101$.
 
-This explains identity testing, not full SNARK security. The construction must also bind evaluations to fixed polynomials derived from the same assignment, enforce public inputs, and guarantee degree bounds. Groth16 incorporates the random-evaluation idea through a secret evaluation point, an SRS, and pairings.
+This is the error bound for **polynomial identity testing**, the task of deciding whether a polynomial is identically zero. A proof system must also ensure that the tested polynomials come from the same assignment, enforce the public inputs, and guarantee the required degree bounds.
 
 
 ---
@@ -401,19 +357,11 @@ Example trace over F₁₇ with sₜ₊₁=sₜ² and s₀=3. Transition constra
 
 ### 5.3 Shared structure and different starting points
 
-R1CS and AIR divide a computation into different units. But both **represent computational correctness as an assignment of values that satisfies constraints over a finite field**. Starting with this shared structure makes their differences easier to place.
+R1CS and AIR both express computational correctness as finite-field constraints. Fix the public input and check whether values for the witness and intermediate steps satisfy all constraints. Include input, range, and output conditions when needed.
 
-In either method, fix the public input and introduce variables for the witness and intermediate values. Then express as constraints the conditions that a correct computation must satisfy. The constraints must cover not only the computation itself, but also any necessary input, value-range, and output conditions, so that an invalid computation cannot satisfy them. The shared outline is: **represent the computation’s values; constrain the relationships those values must obey; check whether one assignment satisfies every constraint.**
+They differ in how they organize those constraints. R1CS starts from circuit gates and wires. QAP combines R1CS rows into polynomial divisibility. AIR starts from an execution trace and constrains transitions between rows, along with initial and final conditions.
 
-The difference is the unit from which the constraints are built:
-
-- **R1CS:** starts from arithmetic-circuit gates and wires. Wire values become shared variables, and each constraint row checks whether the product of two linear combinations equals a third.
-- **QAP:** is not a separate computation representation; it transforms R1CS constraints into polynomials. It assigns an evaluation point to each constraint row and combines all row conditions into divisibility by a vanishing polynomial.
-- **AIR:** starts from an execution trace. Each row represents a state at a point in time; constraints check transition rules between adjacent rows and boundary conditions at specified rows. It need not pass through a circuit matrix.
-
-Thus, R1CS and AIR differ in **what they use as a unit of constraint**, but share the algebraic approach: connect computation values through constraints and represent correctness by a satisfying assignment. QAP is the polynomial representation that combines R1CS constraints for more compact checking.
-
-No method is always best. Ask which unit makes a computation’s constraints natural and easier to connect to the proof system. This session covers computation representations and constraint checking; writing constraints alone does not provide zero knowledge or cryptographic security. In Act III, compare Groth16’s QAP, PLONK’s gate and copy constraints, and STARK’s AIR construction. PLONK is not itself an R1CS/QAP construction.
+No method is always best. Choose the representation that makes the target computation’s constraints natural. Writing constraints alone does not provide zero knowledge or cryptographic security.
 
 ### 5.4 A worked trace-to-polynomial example {#air-worked-math}
 
@@ -432,7 +380,7 @@ Over $K=\mathbb F_{17}$, start at 3 and square three times. The rule $u_{i+1}=u_
 
 </div>
 
-The element $\omega=4$ has order four, so $D=\{1,4,16,13\}$ is a multiplicative subgroup. Advancing time corresponds to replacing the evaluation point $X$ by $\omega X$. Interpolating the state column gives
+The element $\omega=4$ has order four: its fourth power is 1, while its first three powers are not 1. Thus $D=\{1,4,16,13\}$ is a multiplicative subgroup, a set closed under multiplication and containing multiplicative inverses. Advancing time corresponds to replacing the evaluation point $X$ by $\omega X$. Interpolating the state column gives
 
 $$T(X)=16X^3+2X^2+13X+6,$$
 
@@ -454,7 +402,7 @@ so the transition quotient is $Q_{\mathrm{tr}}=16X^3+4X+1$.
 
 **Do not apply a transition constraint to the final row.** Since $4\cdot13=1\pmod{17}$, doing so would make the final state transition back to the initial state. The program does not require this. Indeed, $N_{\mathrm{tr}}(13)=3-16^2=2\ne0$. The vanishing polynomial should therefore use only the points where a constraint applies.
 
-### 5.5 Boundary conditions, degree bounds, and FRI {#air-quotients}
+### 5.5 Boundary conditions, degree bounds, and low-degree testing {#air-quotients}
 
 The factor theorem also expresses the boundary conditions as polynomial quotients:
 
@@ -467,13 +415,15 @@ For a length-$n$ trace with $n\ge2$, interpolate $T$ with degree below $n$. For 
 
 For multiple columns, interpolate each as $T_j$ and substitute $T_j(X)$ and $T_j(\omega X)$ into multivariate transition constraints. Addition or conditional transitions have different equations; quotient degree bounds must be calculated from their constraint degrees.
 
+An **IOP (Interactive Oracle Proof)** is a proof protocol in which a prover and verifier interact while the verifier queries only selected parts of the prover’s large messages. **FRI (Fast Reed–Solomon IOP of Proximity)** uses this framework to check whether an evaluation table is close to the evaluation table of a low-degree polynomial. A **proximity test** checks whether the fraction of positions differing from a valid table is within a specified bound. A **STARK (Scalable Transparent Arguments of Knowledge)** is a proof system that avoids a secret trusted setup and uses AIR and FRI among its techniques. Sessions 6 and 13 explain these constructions in detail.
+
 An **aggregate polynomial** is a random linear combination of constraint quotients. STARKs use it for checking. In this example,
 
 $$Q_{\mathrm{comp}}=\rho_{\mathrm{tr}}Q_{\mathrm{tr}}+\rho_{\mathrm{in}}Q_{\mathrm{in}}+\rho_{\mathrm{out}}Q_{\mathrm{out}}$$
 
-has degree at most three. A low-degree table alone does not show that it came from the original trace. First fix the trace commitment. Then choose the coefficients and check trace-to-quotient consistency at evaluation points. Also check degree and proximity. This connects to FRI in Session 6 and STARK in Session 13.
+has degree at most three. A low-degree table alone does not show that it came from the original trace. A **commitment** is a cryptographic value that binds its creator to data for later checks. First commit to the trace, then choose the coefficients and check trace-to-quotient consistency at evaluation points. Also check degree and proximity.
 
-When evaluating quotients, use a domain that avoids denominator roots. Do not compute $0/0$ at constraint points. Every table on $n$ distinct points has an interpolant of degree below $n$. **Testing degree only on the original trace domain is therefore insufficient.** Check a low-degree extension to a larger domain and its consistency with the constraints.
+When evaluating quotients, use a domain that avoids denominator roots. Do not compute $0/0$ at constraint points. Every table on $n$ distinct points has an interpolant of degree below $n$. **Testing degree only on the original trace domain is therefore insufficient.** A low-degree extension evaluates the same interpolating polynomial at additional points; check this larger table and its consistency with the constraints.
 
 Keep the costs separate. For fixed trace width and a constant number of field operations per row, checking all rows directly costs $O(n)$ field operations. Straightforward interpolation costs $O(n^2)$ per column; suitable multiplicative subgroups and fast transforms allow $O(n\log n)$. These are trace-processing costs, not FRI query counts or total STARK verification costs. This small example includes no mechanism for hiding secret values.
 
@@ -483,9 +433,9 @@ Keep the costs separate. For fixed trace width and a constant number of field op
 
 An **abstract specification** states what a system must do without prescribing its implementation. For signature verification, for example, the specification may say that the verification procedure accepts the public key $pk$, message $m$, and signature $\sigma$. What people usually need to understand is whether this specification captures the intended behavior, not the meaning of every individual multiplication gate.
 
-An implementation refines the specification into a circuit and constraints. A **gadget** is a group of constraints that represents a particular operation in a circuit. It constrains a relationship between its inputs and outputs. We check that valid inputs and witnesses can be extended with auxiliary values that satisfy the constraints (completeness), and that a satisfying assignment implies the specified operation was performed correctly (soundness). We then check that composing the components preserves the intended property of the whole circuit. With these component-level correspondences, a person can reason at the higher-level specification while implementation details are checked at their boundaries.
+An implementation turns the specification into a circuit and constraints. A **gadget** is a group of constraints that represents one operation and relates its inputs to its outputs. Check that each gadget matches the specification, then check that this correspondence is preserved when the gadgets are combined. The previously defined completeness and soundness conditions can be checked at each component.
 
-A zero-knowledge proof system directly verifies the relation that a satisfying assignment for the public input exists. Knowledge soundness adds a separate guarantee: an extractor can obtain a witness from a prover that convinces the verifier. An extractor is an algorithm that runs the prover as a virtual subroutine and extracts the witness. Either way, the proof system does not establish that the constraints correctly express the original specification. If a signature-verification circuit omits a required range check or exceptional case, the proof certifies satisfaction of that incomplete constraint system. Thus, **correct translation from specification to constraints** and **proof that the constraints are satisfied** are separate obligations.
+A proof system verifies that a satisfying assignment exists for the public input. **Knowledge soundness** additionally guarantees that a witness can be obtained when a prover convinces the verifier. An **extractor** is the algorithm that runs the prover as a virtual subroutine and obtains that witness. A proof system does not establish that the constraints correctly express the original specification. If a signature-verification circuit omits a necessary range check or exceptional case, the proof certifies only that incomplete constraint system. Thus, **correct translation from specification to constraints** and **proof that the constraints are satisfied** are separate obligations.
 
 | Abstraction level | Representation | What must be checked |
 | --- | --- | --- |
@@ -510,9 +460,9 @@ $$
 
 Then the meaning of the loop, $\mathcal W$, is defined as $\mathcal W=\operatorname{lfp}(\Phi)$. Here $\operatorname{lfp}$ means the **least fixed point**. State transformations are treated as partial functions, ordered so that a function defined on fewer inputs is smaller, provided it agrees with the larger function wherever both are defined. Thus, terminating inputs receive a result, while nonterminating inputs remain undefined.
 
-This definition can be understood by starting from $\bot$, the undefined state transformation that produces no result for any input, and successively approximating the loop after zero, one, two, and more iterations. These approximations define results for inputs that terminate in a finite number of steps. For example, `while x > 0 do x := x - 1`, started at $x=3$, has the execution $3\to2\to1\to0$ and terminates. **The fixed-point semantics gives the meaning of the whole program, including such executions.** An AIR trace represents only one finite execution from that program. AIR constrains each row to follow the transition rule and the first row to satisfy the initial condition; when needed, it also constrains the final row to meet a termination condition.
+Understand this by starting from $\bot$, the state transformation that returns no result for any input, and approximating the loop after zero, one, two, and more iterations. These approximations define results for inputs that terminate in finitely many steps. For example, `while x > 0 do x := x - 1`, started at $x=3$, follows $3\to2\to1\to0$. **Fixed-point semantics gives the meaning of the whole program.** An AIR trace represents one finite execution. Its rows must follow the transition rule, start in the specified state, and, when required, end in a state meeting the termination condition.
 
-Therefore, proving a finite trace does not prove the fixed point itself or termination for every input. It proves that one execution, for a specified input and finite length, follows the constraints. Implementations set a loop bound, target a finite-step virtual-machine execution, or provide separate invariants or termination arguments. A program-semantics fixed point is also different from a recursive proof: the former defines loops and recursive programs, while the latter wraps proof verification inside another proof.
+Therefore, a finite trace does not prove termination for every input. It proves that one execution, for a specified input and finite length, follows the constraints. An implementation can set an iteration bound or provide a termination argument. An **invariant** is a condition preserved from one iteration to the next; it can support such an argument. A **recursive proof** includes verification of one proof inside another proof. It is different from a program-semantics fixed point, which defines the meaning of loops and recursive programs.
 
 
 ---
