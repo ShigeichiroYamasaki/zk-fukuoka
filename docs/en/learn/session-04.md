@@ -122,14 +122,28 @@ The theorem justifies concentrating the design of arithmetization techniques on 
 
 ### 2.2 Connections to circuit complexity classes
 
-[Circuit size and depth](./terms/complexity) correspond to complexity classes. In particular:
+[Circuit size and depth](./terms/complexity) relate to complexity classes. First distinguish these two measures:
 
-- **NC (Nick's Class):** computations performed by uniform polynomial-size circuit families of polylogarithmic depth, closely associated with parallel computation.
-- **P:** computations performed in polynomial time; equivalently, polynomial-size circuit families with suitable uniformity and no depth restriction.
+- **P:** the class of problems a deterministic algorithm can solve in a number of steps bounded by a polynomial in the input length $n$.
+- **NC (Nick's Class):** the class of problems solved by uniform circuit families of polynomial size and polylogarithmic depth. Here, polylogarithmic means about $(\log n)^k$ for some fixed $k$. Since gates in the same layer can be evaluated in parallel, NC formalizes efficient parallel computation.
 
-A complexity class does not directly determine an implementation speed ranking. Separate parts that parallelize readily from parts waiting for preceding state, then ask whether wiring or a sequence of states is the more useful representation.
+**Circuit size** is the total number of gates and measures the amount of work. **Depth** is the number of gates on the longest input-to-output path; with enough processors, it measures the number of sequential rounds. The distinction is summarized below.
 
-Also check uniformity of circuit families. NC normally permits polylogarithmic depth, and correspondence with P uses uniform families. Polynomial-size circuits without uniformity define P/poly. For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
+| Measure | P | NC |
+| --- | --- | --- |
+| Time perspective | Polynomial time sequentially | Polylogarithmic rounds in parallel |
+| Circuit size | Polynomial | Polynomial |
+| Circuit depth | May be polynomial | Restricted to polylogarithmic |
+
+Under the same standard uniformity convention, **NC is contained in P (NC $\subseteq$ P)**. A circuit of polynomial size can be evaluated one gate at a time in polynomial time, even if its depth is small enough to allow parallel execution. Thus, an NC computation can run either in parallel or sequentially.
+
+The reverse inclusion, **P $\subseteq$ NC**, is unknown. If it held, every polynomial-time computation would have a polynomial-size circuit whose depth is polylogarithmic—in other words, every such computation could be parallelized efficiently. It is commonly conjectured that $P\ne NC$, but no proof separating the classes is known.
+
+For example, sum $n$ values using a balanced binary tree. Each layer adds pairs in parallel, so the depth is about $\log_2 n$. This illustrates parallelism. By contrast, a circuit that repeats a state update where $s_{i+1}$ depends on the preceding $s_i$ has depth $n$ when written directly. That depth alone does not prove that the underlying problem lacks a shallower alternative circuit. NC classifies whether a suitable uniform circuit family exists for the problem, not whether one particular implementation is shallow.
+
+Therefore, a complexity-class label alone does not determine implementation speed. For a concrete computation, identify which parts can run at once and which must wait for an earlier state. Then decide whether wiring or time-ordered states provide the more useful representation.
+
+**Uniformity of a circuit family** means the circuits can be generated efficiently from the input length. The standard correspondence between P and polynomial-size circuit families assumes an appropriate uniformity condition; circuits without uniformity define P/poly. For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
 
 ---
 
