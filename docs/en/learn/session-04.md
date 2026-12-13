@@ -467,6 +467,27 @@ Therefore, a finite trace does not prove termination for every input. It proves 
 
 ---
 
+### 6.3 zk-EVM architecture and the boundary of correctness
+
+A **zk-EVM** is a system that makes execution of Ethereum Virtual Machine (EVM) programs verifiable with a zero-knowledge proof system. The **EVM specification** is the set of rules that defines how EVM instructions change machine state. The statement being proved is usually that instruction execution follows these rules. Using a zero-knowledge proof does not, by itself, hide transaction contents. [4]
+
+A rollup (a layer 2 system that processes transactions on top of Ethereum) zk-EVM proves a state transition produced by executing a **batch** of transactions. A **state root** is a cryptographic summary of account balances and contract state. Public inputs can include the pre-execution and post-execution state roots and transaction data. The witness can include the sequence of instructions and intermediate values at each step. The proof checks that the instructions execute in the proper order and that each state update follows the EVM rules. [4][5]
+
+An EVM **opcode** is a machine instruction that the EVM executes directly. Its execution state includes a **stack**, which temporarily holds values; **memory**, which is used only during execution; and **storage**, which persists across executions. An **interpreter** is a program that reads instructions written for another machine and executes them according to their meaning. A **virtual machine** is a software-defined computer with its own instruction set and execution state. A **zkVM** is a virtual machine whose program executions can be proved with a zero-knowledge proof system.
+
+There are two common approaches to a zk-EVM implementation. One translates the behavior of each EVM opcode directly into constraints. The other runs an EVM interpreter on a general-purpose zkVM and proves that execution. The first makes the correspondence between EVM instructions and constraints explicit. The second adds a layer of zkVM instructions to prove. Both still require checking that the EVM implementation corresponds to the EVM specification. [5][6]
+
+Scroll’s documentation identifies OpenVM, a general-purpose zkVM, as its current proving system. OpenVM uses **RISC-V**, an open processor instruction-set standard. This is an example of the second approach. Implementations evolve, so an individual product must not be mistaken for the definition of a zk-EVM as a whole. [5]
+
+| Proof architecture | What becomes constrained | Main correctness check |
+| --- | --- | --- |
+| Direct EVM-instruction constraints | Each opcode’s updates to the stack, memory, and storage | Each instruction behaves correctly and state is carried consistently between instructions |
+| Interpreter on a general-purpose zkVM | Each step of the interpreter and zkVM | The interpreter decodes and executes instructions according to the EVM specification |
+
+An **execution client** is the software that processes Ethereum blocks and transactions on a node. This distinction maps to the abstraction levels in Section 6.1. The EVM specification, execution client or interpreter, circuit or execution-trace constraints, and proof system must be connected in order. The mathematical constraints can use representations such as R1CS or AIR from this session. The proof system guarantees that an execution satisfying the implemented constraints exists. Whether those constraints correctly represent the EVM specification must be checked separately through specification review, edge-case analysis, and implementation verification.
+
+Also distinguish rollup proofs from zk-EVM proofs for Ethereum’s own base-layer (layer 1) blocks. The former usually prove a rollup transaction batch and its state update. The latter aim to prove Ethereum block execution itself, replacing each node’s re-execution of all transactions with proof verification. A 2025 Ethereum Foundation design proposal discusses verifying multiple proofs from different zkVMs, each proving the execution of a different client. Ethereum’s roadmap, updated November 20, 2026, says L1 block proving remains under research and is not yet integrated into production clients. [6], [7]
+
 ## Recap and next session
 
 Today we expressed the same computation through different constraints. Review what the translation preserved and what became easier to check.
@@ -488,6 +509,14 @@ In Session 5, we examine how to treat these polynomial representations as codes 
 [2] Gennaro, Gentry, Parno, Raykova, “[Quadratic Span Programs and Succinct NIZKs without PCPs](https://eprint.iacr.org/2012/215),” EUROCRYPT 2013 (the original QAP paper) — public IACR ePrint version, 2012/215; [PDF](https://eprint.iacr.org/2012/215.pdf).
 
 [3] Ben-Sasson et al., “[Scalable, transparent, and post-quantum secure computational integrity](https://eprint.iacr.org/2018/046),” 2018 (a systematic formulation of AIR) — IACR ePrint; [PDF](https://eprint.iacr.org/2018/046.pdf).
+
+[4] ethereum.org, “[Zero-knowledge rollups](https://ethereum.org/developers/docs/scaling/zk-rollups/),” accessed December 13, 2026 — explanation of rollup state transitions, public inputs, and proving EVM instructions.
+
+[5] Scroll Documentation, “[zkEVM Overview](https://docs.scroll.io/en/technology/zkevm/zkevm-overview/),” accessed December 13, 2026 — explanation of EVM execution traces and instruction-level checks.
+
+[6] Ethereum Foundation, “[Shipping an L1 zkEVM #1: Realtime Proving](https://blog.ethereum.org/en/2025/07/10/realtime-proving),” July 10, 2025 — design proposal for proving L1 block execution with multiple zkVMs.
+
+[7] ethereum.org, “[zkEVM for L1 block verification](https://ethereum.org/roadmap/zkevm/),” last updated November 20, 2026 — distinction between L1 block proving and rollup zk-EVMs, with research status.
 
 ## Suggested classroom questions
 
