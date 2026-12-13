@@ -1512,7 +1512,7 @@ export const diagrams = {
       "Open v₀: v₀ + sibling h₁ + right-subtree hash → recompute root"
     ]
   },
-  "09-1": {
+  "09-2": {
     "section": "2.2",
     "type": "sequence",
     "title": [
@@ -1547,63 +1547,27 @@ export const diagrams = {
       }
     ]
   },
-  "09-2": {
-    "section": "3.1",
-    "type": "matrix",
+  "09-1": {
+    "section": "1.2",
+    "type": "sequence",
     "title": [
-      "ランダムオラクル：新しい入力には乱数，同じ入力には同じ値",
-      "Random oracle: fresh input, random answer; repeated input, same answer"
+      "対話型プロトコル：コミット・チャレンジ・応答",
+      "Interactive protocol: commitment, challenge, response"
     ],
     "note": [
-      "小さな出力の説明例．実際の安全性解析では十分な出力長と問い合わせ回数を考える．異なる入力に同じ出力が出る可能性もある．",
-      "Illustrative short outputs. Security analysis uses an appropriate output length and query bound. Different inputs can still receive the same answer."
+      "一般的な公開コイン型の3メッセージ構造を示す．検証者はコミットメントを受け取ってからチャレンジを選ぶ．Schnorr識別プロトコルはこの形をとる．FRIは複数ラウンドのIOPであり，単純な3メッセージ・プロトコルではない．",
+      "This shows the general three-message structure of a public-coin protocol. The verifier chooses a challenge after receiving the commitment. Schnorr identification has this form. FRI is a multi-round IOP, not a simple three-message protocol."
     ],
-    "headers": [
-      [
-        "問い合わせ",
-        "Query"
-      ],
-      [
-        "入力",
-        "Input"
-      ],
-      [
-        "応答",
-        "Answer"
-      ],
-      [
-        "処理",
-        "Action"
-      ]
-    ],
-    "rows": [
-      [
-        "1",
-        "a",
-        "0110",
-        [
-          "一様に選び記憶",
-          "Choose uniformly and store"
+    "panels": [
+      {
+        "title": ["証明者と検証者の対話", "The prover–verifier exchange"],
+        "steps": [
+          ["right", ["第1メッセージ：コミットメント t", "Message 1: commitment t"]],
+          ["left", ["第2メッセージ：チャレンジ c を選んで送る", "Message 2: choose and send challenge c"]],
+          ["right", ["第3メッセージ：応答 s", "Message 3: response s"]],
+          ["v", ["公開入力 x と記録 (t, c, s) を検査する", "Check public input x and transcript (t, c, s)"]]
         ]
-      ],
-      [
-        "2",
-        "b",
-        "1011",
-        [
-          "新たに選び記憶",
-          "Choose a fresh answer and store"
-        ]
-      ],
-      [
-        "3",
-        "a",
-        "0110",
-        [
-          "記憶した値を返す",
-          "Return the stored answer"
-        ]
-      ]
+      }
     ]
   },
   "09-3": {

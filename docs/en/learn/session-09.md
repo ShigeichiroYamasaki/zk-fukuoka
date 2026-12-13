@@ -16,7 +16,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: October 18, 2026
+Last updated: December 13, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 9 in the syllabus](./#session-9) · [Session 9 exercises](../exercises/session-09)
 
@@ -48,6 +48,10 @@ Consider placing a proof on a blockchain. It is easier for each participant to i
 
 Schnorr uses commitment, challenge, and response. FRI also fixes tables before random challenges, but the complete protocol is a multi-round IOP rather than simply a three-message Σ-protocol. The common feature is issuing random challenges after preceding messages in a public-coin exchange.
 
+The next figure shows the basic order, which also appears in Schnorr identification. The prover first sends a commitment; only after receiving it does the verifier choose a challenge. The prover responds to that challenge, and the verifier checks the transcript.
+
+<StudyDiagram id="09-1" en />
+
 ---
 
 ## 2. The Fiat–Shamir transform
@@ -68,7 +72,7 @@ The prover is not the only party computing this cryptographic hash function. The
 
 The prover can choose commitments and inspect the outputs of the cryptographic hash function, so it is inaccurate to say it cannot search for favorable values. We need to bound the probability of producing an invalid proof even after an efficient adversary makes repeated attempts. One-wayness alone does not give this conclusion. ROM makes queries and success probabilities explicit for analysis.
 
-<StudyDiagram id="09-1" en />
+<StudyDiagram id="09-2" en />
 
 Conceptual overview. Encode public inputs, protocol identifiers and the prior transcript unambiguously. One-wayness of the cryptographic hash function alone does not establish security.
 
