@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { diagrams } from './studyDiagrams';
+import ProtocolSequenceDiagram from './ProtocolSequenceDiagram.vue';
 const props = defineProps({ id: String, number: String, en: Boolean });
 const d = computed(() => diagrams[props.id]);
 const tx = value => {
@@ -44,19 +45,33 @@ const rsPanelTop = panelIndex => 78 + panelIndex * 260;
 const rsPanelBottom = panelIndex => rsPanelTop(panelIndex) + 150;
 const rsPointX = (_panelIndex, x, seriesIndex) => 72 + x * 60 + (seriesIndex === 0 ? -3 : 3);
 const rsPointY = (value, panelIndex) => rsPanelBottom(panelIndex) - value * 25;
-const oracleEventGap = (event, next) => {
- if (event.kind === 'fix' && next.kind === 'challenge') return 60;
- if (event.kind === 'query' && next.kind === 'challenge') return 82;
- if (event.kind === 'fix' && next.kind === 'query') return 54;
- if (event.kind === 'query' && next.kind === 'verify') return 80;
- if (event.kind === 'challenge' && next.kind === 'fix') return 52;
- return 48;
-};
-const oracleEventY = index => 88 + d.value.events.slice(0, index).reduce((position, event, eventIndex) => position + oracleEventGap(event, d.value.events[eventIndex + 1]), 0);
-const oracleSequenceHeight = computed(() => {
- const events = d.value?.events ?? [];
- return events.length ? oracleEventY(events.length - 1) + 45 : 160;
+const twoPartySequenceActors = [
+ {name:['証明者 P','Prover P'],short:['P','P']},
+ {name:['検証者 V','Verifier V'],short:['V','V']},
+];
+const sequenceEvents = panel => panel.steps.map(([kind, label]) => {
+ if (kind === 'right') return {kind:'message',from:0,to:1,label};
+ if (kind === 'left') return {kind:'message',from:1,to:0,label};
+ return {kind:'action',actor:kind === 'p' ? 0 : 1,label};
 });
+const oracleShortNames = [
+ ['P','P'],
+ ['評価表','table'],
+ ['V','V'],
+];
+const oracleActors = computed(() => (d.value?.actors ?? []).map((name, index) => ({
+ name,
+ short: oracleShortNames[index] ?? name,
+})));
+const oracleProtocolEvents = computed(() => (d.value?.events ?? []).flatMap(event => {
+ if (event.kind === 'fix') return [{kind:'message',from:0,to:1,label:event.table,detail:event.label}];
+ if (event.kind === 'challenge') return [{kind:'message',from:2,to:0,label:event.label}];
+ if (event.kind === 'query') return [
+  {kind:'message',from:2,to:1,label:event.query},
+  {kind:'message',from:1,to:2,label:event.result},
+ ];
+ return [{kind:'action',actor:2,label:event.label}];
+}));
 </script>
 <template>
  <figure class="study-diagram" :class="{'study-diagram-qap': d.type === 'qap-example'}" :id="`figure-${number || id}`" :aria-labelledby="`caption-${number || id}`">
@@ -179,104 +194,12 @@ const oracleSequenceHeight = computed(() => {
    <div class="sd-shared">{{ tx(d.bottom) }}</div>
   </template>
   <template v-else-if="d.type === 'oracle-sequence'">
-   <div class="sd-oracle-sequence-desktop">
-    <svg class="sd-oracle-sequence-svg" :viewBox="`0 0 680 ${oracleSequenceHeight}`" role="img" :aria-label="tx(d.title)">
-     <defs>
-      <marker :id="`oracle-arrow-${id}`" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-       <path d="M0,0 L10,5 L0,10 z" />
-      </marker>
-      <marker :id="`oracle-result-arrow-${id}`" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-       <path class="sd-oracle-result-head" d="M0,0 L10,5 L0,10 z" />
-      </marker>
-     </defs>
-     <g class="sd-oracle-participants">
-      <rect x="20" y="18" width="140" height="42" rx="8" />
-      <rect x="240" y="18" width="200" height="42" rx="8" />
-      <rect x="520" y="18" width="140" height="42" rx="8" />
-      <text x="90" y="45" text-anchor="middle">{{ tx(d.actors[0]) }}</text>
-      <text x="340" y="45" text-anchor="middle">{{ tx(d.actors[1]) }}</text>
-      <text x="590" y="45" text-anchor="middle">{{ tx(d.actors[2]) }}</text>
-     </g>
-     <g class="sd-oracle-lifelines">
-      <line x1="90" x2="90" y1="60" :y2="oracleSequenceHeight - 8" />
-      <line x1="340" x2="340" y1="60" :y2="oracleSequenceHeight - 8" />
-      <line x1="590" x2="590" y1="60" :y2="oracleSequenceHeight - 8" />
-     </g>
-     <g v-for="(event, index) in d.events" :key="index" class="sd-oracle-event">
-      <template v-if="event.kind === 'fix'">
-       <text class="sd-oracle-event-label" x="340" :y="oracleEventY(index) - 8" text-anchor="middle">{{ tx(event.label) }}</text>
-       <line class="sd-oracle-message" x1="160" x2="260" :y1="oracleEventY(index) + 26" :y2="oracleEventY(index) + 26" :marker-end="`url(#oracle-arrow-${id})`" />
-      </template>
-      <template v-else-if="event.kind === 'challenge'">
-       <text class="sd-oracle-event-label" x="505" :y="oracleEventY(index) + 8" text-anchor="middle">{{ tx(event.label) }}</text>
-       <line class="sd-oracle-message" x1="520" x2="160" :y1="oracleEventY(index) + 22" :y2="oracleEventY(index) + 22" :marker-end="`url(#oracle-arrow-${id})`" />
-      </template>
-      <template v-else-if="event.kind === 'query'">
-       <line class="sd-oracle-query" x1="520" x2="420" :y1="oracleEventY(index) + 28" :y2="oracleEventY(index) + 28" :marker-end="`url(#oracle-arrow-${id})`" />
-       <text class="sd-oracle-query-label" x="505" :y="oracleEventY(index) + 15" text-anchor="middle">{{ tx(event.query) }}</text>
-       <line class="sd-oracle-result" x1="420" x2="520" :y1="oracleEventY(index) + 40" :y2="oracleEventY(index) + 40" :marker-end="`url(#oracle-result-arrow-${id})`" />
-       <text class="sd-oracle-query-label" x="505" :y="oracleEventY(index) + 56" text-anchor="middle">{{ tx(event.result) }}</text>
-      </template>
-      <template v-else-if="event.kind === 'verify'">
-       <rect class="sd-oracle-decision" x="520" :y="oracleEventY(index) - 13" width="140" height="50" rx="10" />
-       <text class="sd-oracle-decision-label" x="590" :y="oracleEventY(index) + 17" text-anchor="middle">{{ tx(event.label) }}</text>
-      </template>
-      <g v-if="event.table" class="sd-oracle-table" :transform="`translate(260 ${oracleEventY(index) + 4})`">
-       <rect width="160" height="42" rx="5" />
-       <line x1="0" x2="160" y1="18" y2="18" />
-       <line x1="0" x2="160" y1="30" y2="30" />
-       <line x1="53" x2="53" y1="18" y2="42" />
-       <line x1="106" x2="106" y1="18" y2="42" />
-       <text x="80" y="14" text-anchor="middle">{{ tx(event.table) }}</text>
-      </g>
-     </g>
-    </svg>
-   </div>
-   <div class="sd-oracle-sequence-mobile" :aria-label="tx(d.title)">
-    <div class="sd-oracle-mobile-legend">
-     <span><strong>P</strong> {{ tx(d.actors[0]) }}</span>
-     <span><strong>表</strong> {{ tx(d.actors[1]) }}</span>
-     <span><strong>V</strong> {{ tx(d.actors[2]) }}</span>
-    </div>
-    <ol class="sd-oracle-mobile-events">
-     <li v-for="(event, index) in d.events" :key="index" class="sd-oracle-mobile-event">
-      <span class="sd-oracle-mobile-step">{{ index + 1 }}</span>
-      <div class="sd-oracle-mobile-route">
-       <template v-if="event.kind === 'fix'">
-        <span class="sd-oracle-mobile-actor">P</span><span class="sd-oracle-mobile-arrow">→</span>
-        <span class="sd-oracle-mobile-table"><strong>{{ tx(event.table) }}</strong><i></i><i></i><i></i><i></i><i></i><i></i></span>
-       </template>
-       <template v-else-if="event.kind === 'challenge'">
-        <span class="sd-oracle-mobile-actor">V</span><span class="sd-oracle-mobile-arrow">→</span><span class="sd-oracle-mobile-actor">P</span>
-       </template>
-       <template v-else-if="event.kind === 'query'">
-        <span class="sd-oracle-mobile-actor">V</span><span class="sd-oracle-mobile-arrow">→</span>
-        <span class="sd-oracle-mobile-table"><strong>{{ tx(event.table) }}</strong><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="sd-oracle-mobile-arrow">↔</span><span class="sd-oracle-mobile-actor">V</span>
-       </template>
-       <template v-else>
-        <span class="sd-oracle-mobile-actor">V</span><span class="sd-oracle-mobile-decision">{{ tx(event.label) }}</span>
-       </template>
-      </div>
-      <p v-if="event.kind === 'query'">{{ tx(event.query) }}<br>{{ tx(event.result) }}</p>
-      <p v-else-if="event.kind !== 'verify'">{{ tx(event.label) }}</p>
-     </li>
-    </ol>
-   </div>
+   <ProtocolSequenceDiagram :actors="oracleActors" :events="oracleProtocolEvents" :en="en" :aria-label="tx(d.title)" />
   </template>
   <template v-else-if="d.type === 'sequence'">
    <section v-for="panel in d.panels" :key="tx(panel.title)" class="sd-sequence">
     <h4>{{ tx(panel.title) }}</h4>
-    <div class="sd-sequence-lanes">
-     <strong>{{ en ? 'Prover P' : '証明者 P' }}</strong>
-     <strong>{{ en ? 'Verifier V' : '検証者 V' }}</strong>
-    </div>
-    <ol class="sd-sequence-steps">
-     <li v-for="([kind, label], index) in panel.steps" :key="index" :class="'sd-sequence-' + kind" :style="{ gridRow: index + 1 }">
-      <span v-if="kind === 'right'">P → V · </span><span v-else-if="kind === 'left'">V → P · </span>
-      <span v-else>{{ kind === 'p' ? 'P' : 'V' }} · </span>{{ tx(label) }}
-     </li>
-    </ol>
+    <ProtocolSequenceDiagram :actors="twoPartySequenceActors" :events="sequenceEvents(panel)" :en="en" :aria-label="tx(panel.title)" />
    </section>
   </template>
   <template v-else-if="d.type === 'flow'">
@@ -515,46 +438,6 @@ figcaption,caption{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;lin
 .sd-flow-vertical .sd-formula{white-space:nowrap;overflow-x:auto;overflow-wrap:normal}
 .sd-sequence{margin:20px 0}
 .sd-sequence h4{margin:0 0 12px}
-.sd-sequence-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center}
-.sd-sequence .sd-sequence-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none;background:linear-gradient(var(--sd-line),var(--sd-line)) 25%/1px 100% no-repeat,linear-gradient(var(--sd-line),var(--sd-line)) 75%/1px 100% no-repeat}
-.sd-sequence-steps li{grid-column:1/-1;margin:0;padding:6px 8px;text-align:center;background:var(--sd-tint);border:1px solid var(--sd-line);border-radius:8px;overflow-wrap:anywhere}
-.sd-sequence-steps .sd-sequence-p,.sd-sequence-steps .sd-sequence-v{grid-column:1;background:var(--sd-card)}
-.sd-sequence-steps .sd-sequence-v{grid-column:2}
-.sd-sequence-steps span{white-space:nowrap;color:var(--sd-accent);font-weight:700}
-.sd-oracle-sequence-desktop{margin:12px 0 4px}
-.sd-oracle-sequence-svg{display:block;width:100%;height:auto;color:var(--sd-ink);font:15px/1.4 var(--vp-font-family-base)}
-.sd-oracle-participants rect{fill:var(--sd-tint);stroke:var(--sd-line);stroke-width:1.5}
-.sd-oracle-participants text{fill:var(--sd-ink);font-size:15px;font-weight:700}
-.sd-oracle-lifelines line{stroke:var(--sd-line);stroke-width:1.5;stroke-dasharray:5 6}
-.sd-oracle-message,.sd-oracle-query,.sd-oracle-result{fill:none;stroke-width:2}
-.sd-oracle-message{stroke:var(--sd-accent)}
-.sd-oracle-query{stroke:var(--sd-accent);stroke-dasharray:5 4}
-.sd-oracle-result{stroke:var(--sd-muted)}
-.sd-oracle-sequence-svg marker path{fill:var(--sd-accent)}
-.sd-oracle-sequence-svg marker .sd-oracle-result-head{fill:var(--sd-muted)}
-.sd-oracle-event-label,.sd-oracle-decision-label{fill:var(--sd-ink);font-size:15px}
-.sd-oracle-query-label{fill:var(--sd-ink);font-size:13px}
-.sd-oracle-decision{fill:var(--sd-tint);stroke:var(--sd-accent);stroke-width:1.5}
-.sd-oracle-decision-label{font-weight:700}
-.sd-oracle-table rect{fill:var(--sd-card);stroke:var(--sd-accent);stroke-width:1.5}
-.sd-oracle-table line{stroke:var(--sd-line);stroke-width:1}
-.sd-oracle-table text{fill:var(--sd-ink);font-size:13px;font-weight:700}
-.sd-oracle-sequence-mobile{display:none}
-.sd-oracle-mobile-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;text-align:center;font-size:12px}
-.sd-oracle-mobile-legend span{padding:7px 4px;border:1px solid var(--sd-line);border-radius:8px;background:var(--sd-tint)}
-.sd-oracle-mobile-legend strong{display:inline-block;margin-right:4px;color:var(--sd-accent)}
-.sd-oracle-mobile-events{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.sd-oracle-mobile-event{position:relative;padding:10px 12px 10px 42px;border:1px solid var(--sd-line);border-radius:10px;background:var(--sd-card)}
-.sd-oracle-mobile-step{position:absolute;top:10px;left:10px;display:grid;width:24px;height:24px;place-items:center;border-radius:50%;background:var(--sd-tint);color:var(--sd-accent);font-weight:700}
-.sd-oracle-mobile-route{display:flex;min-height:38px;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.sd-oracle-mobile-actor{display:inline-grid;min-width:32px;height:30px;place-items:center;border:1px solid var(--sd-line);border-radius:7px;background:var(--sd-tint);font-weight:700}
-.sd-oracle-mobile-arrow{color:var(--sd-accent);font-size:20px;font-weight:700}
-.sd-oracle-mobile-table{display:grid;grid-template-columns:repeat(3,12px);gap:2px;padding:5px 7px;border:1px solid var(--sd-accent);border-radius:5px;background:var(--sd-card)}
-.sd-oracle-mobile-table strong{grid-column:1/-1;max-width:210px;overflow-wrap:anywhere;text-align:center;font-size:12px}
-.sd-oracle-mobile-table i{width:12px;height:5px;border:1px solid var(--sd-line);border-radius:1px}
-.sd-oracle-mobile-event p{margin:7px 0 0!important;text-align:center;font-size:14px;line-height:1.55}
-.sd-oracle-mobile-decision{padding:7px 10px;border:1px solid var(--sd-accent);border-radius:8px;background:var(--sd-tint);font-size:14px;font-weight:700}
-@media(max-width:700px){.sd-oracle-sequence-desktop{display:none}.sd-oracle-sequence-mobile{display:block}}
 .sd-rs-distance{margin-top:18px;padding:16px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-rs-distance>strong{display:block;margin-bottom:6px;font-size:16px}.sd-rs-distance>p{margin:0 0 12px!important;font-size:14px;line-height:1.65}.sd-rs-distance-table{min-width:640px}.sd-rs-distance-table th:first-child{min-width:180px}.sd-rs-distance-table th,.sd-rs-distance-table td{text-align:center}.sd-rs-distance-table tbody th{text-align:left}.sd-rs-distance-table small{display:block;color:var(--sd-muted);font-size:11px;line-height:1.35}.sd-rs-distance-equal{background:var(--sd-tint)!important}.sd-rs-distance-different{background:#fff0d9!important}.sd-rs-distance-compare strong{font-size:18px}.sd-rs-distance-result{margin:12px 0 0!important;padding:10px 12px;border-left:4px solid var(--sd-accent);background:var(--sd-tint);font-weight:600}:global(.dark) .sd-rs-distance-different{background:#503a22!important}
 .sd-qap-example{display:grid;gap:0}.sd-qap-card{padding:15px 17px;background:var(--sd-card);border:1px solid var(--sd-line);border-radius:12px}.sd-qap-card>strong{display:block;font-size:16px}.sd-qap-card>p{margin:6px 0 0!important;font-size:14px;line-height:1.65}.sd-qap-assignment{border:2px solid var(--sd-accent)}.sd-qap-assignment code{display:block;margin-top:8px;font-size:16px;font-weight:700}.sd-qap-arrow{text-align:center;color:var(--sd-accent);font-size:22px;line-height:1.5}.sd-qap-table-wrap{margin-top:10px;overflow-x:auto}.sd-qap-table{min-width:620px}.sd-qap-table th,.sd-qap-table td{text-align:center;white-space:nowrap}.sd-qap-table tbody th{text-align:left}.sd-qap-polynomials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.sd-qap-polynomials>div{display:grid;gap:5px;justify-items:center;padding:10px;background:var(--sd-tint);border-radius:8px}.sd-qap-polynomials code{font-size:15px;font-weight:700}.sd-qap-equations{display:grid;gap:7px;margin-top:10px}.sd-qap-equations code{padding:8px 10px;background:var(--sd-tint);border-radius:7px;text-align:center;font-size:18px;overflow-wrap:anywhere}.sd-qap-conclusion{border-color:var(--sd-accent);border-width:2px}.sd-qap-conclusion>strong{font-size:18px}.sd-qap-conclusion>p{font-weight:650}:deep(.sd-qap-equations code sub){font-size:.72em;vertical-align:sub}@media(max-width:700px){.sd-qap-polynomials{grid-template-columns:1fr}.sd-qap-equations code{font-size:16px}}
 .sd-qap-mobile-constraints{display:none}

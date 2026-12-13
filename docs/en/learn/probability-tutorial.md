@@ -1,8 +1,12 @@
+<script setup>
+import ProbabilityProtocolComparison from "../../.vitepress/theme/ProbabilityProtocolComparison.vue";
+</script>
+
 # Probability: foundations for learning ZK
 
 Author: Shigeichiro Yamasaki  
 Created: September 29, 2026  
-Last updated: December 8, 2026
+Last updated: December 13, 2026
 
 Understanding a zero-knowledge proof (a way to check a statement without revealing the secret information behind it) requires specifying what is random, what information each party sees, and when each random choice is made. This page begins with events and random variables, then develops probability distributions, conditional probability, independence, the order of random choices in protocols, expectation, and probability inequalities. It explains how a procedure that tries to tell two probability distributions apart (a distinguisher) is evaluated by comparing its output probabilities, both theoretically and through sample experiments. This leads to comparing the verifier’s record of a real interaction with a record generated without the secret information. The final sections apply these ideas to randomized checks and to limiting the chance that a false statement is accepted.
 
@@ -278,6 +282,11 @@ This order alone does not prove protocol security. The analysis must also establ
 Conversely, if the prover can choose its first message after seeing the challenge, it may be able to construct a matching record without a witness. Many standard interactive-proof simulators exploit this by choosing the challenge first and constructing the rest of the record afterward (an example appears at the end of Section 6). The order of choices is useful both for soundness (preventing cheating) and for zero-knowledge (protecting secrets).
 
 When writing a probability, state, for example, the challenge distribution conditioned on a fixed first message, or the probability that a false statement is accepted over both verifier randomness and the cheating prover’s randomness $R_A$. The order of choices connects conditional probability and independence with the information available to an adversary. Keep asking “what was fixed first, and what could each party see before choosing?” when reading later sections on randomized checks and soundness error.
+
+<figure class="protocol-experiment-figure">
+<figcaption>Figure 4-1: Interactive proofs and the Fiat–Shamir transform shown as sequence diagrams. After the transform, the challenge is no longer exchanged; both prover and verifier derive it from the same input.</figcaption>
+<ProbabilityProtocolComparison :en="true" />
+</figure>
 
 ## 5. Expectation and probability inequalities
 

@@ -1,8 +1,12 @@
+<script setup>
+import ProbabilityProtocolComparison from "../.vitepress/theme/ProbabilityProtocolComparison.vue";
+</script>
+
 # 確率論：ZKを学ぶための基礎チュートリアル
 
 著者：山崎重一郎  
 作成日：2026年9月29日  
-最終更新日：2026年12月8日
+最終更新日：2026年12月13日
 
 ゼロ知識証明（秘密の情報を明かさずに，証明者が提示した命題の正しさを検証者に確かめさせる仕組み）を理解するには，確率を何について測るのか，誰がどの情報を見て乱数を選ぶのかを明確にする必要がある．本ページでは，事象と確率変数から始め，確率分布の表し方，条件付き確率・独立性，プロトコルにおける乱数の選択順序，期待値と確率不等式を順に扱う．さらに，二つの確率分布を見分けようとする手続き（識別器）と，その出力確率の差を，理論と標本実験の両面から説明する．この考え方を，実際の検証者の観測記録と，秘密情報を使わずに作った記録を比較する方法につなぐ．最後に，ランダム検査や，誤った命題が受理される確率を抑える方法への応用を確認する．
 
@@ -338,50 +342,8 @@ Fiat–Shamir変換では，検証者のチャレンジを，先行するメッ�
 どのメッセージを入力に含めるか，証明者が問い合わせをどう選べるかが安全性に関わる．
 
 <figure class="protocol-experiment-figure">
-<svg viewBox="0 0 900 438" role="img" aria-labelledby="protocol-experiment-title protocol-experiment-desc" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px">
-  <title id="protocol-experiment-title">対話型証明とFiat–Shamir変換を確率実験として見る</title>
-  <desc id="protocol-experiment-desc">上段は証明者と検証者が乱数を使ってメッセージ，チャレンジ，応答を交換する対話型証明で，検証者のビューを記録する．下段も同じ二者を左右に置き，証明者がチャレンジをハッシュで計算して応答を含む証明を送り，検証者がチャレンジを再計算して検査するFiat–Shamir変換を表す．チャレンジ自体の往復はない．</desc>
-  <defs>
-    <marker id="protocol-exp-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#344054"/></marker>
-    <marker id="protocol-exp-arrow-blue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,4 L0,8 z" fill="#1769aa"/></marker>
-  </defs>
-  <rect x="1" y="1" width="898" height="436" rx="14" fill="#fff" stroke="#cbd5e1"/>
-  <text x="24" y="32" font-size="18" font-weight="700" fill="#101828">二つの確率実験：乱数を誰が使い，記録に何が残るか</text>
-  <rect x="20" y="48" width="860" height="170" rx="10" fill="#f3f8ff" stroke="#b8d3f0"/>
-  <text x="38" y="74" font-size="16" font-weight="700" fill="#174a7e">対話型証明</text>
-  <rect x="62" y="91" width="180" height="55" rx="8" fill="#fff" stroke="#4b83b5" stroke-width="2"/>
-  <text x="152" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#172b4d">証明者 P(x,w; R_P)</text>
-  <text x="152" y="134" text-anchor="middle" font-size="13" fill="#344054">乱数 R_P を使う</text>
-  <rect x="658" y="91" width="180" height="55" rx="8" fill="#fff" stroke="#4b83b5" stroke-width="2"/>
-  <text x="748" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#172b4d">検証者 V(x; R_V)</text>
-  <text x="748" y="134" text-anchor="middle" font-size="13" fill="#344054">独立な乱数 R_V を使う</text>
-  <line x1="244" y1="103" x2="652" y2="103" stroke="#344054" stroke-width="2" marker-end="url(#protocol-exp-arrow)"/>
-  <text x="448" y="96" text-anchor="middle" font-size="14" fill="#172b4d">最初のメッセージ M</text>
-  <line x1="656" y1="126" x2="248" y2="126" stroke="#1769aa" stroke-width="2" marker-end="url(#protocol-exp-arrow-blue)"/>
-  <text x="452" y="145" text-anchor="middle" font-size="14" fill="#174a7e">チャレンジ C</text>
-  <line x1="244" y1="162" x2="652" y2="162" stroke="#344054" stroke-width="2" marker-end="url(#protocol-exp-arrow)"/>
-  <text x="448" y="181" text-anchor="middle" font-size="14" fill="#172b4d">応答 Z</text>
-  <rect x="276" y="187" width="350" height="23" rx="6" fill="#e7f2e8" stroke="#9bc5a0"/>
-  <text x="451" y="204" text-anchor="middle" font-size="13" fill="#245b2a">記録するビュー V=(x, R_V, M, C, Z, 判定)</text>
-
-  <rect x="20" y="232" width="860" height="187" rx="10" fill="#f7f5ff" stroke="#c9b9ed"/>
-  <text x="38" y="258" font-size="16" font-weight="700" fill="#563b8c">Fiat–Shamir変換後（非対話型）</text>
-  <rect x="62" y="278" width="180" height="65" rx="8" fill="#fff" stroke="#8e75c2" stroke-width="2"/>
-  <text x="152" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#35245f">証明者 P</text>
-  <text x="152" y="315" text-anchor="middle" font-size="11" fill="#344054">Mを作り，C=H(識別情報,x,M)</text>
-  <text x="152" y="333" text-anchor="middle" font-size="12" fill="#344054">乱数 R_P で応答 Z を計算</text>
-  <rect x="658" y="278" width="180" height="61" rx="8" fill="#fff" stroke="#8e75c2" stroke-width="2"/>
-  <text x="748" y="296" text-anchor="middle" font-size="14" font-weight="700" fill="#35245f">検証者 V</text>
-  <text x="748" y="315" text-anchor="middle" font-size="11" fill="#344054">同じ C=H(識別情報,x,M) を再計算</text>
-  <text x="748" y="333" text-anchor="middle" font-size="12" fill="#344054">証明 π=(M,Z) を検査</text>
-  <line x1="244" y1="311" x2="652" y2="311" stroke="#344054" stroke-width="2" marker-end="url(#protocol-exp-arrow)"/>
-  <rect x="353" y="280" width="190" height="24" rx="6" fill="#f7f5ff"/>
-  <text x="448" y="297" text-anchor="middle" font-size="13" font-weight="700" fill="#35245f">証明 π=(M,Z)</text>
-  <rect x="43" y="361" width="806" height="39" rx="7" fill="#fff" stroke="#c9b9ed"/>
-  <text x="446" y="378" text-anchor="middle" font-size="13" fill="#35245f">証明者は M から C を計算して応答 Z を作る．検証者は同じ入力から C を再計算する</text>
-  <text x="446" y="394" text-anchor="middle" font-size="12" fill="#5b6472">C の往復はない．ROMで解析するときは，Hを一貫したランダムオラクルとしてモデル化する</text>
-</svg>
-<figcaption>図 4-1：対話型証明と同じく証明者・検証者を左右に置いて比較する．Fiat–Shamir変換後は，証明者がハッシュから得たチャレンジを使って応答を計算し，その応答を含む証明を送る．検証者もチャレンジを再計算するため，チャレンジの往復はない．</figcaption>
+<figcaption>図 4-1：対話型証明と Fiat–Shamir変換をシーケンス図で比較する．変換後はチャレンジの往復がなく，証明者と検証者が同じ入力から同じチャレンジを計算する．</figcaption>
+<ProbabilityProtocolComparison />
 </figure>
 
 対話型の場合，ビューを作る確率実験には証明者と検証者それぞれの乱数が入る．Fiat–Shamir変換後は検証者からのチャレンジ送信がなくなり，証明者が作る証明と暗号学的ハッシュ関数の出力が検証を決める．ただし，変換しただけで安全性が自動的に保証されるわけではない．安全性の議論では，プロトコル固有の条件や，ランダムオラクルモデル（ROM）などの解析モデルを明示する．

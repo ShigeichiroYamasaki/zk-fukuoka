@@ -1,4 +1,6 @@
 <script setup>
+import ArithmeticCircuitGraph from './ArithmeticCircuitGraph.vue';
+
 const props = defineProps({ en: Boolean });
 const t = (english, japanese) => props.en ? english : japanese;
 </script>
@@ -27,54 +29,7 @@ const t = (english, japanese) => props.en ? english : japanese;
       <div class="down-arrow" aria-hidden="true">↓</div>
       <section class="card circuit-card">
         <b>{{ t('Arithmetic circuit: gates compute and wires carry values', '算術回路：ゲートが計算し，ワイヤが値を運ぶ') }}</b>
-        <div class="svg-scroll" :aria-label="t('Arithmetic-circuit diagram fitted to the screen width', '画面幅に合わせた算術回路図')">
-          <svg class="circuit-svg" viewBox="0 0 420 470" role="img" :aria-label="t('The witness a=3 feeds two multiplication gates. Their intermediate auxiliary values are t=9 and s=27; an addition gate then computes public output y=35.', 'ウィットネス a=3 を二つの乗算ゲートへ送り，補助値 t=9 と s=27 を経て，加算ゲートで公開出力 y=35 を計算する．')">
-            <defs>
-              <marker id="path-arrow-circuit" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-                <path d="M0 0 L8 4 L0 8 Z" class="arrow-head" />
-              </marker>
-            </defs>
-            <g class="nodes">
-              <rect x="120" y="5" width="140" height="52" rx="8" class="input-node" />
-              <circle cx="190" cy="125" r="24" class="gate-node" />
-              <circle cx="190" cy="229" r="24" class="gate-node" />
-              <rect x="130" y="337" width="120" height="48" rx="8" class="gate-node" />
-              <rect x="140" y="425" width="100" height="36" rx="8" class="input-node" />
-            </g>
-            <g class="wires">
-              <path d="M190 57 V70" />
-              <path d="M190 70 H180 V103" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 70 H200 V103" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 70 H360 V361 H250" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 149 V205" marker-end="url(#path-arrow-circuit)" />
-              <path d="M360 229 H214" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 253 V337" marker-end="url(#path-arrow-circuit)" />
-              <path d="M54 361 H130" marker-end="url(#path-arrow-circuit)" />
-              <path d="M190 385 V425" marker-end="url(#path-arrow-circuit)" />
-            </g>
-            <g class="junctions">
-              <circle cx="190" cy="70" r="3.5" />
-              <circle cx="360" cy="229" r="3.5" />
-            </g>
-            <g class="wire-labels math">
-              <text x="204" y="178">t = 9</text>
-              <text x="204" y="196" class="value-kind">{{ t('auxiliary value', '補助値') }}</text>
-              <text x="204" y="286">s = 27</text>
-              <text x="204" y="304" class="value-kind">{{ t('auxiliary value', '補助値') }}</text>
-              <text x="63" y="353">5</text>
-            </g>
-            <g class="node-labels">
-              <text x="190" y="28" text-anchor="middle" class="math">a = 3</text>
-              <text x="190" y="47" text-anchor="middle" class="node-kind">{{ t('private witness', '秘密のウィットネス') }}</text>
-              <text x="190" y="122" text-anchor="middle" class="gate-symbol">G₁</text>
-              <text x="190" y="139" text-anchor="middle" class="gate-op">×</text>
-              <text x="190" y="226" text-anchor="middle" class="gate-symbol">G₂</text>
-              <text x="190" y="243" text-anchor="middle" class="gate-op">×</text>
-              <text x="190" y="369" text-anchor="middle" class="gate-op">+</text>
-              <text x="190" y="448" text-anchor="middle" class="math">y = 35</text>
-            </g>
-          </svg>
-        </div>
+        <ArithmeticCircuitGraph :en="en" input-name="a" />
         <p class="note">{{ t('The same value a is reused on several wires. The prover supplies a satisfying assignment; the circuit description itself is public.', '同じ値 a を複数のワイヤで使う．回路の記述は公開し，証明者は制約を満たす割当を用意する．') }}</p>
       </section>
 
@@ -168,21 +123,8 @@ figcaption strong{font-size:16px}
 .public{border-top:3px solid var(--p-accent)}.private{border-top:3px solid #a66b16}
 .down-arrow{height:28px;color:var(--p-accent);font-size:23px;line-height:28px;text-align:center}
 .circuit-card{text-align:center}
-.svg-scroll{max-width:100%;overflow:hidden}
 .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-.circuit-svg{display:block;width:min(100%,420px);min-width:0;height:auto;margin:8px auto 0;overflow:visible}
-.wires path{fill:none;stroke:var(--p-accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.arrow-head{fill:var(--p-accent)}
-.junctions circle{fill:var(--p-accent);stroke:var(--p-card);stroke-width:1.5}
-.input-node{fill:var(--p-bg);stroke:var(--p-accent);stroke-width:2}
-.gate-node{fill:var(--p-card);stroke:var(--p-accent);stroke-width:2}
 .math,.wire-labels{font-family:var(--zk-math-font-family,"Times New Roman",serif);font-size:15px;font-style:italic}
-.wire-labels{fill:var(--p-ink)}
-.wire-labels .value-kind{font-family:inherit;font-size:14px;font-style:normal}
-.node-labels{fill:var(--p-ink)}
-.node-kind{font-size:14px}
-.gate-symbol{fill:var(--p-ink);font-size:14px;font-weight:700}
-.gate-op{fill:var(--p-ink);font-size:20px;font-weight:700}
 .note{margin-top:9px!important;color:var(--p-ink);font-size:14px!important;line-height:1.65}
 .constraint-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .constraint-list>span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:7px;border:1px solid var(--p-line);border-radius:7px;background:var(--p-bg);font-size:15px;text-align:center}
@@ -190,5 +132,5 @@ figcaption strong{font-size:16px}
 table{width:100%;min-width:560px;margin-top:10px;border-collapse:collapse;background:var(--p-card);font-size:14px;line-height:1.5}
 th,td{padding:7px 8px;border:1px solid var(--p-line);text-align:center;white-space:nowrap}
 thead th{background:var(--p-bg);color:var(--p-ink)}
-@media(max-width:600px){.path-figure{padding:12px}.input-grid,.constraint-list{grid-template-columns:1fr}.card{padding:11px}figcaption{gap:5px 8px}.circuit-svg{margin-inline:auto}.wire-labels,.math{font-size:17px}.wire-labels .value-kind{font-size:15px}.node-kind,.gate-symbol,.constraint-id{font-size:15px}.gate-op{font-size:22px}.constraint-formula{font-size:15px}}
+@media(max-width:600px){.path-figure{padding:12px}.input-grid,.constraint-list{grid-template-columns:1fr}.card{padding:11px}figcaption{gap:5px 8px}.math{font-size:17px}.constraint-formula{font-size:15px}}
 </style>

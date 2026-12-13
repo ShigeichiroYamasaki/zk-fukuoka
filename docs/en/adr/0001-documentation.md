@@ -17,6 +17,10 @@ When adding or replacing a figure or table, check figures and tables together on
 
 When a figure and a table have matching captions, keep the table by default. If the figure shows a process flow, keep the figure and remove the table. This includes sequence diagrams that show the order of protocol messages. Carry any explanation unique to the removed item into the retained figure or table, or into the surrounding text. Treat anchors kept for old links separately from displayed figures and tables.
 
+### Protocol diagrams (added 2026-12-13)
+
+Represent protocols that exchange messages among a prover, verifier, oracle, or other participants as sequence diagrams. Arrange participants horizontally, draw a vertical lifeline for each, and show time progressing from top to bottom. Draw each message as a directed arrow from sender to recipient and label its content. Place local actions—such as sampling randomness, checking a response, and deciding acceptance or rejection—at the responsible participant, clearly distinct from messages. Do not represent protocol exchanges with a bare bidirectional arrow or a set of cards that does not show time order. On phone screens, a vertical layout may replace the desktop view, but it must preserve order, sender, and recipient. Use the same color for an arrow shaft and its arrowhead.
+
 ### Figure sizing and readability
 
 - On desktop, keep text inside diagrams, charts, and circuit drawings close to body-text size (about 1×, usually 14–18 CSS px). Normally keep the figure frame close to the prose column and use 760 CSS px as a practical maximum width. Size SVGs according to their `viewBox` and label sizes; do not enlarge a figure merely to fill a wide display. Titles and other purposeful emphasis may be slightly larger than body text.

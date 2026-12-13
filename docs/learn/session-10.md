@@ -16,7 +16,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月27日<br>
-最終更新日付：2026年12月5日
+最終更新日付：2026年12月13日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第10回](./#session-10) · [第10回の演習](../exercises/session-10)
 
