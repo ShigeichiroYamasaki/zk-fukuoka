@@ -12,9 +12,9 @@ const t = (ja, en) => props.en ? en : ja;
 
 <template>
   <div class="arith-circuit-graph">
-    <svg viewBox="0 0 380 510" role="img" :aria-label="t(
-      `ウィットネス箱から出たワイヤが，乗算ゲート G₁ と G₂ に入り，t=9 と s=27 を計算する．加算ゲート G₃ は s，${inputName}=3，定数5を受け取り，公開出力 y=35 を計算する有向グラフ．ゲート間の縦配線は直線である．`,
-      `A directed graph with wires starting at the witness box and entering multiplication gates G₁ and G₂, which compute t=9 and s=27. Addition gate G₃ receives s, ${inputName}=3 and constant 5, then computes public output y=35. Vertical gate-to-gate wires are straight.`
+    <svg viewBox="0 0 380 520" role="img" :aria-label="t(
+      `中央に並ぶ三つのゲートで ${inputName}³+${inputName}+5 を計算する有向グラフ．上部中央のウィットネス箱から ${inputName}=3 のワイヤを出し，左右対称の二本で乗算ゲート G₁ に入力して t=9 を得る．同じ入力値を左側の曲線で G₃ に，右側の曲線で G₂ にも渡す．G₂ は t と ${inputName} から s=27 を計算し，G₃ は s，${inputName}，定数5から公開出力 y=35 を計算する．`,
+      `A directed graph computing ${inputName}³+${inputName}+5 with three gates on a centered vertical axis. Two mirrored wires carry ${inputName}=3 from the witness box into multiplication gate G₁, producing t=9. Smooth outer curves carry the same input to G₃ on the left and G₂ on the right. G₂ computes s=27 from t and ${inputName}; G₃ computes public output y=35 from s, ${inputName}, and constant 5.`
     )">
       <defs>
         <marker :id="markerId" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
@@ -23,50 +23,52 @@ const t = (ja, en) => props.en ? en : ja;
       </defs>
 
       <g class="wires">
-        <path d="M150 68 C154 82 162 102 169 119" :marker-end="`url(#${markerId})`" />
-        <path d="M185 68 C191 84 204 103 211 119" :marker-end="`url(#${markerId})`" />
-        <path d="M245 68 C370 92 374 209 220 240" :marker-end="`url(#${markerId})`" />
-        <path d="M120 68 C24 98 28 322 160 365" :marker-end="`url(#${markerId})`" />
-        <path d="M190 170 V210" :marker-end="`url(#${markerId})`" />
-        <path d="M190 270 V335" :marker-end="`url(#${markerId})`" />
-        <path d="M278 365 H220" :marker-end="`url(#${markerId})`" />
-        <path d="M190 395 V445" :marker-end="`url(#${markerId})`" />
+        <!-- Mirror the two equal inputs to G₁ around the circuit's centerline. -->
+        <path d="M150 68 C155 83 164 99 171 116" :marker-end="`url(#${markerId})`" />
+        <path d="M230 68 C225 83 216 99 209 116" :marker-end="`url(#${markerId})`" />
+        <!-- Keep reused witness wires outside the centered gate column. -->
+        <path d="M105 42 C30 100 30 390 160 390" :marker-end="`url(#${markerId})`" />
+        <path d="M275 42 C350 100 350 270 220 270" :marker-end="`url(#${markerId})`" />
+        <path d="M190 170 C190 225 125 270 160 270" :marker-end="`url(#${markerId})`" />
+        <path d="M190 300 V360" :marker-end="`url(#${markerId})`" />
+        <path d="M280 390 H220" :marker-end="`url(#${markerId})`" />
+        <path d="M190 420 V448" :marker-end="`url(#${markerId})`" />
       </g>
 
       <g class="wire-labels zk-math-label">
-        <text x="104" y="106">{{ inputName }} = 3</text>
-        <text x="220" y="108">{{ inputName }} = 3</text>
-        <text x="201" y="202">t = 9</text>
-        <text x="248" y="187">{{ inputName }} = 3</text>
-        <text x="201" y="327">s = 27</text>
-        <text x="10" y="253">{{ inputName }} = 3</text>
-        <text x="202" y="430">y = 35</text>
+        <text x="147" y="104" text-anchor="end">{{ inputName }} = 3</text>
+        <text x="233" y="104">{{ inputName }} = 3</text>
+        <text x="25" y="232">{{ inputName }} = 3</text>
+        <text x="302" y="184">{{ inputName }} = 3</text>
+        <text x="153" y="218" text-anchor="end">t = 9</text>
+        <text x="201" y="340">s = 27</text>
+        <text x="201" y="438">y = 35</text>
       </g>
 
       <g class="terminals">
         <rect x="105" y="16" width="170" height="52" rx="10" />
         <text class="math-label zk-math-label" x="190" y="40" text-anchor="middle">{{ inputName }} = 3</text>
         <text class="terminal-note" x="190" y="59" text-anchor="middle">{{ t('秘密のウィットネス', 'private witness') }}</text>
-        <rect x="105" y="445" width="170" height="52" rx="10" />
-        <text class="math-label zk-math-label" x="190" y="469" text-anchor="middle">y = 35</text>
-        <text class="terminal-note" x="190" y="488" text-anchor="middle">{{ t('公開出力', 'public output') }}</text>
+        <rect x="105" y="448" width="170" height="52" rx="10" />
+        <text class="math-label zk-math-label" x="190" y="472" text-anchor="middle">y = 35</text>
+        <text class="terminal-note" x="190" y="491" text-anchor="middle">{{ t('公開出力', 'public output') }}</text>
       </g>
 
       <g class="gates">
         <circle cx="190" cy="140" r="30" />
         <text class="gate-id zk-math-label" x="190" y="135" text-anchor="middle">G₁</text>
         <text class="gate-op" x="190" y="157" text-anchor="middle">×</text>
-        <circle cx="190" cy="240" r="30" />
-        <text class="gate-id zk-math-label" x="190" y="235" text-anchor="middle">G₂</text>
-        <text class="gate-op" x="190" y="257" text-anchor="middle">×</text>
-        <circle cx="190" cy="365" r="30" />
-        <text class="gate-id zk-math-label" x="190" y="357" text-anchor="middle">G₃</text>
-        <text class="gate-op" x="190" y="380" text-anchor="middle">+</text>
+        <circle cx="190" cy="270" r="30" />
+        <text class="gate-id zk-math-label" x="190" y="265" text-anchor="middle">G₂</text>
+        <text class="gate-op" x="190" y="287" text-anchor="middle">×</text>
+        <circle cx="190" cy="390" r="30" />
+        <text class="gate-id zk-math-label" x="190" y="385" text-anchor="middle">G₃</text>
+        <text class="gate-op" x="190" y="407" text-anchor="middle">+</text>
       </g>
 
       <g class="constant">
-        <rect x="278" y="345" width="84" height="40" rx="8" />
-        <text class="math-label zk-math-label" x="320" y="370" text-anchor="middle">5</text>
+        <rect x="280" y="370" width="80" height="40" rx="8" />
+        <text class="math-label zk-math-label" x="320" y="395" text-anchor="middle">5</text>
       </g>
     </svg>
   </div>

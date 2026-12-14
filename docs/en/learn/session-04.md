@@ -1,5 +1,5 @@
 ---
-outline: [2, 3]
+outline: [2, 4]
 prev:
   text: Session 3 · Polynomials for Representing Computation and Probabilistic Checking
   link: /en/learn/session-03
@@ -54,30 +54,115 @@ The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies all four conditions. The assign
 
 Here, the public input is the computation rule and output $y=35$. The witness is the secret input $a$; $t$ and $s$ are also part of the satisfying assignment. The completeness, soundness, and zero-knowledge properties introduced in Sessions 1 and 2 are properties of the proof system, not of the constraints alone.
 
-### 1.2 Program meaning and computation representations
+### 1.2 Program semantics: computation meaning and the standard for arithmetization
 
-<strong>Program semantics</strong> is a mathematical account of what a program computes and which executions count as correct. <strong>Denotational semantics</strong> assigns a mathematical object to a program. For a simple deterministic program, this object is a function from inputs to outputs. Over $\mathbb F_{101}$, the program `t := x × x; y := t + 1` denotes
+<strong>Program semantics</strong> is a mathematical account of which results a program returns for its inputs and which execution steps count as valid. To check an arithmetization, first define what a correct computation means; then ensure that the constraint system represents exactly that computation.
 
-$$\llbracket P\rrbracket(x)=x^2+1,\qquad \llbracket P\rrbracket(3)=10.$$
+#### 1.2.1 Denotational semantics: define computation by its input and output
 
-<strong>Operational semantics</strong> defines program meaning through rules for changing execution states. A <strong>configuration</strong> combines the remaining commands and the current variable values. For the same program with $x=3$,
+<strong>Denotational semantics</strong> assigns a mathematical object, such as a function, to a program to describe what it computes. Here we consider a deterministic program that terminates on every input.
 
-$$\langle P_0,\sigma_0\rangle\to\langle P_1,\sigma_1\rangle\to\langle\mathrm{halt},\sigma_2\rangle,$$
+Run the following program over $\mathbb F_{101}$:
 
-where $P_0$ is the two-command program, $P_1$ is `y := t + 1`, and the stores record $(x=3)$, $(x=3,t=9)$, and $(x=3,t=9,y=10)$. This sequence is the execution trace introduced in Session 3.
+$$
+P:\quad t:=x\cdot x;\qquad y:=t+1
+$$
 
-Session 3 introduced the route from arithmetic circuits to R1CS and then QAP. Here we work through its matrices and polynomials. It also introduced AIR from execution traces; here we make its transition constraints concrete.
+Denotationally, the program is a function from its input to its output:
 
-| Representation | Starts from | Role |
+$$
+\llbracket P\rrbracket:\mathbb F_{101}\to\mathbb F_{101},
+\qquad
+\llbracket P\rrbracket(x)=x^2+1
+$$
+
+Thus, $\llbracket P\rrbracket(3)=10$. This description specifies the correct output for each input without listing the individual commands used to compute it.
+
+#### 1.2.2 Preserve denotational meaning with arithmetic constraints
+
+For this example, the <strong>constraint relation</strong> $C_P$ returns 1 exactly when both constraints hold, and 0 otherwise. Here, $t$ is the intermediate value:
+
+$$
+C_P(x,y,t)=1\quad\Longleftrightarrow\quad(x\cdot x=t)\land((t+1)\cdot1=y).
+$$
+
+Here $x$ and $y$ are public values, while $t$ is part of the satisfying assignment. For all $x,y\in\mathbb F_{101}$,
+
+$$
+\llbracket P\rrbracket(x)=y
+\quad\Longleftrightarrow\quad
+\exists t\in\mathbb F_{101}\;C_P(x,y,t)=1.
+$$
+
+For the forward direction, choose $t=x^2$; both constraints then hold. For the reverse direction, the constraints imply $t=x^2$ and $y=t+1$, so $y=x^2+1$. This two-way correspondence shows that the constraints preserve the denotational meaning.
+
+In this example, the first R1CS row checks $x\cdot x=t$; the second checks $(t+1)\cdot1=y$. If the output condition is omitted, values other than $y=10$ may be accepted for $x=3$. If the intermediate-value condition is omitted, the system no longer checks that $t$ is the square of its input. Only the combined constraints and public input/output conditions express the whole function. QAP combines the rows of an already meaningful R1CS; it does not define the program's specification.
+
+Finite-field operations are performed modulo 101. If the intended specification uses integers, finite-field equalities alone do not imply integer equalities. Range constraints must also rule out wraparound modulo the field size.
+
+#### 1.2.3 Operational semantics: define execution by state transitions
+
+<strong>Operational semantics</strong> defines a program through rules that change the computation state one step at a time. A <strong>configuration</strong> is a pair consisting of the commands that have not yet run and the current variable values.
+
+Run the same program with $x=3$. Let $P_i$ denote the remaining commands and $\sigma_i$ the recorded variable values:
+
+$$
+\langle P_0,\sigma_0\rangle
+\to
+\langle P_1,\sigma_1\rangle
+\to
+\langle\mathrm{halt},\sigma_2\rangle
+$$
+
+Here $P_0$ is the two-command program and $P_1$ is the second command. The states are $\sigma_0=\{x\mapsto3\}$, $\sigma_1=\{x\mapsto3,t\mapsto9\}$, and $\sigma_2=\{x\mapsto3,t\mapsto9,y\mapsto10\}$. The table of this step-by-step execution is an <strong>execution trace</strong>.
+
+| Step | Commands remaining | $x$ | $t$ | $y$ |
+| ---: | --- | ---: | ---: | ---: |
+| 0 | $t:=x\cdot x;\ y:=t+1$ | 3 | — | — |
+| 1 | $y:=t+1$ | 3 | 9 | — |
+| 2 | halt | 3 | 9 | 10 |
+
+The dashes mean that a value has not yet been recorded in this explanatory table; they are not finite-field elements. An actual trace uses fixed-width values, including entries that are not yet used, and defines them together with columns such as the program position.
+
+#### 1.2.4 Check execution traces with AIR constraints
+
+<strong>AIR (Algebraic Intermediate Representation)</strong> expresses states at each execution step and the conditions between adjacent states as polynomial constraints over a trace.
+
+Conditions on adjacent rows are called <strong>transition constraints</strong>; conditions on particular rows, such as the first or last row, are called <strong>boundary constraints</strong>.
+
+For this example, the trace must satisfy three kinds of conditions:
+
+- **Initial boundary condition:** the first row has $x=3$ and begins at the first command.
+- **Transition conditions:** the first transition has $t_{\mathrm{next}}=x\cdot x$; the next has $y_{\mathrm{next}}=t+1$. The program position advances at each transition.
+- **Final boundary condition:** execution has halted on the last row and $y=10$.
+
+A table satisfying all three conditions represents an execution that follows the program. For example, a table recording $t=8$ at the first transition is rejected because $3\cdot3=9$. Adjacent-row equations alone may leave traces that start from arbitrary states or stop early. The initial state, instruction order, termination point, and output condition also matter.
+
+Interpolating the values of a trace into polynomials does not make the trace a valid execution: any finite table can be interpolated. AIR's transition and boundary constraints check that the interpolated values are ordered according to the program's rules.
+
+#### 1.2.5 Arithmetization correctness: connect both semantics to constraints
+
+Denotational semantics specifies the correct output for an input. Operational semantics specifies the allowed steps that reach that output. The arithmetic-circuit-to-R1CS route constrains gate operations and input/output conditions. The execution-trace-to-AIR route constrains state transitions and initial/final conditions. They start from different representations, but both encode the computation defined by the semantics as a satisfying assignment.
+
+For a deterministic program $P$ that terminates in finite time, a correct arithmetization must satisfy, for public inputs $x,y$,
+
+$$
+\llbracket P\rrbracket(x)=y
+\quad\Longleftrightarrow\quad
+\exists w\;C_P(x,y,w)=1.
+$$
+
+Here $C_P$ represents all constraints, and $w$ contains intermediate values or an execution trace. This equivalence has two directions to check. A correct execution must yield a satisfying $w$; every satisfying $w$ must describe a valid execution. The first direction alone would still allow an incorrect execution to satisfy the constraints.
+
+A proof system proves that an assignment satisfying $C_P$ exists for the public input. Its soundness does not by itself guarantee that $C_P$ preserves the meaning of the original program. We must separately verify the two-way correspondence between program semantics and the R1CS or AIR encoding. For loops and branches, the execution bound, branch conditions, and termination conditions must also be included. See the [program semantics guide](./program-semantics) for details.
+
+| Representation | Starts from | Relation to semantics |
 | --- | --- | --- |
-| Arithmetic circuit → R1CS | Gates and wires | Expresses each circuit condition as finite-field constraints. |
-| R1CS → QAP | R1CS constraint rows | Assigns a distinct point to each row and combines the conditions into one polynomial condition. |
-| Execution trace → AIR | States ordered by time | Expresses adjacent-row transitions and initial/final conditions as polynomial constraints. |
-
-Denotational semantics specifies what the computation means. Operational semantics specifies which state transitions are allowed. An arithmetic circuit or execution trace records a concrete computation. Correct arithmetization makes a valid execution correspond to a satisfying assignment. Input, output, range, branch, and execution-bound conditions must be preserved. The circuit route and trace route start differently, but both express computation values and relationships as constraints. See the [program semantics guide](./program-semantics) for details.
+| Arithmetic circuit → R1CS | Gates and wires | Constrains each operation, intermediate value, and public input/output. |
+| R1CS → QAP | R1CS constraint rows | Combines an existing constraint system into a polynomial divisibility condition. |
+| Execution trace → AIR | States ordered by time | Constrains allowed state transitions, the initial state, and termination conditions. |
 
 Figure 04-4 shows the arithmetic-circuit route to R1CS; Figure 04-5 shows the execution-trace route to AIR. Both fix the public input and ask whether an assignment containing the witness and intermediate values satisfies every constraint. The computation $y=a^3+a+5$ is expanded into matrices and polynomials in Sections 3.3 and 4.3. Section 5.4 uses repeated squaring to make the state transitions in AIR concrete.
-
 <ArithmetizationPaths en />
 
 ## 2. Complexity-theoretic background: the Cook–Levin theorem

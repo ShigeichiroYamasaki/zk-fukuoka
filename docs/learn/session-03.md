@@ -742,7 +742,7 @@ $$\Pr[h(r)=0]\le\min\left(1,\frac{d}{|S|}\right)$$
 
 根を含まない $\{4,5,6,7\}$ では，この多項式の見逃しは起きない．実測頻度も厳密な確率も0%である．一方，次数だけから得る上界は表 03-6のとおり50%である．この上界は，根の位置を知らなくても成り立つ．**実測値は例の挙動を確かめる資料であり，Schwartz–Zippel補題の保証の代わりにはならない**．
 
-表 03-7は外部データではない．本節のコードから得たシミュレーション結果である．再現にはRuby 4.0系を使う．掲載値はRuby 4.0.5（revision 64336ffd0e）で生成した．seedは20_261_203，各集合の試行回数は100,000回である．以前のRuby 2.6.10p210での集計とも，六つの集合すべてで見逃し回数が一致した．`Random.new(seed)` と `rand(max)` の仕様は，Ruby 4.0公式API文書[6]を参照する．
+表 03-7は外部データではない．本節のコードから得たシミュレーション結果である．再現にはRuby 4.0系を使う．掲載値はRuby 4.0.5（revision 64336ffd0e）[6]で生成した．seedは20_261_203，各集合の試行回数は100,000回である．
 
 ```ruby
 sets = [
@@ -871,9 +871,7 @@ Schwartz–Zippel補題は，誤り確率の上界を与える．計算量を評
 
 [5] [SageMath: Quotients of Univariate Polynomial Rings](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_quotient_ring.html) — 多項式環と商環の構成例
 
-[6] Ruby Documentation Project, "[class Random](https://docs.ruby-lang.org/en/4.0/Random.html)," *Ruby 4.0 Core API Documentation*, accessed 2026-12-03. — `Random.new(seed)` と `Random#rand(max)` の仕様．
-
-[7] Ruby Core Team, "[Ruby 4.0.5 Released](https://www.ruby-lang.org/en/news/2026/05/20/ruby-4-0-5-released/)," 20 May 2026. — 実行環境のリリース情報．
+[6] Ruby Core Team, "[Ruby 4.0.5 Released](https://www.ruby-lang.org/en/news/2026/05/20/ruby-4-0-5-released/)," 20 May 2026. — 実行環境のリリース情報．
 
 ## 講義中に使える発問例
 
