@@ -13,8 +13,8 @@ const t = (ja, en) => props.en ? en : ja;
 <template>
   <div class="arith-circuit-graph">
     <svg viewBox="0 0 380 520" role="img" :aria-label="t(
-      `中央に並ぶ三つのゲートで ${inputName}³+${inputName}+5 を計算する有向グラフ．上部中央のウィットネス箱から ${inputName}=3 のワイヤを出し，左右対称の二本で乗算ゲート G₁ に入力して t=9 を得る．同じ入力値を左側の曲線で G₃ に，右側の曲線で G₂ にも渡す．G₂ は t と ${inputName} から s=27 を計算し，G₃ は s，${inputName}，定数5から公開出力 y=35 を計算する．`,
-      `A directed graph computing ${inputName}³+${inputName}+5 with three gates on a centered vertical axis. Two mirrored wires carry ${inputName}=3 from the witness box into multiplication gate G₁, producing t=9. Smooth outer curves carry the same input to G₃ on the left and G₂ on the right. G₂ computes s=27 from t and ${inputName}; G₃ computes public output y=35 from s, ${inputName}, and constant 5.`
+      `中央に並ぶ三つのゲートで ${inputName}³+${inputName}+5 を計算する有向グラフ．上部中央のウィットネス箱から ${inputName}=3 のワイヤを出し，左右対称の二本で乗算ゲート G₁ に入力して t=9 を得る．G₁ から G₂ へは値 t を垂直な直線で渡す．同じ入力値は，左右の曲線で G₃ と G₂ にも渡す．G₂ は t と ${inputName} から s=27 を計算し，G₃ は s，${inputName}，定数5から公開出力 y=35 を計算する．`,
+      `A directed graph computing ${inputName}³+${inputName}+5 with three gates on a centered vertical axis. Two mirrored wires carry ${inputName}=3 from the witness box into multiplication gate G₁, producing t=9. A straight vertical wire carries t from G₁ to G₂. Balanced outer curves carry the same input to G₃ and G₂. G₂ computes s=27 from t and ${inputName}; G₃ computes public output y=35 from s, ${inputName}, and constant 5.`
     )">
       <defs>
         <marker :id="markerId" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
@@ -29,7 +29,7 @@ const t = (ja, en) => props.en ? en : ja;
         <!-- Keep reused witness wires outside the centered gate column. -->
         <path d="M105 42 C30 100 30 390 160 390" :marker-end="`url(#${markerId})`" />
         <path d="M275 42 C350 100 350 270 220 270" :marker-end="`url(#${markerId})`" />
-        <path d="M190 170 C190 225 125 270 160 270" :marker-end="`url(#${markerId})`" />
+        <path d="M190 170 V240" :marker-end="`url(#${markerId})`" />
         <path d="M190 300 V360" :marker-end="`url(#${markerId})`" />
         <path d="M280 390 H220" :marker-end="`url(#${markerId})`" />
         <path d="M190 420 V448" :marker-end="`url(#${markerId})`" />
