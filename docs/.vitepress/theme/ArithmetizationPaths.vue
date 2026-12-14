@@ -15,7 +15,7 @@ const t = (english, japanese) => props.en ? english : japanese;
 
       <div class="input-grid">
         <section class="card public">
-          <b>{{ t('Public input x', '公開入力 x') }}</b>
+          <b>{{ t('Public instance u = (P, y = 35)', '公開インスタンス u = (P, y = 35)') }}</b>
           <p>{{ t('Program P: y = a³ + a + 5', '計算規則 P：y = a³ + a + 5') }}</p>
           <p>{{ t('Expected output: y = 35', '期待する出力：y = 35') }}</p>
         </section>
@@ -46,7 +46,7 @@ const t = (english, japanese) => props.en ? english : japanese;
       <div class="down-arrow" aria-hidden="true">↓</div>
       <section class="card csp">
         <b>{{ t('Constraint satisfaction problem (CSP)', '制約充足問題（CSP）') }}</b>
-        <p>{{ t('Given public x = (P, y = 35), does there exist an assignment (a, t, s) satisfying every constraint?', '公開入力 x = (P, y = 35) に対して，すべての制約を満たす割当 (a, t, s) は存在するか．') }}</p>
+        <p>{{ t('Given public instance u = (P, y = 35), does there exist an assignment (a, t, s) satisfying every constraint?', '公開インスタンス u = (P, y = 35) に対して，すべての制約を満たす割当 (a, t, s) は存在するか．') }}</p>
         <div class="assignment math">(a, t, s, y) = (3, 9, 27, 35)　✓</div>
       </section>
     </figure>
@@ -59,7 +59,7 @@ const t = (english, japanese) => props.en ? english : japanese;
 
       <div class="input-grid">
         <section class="card public">
-          <b>{{ t('Public input x', '公開入力 x') }}</b>
+          <b>{{ t('Public instance u = (P, y = 35)', '公開インスタンス u = (P, y = 35)') }}</b>
           <p>{{ t('Program P: t ← a²; s ← t·a; y ← s+a+5', '計算規則 P：t ← a²；s ← t·a；y ← s+a+5') }}</p>
           <p>{{ t('Expected output: y = 35', '期待する出力：y = 35') }}</p>
         </section>
@@ -102,7 +102,7 @@ const t = (english, japanese) => props.en ? english : japanese;
       <div class="down-arrow" aria-hidden="true">↓</div>
       <section class="card csp">
         <b>{{ t('Constraint satisfaction problem (CSP)', '制約充足問題（CSP）') }}</b>
-        <p>{{ t('Given public x = (P, y = 35), does there exist a trace T satisfying the initial condition, every transition, and the final condition?', '公開入力 x = (P, y = 35) に対して，初期条件・すべての遷移・最終条件を満たすトレース T は存在するか．') }}</p>
+        <p>{{ t('Given public instance u = (P, y = 35), does there exist a trace T satisfying the initial condition, every transition, and the final condition?', '公開インスタンス u = (P, y = 35) に対して，初期条件・すべての遷移・最終条件を満たすトレース T は存在するか．') }}</p>
         <div class="assignment math">∃ T　:　Initₚ(T) ∧ Transitionsₚ(T) ∧ Finalᵧ₌₃₅(T)</div>
       </section>
     </figure>

@@ -19,7 +19,7 @@ import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.
 
 <strong>Author: Shigeichiro Yamasaki (山崎重一郎)</strong><br>
 Created: September 26, 2026<br>
-Last updated: December 14, 2026
+Last updated: December 15, 2026
 
 [Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -149,7 +149,9 @@ Interpolating the values of a trace into polynomials does not make the trace a v
 
 Denotational semantics specifies the correct output for an input. Operational semantics specifies the allowed execution steps that reach that output. There are two routes for expressing this computation as constraints: from an arithmetic circuit to R1CS, and from an execution trace to AIR. The first constrains each gate operation and the input/output conditions; the second constrains state transitions and initial/final conditions. These are alternative representations of the same computation, not consecutive steps. QAP is a later transformation that combines an existing R1CS constraint system into a polynomial divisibility condition.
 
-Figures 04-4 and 04-5 use the same program $P:a\mapsto a^3+a+5$ and target output $y=35$. In this example, the public input is $x=(P,y=35)$, and the program input $a$ is a private witness. Figure 04-4 turns each arithmetic-circuit gate into R1CS constraints and uses the last constraint to bind the output to the public value $35$. Figure 04-5 records the same computation as an execution-trace table, then uses AIR to check each transition and the initial/final conditions. The downward arrows show how the computation is represented as a constraint system.
+The examples serve different purposes. Sections 1.2.1–1.2.4 use a two-command program to distinguish input-output meaning from execution steps. Figures 04-4 and 04-5 and Sections 3.3 and 4.3 use $a^3+a+5$, which makes a small set of multiplication constraints easy to follow. Section 5.4 uses repeated squaring to make recurring state transitions visible.
+
+Figures 04-4 and 04-5 use the same program $P:a\mapsto a^3+a+5$ and target output $y=35$. Let the public instance be $u=(P,y=35)$, and let $a$, the input to the program, be a private witness. Here $u$ denotes the whole statement being proved, while $a$ denotes the program's input. Figure 04-4 turns each arithmetic-circuit gate into R1CS constraints and uses the last constraint to bind the output to the public value $35$. Figure 04-5 records the same computation as an execution-trace table, then uses AIR to check each transition and the initial/final conditions. The downward arrows show how the computation is represented as a constraint system.
 
 The constraint-satisfaction question in the figures is: “Do values $a,t,s$ exist such that $t=a^2$, $s=ta$, and $s+a+5=35$?” Here the witness is $w=(a,t,s)$, and the displayed assignment $(a,t,s)=(3,9,27)$ is one solution. An application may instead make $a$ public; then the public data include $a=3$, while the witness contains only intermediate values. Which values are public is part of the statement being proved, not a difference between R1CS and AIR.
 
@@ -222,7 +224,7 @@ A <strong>linear combination</strong> is a sum of variables multiplied by coeffi
 
 $$\ell_1(\mathbf v)\ell_2(\mathbf v)=\ell_3(\mathbf v).$$
 
-R1CS represents a computation by collecting constraints of this form; its matrix representation is introduced in Section 3. For a bit $b$, the constraint $b(b-1)=0$ forces $b$ to be 0 or 1: a field has no zero divisors, so one of $b$ and $b-1$ must be zero. For input bits $a,b$ and output bit $c$, AND is expressed as $ab=c$, NOT as $c=1-a$, and OR as $ab=a+b-c$. Each gate condition has the R1CS form above. Fix the public input, constrain input and intermediate wires to be bits, and require output $o=1$. Then
+R1CS represents a computation by collecting constraints of this form; its matrix representation is introduced in Section 3. For a bit $b$, the constraint $b(b-1)=0$ forces $b$ to be 0 or 1. In a field, a product is zero only if at least one factor is zero; this property is called having no zero divisors. Thus either $b=0$ or $b-1=0$. For input bits $a,b$ and output bit $c$, AND is expressed as $ab=c$, NOT as $c=1-a$, and OR as $ab=a+b-c$. Each gate condition has the R1CS form above. Fix the public input, constrain input and intermediate wires to be bits, and require output $o=1$. Then
 
 $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}^{m}q_i(x,w,\mathbf z)=0\;\land\;o=1\right)$$
 
@@ -230,9 +232,9 @@ where $\mathbf z$ contains intermediate wire values and $q_i$ are the bit and ga
 
 ### 2.2 Connections to circuit complexity classes
 
-[Circuit size and depth](./terms/complexity) relate to complexity classes. First distinguish these two measures:
+A <strong>circuit family</strong> is a sequence of circuits $C_n$, one for each input length $n$. <strong>Uniformity</strong> means that the circuit description can be generated from the input length using a specified amount of computation. Several conventions exist; standard circuit definitions of NC commonly use logspace uniformity, where the generator needs only $O(\log n)$ work space to produce $C_n$. We use this standard NC convention here. <strong>P</strong> is the class of decision problems solvable in polynomial time. [Circuit size and depth](./terms/complexity) measure the number of gates and the longest input-to-output path, respectively.
 
-- <strong>NC (Nick's Class):</strong> the class of problems solved by uniform circuit families of polynomial size and polylogarithmic depth. Here, polylogarithmic means about $(\log n)^k$ for some fixed $k$. Since gates in the same layer can be evaluated in parallel, NC formalizes efficient parallel computation.
+- <strong>NC (Nick's Class):</strong> the class of decision problems solved by logspace-uniform circuit families of polynomial size and polylogarithmic depth. Here, polylogarithmic means about $(\log n)^k$ for some fixed $k$. Since gates in the same layer can be evaluated in parallel, NC formalizes efficient parallel computation.
 
 <strong>Circuit size</strong> is the total number of gates and measures the amount of work. <strong>Depth</strong> is the number of gates on the longest input-to-output path; with enough processors, it measures the number of sequential rounds. The distinction is summarized below.
 
@@ -250,11 +252,9 @@ For example, sum $n$ values using a balanced binary tree. Each layer adds pairs 
 
 Therefore, a complexity-class label alone does not determine implementation speed. For a concrete computation, identify which parts can run at once and which must wait for an earlier state. Then decide whether wiring or time-ordered states provide the more useful representation.
 
-<strong>Uniformity of a circuit family</strong> means the circuits can be generated efficiently from the input length. The circuit characterization of P uses a suitably uniform family; NC also uses uniform circuit families.
-
 <strong>P/poly</strong> is the class of languages decidable by polynomial-size Boolean circuit families without a uniformity requirement. Formally, a language $L$ is in P/poly if there is a polynomial $p$ and a family of circuits $(C_n)_{n\ge0}$ such that each $C_n$ has size at most $p(n)$ and, for every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$.
 
-A circuit family has one circuit $C_n$ for each input length $n$. P/poly does not require an efficient algorithm that generates $C_n$ from $n$. This is the difference from P, which uses one efficient algorithm, and from NC as defined here, which uses a uniform circuit family. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the circuit family can be generated efficiently.
+P/poly does not require an efficient algorithm that generates $C_n$ from $n$. This is the difference from P, which uses one efficient algorithm, and from NC as defined here, which uses a uniform circuit family. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the circuit family can be generated efficiently.
 
 For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
 
@@ -353,13 +353,39 @@ R1CS reuses the same variable across constraints, so equality of those occurrenc
 
 For the mathematical prerequisites and basic QAP construction, see [Session 3, Section 3.5](./session-03#qap-polynomial-prerequisites). Here we apply those ideas to the R1CS matrices constructed in Section 3.
 
-Assign a distinct evaluation point $r_1,\ldots,r_M$ to each R1CS constraint row. Use Session 3’s Lagrange interpolation to turn each column of matrices $A,B,C$ into polynomials $A_i(X),B_i(X),C_i(X)$. Evaluating these polynomials at a row’s point reproduces the corresponding matrix-product entries. Combine all constraints as follows:
+#### 4.1.1 Assign a point to each constraint row
 
-$$\left(\sum_i z_i A_i(X)\right) \left(\sum_i z_i B_i(X)\right) - \left(\sum_i z_i C_i(X)\right) = H(X) \cdot Z(X).$$
+Each R1CS row represents one arithmetic constraint. Let there be $M$ rows. Write $K$ for the finite coefficient field. Assign distinct evaluation points $r_1,\ldots,r_M\in K$ to the rows, so $K$ needs at least $M$ elements.
 
-As in Session 3, this relation expresses divisibility by the vanishing polynomial $Z$. It combines the row conditions at all constraint points.
+#### 4.1.2 Turn matrix columns into polynomials
 
-Figure 04-7 uses the same three constraint rows as Figure 04-6. Assign a distinct point $r_i$ to each row; the linear-combination values in that row become evaluations of the polynomials $\mathcal A,\mathcal B,\mathcal C$. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Use Session 3’s Lagrange interpolation to turn each column of matrices $A,B,C$ into polynomials $A_j(X),B_j(X),C_j(X)$. Evaluating a column polynomial at the point for row $i$ recovers that row’s matrix entry:
+
+$$A_j(r_i)=A_{ij},\qquad B_j(r_i)=B_{ij},\qquad C_j(r_i)=C_{ij}.$$
+
+For an assignment $\mathbf z$, take the corresponding linear combinations of these column polynomials:
+
+$$\mathcal A(X)=\sum_{j=0}^{N-1}z_jA_j(X),\qquad
+\mathcal B(X)=\sum_{j=0}^{N-1}z_jB_j(X),\qquad
+\mathcal C(X)=\sum_{j=0}^{N-1}z_jC_j(X).$$
+
+Here $N$ is the number of entries in the assignment vector $\mathbf z$, including the constant 1. At each row point, the evaluations reproduce the corresponding matrix products:
+
+$$\mathcal A(r_i)=(A\mathbf z)_i,\qquad
+\mathcal B(r_i)=(B\mathbf z)_i,\qquad
+\mathcal C(r_i)=(C\mathbf z)_i.$$
+
+#### 4.1.3 Combine all row conditions into divisibility
+
+R1CS requires $(A\mathbf z)_i(B\mathbf z)_i=(C\mathbf z)_i$ for every row $i$. Form the residual polynomial $R(X)=\mathcal A(X)\mathcal B(X)-\mathcal C(X)$. The evaluations above show that $R(r_i)$ is the difference between the two sides of row $i$. If every constraint row is satisfied, then $R(r_i)=0$. By the factor theorem, each $(X-r_i)$ divides $R$. Since the points are distinct, their product
+
+$$Z(X)=\prod_{i=1}^{M}(X-r_i)$$
+
+The points are distinct, so the linear factors $(X-r_i)$ are pairwise coprime; their product $Z$ therefore divides $R$. Saying that $Z$ divides $R$ means there is a polynomial $H(X)$ such that $R(X)=H(X)Z(X)$; $H$ is called the <strong>quotient polynomial</strong>. Thus all R1CS row conditions can be combined into one polynomial identity:
+
+$$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X).$$
+
+Figure 04-7 uses the same three constraint rows as Figure 04-6. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
@@ -399,17 +425,17 @@ $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=(91X+95)Z(X).$$
 
 The quotient is $H(X)=91X+95$, with zero remainder. This expresses simultaneous satisfaction of all three rows.
 
-Why is this equivalent? Write $P=\mathcal A\mathcal B-\mathcal C$. Its value $P(r_i)$ equals the residual of R1CS row $i$. If every residual vanishes, the factor theorem gives $(X-r_i)\mid P$. Distinct points make these factors relatively prime, so their product $Z$ divides $P$. Conversely, divisibility implies zero residual at every constraint point.
+Why is this equivalent? The value $R(r_i)$ equals the residual of R1CS row $i$. If every residual vanishes, the factor theorem gives $(X-r_i)\mid R$. Distinct points make these factors relatively prime, so their product $Z$ divides $R$. Conversely, divisibility implies zero residual at every constraint point.
 
-For the invalid assignment $(1,3,8,27,35)^T$, we instead obtain $P(1)=1$ and $P(2)=98$. No polynomial $H$ can satisfy the identity. Writing a rational function $P/Z$ is not the same as polynomial divisibility.
+For the invalid assignment $(1,3,8,27,35)^T$, we instead obtain $R(1)=1$ and $R(2)=98$. No polynomial $H$ can satisfy the identity. Writing a rational function $R/Z$ is not the same as polynomial divisibility.
 
 ### 4.4 Degree bounds and probabilistic checking {#qap-degree-bounds}
 
-For $M\ge2$ constraints, all interpolated columns and $\mathcal A,\mathcal B,\mathcal C$ have degree at most $M-1$. Therefore $\deg P\le2M-2$ and $\deg Z=M$. A nonzero quotient has degree at most $M-2$. The zero polynomial is also permitted. Our $M=3$ example accordingly has a linear quotient.
+For $M\ge2$ constraints, all interpolated columns and $\mathcal A,\mathcal B,\mathcal C$ have degree at most $M-1$. Therefore $\deg R\le2M-2$ and $\deg Z=M$. A nonzero quotient has degree at most $M-2$. The zero polynomial is also permitted. Our $M=3$ example accordingly has a linear quotient.
 
 For an incorrect candidate $H$ respecting this degree bound,
 
-$$E(X)=\mathcal A(X)\mathcal B(X)-\mathcal C(X)-H(X)Z(X)$$
+$$E(X)=R(X)-H(X)Z(X)$$
 
 is a nonzero polynomial of degree at most $2M-2$. Fix the polynomials before choosing uniform $r$ from a finite nonempty $S\subseteq K$. Then the chance of a false match $E(r)=0$ is at most $\min(1,(2M-2)/|S|)$. In our example, $S=\mathbb F_{101}$ gives the upper bound $4/101$.
 
@@ -497,6 +523,8 @@ so the transition quotient is $Q_{\mathrm{tr}}=16X^3+4X+1$.
 
 ### 5.5 Boundary conditions, degree bounds, and low-degree testing {#air-quotients}
 
+#### Boundary quotients and degree bounds
+
 The factor theorem from Session 3 expresses the boundary conditions as polynomial quotients:
 
 $$Q_{\mathrm{in}}(X)=\frac{T(X)-3}{X-1}=16X^2+X+14,\qquad
@@ -508,27 +536,57 @@ For a length-$n$ trace with $n\ge2$, interpolate $T$ with degree below $n$. For 
 
 For multiple columns, interpolate each as $T_j$ and substitute $T_j(X)$ and $T_j(\omega X)$ into multivariate transition constraints. Addition or conditional transitions have different equations; quotient degree bounds must be calculated from their constraint degrees.
 
-This section does not repeat the calculations in Section 5.4. Instead, it explains how their degree bounds make low-degree testing meaningful. An **IOP** (Interactive Oracle Proof) is an interactive proof in which the prover supplies a large table as an oracle and the verifier checks it through selected queries over multiple rounds. An **oracle** here is an abstraction of a table that the verifier can query at selected positions without receiving the whole table. A random value chosen and sent by the verifier is a **challenge**. **FRI** (Fast Reed–Solomon IOP of Proximity) is an IOP that tests whether an evaluation table is close to the evaluation table of a low-degree polynomial. Section 4.4’s random-point test checks a fixed polynomial identity; FRI checks whether a larger table is close to a low-degree polynomial’s evaluation table. These are different tests.
+#### What low-degree testing and FRI check
 
-The trace has four points. Any four values can be interpolated by a polynomial of degree at most 3, so those four values alone cannot test the condition “degree at most 3.”
+<strong>Low-degree testing</strong> checks whether a submitted evaluation table agrees, or is sufficiently close, to an evaluation table of a polynomial within a stated degree bound. The random-point test in Section 4.4 checks a fixed polynomial identity. Low-degree testing asks whether a larger table can be explained by a low-degree polynomial.
 
-Evaluate the polynomial over the extended domain $D_{\mathrm{ext}}=\mathbb F_{17}^{*}$, the 16 nonzero field elements, which contains the original four points. This example’s composition polynomial has degree at most 3. Here, “close” means that the fraction of differing entries among the 16 values is small. An arbitrary 16-value table need not be close to any degree-at-most-3 evaluation table. FRI tests this proximity; separate query checks establish consistency with the original trace and constraints. This small field and domain are for hand calculation, not secure implementation parameters.
+An <strong>IOP (Interactive Oracle Proof)</strong> is the interactive framework for such checks. The prover presents a large table as an <strong>oracle</strong>; the verifier does not receive the whole table and instead queries selected positions over several rounds. An oracle here is an abstract table that returns the value at a requested position. A random value chosen and sent by the verifier is a <strong>challenge</strong>. <strong>FRI (Fast Reed–Solomon IOP of Proximity)</strong> is an IOP that tests whether an evaluation table is close to the evaluation table of a low-degree polynomial. <strong>Proximity testing</strong> considers not only whether an object satisfies a property exactly, but also how far it is from the set of objects that do.
+
+This trace polynomial is specified at four points. Any four values can be interpolated by a polynomial of degree at most 3, so those four values alone cannot test the condition “degree at most 3.”
+
+Evaluate the polynomial over the extended domain $D_{\mathrm{ext}}=\mathbb F_{17}^{*}$, the 16 nonzero field elements, which contains the original four points. This example’s composition polynomial has degree at most 3. Let the set of evaluation tables produced on this domain by degree-at-most-3 polynomials be
+
+$$\mathcal C_3=\{(g(x))_{x\in D_{\mathrm{ext}}}\mid g\in\mathbb F_{17}[X],\ \deg g\le3\}.$$
+
+For a submitted table $f=(f(x))_{x\in D_{\mathrm{ext}}}$, its relative Hamming distance from this set is the smallest fraction of positions at which it differs from any table in the set:
+
+$$\operatorname{dist}(f,\mathcal C_3)=\min_{g:\,\deg g\le3}\frac{|\{x\in D_{\mathrm{ext}}:f(x)\ne g(x)\}|}{16}.$$
+
+Thus, “close” means that the submitted table differs at only a small fraction of the 16 positions from some degree-at-most-3 evaluation table. FRI detects with high probability when a submitted table is far from every such low-degree table. A low-degree test alone does not show that the table came from the original trace or constraints; separate query checks establish that consistency. This small field and domain are for hand calculation, not secure implementation parameters.
+
+#### How AIR and FRI fit into a STARK
 
 A **STARK** (Scalable Transparent ARguments of Knowledge) is a family of proof systems that does not require a secret trusted setup. Representative AIR/FRI-based STARKs express computation constraints with AIR and test low degree with FRI. We use this example to preview the structure; see [Session 13](./session-13) for the full construction.
 
-In an IOP, “fixing a table” means choosing it before seeing the verifier’s challenge and preventing later changes. This is a protocol requirement; a cryptographic **commitment** is one way to implement it. A commitment binds data first and later opens selected parts for checking. A Merkle tree places table values at its leaves and combines them with a cryptographic hash function into a single root. Publishing the root first, then providing a value and its Merkle authentication path, lets the verifier check that the value belongs to the fixed table. This commitment prevents a prover from changing the table, but it does not by itself prove low degree or constraint consistency. A Merkle commitment also does not hide the table’s values.
+#### Fixing a table with a cryptographic commitment
 
-Figure 04-8 shows a representative AIR/FRI-based STARK interaction. After the trace table is committed, the verifier chooses random coefficients $\rho_{\mathrm{tr}},\rho_{\mathrm{in}},\rho_{\mathrm{out}}\in K$ to combine the constraint quotients. The polynomials $Q_{\mathrm{tr}},Q_{\mathrm{in}},Q_{\mathrm{out}}$ are the quotients for the transition and boundary constraints. Their combination, the **composition polynomial**, is defined by
+In an IOP, “fixing a table” means choosing it before seeing the verifier’s challenge and preventing later changes. A <strong>cryptographic commitment</strong> binds data first and later opens selected parts so that the verifier can check they came from the same data. Fixing a table is a protocol requirement; a commitment is one way to implement it. A <strong>cryptographic hash function</strong> maps input data of arbitrary length to a fixed-length digest. A Merkle tree places table values at its leaves and repeatedly hashes them into a single root. Publishing the root first, then providing a value and its Merkle authentication path, lets the verifier check that the value belongs to the fixed table. This commitment prevents a prover from changing the table, but it does not by itself prove low degree or constraint consistency. A Merkle commitment also does not hide the table’s values.
+
+#### The order of an AIR/FRI-based STARK interaction
+
+Figure 04-8 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
+
+**Step 1 — Fix the trace.** The prover computes the trace table over the extended evaluation domain and commits to it as $C_T$.
+
+**Step 2 — Combine the constraint quotients.** After the trace is fixed, the verifier chooses random coefficients $\rho_{\mathrm{tr}},\rho_{\mathrm{in}},\rho_{\mathrm{out}}\in K$. The polynomials $Q_{\mathrm{tr}},Q_{\mathrm{in}},Q_{\mathrm{out}}$ are the quotients for the transition and boundary constraints. Their random linear combination, called the <strong>composition polynomial</strong>, is
 
 $$Q_{\mathrm{comp}}=\rho_{\mathrm{tr}}Q_{\mathrm{tr}}+\rho_{\mathrm{in}}Q_{\mathrm{in}}+\rho_{\mathrm{out}}Q_{\mathrm{out}}.$$
 
-In this example, $\deg Q_{\mathrm{comp}}\le3$. The diagram labels the extended trace-table commitment as $C_T$ and the composition-polynomial evaluation-table commitment as $C_Q$. The prover commits to the trace before the coefficients are chosen, and commits to the composition table before the query positions are chosen. In FRI round $i$, the verifier chooses a random folding challenge $\beta_i\in K$. Folding combines paired evaluation values using this challenge and reduces the evaluation domain. The prover commits to the resulting table as $C_{i+1}$; here $i$ is the round number. Local quotient-check points $\xi_j$ are sampled from $D_{\mathrm{ext}}\setminus D$, excluding the roots of the vanishing polynomial. FRI low-degree query points $\eta_j$ are sampled from $D_{\mathrm{ext}}$. Here $j=1,\ldots,k$, and $k$ is the query count. The prover opens the values at each point and supplies Merkle authentication paths. The verifier separately checks that the openings belong to the committed tables, that the trace and quotient are consistent, and that FRI establishes proximity to the required low-degree polynomials. The diagram simplifies the two query sets and repeated FRI folding rounds. In a non-interactive STARK, the **Fiat–Shamir transform** derives verifier challenges by hashing the preceding transcript (the ordered record of messages exchanged so far); see [Session 9](./session-09).
+In this example, $\deg Q_{\mathrm{comp}}\le3$. The prover computes its evaluation table over the extended domain and commits to it as $C_Q$.
+
+**Step 3 — Repeat FRI folding.** After the current table is fixed, the verifier chooses a folding challenge $\beta_i\in K$. The prover combines paired evaluation values using this challenge, reducing the evaluation domain, and commits to the resulting table. Write $C_{i+1}$ for the next table’s commitment in round $i$. Repeat until the degree bound is small enough for the final check.
+
+**Step 4 — Query and check.** After the relevant tables are fixed, the verifier chooses query positions. Local quotient-check points $\xi_j$ are sampled from $D_{\mathrm{ext}}\setminus D$. Here, $D$ is the set of roots of the vanishing polynomial, or constraint points; sampling outside it avoids a zero denominator. FRI low-degree query points $\eta_j$ are sampled from $D_{\mathrm{ext}}$. Here $j=1,\ldots,k$, and $k$ is the query count. The prover opens the values and supplies Merkle authentication paths. The verifier checks table membership, trace-to-quotient consistency, and FRI’s low-degree proximity separately.
+
+The diagram simplifies the two query sets and repeated FRI folding rounds. In a non-interactive STARK, the <strong>Fiat–Shamir transform</strong> derives challenges by hashing the preceding transcript—the ordered record of messages exchanged so far. See [Session 9](./session-09).
 
 <IopCommitmentSequence en />
 
 Session 6 explains FRI folding and proximity testing; Session 13 develops STARKs as a whole. This diagram has a narrower role: it shows which tables are fixed first and when random choices are made, without repeating the AIR calculations of Section 5.4.
 
-When checking a quotient at a random evaluation point, avoid constraint points where its denominator is zero; do not compute $0/0$. Open the committed trace and composition-table values at the query positions to check their consistency with the constraint quotients.
+Open the committed trace and composition-table values at the query positions to check their consistency with the constraint quotients.
+
+#### Estimating computation cost
 
 Keep the costs separate. For fixed trace width and a constant number of field operations per row, checking all rows directly costs $O(n)$ field operations. Straightforward interpolation costs $O(n^2)$ per column; suitable multiplicative subgroups and fast transforms allow $O(n\log n)$. These are trace-processing costs, not FRI query counts or total STARK verification costs. This small example includes no mechanism for hiding secret values.
 
