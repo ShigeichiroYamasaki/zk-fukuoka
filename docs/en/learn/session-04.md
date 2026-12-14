@@ -63,7 +63,7 @@ Here, the public input is the computation rule and output $y=35$. The witness is
 
 <strong>Denotational semantics</strong> assigns a mathematical object, such as a function, to a program to describe what it computes. Here we consider a deterministic program that terminates on every input.
 
-The purpose of denotational semantics is to set a standard for deciding whether constraints describe the intended computation. Satisfying constraints alone does not show that they encode the right computation. A function specifies the correct output for each input, so we can compare the arithmetized constraints against that specification. In the example below, the function states the specification; the next subsection checks whether the R1CS constraints preserve it.
+The purpose of denotational semantics is to set a standard for deciding whether constraints describe the intended computation. Satisfying constraints alone does not show that they encode the right computation. A function specifies the correct output for each input, so we can compare the arithmetized constraints against that specification. In the example below, the function states the specification; the next subsection checks whether the arithmetic constraints preserve it.
 
 Run the following program over $\mathbb F_{101}$:
 
@@ -99,7 +99,7 @@ $$
 
 For the forward direction, choose $t=x^2$; both constraints then hold. For the reverse direction, the constraints imply $t=x^2$ and $y=t+1$, so $y=x^2+1$. This two-way correspondence shows that the constraints preserve the denotational meaning.
 
-In this example, the first R1CS row checks $x\cdot x=t$; the second checks $(t+1)\cdot1=y$. If the output condition is omitted, values other than $y=10$ may be accepted for $x=3$. If the intermediate-value condition is omitted, the system no longer checks that $t$ is the square of its input. Only the combined constraints and public input/output conditions express the whole function. QAP combines the rows of an already meaningful R1CS; it does not define the program's specification.
+In this example, the first arithmetic constraint checks $x\cdot x=t$; the second checks $(t+1)\cdot1=y$. If the output condition is omitted, values other than $y=10$ may be accepted for $x=3$. If the intermediate-value condition is omitted, the system no longer checks that $t$ is the square of its input. Only the combined constraints and public input/output conditions express the whole function. QAP combines already defined arithmetic constraints into a polynomial divisibility condition; it does not define the program's specification.
 
 Finite-field operations are performed modulo 101. If the intended specification uses integers, finite-field equalities alone do not imply integer equalities. Range constraints must also rule out wraparound modulo the field size.
 
@@ -164,7 +164,7 @@ A proof system proves that an assignment satisfying $C_P$ exists for the public 
 | Representation | Starts from | Relation to semantics |
 | --- | --- | --- |
 | Arithmetic circuit → R1CS | Gates and wires | Constrains each operation, intermediate value, and public input/output. |
-| R1CS → QAP | R1CS constraint rows | Combines an existing constraint system into a polynomial divisibility condition. |
+| R1CS → QAP | A collection of computation constraints | Combines an existing constraint system into a polynomial divisibility condition. |
 | Execution trace → AIR | States ordered by time | Constrains allowed state transitions, the initial state, and termination conditions. |
 
 Figure 04-4 shows the arithmetic-circuit route to R1CS; Figure 04-5 shows the execution-trace route to AIR. Both fix the public input and ask whether an assignment containing the witness and intermediate values satisfies every constraint. The computation $y=a^3+a+5$ is expanded into matrices and polynomials in Sections 3.3 and 4.3. Section 5.4 uses repeated squaring to make the state transitions in AIR concrete.
@@ -190,7 +190,7 @@ Arithmetization checks whether the public input $x$, witness $w$, and intermedia
 
 $$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}.$$
 
-Here $\mathcal R_C$ is notation for the constraint relation, distinct from the R1CS coefficient matrix $C$. <strong>QAP and AIR are not languages; they are ways to represent constraint relations for a computation.</strong> The accepted inputs are determined only after specifying the computation, which inputs are public, and which constraints must hold. QAP represents an existing R1CS system with polynomials; AIR represents constraints over an execution trace.
+<strong>QAP and AIR are not languages; they are ways to represent constraint relations for a computation.</strong> The accepted inputs are determined only after specifying the computation, which inputs are public, and which constraints must hold. QAP represents an existing constraint system with polynomials; AIR represents constraints over an execution trace.
 
 #### 2.1.3 Turning an NP decision problem into a formula
 
@@ -212,7 +212,11 @@ Since the verifier runs in polynomial time, the circuit has polynomially many ga
 
 Cook–Levin establishes this general reduction to satisfiability; it does not itself provide constraints over a finite field. To arithmetize the circuit, each Boolean gate must be replaced by arithmetic constraints while preserving the correspondence between accepted inputs and satisfying assignments.
 
-A <strong>linear combination</strong> is a sum of variables multiplied by coefficients. For a bit $b$, the constraint $b(b-1)=0$ forces $b$ to be 0 or 1: a field has no zero divisors, so one of $b$ and $b-1$ must be zero. For input bits $a,b$ and output bit $c$, AND is expressed as $ab=c$, NOT as $c=1-a$, and OR as $ab=a+b-c$. Each is an R1CS constraint: the product of two linear combinations equals a third. Fix the public input, constrain input and intermediate wires to be bits, and require output $o=1$. Then
+A <strong>linear combination</strong> is a sum of variables multiplied by coefficients. An <strong>R1CS constraint</strong> is an arithmetic constraint over a finite field in which the product of two linear combinations equals a third. If $\mathbf v$ is an assignment to the variables and $\ell_1,\ell_2,\ell_3$ are linear combinations, its form is
+
+$$\ell_1(\mathbf v)\ell_2(\mathbf v)=\ell_3(\mathbf v).$$
+
+R1CS represents a computation by collecting constraints of this form; its matrix representation is introduced in Section 3. For a bit $b$, the constraint $b(b-1)=0$ forces $b$ to be 0 or 1: a field has no zero divisors, so one of $b$ and $b-1$ must be zero. For input bits $a,b$ and output bit $c$, AND is expressed as $ab=c$, NOT as $c=1-a$, and OR as $ab=a+b-c$. Each gate condition has the R1CS form above. Fix the public input, constrain input and intermediate wires to be bits, and require output $o=1$. Then
 
 $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}^{m}q_i(x,w,\mathbf z)=0\;\land\;o=1\right)$$
 
