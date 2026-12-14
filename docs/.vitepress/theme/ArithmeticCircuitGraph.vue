@@ -17,17 +17,17 @@ const t = (ja, en) => props.en ? en : ja;
       `A directed graph in which straight vertical wires connect gates. Witness ${inputName}=3 feeds multiplication gates G₁ and G₂, producing t=9 and s=27. Addition gate G₃ receives s, ${inputName}=3 and constant 5, then computes public output y=35.`
     )">
       <defs>
-        <marker :id="markerId" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+        <marker :id="markerId" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
           <path d="M0 0 L9 4.5 L0 9 Z" class="wire-arrowhead" />
         </marker>
       </defs>
 
       <g class="wires">
         <path d="M190 68 V90" />
-        <path d="M190 90 L166 112" :marker-end="`url(#${markerId})`" />
-        <path d="M190 90 L214 112" :marker-end="`url(#${markerId})`" />
-        <path d="M190 90 H48 V365 H160" :marker-end="`url(#${markerId})`" />
-        <path d="M190 90 H344 V240 H220" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 C181 97 174 108 169 119" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 C199 97 206 108 211 119" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 H48 V325 C48 348 95 365 160 365" :marker-end="`url(#${markerId})`" />
+        <path d="M190 90 H344 V200 C344 222 300 240 220 240" :marker-end="`url(#${markerId})`" />
         <path d="M190 170 V210" :marker-end="`url(#${markerId})`" />
         <path d="M190 270 V335" :marker-end="`url(#${markerId})`" />
         <path d="M278 365 H220" :marker-end="`url(#${markerId})`" />

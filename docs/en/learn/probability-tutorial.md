@@ -6,7 +6,7 @@ import ProbabilityProtocolComparison from "../../.vitepress/theme/ProbabilityPro
 
 Author: Shigeichiro Yamasaki  
 Created: September 29, 2026  
-Last updated: December 13, 2026
+Last updated: December 14, 2026
 
 Understanding a zero-knowledge proof (a way to check a statement without revealing the secret information behind it) requires specifying what is random, what information each party sees, and when each random choice is made. This page begins with events and random variables, then develops probability distributions, conditional probability, independence, the order of random choices in protocols, expectation, and probability inequalities. It explains how a procedure that tries to tell two probability distributions apart (a distinguisher) is evaluated by comparing its output probabilities, both theoretically and through sample experiments. This leads to comparing the verifier’s record of a real interaction with a record generated without the secret information. The final sections apply these ideas to randomized checks and to limiting the chance that a false statement is accepted.
 

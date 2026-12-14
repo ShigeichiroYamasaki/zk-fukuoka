@@ -79,7 +79,7 @@ const arrowStyle = event => {
 .ps-actor strong,.ps-actor small{display:block;line-height:1.45}.ps-actor small{margin-top:3px;color:var(--vp-c-text-2);font-size:13px}
 .ps-events{position:relative;isolation:isolate}
 .ps-lifelines{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.ps-lifelines span{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--ps-divider)}
+.ps-lifelines span{position:absolute;top:0;bottom:0;border-left:2px solid var(--vp-c-text-2,var(--ps-divider))}
 .ps-event{min-width:0;padding:8px 0 2px}
 .ps-event-label{display:flex;justify-content:center;align-items:baseline;gap:8px;min-height:22px;padding:0 12px;text-align:center;line-height:1.5;overflow-wrap:anywhere}
 .ps-number{flex:none;color:var(--ps-accent);font:700 13px/1.4 ui-monospace,monospace}

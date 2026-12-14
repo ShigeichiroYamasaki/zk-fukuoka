@@ -18,7 +18,7 @@ import ArithmetizationQAPMap from "../.vitepress/theme/ArithmetizationQAPMap.vue
 
 <strong>著者名：山崎重一郎</strong><br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月13日
+最終更新日付：2026年12月14日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第4回](./#session-4) · [第4回の演習](../exercises/session-04)
 
