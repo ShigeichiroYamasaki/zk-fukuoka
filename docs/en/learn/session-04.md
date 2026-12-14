@@ -147,19 +147,25 @@ Interpolating the values of a trace into polynomials does not make the trace a v
 
 #### 1.2.5 Arithmetization correctness: connect both semantics to constraints
 
-Denotational semantics specifies the correct output for an input. Operational semantics specifies the allowed steps that reach that output. The arithmetic-circuit-to-R1CS route constrains gate operations and input/output conditions. The execution-trace-to-AIR route constrains state transitions and initial/final conditions. They start from different representations, but both encode the computation defined by the semantics as a satisfying assignment.
+Denotational semantics specifies the correct output for an input. Operational semantics specifies the allowed execution steps that reach that output. There are two routes for expressing this computation as constraints: from an arithmetic circuit to R1CS, and from an execution trace to AIR. The first constrains each gate operation and the input/output conditions; the second constrains state transitions and initial/final conditions. These are alternative representations of the same computation, not consecutive steps. QAP is a later transformation that combines an existing R1CS constraint system into a polynomial divisibility condition.
 
-For a deterministic program $P$ that terminates in finite time, a correct arithmetization must satisfy, for public inputs $x,y$,
+Figures 04-4 and 04-5 use the same program $P:a\mapsto a^3+a+5$ and target output $y=35$. In this example, the public input is $x=(P,y=35)$, and the program input $a$ is a private witness. Figure 04-4 turns each arithmetic-circuit gate into R1CS constraints and uses the last constraint to bind the output to the public value $35$. Figure 04-5 records the same computation as an execution-trace table, then uses AIR to check each transition and the initial/final conditions. The downward arrows show how the computation is represented as a constraint system.
+
+The constraint-satisfaction question in the figures is: “Do values $a,t,s$ exist such that $t=a^2$, $s=ta$, and $s+a+5=35$?” Here the witness is $w=(a,t,s)$, and the displayed assignment $(a,t,s)=(3,9,27)$ is one solution. An application may instead make $a$ public; then the public data include $a=3$, while the witness contains only intermediate values. Which values are public is part of the statement being proved, not a difference between R1CS and AIR.
+
+When both program input $r$ and expected output $y$ are public, a correct arithmetization of a deterministic program $P$ that halts in finite time must satisfy
 
 $$
-f_P(x)=y
+f_P(r)=y
 \quad\Longleftrightarrow\quad
-\exists w\;C_P(x,y,w)=1.
+\exists w\;C_P(r,y,w)=1.
 $$
 
-Here $C_P$ represents all constraints, and $w$ contains intermediate values or an execution trace. This equivalence has two directions to check. A correct execution must yield a satisfying $w$; every satisfying $w$ must describe a valid execution. The first direction alone would still allow an incorrect execution to satisfy the constraints.
+Here $C_P$ represents all constraints, and $w$ contains intermediate values or an execution trace. This equivalence has two directions. A correct execution must yield a satisfying $w$; every satisfying $w$ must describe a valid execution. The first direction alone would still allow an incorrect execution to satisfy the constraints.
 
 A proof system proves that an assignment satisfying $C_P$ exists for the public input. Its soundness does not by itself guarantee that $C_P$ preserves the meaning of the original program. We must separately verify the two-way correspondence between program semantics and the R1CS or AIR encoding. For loops and branches, the execution bound, branch conditions, and termination conditions must also be included. See the [program semantics guide](./program-semantics) for details.
+
+The table summarizes the roles of the three forms. R1CS and AIR express a computation as constraints; QAP combines an already defined R1CS system using polynomials.
 
 | Representation | Starts from | Relation to semantics |
 | --- | --- | --- |
@@ -167,7 +173,7 @@ A proof system proves that an assignment satisfying $C_P$ exists for the public 
 | R1CS → QAP | A collection of computation constraints | Combines an existing constraint system into a polynomial divisibility condition. |
 | Execution trace → AIR | States ordered by time | Constrains allowed state transitions, the initial state, and termination conditions. |
 
-Figure 04-4 shows the arithmetic-circuit route to R1CS; Figure 04-5 shows the execution-trace route to AIR. Both fix the public input and ask whether an assignment containing the witness and intermediate values satisfies every constraint. The computation $y=a^3+a+5$ is expanded into matrices and polynomials in Sections 3.3 and 4.3. Section 5.4 uses repeated squaring to make the state transitions in AIR concrete.
+Sections 3.3 and 4.3 use another computation to work through the R1CS matrix representation and its conversion to QAP. Section 5.4 expresses a repeated-squaring computation as AIR constraints.
 <ArithmetizationPaths en />
 
 ## 2. Complexity-theoretic background
