@@ -105,11 +105,11 @@ Finite-field operations are performed modulo 101. If the intended specification 
 
 #### 1.2.3 Operational semantics: define execution by state transitions
 
-<strong>Operational semantics</strong> defines a program through rules that change the computation state one step at a time. A <strong>configuration</strong> is a pair consisting of the commands that have not yet run and the current variable values.
+<strong>Operational semantics</strong> defines a program through rules that change the computation state one step at a time. An execution state is called a <strong>configuration</strong> and is written $\langle P,\sigma\rangle$, where $P$ is the remaining commands and $\sigma$ records the current variable values. The left part is the remaining program; the right part is the current state.
 
 The purpose of operational semantics is to make it possible to check whether an execution follows the program’s rules on the way to its result. Denotational semantics specifies the correct input-output result, but does not say how to check the intermediate computation states. Operational semantics represents execution as a sequence of configurations: each step can become a constraint, while the initial and final states become boundary conditions. A finite run can then be recorded as an execution trace and checked with AIR. Thus, denotational semantics supplies the standard for the correct result, while operational semantics supplies a way to constrain the execution that produces it.
 
-Run the same program with $x=3$. Let $P_i$ denote the remaining commands and $\sigma_i$ the recorded variable values:
+Run the same program with $x=3$. Its configurations transition as follows:
 
 $$
 \langle P_0,\sigma_0\rangle
