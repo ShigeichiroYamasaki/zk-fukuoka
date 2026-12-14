@@ -23,7 +23,7 @@ Represent protocols that exchange messages among a prover, verifier, oracle, or 
 
 ### Arithmetic-circuit graph diagrams (updated 2026-12-14)
 
-Draw arithmetic circuits as directed graphs: operation gates are nodes, and wires are directed edges that carry values. Keep computation flowing from top to bottom. Use straight lines for vertical and horizontal wire segments; use curves or orthogonal polylines where they make diagonal inputs, branches, and detours easier to follow. Make each arrowhead meet the outline of its destination gate, and avoid wire crossings. Keep junctions, arrowheads, wire names, and values easy to distinguish, and balance gate, label, and equation sizes and spacing so diagrams remain legible and proportionate to the surrounding text.
+Draw arithmetic circuits as directed graphs: operation gates are nodes, and wires are directed edges that carry values. Keep computation flowing from top to bottom. Use straight lines for vertical and horizontal segments. For diagonal inputs and detours, prefer one smooth curve over a route assembled from multiple straight segments. Connect each wire's starting point to the outline of its source box or gate, and make its arrowhead meet the outline of the destination gate. Avoid wire crossings. Keep junctions, wire names, and values easy to distinguish, and balance gate, label, and equation sizes and spacing so diagrams remain legible and proportionate to the surrounding text.
 
 ### Figure sizing and readability
 
