@@ -12,6 +12,7 @@ next:
 import ArithmetizationPaths from "../../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
+import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
 </script>
 
 # Session 4: Arithmetization techniques and complexity theory
@@ -62,6 +63,8 @@ Here, the public input is the computation rule and output $y=35$. The witness is
 
 <strong>Denotational semantics</strong> assigns a mathematical object, such as a function, to a program to describe what it computes. Here we consider a deterministic program that terminates on every input.
 
+The purpose of denotational semantics is to set a standard for deciding whether constraints describe the intended computation. Satisfying constraints alone does not show that they encode the right computation. A function specifies the correct output for each input, so we can compare the arithmetized constraints against that specification. In the example below, the function states the specification; the next subsection checks whether the R1CS constraints preserve it.
+
 Run the following program over $\mathbb F_{101}$:
 
 $$
@@ -71,12 +74,12 @@ $$
 Denotationally, the program is a function from its input to its output:
 
 $$
-\llbracket P\rrbracket:\mathbb F_{101}\to\mathbb F_{101},
+\lbrack\!\lbrack P\rbrack\!\rbrack:\mathbb F_{101}\to\mathbb F_{101},
 \qquad
-\llbracket P\rrbracket(x)=x^2+1
+\lbrack\!\lbrack P\rbrack\!\rbrack(x)=x^2+1
 $$
 
-Thus, $\llbracket P\rrbracket(3)=10$. This description specifies the correct output for each input without listing the individual commands used to compute it.
+Thus, $\lbrack\!\lbrack P\rbrack\!\rbrack(3)=10$. This description specifies the correct output for each input without listing the individual commands used to compute it.
 
 #### 1.2.2 Preserve denotational meaning with arithmetic constraints
 
@@ -89,7 +92,7 @@ $$
 Here $x$ and $y$ are public values, while $t$ is part of the satisfying assignment. For all $x,y\in\mathbb F_{101}$,
 
 $$
-\llbracket P\rrbracket(x)=y
+\lbrack\!\lbrack P\rbrack\!\rbrack(x)=y
 \quad\Longleftrightarrow\quad
 \exists t\in\mathbb F_{101}\;C_P(x,y,t)=1.
 $$
@@ -103,6 +106,8 @@ Finite-field operations are performed modulo 101. If the intended specification 
 #### 1.2.3 Operational semantics: define execution by state transitions
 
 <strong>Operational semantics</strong> defines a program through rules that change the computation state one step at a time. A <strong>configuration</strong> is a pair consisting of the commands that have not yet run and the current variable values.
+
+The purpose of operational semantics is to make it possible to check whether an execution follows the program’s rules on the way to its result. Denotational semantics specifies the correct input-output result, but does not say how to check the intermediate computation states. Operational semantics represents execution as a sequence of configurations: each step can become a constraint, while the initial and final states become boundary conditions. A finite run can then be recorded as an execution trace and checked with AIR. Thus, denotational semantics supplies the standard for the correct result, while operational semantics supplies a way to constrain the execution that produces it.
 
 Run the same program with $x=3$. Let $P_i$ denote the remaining commands and $\sigma_i$ the recorded variable values:
 
@@ -147,7 +152,7 @@ Denotational semantics specifies the correct output for an input. Operational se
 For a deterministic program $P$ that terminates in finite time, a correct arithmetization must satisfy, for public inputs $x,y$,
 
 $$
-\llbracket P\rrbracket(x)=y
+\lbrack\!\lbrack P\rbrack\!\rbrack(x)=y
 \quad\Longleftrightarrow\quad
 \exists w\;C_P(x,y,w)=1.
 $$
@@ -169,9 +174,17 @@ Figure 04-4 shows the arithmetic-circuit route to R1CS; Figure 04-5 shows the ex
 
 ### 2.1 How Cook–Levin supports the generality of arithmetization
 
-Use the NP-verifier framework from Session 1. Write its checking condition as a relation $R(x,w)$; then $x\in L$ means there exists a witness $w$ such that $R(x,w)=1$. Arithmetization represents this verification condition as a circuit or as finite-field constraints.
+The <strong>language</strong> of a decision problem is the set of inputs that the problem accepts. Use Session 1’s NP-verifier framework: write the verification condition for input $x$ and witness $w$ as a relation $R(x,w)\in\{0,1\}$, where $R(x,w)=1$ means that the check accepts. This relation defines the language
 
-A constraint system such as QAP or AIR is not itself a language; it represents the conditions that determine which public inputs belong to one.
+$$L_R=\{x\mid\exists w\;R(x,w)=1\}.$$
+
+Thus, $x\in L_R$ exactly when at least one witness satisfies the verification condition.
+
+Arithmetization uses the same idea. Write $\mathcal R_C(x,w,\mathbf z)=1$ when the full constraint system is satisfied by public input $x$ and assignment $(w,\mathbf z)$. The concrete system defines the language
+
+$$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}.$$
+
+Here $\mathcal R_C$ denotes a constraint relation; it is distinct from the R1CS coefficient matrix $C$. <strong>QAP and AIR are not languages themselves; they are ways to represent constraint relations for a computation.</strong> Only after specifying a particular computation, its public-input convention, and its constraints can we determine which public inputs are accepted. QAP encodes an existing R1CS constraint system as polynomials; AIR represents constraints over an execution trace.
 
 <strong>SAT (the Boolean satisfiability problem)</strong> asks whether 0/1 values can be assigned to Boolean variables so that a logical formula is true. The <strong>Cook–Levin theorem</strong> says that any general NP verification problem can be transformed into SAT in polynomial time. More precisely, for any problem $L$ in NP and input $x$, one can construct a Boolean formula $\varphi_x$ in polynomial time such that
 
@@ -431,7 +444,7 @@ No method is always best. Choose the representation that makes the target comput
 
 ### 5.4 A worked trace-to-polynomial example {#air-worked-math}
 
-Over $K=\mathbb F_{17}$, start at 3 and square three times. The rule $u_{i+1}=u_i^2$ produces $3\to9\to13\to16$. Take initial value 3 and final value 16 as public conditions.
+Over $K=\mathbb F_{17}$, start at 3 and square three times. The rule $u_{i+1}=u_i^2$ produces $3\to9\to13\to16$. Take initial value 3 and final value 16 as public conditions. Set the evaluation-point generator to $\omega=4$. It has order four in $\mathbb F_{17}^{*}$, so time $i$ is associated with the point $\omega^i$.
 
 <div class="captioned-table" id="table-04-2" role="group" aria-labelledby="table-caption-04-2">
 
@@ -446,7 +459,7 @@ Over $K=\mathbb F_{17}$, start at 3 and square three times. The rule $u_{i+1}=u_
 
 </div>
 
-The element $\omega=4$ has order four: its fourth power is 1, while its first three powers are not 1. Thus $D=\{1,4,16,13\}$ is a multiplicative subgroup, a set closed under multiplication and containing multiplicative inverses. Advancing time corresponds to replacing the evaluation point $X$ by $\omega X$. Interpolating the state column gives
+The powers of $\omega$ are $1,4,16,13$, then return to 1. Thus $D=\{1,4,16,13\}$ is a multiplicative subgroup, a set closed under multiplication and containing multiplicative inverses. Advancing time corresponds to replacing the evaluation point $X$ by $\omega X=4X$. Interpolating the state column gives
 
 $$T(X)=16X^3+2X^2+13X+6,$$
 
@@ -481,15 +494,27 @@ For a length-$n$ trace with $n\ge2$, interpolate $T$ with degree below $n$. For 
 
 For multiple columns, interpolate each as $T_j$ and substitute $T_j(X)$ and $T_j(\omega X)$ into multivariate transition constraints. Addition or conditional transitions have different equations; quotient degree bounds must be calculated from their constraint degrees.
 
-Session 3 introduced IOP and FRI. They let the prover fix the trace and constraint quotients before random coefficients or evaluation points are chosen, then check consistency and low degree. Session 6 develops the protocol; Session 13 explains STARK, which combines AIR and FRI.
+This section does not repeat the calculations in Section 5.4. Instead, it explains how their degree bounds make low-degree testing meaningful. An **IOP** (Interactive Oracle Proof) is an interactive proof in which the prover supplies a large table as an oracle and the verifier checks it through selected queries over multiple rounds. An **oracle** here is an abstraction of a table that the verifier can query at selected positions without receiving the whole table. A random value chosen and sent by the verifier is a **challenge**. **FRI** (Fast Reed–Solomon IOP of Proximity) is an IOP that tests whether an evaluation table is close to the evaluation table of a low-degree polynomial. Section 4.4’s random-point test checks a fixed polynomial identity; FRI checks whether a larger table is close to a low-degree polynomial’s evaluation table. These are different tests.
 
-An <strong>aggregate polynomial</strong> is a random linear combination of constraint quotients. STARKs use it for checking. In this example,
+The trace has four points. Any four values can be interpolated by a polynomial of degree at most 3, so those four values alone cannot test the condition “degree at most 3.”
 
-$$Q_{\mathrm{comp}}=\rho_{\mathrm{tr}}Q_{\mathrm{tr}}+\rho_{\mathrm{in}}Q_{\mathrm{in}}+\rho_{\mathrm{out}}Q_{\mathrm{out}}$$
+Evaluate the polynomial over the extended domain $D_{\mathrm{ext}}=\mathbb F_{17}^{*}$, the 16 nonzero field elements, which contains the original four points. This example’s composition polynomial has degree at most 3. Here, “close” means that the fraction of differing entries among the 16 values is small. An arbitrary 16-value table need not be close to any degree-at-most-3 evaluation table. FRI tests this proximity; separate query checks establish consistency with the original trace and constraints. This small field and domain are for hand calculation, not secure implementation parameters.
 
-has degree at most three. A low-degree table alone does not show that it came from the original trace. Use the commitment introduced in Session 3 to fix the trace before choosing coefficients. Then check trace-to-quotient consistency at evaluation points and use FRI to test proximity to low-degree polynomials.
+A **STARK** (Scalable Transparent ARguments of Knowledge) is a family of proof systems that does not require a secret trusted setup. Representative AIR/FRI-based STARKs express computation constraints with AIR and test low degree with FRI. We use this example to preview the structure; see [Session 13](./session-13) for the full construction.
 
-When evaluating quotients, use a domain that avoids denominator roots; do not compute $0/0$ at constraint points. By Session 3’s interpolation result, the original $n$-point trace table alone cannot establish that it came from a low-degree polynomial. Evaluate the same interpolant on additional points and check this larger table against the constraints.
+In an IOP, “fixing a table” means choosing it before seeing the verifier’s challenge and preventing later changes. This is a protocol requirement; a cryptographic **commitment** is one way to implement it. A commitment binds data first and later opens selected parts for checking. A Merkle tree places table values at its leaves and combines them with a cryptographic hash function into a single root. Publishing the root first, then providing a value and its Merkle authentication path, lets the verifier check that the value belongs to the fixed table. This commitment prevents a prover from changing the table, but it does not by itself prove low degree or constraint consistency. A Merkle commitment also does not hide the table’s values.
+
+Figure 04-8 shows a representative AIR/FRI-based STARK interaction. After the trace table is committed, the verifier chooses random coefficients $\rho_{\mathrm{tr}},\rho_{\mathrm{in}},\rho_{\mathrm{out}}\in K$ to combine the constraint quotients. The polynomials $Q_{\mathrm{tr}},Q_{\mathrm{in}},Q_{\mathrm{out}}$ are the quotients for the transition and boundary constraints. Their combination, the **composition polynomial**, is defined by
+
+$$Q_{\mathrm{comp}}=\rho_{\mathrm{tr}}Q_{\mathrm{tr}}+\rho_{\mathrm{in}}Q_{\mathrm{in}}+\rho_{\mathrm{out}}Q_{\mathrm{out}}.$$
+
+In this example, $\deg Q_{\mathrm{comp}}\le3$. The diagram labels the extended trace-table commitment as $C_T$ and the composition-polynomial evaluation-table commitment as $C_Q$. The prover commits to the trace before the coefficients are chosen, and commits to the composition table before the query positions are chosen. In FRI round $i$, the verifier chooses a random folding challenge $\beta_i\in K$. Folding combines paired evaluation values using this challenge and reduces the evaluation domain. The prover commits to the resulting table as $C_{i+1}$; here $i$ is the round number. Local quotient-check points $\xi_j$ are sampled from $D_{\mathrm{ext}}\setminus D$, excluding the roots of the vanishing polynomial. FRI low-degree query points $\eta_j$ are sampled from $D_{\mathrm{ext}}$. Here $j=1,\ldots,k$, and $k$ is the query count. The prover opens the values at each point and supplies Merkle authentication paths. The verifier separately checks that the openings belong to the committed tables, that the trace and quotient are consistent, and that FRI establishes proximity to the required low-degree polynomials. The diagram simplifies the two query sets and repeated FRI folding rounds. In a non-interactive STARK, the **Fiat–Shamir transform** derives verifier challenges by hashing the preceding transcript (the ordered record of messages exchanged so far); see [Session 9](./session-09).
+
+<IopCommitmentSequence en />
+
+Session 6 explains FRI folding and proximity testing; Session 13 develops STARKs as a whole. This diagram has a narrower role: it shows which tables are fixed first and when random choices are made, without repeating the AIR calculations of Section 5.4.
+
+When checking a quotient at a random evaluation point, avoid constraint points where its denominator is zero; do not compute $0/0$. Open the committed trace and composition-table values at the query positions to check their consistency with the constraint quotients.
 
 Keep the costs separate. For fixed trace width and a constant number of field operations per row, checking all rows directly costs $O(n)$ field operations. Straightforward interpolation costs $O(n^2)$ per column; suitable multiplicative subgroups and fast transforms allow $O(n\log n)$. These are trace-processing costs, not FRI query counts or total STARK verification costs. This small example includes no mechanism for hiding secret values.
 
