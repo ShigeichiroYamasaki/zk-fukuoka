@@ -71,15 +71,15 @@ $$
 P:\quad t:=x\cdot x;\qquad y:=t+1
 $$
 
-Denotationally, the program is a function from its input to its output:
+Denotationally, the program is a function from its input to its output. Write this function as $f_P$:
 
 $$
-\lbrack\!\lbrack P\rbrack\!\rbrack:\mathbb F_{101}\to\mathbb F_{101},
+f_P:\mathbb F_{101}\to\mathbb F_{101},
 \qquad
-\lbrack\!\lbrack P\rbrack\!\rbrack(x)=x^2+1
+f_P(x)=x^2+1
 $$
 
-Thus, $\lbrack\!\lbrack P\rbrack\!\rbrack(3)=10$. This description specifies the correct output for each input without listing the individual commands used to compute it.
+Thus, $f_P(3)=10$. This description specifies the correct output for each input without listing the individual commands used to compute it.
 
 #### 1.2.2 Preserve denotational meaning with arithmetic constraints
 
@@ -92,7 +92,7 @@ $$
 Here $x$ and $y$ are public values, while $t$ is part of the satisfying assignment. For all $x,y\in\mathbb F_{101}$,
 
 $$
-\lbrack\!\lbrack P\rbrack\!\rbrack(x)=y
+f_P(x)=y
 \quad\Longleftrightarrow\quad
 \exists t\in\mathbb F_{101}\;C_P(x,y,t)=1.
 $$
@@ -152,7 +152,7 @@ Denotational semantics specifies the correct output for an input. Operational se
 For a deterministic program $P$ that terminates in finite time, a correct arithmetization must satisfy, for public inputs $x,y$,
 
 $$
-\lbrack\!\lbrack P\rbrack\!\rbrack(x)=y
+f_P(x)=y
 \quad\Longleftrightarrow\quad
 \exists w\;C_P(x,y,w)=1.
 $$

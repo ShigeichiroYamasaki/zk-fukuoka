@@ -73,15 +73,15 @@ $$
 P:\quad t:=x\cdot x;\qquad y:=t+1
 $$
 
-表示的意味論では，このプログラムを入力から出力への関数として表す．
+表示的意味論では，このプログラムを入力から出力への関数として表し，その関数を $f_P$ と書く．
 
 $$
-\lbrack\!\lbrack P\rbrack\!\rbrack:\mathbb F_{101}\to\mathbb F_{101},
+f_P:\mathbb F_{101}\to\mathbb F_{101},
 \qquad
-\lbrack\!\lbrack P\rbrack\!\rbrack(x)=x^2+1
+f_P(x)=x^2+1
 $$
 
-したがって，$\lbrack\!\lbrack P\rbrack\!\rbrack(3)=10$ である．ここでは途中でどの命令を実行したかではなく，入力 $x$ に対して正しい出力 $y$ が何かを定めている．
+したがって，$f_P(3)=10$ である．ここでは途中でどの命令を実行したかではなく，入力 $x$ に対して正しい出力 $y$ が何かを定めている．
 
 #### 1.2.2 表示的意味論を算術制約で保つ
 
@@ -94,7 +94,7 @@ $$
 と定める．$x,y$ は公開値，$t$ は制約を満たす割当の一部である．すべての $x,y\in\mathbb F_{101}$ について，
 
 $$
-\lbrack\!\lbrack P\rbrack\!\rbrack(x)=y
+f_P(x)=y
 \quad\Longleftrightarrow\quad
 \exists t\in\mathbb F_{101}\;C_P(x,y,t)=1
 $$
@@ -154,7 +154,7 @@ $$
 決定的で有限時間に停止するプログラム $P$ を正しく算術化したなら，公開入力 $x,y$ について，
 
 $$
-\lbrack\!\lbrack P\rbrack\!\rbrack(x)=y
+f_P(x)=y
 \quad\Longleftrightarrow\quad
 \exists w\;C_P(x,y,w)=1
 $$
