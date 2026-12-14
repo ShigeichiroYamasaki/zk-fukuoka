@@ -350,7 +350,7 @@ Here $\mathbf z=(z_0,\ldots,z_{n-1})^T$ is the candidate assignment. The coeffic
 
 $$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z,$$
 
-where $\circ$ multiplies entries at matching positions.
+The symbol $\circ$ denotes the **Hadamard product**, which multiplies corresponding vector entries. For example, $(2,5)^T\circ(3,4)^T=(6,20)^T$.
 
 There are three matrices because each constraint in this **standard form** has three coefficient lists: one for the first factor, one for the second factor, and one for the right-hand side. This is not specific to the two gates in Figure 03-8; it is shared by QAP constraints expressed in this form. It does not mean that every arithmetization must use three matrices. A computation that does not fit the form directly may first be split into several constraints by introducing intermediate values.
 
@@ -368,7 +368,7 @@ For example, row 1 of $\mathbf A$ and $\mathbf B$ selects wire $r_0$, while row 
 
 $$\mathbf A\mathbf z=(3,10)^T,\qquad \mathbf B\mathbf z=(3,1)^T,\qquad \mathbf C\mathbf z=(9,10)^T.$$
 
-Let $\circ$ denote entrywise multiplication (multiplying entries at matching positions). Then
+Applying the Hadamard product defined above gives
 
 $$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z $$
 

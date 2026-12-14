@@ -390,7 +390,7 @@ $$\left(\sum_{i=0}^{n-1}a_{j,i}z_i\right)\left(\sum_{i=0}^{n-1}b_{j,i}z_i\right)
 
 $$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z$$
 
-ここで $\circ$ は，同じ位置どうしの積である．
+記号 $\circ$ は，ベクトルの対応する成分どうしを掛ける演算を表す．この演算を**アダマール積**（要素ごとの積）という．例えば，$(2,5)^T\circ(3,4)^T=(6,20)^T$ である．
 
 行列が三つある理由は，標準形の制約に三つの係数列があるためである．三列は第一因子，第二因子，等号右辺に対応する．この形式は，図 03-8の二つのゲートだけに固有ではない．標準形にそろえたQAPで共通に使う．ただし，すべての算術化が必ず三つの行列を使うわけではない．標準形に直接書けない計算は，中間値を導入し，複数の制約に分けて表せる．
 
@@ -408,7 +408,7 @@ $$\mathbf A=\begin{bmatrix}0&1&0&0\\1&0&1&0\end{bmatrix},\qquad
 
 $$\mathbf A\mathbf z=(3,10)^T,\qquad \mathbf B\mathbf z=(3,1)^T,\qquad \mathbf C\mathbf z=(9,10)^T.$$
 
-したがって，行ごとの積を表す記号 $\circ$（同じ位置どうしを掛ける要素ごとの積）を使うと
+したがって，先に定義したアダマール積を使うと
 
 $$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z $$
 

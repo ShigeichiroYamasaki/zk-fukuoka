@@ -156,7 +156,7 @@ Write the standard R1CS form introduced in Session 3 using matrices. Collect int
 
 $$(A \mathbf{z}) \circ (B \mathbf{z}) = (C \mathbf{z}).$$
 
-Read this equation row by row. Since $\circ$ is entrywise multiplication, each row requires that the product of two [linear combinations](./terms/linear-algebra) equal a third. Choosing the matrices specifies how the variables are combined for checking. A row’s residual, the left-hand side minus the right-hand side, must be zero for that constraint to hold.
+Read this equation row by row. Here $\circ$ is the **Hadamard product** (entrywise product) introduced in Session 3. Each row requires that the product of two [linear combinations](./terms/linear-algebra) equal a third. Choosing the matrices specifies how the variables are combined for checking. A row’s residual, the left-hand side minus the right-hand side, must be zero for that constraint to hold.
 
 <strong>Specify the field and dimensions.</strong> Let $K=\mathbb F_p$, let $N=1+n+m$ be the number of coordinates, and let $M$ be the number of constraints. The assignment $\mathbf z\in K^N$ is a column vector and $A,B,C\in K^{M\times N}$. All three matrix products therefore have $M$ entries. More precisely, the ordering above is written $(1,x_1,\dots,x_n,w_1,\dots,w_m)^T$.
 
