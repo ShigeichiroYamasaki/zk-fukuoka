@@ -202,13 +202,25 @@ $$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}.$
 
 #### 2.1.3 The Cook–Levin theorem: converting NP decision problems into formulas
 
-<strong>SAT (the Boolean satisfiability problem)</strong> is the decision problem that asks whether Boolean variables in a logical formula can be assigned 0 or 1 so that the formula is true. The <strong>Cook–Levin theorem</strong> states that, for any language $L\in\mathrm{NP}$ and input $x$, a Boolean formula $\varphi_x$ can be constructed in polynomial time such that
+The previous subsection described $x\in L$ as the existence of a witness $w$ satisfying the required relation. This subsection converts that existence question into the satisfiability of a formula.
+
+<strong>SAT (the Boolean satisfiability problem)</strong> asks whether values 0 or 1 can be assigned to the variables of a Boolean formula so that the formula evaluates to true.
+
+The <strong>Cook–Levin theorem</strong> says that, for any language $L\in\mathrm{NP}$ and input $x$, a Boolean formula $\varphi_x$ can be constructed in polynomial time while preserving the following equivalence:
 
 $$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
 
-This is a polynomial-time many-one reduction, as defined in Session 1. SAT is in NP, so the theorem establishes that SAT is NP-complete.
+The input $x$ is fixed. The variables of $\varphi_x$ represent bits of a candidate witness and of the verifier's computation history. A formula is satisfiable when some assignment of 0s and 1s to all its variables makes the formula true. More explicitly, for an appropriate number $m$ of variables,
 
-The construction encodes the verifier's computation as a table of machine configurations, one row per time step (a <strong>computation tableau</strong>). Each row records the tape symbols, head position, and control state; the initial row contains input $x$ and a candidate witness $w$. The formula specifies this initial configuration, valid transitions between adjacent rows, and an accepting final state. Because the verifier halts after polynomially many steps, both the table and formula have polynomial size. A satisfying assignment describes an accepting computation; every accepting computation yields a satisfying assignment. This correspondence turns the original decision into a SAT instance.
+$$x\in L\quad\Longleftrightarrow\quad \exists w\;R(x,w)=1\quad\Longleftrightarrow\quad \exists\mathbf b\in\{0,1\}^{m}\;\varphi_x(\mathbf b)=1.$$
+
+Here $\mathbf b$ is the vector of 0/1 values assigned to the formula's variables.
+
+Construct $\varphi_x$ by describing the verifier's computation on $x$ and a candidate $w$. A <strong>computation tableau</strong> is a table with one row for each machine configuration during the computation. A row records tape symbols, the head position, and the control state. The formula requires that the first row matches $x$ and the candidate $w$, that every pair of adjacent rows follows one valid verifier step, and that the final row is accepting.
+
+If an accepting witness $w$ exists, its computation history gives a vector $\mathbf b$ that makes the formula true. Conversely, any $\mathbf b$ that makes the formula true describes an accepting computation and therefore yields a corresponding witness. Thus formula satisfiability is equivalent to $x\in L$. The verifier's runtime is polynomially bounded, so the computation table and formula are also polynomial in size.
+
+This correspondence is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP, which makes it NP-complete.
 
 #### 2.1.4 From circuit satisfiability to finite-field constraints
 
