@@ -2,7 +2,7 @@
 
 Browse all 15 sessions in curriculum order. All sessions link to their published lecture manuscripts.
 
-[Browse by topic](./topics) · [Read the syllabus](./)
+[Glossary](./glossary) · [Browse by topic](./topics) · [Read the syllabus](./)
 
 ## Act I · Goals and motivations
 

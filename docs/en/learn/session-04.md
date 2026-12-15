@@ -21,7 +21,7 @@ import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.
 Created: September 26, 2026<br>
 Last updated: December 15, 2026
 
-[Session index](./sessions) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
+[Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
 Preparation: [program meaning](./program-semantics)—read computation as inputs, outputs, states, and transitions.
 

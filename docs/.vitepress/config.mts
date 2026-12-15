@@ -9,6 +9,7 @@ const sidebar = (en: boolean) => {
       items: [
         { text: en ? "Syllabus" : "シラバス", link: p + "learn/" },
         { text: en ? "Session index" : "各回の授業", link: p + "learn/sessions" },
+        { text: en ? "Glossary" : "専門用語集", link: p + "learn/glossary" },
         { text: en ? "Topic index" : "トピック別", link: p + "learn/topics" },
         { text: en ? "Session 1 · What is a proof?" : "第1回 · 証明とは何か", link: p + "learn/session-01" },
         { text: en ? "Session 2 · Zero-knowledge and witnesses" : "第2回 · ゼロ知識性とウィットネス", link: p + "learn/session-02" },
