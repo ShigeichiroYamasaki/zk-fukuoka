@@ -39,7 +39,7 @@ We compare two routes: from an arithmetic circuit to R1CS and QAP, and from an e
 
 By the end of this session, you should be able to:
 
-1. Express computational correctness as an assignment that satisfies constraints.
+1. Express computational correctness as an assignment of values to variables that satisfies the constraints.
 2. Distinguish the starting point and role of R1CS, QAP, and AIR.
 3. Explain why general computation can be represented by circuits and constraints.
 
