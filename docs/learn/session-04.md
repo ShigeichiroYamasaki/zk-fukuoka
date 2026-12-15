@@ -208,7 +208,7 @@ $$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}$$
 
 である．<strong>QAPやAIRは言語ではなく，計算に必要な制約関係を表す方法である．</strong>どの計算を対象にするか，何を公開入力とするか，どの制約を課すかを定めて，初めて受理される入力が決まる．QAPは既に定めた算術制約を多項式で表し，AIRは実行トレース上の制約を表す．
 
-#### 2.1.3 NPの判定問題を論理式へ移す
+#### 2.1.3 Cook–Levin定理：NPの判定問題を論理式へ移す
 
 <strong>SAT（Boolean satisfiability problem，ブール充足可能性問題）</strong>とは，論理式（Boolean formula）の入力に対し，変数に0または1を割り当てて式を真にできるかを答える判定問題である．<strong>Cook–Levin定理</strong>は，任意の言語 $L\in\mathrm{NP}$ と入力 $x$ について，多項式時間で論理式 $\varphi_x$ を作り，
 

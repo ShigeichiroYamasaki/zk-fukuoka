@@ -200,7 +200,7 @@ $$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}.$
 
 <strong>QAP and AIR are not languages; they are ways to represent constraint relations for a computation.</strong> The accepted inputs are determined only after specifying the computation, which inputs are public, and which constraints must hold. QAP represents an existing constraint system with polynomials; AIR represents constraints over an execution trace.
 
-#### 2.1.3 Turning an NP decision problem into a formula
+#### 2.1.3 The Cook–Levin theorem: converting NP decision problems into formulas
 
 <strong>SAT (the Boolean satisfiability problem)</strong> is the decision problem that asks whether Boolean variables in a logical formula can be assigned 0 or 1 so that the formula is true. The <strong>Cook–Levin theorem</strong> states that, for any language $L\in\mathrm{NP}$ and input $x$, a Boolean formula $\varphi_x$ can be constructed in polynomial time such that
 
