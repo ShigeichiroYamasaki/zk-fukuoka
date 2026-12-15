@@ -13,13 +13,15 @@ import ArithmetizationPaths from "../../.vitepress/theme/ArithmetizationPaths.vu
 import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
 import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
+import NCParallelCircuit from "../../.vitepress/theme/NCParallelCircuit.vue";
+import PPolyAdviceFamily from "../../.vitepress/theme/PPolyAdviceFamily.vue";
 </script>
 
 # Session 4: Arithmetization techniques and complexity theory
 
 <strong>Author: Shigeichiro Yamasaki (山崎重一郎)</strong><br>
 Created: September 26, 2026<br>
-Last updated: December 15, 2026
+Last updated: December 16, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -244,11 +246,17 @@ where $\mathbf z$ contains intermediate wire values and $q_i$ are the bit and ga
 
 ### 2.2 Connections to circuit complexity classes
 
-A <strong>circuit family</strong> is a sequence of circuits $C_n$, one for each input length $n$. <strong>Uniformity</strong> means that the circuit description can be generated from the input length using a specified amount of computation. Several conventions exist; standard circuit definitions of NC commonly use logspace uniformity, where the generator needs only $O(\log n)$ work space to produce $C_n$. We use this standard NC convention here. <strong>P</strong> is the class of decision problems solvable in polynomial time. [Circuit size and depth](./terms/complexity) measure the number of gates and the longest input-to-output path, respectively.
+A <strong>circuit family</strong> is a sequence of circuits $C_n$, one for each input length $n$. <strong>Uniformity</strong> means that a procedure can generate the circuit description from the input length using specified resources. Several conventions exist. Here we use <strong>logspace uniformity</strong>, which requires the procedure to output the description of $C_n$ using only $O(\log n)$ work space. [Circuit size and depth](./terms/complexity) measure the number of gates and the longest input-to-output path, respectively.
 
 - <strong>NC (Nick's Class):</strong> the class of decision problems solved by logspace-uniform circuit families of polynomial size and polylogarithmic depth. Here, polylogarithmic means about $(\log n)^k$ for some fixed $k$. Since gates in the same layer can be evaluated in parallel, NC formalizes efficient parallel computation.
 
 <strong>Circuit size</strong> is the total number of gates and measures the amount of work. <strong>Depth</strong> is the number of gates on the longest input-to-output path; with enough processors, it measures the number of sequential rounds. The distinction is summarized below.
+
+As a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-9, gates that do not depend on one another can be evaluated at the same time.
+
+<NCParallelCircuit en />
+
+The circuit in Figure 04-9 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. This regular circuit family can be generated from the input length using logarithmic space, so it is logspace uniform. Its size is polynomial and its depth is polylogarithmic, which places the AND decision problem in NC.
 
 | Measure | P | NC |
 | --- | --- | --- |
@@ -260,13 +268,19 @@ Under the same standard uniformity convention, <strong>NC is contained in P (NC 
 
 The reverse inclusion, <strong>P $\subseteq$ NC</strong>, is unknown. If it held, every polynomial-time computation would have a polynomial-size circuit whose depth is polylogarithmic—in other words, every such computation could be parallelized efficiently. It is commonly conjectured that $P\ne NC$, but no proof separating the classes is known.
 
-For example, sum $n$ values using a balanced binary tree. Each layer adds pairs in parallel, so the depth is about $\log_2 n$. This illustrates parallelism. By contrast, a circuit that repeats a state update where $s_{i+1}$ depends on the preceding $s_i$ has depth $n$ when written directly. That depth alone does not prove that the underlying problem lacks a shallower alternative circuit. NC classifies whether a suitable uniform circuit family exists for the problem, not whether one particular implementation is shallow.
+A circuit that repeats a state update where $s_{i+1}$ depends on the preceding $s_i$ has depth $n$ when written directly. That depth alone does not prove that the underlying problem lacks a shallower alternative circuit. NC classifies a problem using a family of suitable circuits, one for each input length, rather than the depth of one particular implementation.
 
 Therefore, a complexity-class label alone does not determine implementation speed. For a concrete computation, identify which parts can run at once and which must wait for an earlier state. Then decide whether wiring or time-ordered states provide the more useful representation.
 
 <strong>P/poly</strong> is the class of languages decidable by polynomial-size Boolean circuit families without a uniformity requirement. Formally, a language $L$ is in P/poly if there is a polynomial $p$ and a family of circuits $(C_n)_{n\ge0}$ such that each $C_n$ has size at most $p(n)$ and, for every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$.
 
 P/poly does not require an efficient algorithm that generates $C_n$ from $n$. This is the difference from P, which uses one efficient algorithm, and from NC as defined here, which uses a uniform circuit family. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the circuit family can be generated efficiently.
+
+Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-10 shows how a different value of $b_n$ can be built into the circuit for each input length.
+
+<PPolyAdviceFamily en />
+
+The AND condition in the figure abbreviates a multi-input AND, which can be expanded as a tree of two-input AND gates. Each circuit $C_n$ then has size $O(n)$. No procedure is required to compute the sequence $b_1,b_2,\ldots$. Choosing a sequence that no algorithm can generate makes $L_B$ undecidable, while a polynomial-size circuit family with each $b_n$ built in still exists. This theoretical example illustrates nonuniformity.
 
 For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
 

@@ -13,13 +13,15 @@ import ArithmetizationPaths from "../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../.vitepress/theme/ArithmetizationQAPMap.vue";
 import IopCommitmentSequence from "../.vitepress/theme/IopCommitmentSequence.vue";
+import NCParallelCircuit from "../.vitepress/theme/NCParallelCircuit.vue";
+import PPolyAdviceFamily from "../.vitepress/theme/PPolyAdviceFamily.vue";
 </script>
 
 # 第4回:算術化の技法と計算量理論
 
 <strong>著者名：山崎重一郎</strong><br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月15日
+最終更新日付：2026年12月16日
 
 [各回の授業](./sessions) · [専門用語集](./glossary) · [トピック別](./topics) · [シラバスの第4回](./#session-4) · [第4回の演習](../exercises/session-04)
 
@@ -252,11 +254,17 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 ### 2.2 回路計算量クラスとの関係
 
-<strong>回路族（circuit family）</strong>とは，入力長 $n$ ごとに一つの回路 $C_n$ を対応させた列である．<strong>一様性（uniformity）</strong>とは，入力長から回路 $C_n$ の記述を一定の計算資源で生成できる性質である．一様性にはいくつかの定義があり，NCの標準的な回路定義では，対数空間一様性を使うことが多い．これは，入力長 $n$ から回路を生成する際に使う作業領域の大きさが $O(\log n)$ に収まるという条件である．以下ではこの標準的なNCを扱う．[回路のサイズ（circuit size）と深さ（circuit depth）](./terms/complexity)は，それぞれゲート数と最長の入力出力経路にあるゲート数である．
+<strong>回路族（circuit family）</strong>とは，入力長 $n$ ごとに一つの回路 $C_n$ を対応させた列である．<strong>一様性（uniformity）</strong>とは，入力長から回路 $C_n$ の記述を一定の計算資源で生成できる性質である．一様性には複数の定義がある．この節では，入力長 $n$ から回路の記述を出力する手続きが，作業領域 $O(\log n)$ で動くという<strong>対数空間一様性（logspace uniformity）</strong>を用いる．これは，回路を生成する手続きの作業領域を入力長の対数程度に抑える条件である．[回路のサイズ（circuit size）と深さ（circuit depth）](./terms/complexity)は，それぞれゲート数と最長の入力出力経路にあるゲート数である．
 
 - <strong>P</strong>とは，多項式時間で解ける判定問題のクラスである．<strong>NC（Nick's Class）</strong>とは，多項式サイズで多項式対数の深さを持つ対数空間一様回路族で解ける判定問題のクラスである．多項式対数（polylogarithmic）とは $(\log n)^k$（固定した $k$）程度である．回路の同じ段にあるゲートは並列計算（parallel computation）できるため，NCは効率的な並列計算を表す．
 
 サイズは計算に使う仕事量の目安である．深さは並列計算の段数の目安である．
+
+具体例として，$n$ 個のビットがすべて1かを判定するAND回路を考える．8入力なら，二つずつをANDゲートに入れ，その出力を次の層でまとめていく．図 04-9の各層では，互いに依存しないゲートを同時に計算できる．
+
+<NCParallelCircuit />
+
+図 04-9の回路は，ゲートが7個，深さが3である．一般に $n$ 個の入力を均衡な二分木でまとめる回路族は，ゲート数が $n-1$，深さが $\lceil\log_2 n\rceil$ となる．この規則的な回路族は入力長から対数空間で生成できるため，対数空間一様である．したがって，回路サイズは多項式，深さは多項式対数以下となり，AND判定はNCに属する．
 
 | 観点 | P | NC |
 | --- | --- | --- |
@@ -268,13 +276,19 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 逆向きの <strong>P $\subseteq$ NC</strong> が成り立つかは，まだ分かっていない．もし成り立てば，P のすべての問題に，多項式個のゲートを使いながら多項式対数段で計算する回路があることになる．これは「すべての多項式時間計算を十分に並列化できる」ことを意味する．一般には $P\ne NC$ と予想されているが，両者が異なることを示す証明は知られていない．
 
-例えば，$n$ 個の値の合計は，加算を二分木に並べると深さ約 $\log_2 n$ で計算できる．一方，各状態が直前の状態に依存する処理を $n$ 回繰り返す回路は，そのままなら深さ $n$ である．ただし，一つの回路の深さだけから，その問題に浅い別の回路がないとは言えない．
+一方，各状態が直前の状態に依存する処理を $n$ 回繰り返す回路は，そのままなら深さ $n$ である．ただし，一つの回路の深さだけから，その問題に浅い別の回路がないとは言えない．NCは，特定の一つの回路ではなく，入力長ごとに適切な回路を並べた回路族の深さで分類する．
 
 計算量クラスだけでは，実装の速度は決まらない．対象の計算で並列化できる部分と逐次的な部分を調べ，回路と状態遷移のどちらが表しやすいかを選ぶ．
 
 <strong>P/poly（polynomial-size circuit class）</strong>とは，一様性を要求しない多項式サイズのブール回路族で判定できる言語のクラスである．この性質を<strong>非一様（non-uniform）</strong>という．形式的には，言語 $L$ について，ある多項式 $p$ と回路族 $(C_n)_{n\ge0}$ があり，すべての入力長 $n$ で $C_n$ のサイズが $p(n)$ 以下で，すべての $x\in\{0,1\}^n$ について $C_n(x)=1$ と $x\in L$ が同値になることをいう．
 
 P/polyでは，回路を入力長から効率よく作れることまでは求めない．Pの計算は多項式サイズ回路で表せるため $P\subseteq P/poly$ だが，P/polyに属するだけでは回路族を効率よく生成できるとは限らない．
+
+この違いを具体例で見る．固定したビット列 $b_1,b_2,\ldots$ を選び，$L_B=\{1^n\mid n\ge1,\ b_n=1\}$ とする．長さ $n$ の入力 $x$ を受け取る回路 $C_n$ は，すべての入力ビットが1であり，回路に定数として埋め込んだ $b_n$ も1である場合にだけ受理する．図 04-10は，長さごとに $b_n$ の値を回路へ埋め込む様子を示す．
+
+<PPolyAdviceFamily />
+
+図のAND条件は，多入力ANDを省略して表したものであり，実際には二入力ANDゲートを木状に接続できる．その場合，各 $C_n$ のサイズは $O(n)$ である．ビット列 $b_1,b_2,\ldots$ を計算する手続きは要求されない．計算可能な手続きで生成できない列を選ぶと，$L_B$ は判定不能な言語になる．それでも，各長さに対応する定数 $b_n$ を埋め込んだ多項式サイズ回路族は存在する．この理論例は，P/polyが一様性を要求しないことを示す．
 
 実装を選ぶときは，クラス名だけでなく，計算の深さ・幅・繰り返し方を見る．AIRは時刻ごとの状態を並べる．R1CSは変数間の制約を並べる．どちらが扱いやすいかは，対象の計算によって異なる．
 
