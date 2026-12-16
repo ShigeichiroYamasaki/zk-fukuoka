@@ -4,9 +4,9 @@ const t = (ja, en) => props.en ? en : ja;
 </script>
 
 <template>
-  <figure id="figure-04-11" class="iop-sequence" aria-labelledby="iop-sequence-caption">
+  <figure id="figure-04-12" class="iop-sequence" aria-labelledby="iop-sequence-caption">
     <figcaption id="iop-sequence-caption">
-      <span>{{ t('図 04-11', 'Figure 04-11') }}</span>
+      <span>{{ t('図 04-12', 'Figure 04-12') }}</span>
       <strong>{{ t('表の固定，チャレンジ，低次数検査の順序', 'Order of table binding, challenges, and low-degree testing') }}</strong>
     </figcaption>
 
