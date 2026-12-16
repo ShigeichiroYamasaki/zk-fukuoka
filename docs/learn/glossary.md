@@ -2,7 +2,7 @@
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年12月15日<br>
-最終更新日付：2026年12月15日
+最終更新日付：2026年12月16日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバス](./)
 
@@ -47,7 +47,8 @@
 | special soundness | 特殊健全性 | 同じコミットメントに対する異なるチャレンジへの受理応答からウィットネスを計算できる性質である． | [第2回](./session-02) |
 | Σ-protocol | Σプロトコル | コミットメント，チャレンジ，応答の三段階を持つ対話型証明の形式である． | [第2回](./session-02) |
 | Fiat–Shamir transform | Fiat–Shamir変換 | 検証者との対話を省くため，チャレンジを先行メッセージなどから暗号学的ハッシュ関数で導く変換である． | [第2回](./session-02) |
-| succinctness | 簡潔性 | 元の計算に比べて，証明の長さや検証の費用を小さくする性質である． | [第2回](./session-02) |
+| succinctness | 簡潔性 | 元の計算に比べて，証明の長さや検証のコストを小さくする性質である． | [第2回](./session-02) |
+| computational cost | コスト | 計算量や処理量など，計算資源の消費を表す．金銭的な支出とは区別する． | [第2回](./session-02) |
 | arithmetization | 算術化 | 計算を回路や多項式制約など，代数的に検査できる表現へ変換する方法である． | [第2回](./session-02) |
 | R1CS (Rank-1 Constraint System) / QAP (Quadratic Arithmetic Program) / AIR (Algebraic Intermediate Representation) | R1CS／QAP／AIR | 計算の制約や実行トレースを表す算術化の代表的な形式である． | [第2回](./session-02) |
 

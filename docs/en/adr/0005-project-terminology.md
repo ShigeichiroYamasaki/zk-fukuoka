@@ -14,6 +14,8 @@ Use the following preferred Japanese terms throughout the project. Where helpful
 
 Common linear-algebra terms, such as vector, column vector, matrix, linear combination, inner product, transpose, and rank, are written in Japanese alone in Japanese-language materials. Do not add the English term in parentheses at first use. English glosses remain appropriate where a proper name, acronym, protocol name, or genuine ambiguity calls for them.
 
+For computational or resource cost (計算量・処理量など), use the Japanese term コスト. Reserve 費用 for monetary expense.
+
 | English | Preferred Japanese | Usage |
 | --- | --- | --- |
 | proposition | 命題 | An object in logic or mathematics whose truth can be evaluated. |
