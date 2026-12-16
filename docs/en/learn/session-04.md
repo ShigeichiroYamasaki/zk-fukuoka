@@ -312,15 +312,47 @@ Each matrix multiplication is linear, but multiplying the resulting entries make
 
 ### 3.2 Why “rank-1”? A concrete example
 
-For $z_3=z_1\cdot z_2$, select $z_1$ and $z_2$ in the two input linear combinations and $z_3$ in the result. The quadratic part comes from the <strong>outer product</strong> of two coefficient vectors: the matrix whose $(j,k)$ entry is the product of their $j$th and $k$th coefficients. This explains “Rank-1.” Addition and constant multiplication can be absorbed into linear combinations. Equalities for separately stored values and output conditions still need constraints where required.
+#### The general outer product and its rank
 
-Also check the <strong>circuit correspondence</strong>. Multiplication gates fit this constraint form. Addition uses linear combinations. A finite-field variable can take values other than zero and one, so a Boolean wire $b$ needs the constraint $b(b-1)=0$. Since a field has no zero divisors, this restricts $b$ to 0 or 1. For Boolean inputs $a,b$, AND is $ab$, OR is $a+b-ab$, and NOT is $1-a$. Translating input, intermediate, and output conditions as well as gate equations preserves the correspondence with circuit satisfiability.
+For example, the constraint $z_3=z_1z_2$ uses $z_1$ in the left linear combination, $z_2$ in the right one, and $z_3$ as the result. Its quadratic part can be represented as the outer product of two coefficient vectors.
 
-To see the outer-product explanation algebraically, write
+Let $u\in K^m$ and $v\in K^n$ be column vectors. The product of $u$ and the transposed row vector $v^T$, written $uv^T$, is their outer product. It is an $m$-by-$n$ matrix with entries
 
-$$(a_i^T\mathbf z)(b_i^T\mathbf z)=\mathbf z^TQ_i\mathbf z,\qquad Q_i=a_i b_i^T.$$
+$$(uv^T)_{jk}=u_jv_k\qquad(1\le j\le m,\ 1\le k\le n).$$
 
-The <strong>rank</strong> of a matrix is the maximum number of linearly independent columns. Column $j$ of $Q_i$ is $b_{ij}a_i$, a multiple of one vector. Thus $\operatorname{rank}Q_i\le1$, with equality when both vectors are nonzero. <strong>Rank-1 refers to this factorized left-hand side of each constraint, not to the ranks of the entire matrices $A,B,C$.</strong> If the right-hand side is also absorbed into a quadratic form using the constant coordinate, that whole coefficient matrix need not have rank one.
+For example, over the real numbers, if $u=(1,2)^T$ and $v=(3,4,5)^T$, then
+
+$$uv^T=\begin{pmatrix}3&4&5\\6&8&10\end{pmatrix}.$$
+
+Column $k$ is $v_k u$, so every column is a scalar multiple of the same vector $u$. Therefore, the outer-product matrix has rank at most one. It has rank one when both vectors are nonzero. Conversely, every rank-one matrix can be written as an outer product of two vectors.
+
+#### Rank-one decompositions and low-rank approximation
+
+A matrix $M\in K^{m\times n}$ of rank $r$ can be written exactly as a sum of $r$ outer products:
+
+$$M=\sum_{j=1}^{r}u_jv_j^T,\qquad u_j\in K^m,\quad v_j\in K^n.$$
+
+For a large real matrix, one can approximate the original using only some of its outer-product terms. For a real matrix $M\in\mathbb R^{m\times n}$ of rank $r$, a singular value decomposition has the form
+
+$$M=\sum_{j=1}^{r}\sigma_j u_jv_j^T,$$
+
+where $u_j\in\mathbb R^m$ and $v_j\in\mathbb R^n$. The $u_j$ vectors are pairwise orthogonal unit vectors, as are the $v_j$ vectors. The nonnegative coefficients $\sigma_j$ are ordered from largest to smallest. Keeping the first $k<r$ terms gives
+
+$$M_k=\sum_{j=1}^{k}\sigma_j u_jv_j^T.$$
+
+The rank of $M_k$ is at most $k$. Among matrices of rank at most $k$, it minimizes the sum of squared differences between corresponding entries of $M$ and $M_k$. This is called low-rank approximation and is used, for example, in data compression. R1CS over a finite field uses exact equations and does not approximate the constraints.
+
+#### Rank-1 in R1CS
+
+For row $i$, let $a_i,b_i\in K^N$ be the two coefficient vectors. The coefficient matrix of the quadratic part is
+
+$$Q_i=a_i b_i^T,$$
+
+so
+
+$$(a_i^T\mathbf z)(b_i^T\mathbf z)=\mathbf z^TQ_i\mathbf z.$$
+
+Every column of $Q_i$ is a scalar multiple of $a_i$, so its rank is at most one. Its rank is one when both vectors are nonzero. <strong>Rank-1 refers to the rank of the quadratic part of each constraint, not to the ranks of the entire matrices $A,B,C$.</strong> Here $Q_i$ is an exact outer-product factorization, not a low-rank approximation. If the right-hand side is also absorbed into a quadratic form, the resulting coefficient matrix need not have rank one. Addition and constant multiplication are represented by linear combinations. Boolean circuits also need constraints requiring each bit to be zero or one.
 
 ### 3.3 A worked exercise
 
