@@ -330,7 +330,26 @@ Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define 
 
 The AND condition in the figure abbreviates a multi-input AND, which can be expanded as a tree of two-input AND gates. Each circuit $C_n$ then has size $O(n)$. No procedure is required to compute the sequence $b_1,b_2,\ldots$. Choosing a sequence that no algorithm can generate makes $L_B$ undecidable, while a polynomial-size circuit family with each $b_n$ built in still exists. This theoretical example illustrates nonuniformity.
 
-For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
+#### Circuits and execution traces: units for representing computation
+
+A circuit and an execution trace represent the same computation using different units. A circuit represents operation gates and the dependencies between the values flowing along their wires. An execution trace represents the state at each step and the transition from one state to the next. The distinction can be organized by the conditions checked during arithmetization.
+
+| Aspect | Circuit representation | Execution-trace representation |
+| --- | --- | --- |
+| Unit of computation | Operation gates and dependencies between their values | State at each step and transitions between states |
+| Organization | A directed acyclic graph built for each input length | A table of states ordered by time |
+| Condition checked by arithmetization | Each gate output equals the result of its operation | Each next state follows the transition rule |
+| Representative constraint form | R1CS and related forms | AIR |
+
+For example, consider computing the sum of an input sequence by accumulation:
+
+$$u_0=0,\qquad u_{i+1}=u_i+a_i$$
+
+An execution trace records the input $a_i$ and accumulated value $u_i$ in each row. AIR imposes a transition condition stating that the next accumulated value equals the current value plus the input. The same form of constraint can be applied at every step of a repeated computation.
+
+A circuit expands a computation with a fixed number of iterations into addition gates for those iterations. When each result in an accumulation feeds the next operation, this direct expansion has a long dependency path. Gate count estimates total work, while circuit depth estimates the number of parallel rounds. If the order of addition may be changed, a tree-shaped circuit can reduce the depth. The discussion of NC connects to this perspective by measuring such parallelization through circuit depth.
+
+Fixed-iteration computations can be expanded into circuits, and computations described by state transitions can be represented as execution traces. To choose a representation, inspect the computation's depth, width, and repetition pattern, along with the circuit's gate count or the trace's number of rows and state width, and the resulting constraint count. These quantities help estimate proving cost. The actual cost also depends on the arithmetization and proof-system implementation.
 
 ### 2.3 Summary: from Cook–Levin to R1CS and AIR
 
