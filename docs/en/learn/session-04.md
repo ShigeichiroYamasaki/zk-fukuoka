@@ -51,13 +51,17 @@ By the end of this session, you should be able to:
 
 ### 1.1 Expressing correctness as constraints
 
-Using the arithmetic constraints introduced in Session 3, check whether the public output $y=35$ is the result of computing $a^3+a+5$ on a secret input $a$. Let $t=a^2$ and $s=ta$. Over $\mathbb F_{101}$, impose
+A constraint satisfaction problem (CSP) consists of variables, a domain of possible values for each variable, and conditions on those values. An assignment gives each variable one value. It satisfies the CSP only when all conditions hold at the same time. The decision question is whether any satisfying assignment exists. One cannot choose a different assignment for each condition.
+
+For example, let $u,v\in\{0,1\}$ and require $u\ne v$. The assignment $(u,v)=(0,1)$ satisfies this condition. If we also require $u=v$, no assignment can satisfy both conditions. A CSP can ask for a satisfying assignment itself, but here we first focus on whether one exists.
+
+The arithmetic constraints introduced in Session 3 are a kind of CSP in which variables range over a finite field and polynomial equalities impose the conditions. We now ask whether there is an assignment for which the public output $y=35$ is the result of computing $a^3+a+5$ on a secret input $a$. Let $t=a^2$ and $s=ta$. Over $\mathbb F_{101}$, impose
 
 $$a\cdot a=t,\qquad t\cdot a=s,\qquad (s+a+5)\cdot1=y,\qquad y=35.$$
 
 The assignment $(a,t,s,y)=(3,9,27,35)$ satisfies all four conditions. The assignment $(2,4,8,35)$ satisfies the first two but fails the output equation: $8+2+5=15\ne35$. Correct arithmetization must preserve the correspondence between valid computations and satisfying assignments. For integer computations, finite-field equality alone does not ensure integer equality; range constraints may also be needed.
 
-Here, the public input is the computation rule and output $y=35$. The witness is the secret input $a$; $t$ and $s$ are also part of the satisfying assignment. The completeness, soundness, and zero-knowledge properties introduced in Sessions 1 and 2 are properties of the proof system, not of the constraints alone.
+Here, the computation rule and output $y=35$ are public. The witness is the secret input $a$, while the intermediate values $t$ and $s$ also form part of the satisfying assignment. A proof aims to establish that such an assignment exists without revealing its secret values. Completeness, soundness, and zero-knowledge are properties of the proof system, however, and are not guaranteed by arithmetization alone.
 
 ### 1.2 Program semantics: computation meaning and the standard for arithmetization
 
