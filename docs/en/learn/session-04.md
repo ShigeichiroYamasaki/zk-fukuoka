@@ -371,18 +371,25 @@ $$A\mathbf z=\begin{pmatrix}x\\t\\5+x+s\end{pmatrix},\quad
 B\mathbf z=\begin{pmatrix}x\\x\\1\end{pmatrix},\quad
 C\mathbf z=\begin{pmatrix}t\\s\\y\end{pmatrix}.$$
 
-The rows encode $x\cdot x=t$, $t\cdot x=s$, and $(5+x+s)\cdot1=y$. For $\mathbf z=(1,3,9,27,35)^T$,
+The rows encode $x\cdot x=t$, $t\cdot x=s$, and $(5+x+s)\cdot1=y$. To compare assignments, use the **residual vector**, which lists the difference between the two sides of each constraint. It is a vector of per-row residuals:
 
-$$\begin{pmatrix}3\\9\\35\end{pmatrix}\circ\begin{pmatrix}3\\3\\1\end{pmatrix}
-=\begin{pmatrix}9\\27\\35\end{pmatrix}=C\mathbf z.$$
+$$\mathbf r(\mathbf z)=(A\mathbf z)\circ(B\mathbf z)-C\mathbf z.$$
 
-Changing only $t$ to 8 produces the residual
+For the valid assignment $\mathbf z=(1,3,9,27,35)^T$,
 
-$$\mathbf r(\mathbf z)=(A\mathbf z)\circ(B\mathbf z)-C\mathbf z
-=\begin{pmatrix}1\\-3\\0\end{pmatrix}
-=\begin{pmatrix}1\\98\\0\end{pmatrix}\ne\mathbf0.$$
+$$\mathbf r(\mathbf z)=\begin{pmatrix}3\\9\\35\end{pmatrix}\circ\begin{pmatrix}3\\3\\1\end{pmatrix}-\begin{pmatrix}9\\27\\35\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}.$$
 
-This identifies which relationships fail when an intermediate value is changed.
+The zero vector shows that all three constraints hold.
+
+Now change only $t$ to 8, giving $\mathbf z'=(1,3,8,27,35)^T$. Then
+
+$$A\mathbf z'=\begin{pmatrix}3\\8\\35\end{pmatrix},\qquad B\mathbf z'=\begin{pmatrix}3\\3\\1\end{pmatrix},\qquad C\mathbf z'=\begin{pmatrix}8\\27\\35\end{pmatrix},$$
+
+so
+
+$$\mathbf r(\mathbf z')=\begin{pmatrix}3\\8\\35\end{pmatrix}\circ\begin{pmatrix}3\\3\\1\end{pmatrix}-\begin{pmatrix}8\\27\\35\end{pmatrix}=\begin{pmatrix}1\\-3\\0\end{pmatrix}=\begin{pmatrix}1\\98\\0\end{pmatrix}\ne\mathbf0.$$
+
+All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same field element. The first and second residuals are nonzero, so constraints 1 and 2 fail. The third residual is zero, so constraint 3 holds. Comparing both assignments with the same residual vector makes each constraint's status visible row by row.
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 

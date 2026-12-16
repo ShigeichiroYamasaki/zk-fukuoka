@@ -378,18 +378,25 @@ $$A\mathbf z=\begin{pmatrix}x\\t\\5+x+s\end{pmatrix}，\quad
 B\mathbf z=\begin{pmatrix}x\\x\\1\end{pmatrix}，\quad
 C\mathbf z=\begin{pmatrix}t\\s\\y\end{pmatrix}$$
 
-各行は順に $x\cdot x=t$，$t\cdot x=s$，$(5+x+s)\cdot1=y$ を表す．割当 $\mathbf z=(1,3,9,27,35)^T$ では，
+各行は順に $x\cdot x=t$，$t\cdot x=s$，$(5+x+s)\cdot1=y$ を表す．割当の適否を比較するには，各制約の左辺と右辺の差を並べた**残差ベクトル**を使う．これは行列ではなく，制約行ごとの残差を並べたベクトルである：
 
-$$\begin{pmatrix}3\\9\\35\end{pmatrix}\circ\begin{pmatrix}3\\3\\1\end{pmatrix}
-=\begin{pmatrix}9\\27\\35\end{pmatrix}=C\mathbf z$$
+$$\mathbf r(\mathbf z)=(A\mathbf z)\circ(B\mathbf z)-C\mathbf z.$$
 
-となり，すべての行を満たす．対して，$t$ だけを8へ変えた割当 $(1,3,8,27,35)^T$ では，残差は
+正しい割当 $\mathbf z=(1,3,9,27,35)^T$ では，
 
-$$\mathbf r(\mathbf z)=(A\mathbf z)\circ(B\mathbf z)-C\mathbf z
-=\begin{pmatrix}1\\-3\\0\end{pmatrix}
-=\begin{pmatrix}1\\98\\0\end{pmatrix}\ne\mathbf0$$
+$$\mathbf r(\mathbf z)=\begin{pmatrix}3\\9\\35\end{pmatrix}\circ\begin{pmatrix}3\\3\\1\end{pmatrix}-\begin{pmatrix}9\\27\\35\end{pmatrix}=\begin{pmatrix}0\\0\\0\end{pmatrix}.$$
 
-となる．途中の値を変えると，どの行の関係が崩れたかを確認できる．
+残差ベクトルが零ベクトルなので，三つの制約をすべて満たす．
+
+次に，$t$ だけを8へ変えた割当 $\mathbf z'=(1,3,8,27,35)^T$ を考える．このとき
+
+$$A\mathbf z'=\begin{pmatrix}3\\8\\35\end{pmatrix},\qquad B\mathbf z'=\begin{pmatrix}3\\3\\1\end{pmatrix},\qquad C\mathbf z'=\begin{pmatrix}8\\27\\35\end{pmatrix},$$
+
+したがって
+
+$$\mathbf r(\mathbf z')=\begin{pmatrix}3\\8\\35\end{pmatrix}\circ\begin{pmatrix}3\\3\\1\end{pmatrix}-\begin{pmatrix}8\\27\\35\end{pmatrix}=\begin{pmatrix}1\\-3\\0\end{pmatrix}=\begin{pmatrix}1\\98\\0\end{pmatrix}\ne\mathbf0.$$
+
+計算は $\mathbb F_{101}$ 上なので，$-3$ は $98$ と同じ元である．第1・第2成分が非零であり，それぞれ第1・第2制約に違反している．第3成分は0なので，第3制約は満たしている．このように，二つの割当を同じ残差ベクトルで比べると，成立した制約と違反した制約を行ごとに確認できる．
 
 ここでは $y=35$ を公開入力として固定する．$y$ も自由に選べるなら，三つの行だけでは出力35を要求できない．制約系に定数35を埋め込む場合は，$(y-35)\cdot1=0$ を追加する．
 
