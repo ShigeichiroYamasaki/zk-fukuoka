@@ -215,23 +215,55 @@ $$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}$$
 
 前節では，$x\in L$ を「条件を満たすウィットネス $w$ が存在する」と表した．この節では，その存在判定を論理式の充足可能性へ移す．
 
-<strong>SAT（Boolean satisfiability problem，ブール充足可能性問題）</strong>とは，論理式（Boolean formula）の変数に0または1を割り当て，式を真にできるかを問う判定問題である．
+##### 2.1.3.1 ブール論理式と充足割当
 
-<strong>Cook–Levin定理</strong>は，任意の言語 $L\in\mathrm{NP}$ と入力 $x$ から，多項式時間で論理式 $\varphi_x$ を作り，次の同値性を保てることをいう．
+ブール変数とは，値として0（偽）または1（真）をとる変数である．ブール論理式は，ブール変数を否定 $\lnot$，論理積 $\land$，論理和 $\lor$ で組み合わせた式である．変数またはその否定をリテラルと呼ぶ．
 
-$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ は充足可能}$$
+例えば，
 
-ここで $x$ は固定する入力である．$\varphi_x$ の変数には，候補ウィットネスと検証器の計算履歴を表すビットを置く．式が充足可能であるとは，それらの変数に値を割り当てて，式全体を真にできるという意味である．より明示すれば，適切な変数数 $m$ に対して
+$$\varphi=(p\lor q)\land(\lnot p\lor r)$$
 
-$$x\in L\quad\Longleftrightarrow\quad \exists w\;R(x,w)=1\quad\Longleftrightarrow\quad \exists\mathbf b\in\{0,1\}^{m}\;\varphi_x(\mathbf b)=1$$
+を考える．割当 $\alpha(p)=0,\alpha(q)=1,\alpha(r)=0$ では，左の括弧は $0\lor1=1$，右の括弧は $1\lor0=1$ である．したがって $\varphi$ 全体も真になる．式のすべての変数に0または1を与えることを割当と呼ぶ．割当のもとで式が真になれば，その割当は式を満たす（充足する）という．そのような割当が少なくとも一つ存在するとき，式は充足可能である．
 
-となる．$\mathbf b$ は，式の変数に与える0または1の値を並べたものである．
+<strong>SAT（Boolean satisfiability problem，ブール充足可能性問題）</strong>は，ブール論理式 $\varphi$ が満たす割当を少なくとも一つ持つかを判定する問題である．式を真にする割当があれば答えは「はい」，どの割当でも真にならなければ「いいえ」である．形式的には，
 
-式 $\varphi_x$ は，検証器が $x$ と候補 $w$ を調べる計算を記述して作る．検証器の各時点の状態を行に並べた表を，計算履歴（computation tableau）という．行にはテープ記号，読み取り位置，制御状態を記録する．論理式には，初期行が入力 $x$ と候補 $w$ に対応すること，隣り合う行が検証器の正しい一ステップの遷移でつながること，最後の行が受理状態であることを条件として入れる．
+$$\mathrm{SAT}=\{\langle\varphi\rangle\mid \exists\alpha\;\varphi(\alpha)=1\}$$
 
-この作り方では，受理するウィットネス $w$ があれば，その計算履歴を表す $\mathbf b$ が式を真にする．反対に，式を真にする $\mathbf b$ があれば，そこに記録された履歴は受理計算を表し，対応するウィットネスが得られる．したがって，式が充足可能であることと，$x$ が $L$ に属することが同値になる．検証器の実行時間が多項式で抑えられるため，計算履歴の表と論理式の大きさも多項式で抑えられる．
+と書ける．$\langle\varphi\rangle$ は論理式の有限な記述である．SATがNPに属することは，候補となる割当 $\alpha$ を受け取り，各論理演算を順に計算して $\varphi(\alpha)=1$ かを確かめればよいことから分かる．割当の長さも式の大きさ以下であり，確認にかかる時間は式の長さに対して多項式である．
 
-この対応は，第1回で定義した多項式時間 many-one 還元である．任意のNP問題をSATへ移せるためSATはNP困難であり，SAT自身もNPに属するので，SATはNP完全である．
+##### 2.1.3.2 Cook–Levin定理とSATのNP完全性
+
+<strong>Cook–Levin定理</strong>は，任意の言語 $L\in\mathrm{NP}$ と入力 $x$ から，多項式時間でブール論理式 $\varphi_x$ を作り，次の同値性を保てることをいう．
+
+$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ は満たす割当を持つ}$$
+
+ここで $x$ は固定する入力である．$\varphi_x$ の変数には，候補ウィットネスと検証器の計算履歴を表すビットを置く．検証器の各時点の状態を行に並べた表を，計算履歴（computation tableau）という．行にはテープ記号，読み取り位置，制御状態を記録する．論理式には，初期行が入力 $x$ と候補ウィットネス $w$ に対応すること，隣り合う行が検証器の正しい一ステップの遷移でつながること，最後の行が受理状態であることを条件として入れる．
+
+受理するウィットネス $w$ があれば，その計算履歴を表す変数への割当が $\varphi_x$ を真にする．反対に，$\varphi_x$ を真にする割当があれば，そこに記録された履歴は受理計算を表し，対応するウィットネスが得られる．したがって，式が満たす割当を持つことと，$x$ が $L$ に属することが同値になる．検証器の実行時間が多項式で抑えられるため，計算履歴の表と論理式の大きさ，および式を作る時間も多項式で抑えられる．
+
+これは，第1回で定義した多項式時間 many-one 還元である．任意のNP問題をSATへ還元できるため，SATはNP困難である．さらにSATはNPにも属する．NP困難とは，NPに属するすべての問題から多項式時間 many-one 還元があることをいう．NP完全とは，NP困難であり，かつNPにも属することである．したがってSATはNP完全である．
+
+##### 2.1.3.3 CNFと3-SAT
+
+3-SATへ進むために，論理式の標準的な形を定義する．節とは，リテラルを論理和で結んだ式である．連言標準形（CNF）とは，節を論理積で結んだ式である．例えば，
+
+$$ (p\lor\lnot q\lor r)\land(\lnot p\lor q\lor q) $$
+
+は二つの節からなるCNFである．例えば，$\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$ なら，第一の節は $0\lor1\lor0=1$，第二の節は $1\lor0\lor0=1$ となり，式を満たす．<strong>3-SAT</strong>は，各節が高々3個のリテラルを含むCNFについて，満たす割当が存在するかを判定する問題である．「ちょうど3個」とする定義もあるが，2個以下の節では同じリテラルを重ねれば真偽を変えずに3個にできる．例えば $(p\lor q)$ は $(p\lor q\lor q)$ と同じ真偽値を持つ．以降はこの方法で，各節をちょうど3個のリテラルの出現で表す定義を用いる．同じリテラルを複数回書いた場合も，それぞれ一つの出現として数える．
+
+3-SATもNPに属する．候補割当を受け取り，各節の3個のリテラルを評価すれば，すべての節が真かを式の大きさに対して多項式時間で確かめられる．
+
+##### 2.1.3.4 SATから3-SATへの還元
+
+3-SATがNP完全であることを示すには，SATを3-SATへ多項式時間で還元する．任意の論理式をそのままCNFへ変形する方法では，式の大きさが指数的に増える場合がある．そこで，<strong>Tseitin変換</strong>を使う．これは，否定・論理積・論理和で作られた各部分式に新しい変数を割り当て，その変数が部分式の値と一致する条件をCNFで加える方法である．
+
+例えば，$z$ が $a\land b$ の値を表す条件は，$z\leftrightarrow(a\land b)$ と書ける．ここで $\leftrightarrow$ は，左右の式が同じ真偽値を持つことを表す．この条件は，次の三つの節で表せる．
+
+$$z\leftrightarrow(a\land b)\quad\Longleftrightarrow\quad(\lnot z\lor a)\land(\lnot z\lor b)\land(z\lor\lnot a\lor\lnot b)$$
+
+同様に，$z=a\lor b$ は $(\lnot a\lor z)\land(\lnot b\lor z)\land(a\lor b\lor\lnot z)$，$z=\lnot a$ は $(a\lor z)\land(\lnot a\lor\lnot z)$ で表せる．最後に，式全体の出力を表す変数を真にする単位節（リテラル一つだけの節）を加える．この構成で得られる節の長さは高々3である．短い節はリテラルを重ねてちょうど3個の出現にそろえる．論理式の各部分ごとに定数個の節を加えるため，出力の大きさと変換時間は元の式の大きさに対して多項式である．
+
+新しい変数を導入するため，変換前後の論理式が同じ変数に対して論理的に同値なのではない．正確には，元の式が満たす割当を持つことと，変換後のCNFが新しい変数も含めて満たす割当を持つことが同値である．この性質を充足可能性を保つ変換という．したがって，SATは3-SATへ多項式時間で還元できる．多項式時間 many-one 還元は合成できるため，任意のNP問題も3-SATへ還元できる．よって3-SATはNP困難である．3-SAT自身もNPに属するため，3-SATはNP完全である．
 
 #### 2.1.4 回路充足性から有限体上の制約へ
 
@@ -791,6 +823,8 @@ Scrollの技術文書は，現行の証明システムとして，汎用zkVMで�
 [6] Ethereum Foundation, "[Shipping an L1 zkEVM #1: Realtime Proving](https://blog.ethereum.org/en/2025/07/10/realtime-proving)," July 10, 2025 — L1ブロックの実行証明と複数のzkVMを組み合わせる設計案．
 
 [7] ethereum.org, "[zkEVM for L1 block verification](https://ethereum.org/roadmap/zkevm/)," last updated November 20, 2026 — L1ブロック検証とロールアップ向けzk-EVMの区別，研究状況の解説．
+
+[8] Massachusetts Institute of Technology, "[18.404J Theory of Computation, Lecture 16: Cook–Levin Theorem](https://live.ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf)," Fall 2020 — 3-SATのNP完全性と充足可能性を保つ還元に関する講義資料．
 
 ## 講義中に使える発問例
 

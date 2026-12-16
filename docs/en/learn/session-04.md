@@ -205,25 +205,57 @@ $$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}.$
 
 #### 2.1.3 The Cook–Levin theorem: converting NP decision problems into formulas
 
-The previous subsection described $x\in L$ as the existence of a witness $w$ satisfying the required relation. This subsection converts that existence question into the satisfiability of a formula.
+The previous subsection described $x\in L$ as the existence of a witness $w$ satisfying the required relation. This subsection turns that existence question into Boolean satisfiability.
 
-<strong>SAT (the Boolean satisfiability problem)</strong> asks whether values 0 or 1 can be assigned to the variables of a Boolean formula so that the formula evaluates to true.
+##### 2.1.3.1 Boolean formulas and satisfying assignments
 
-The <strong>Cook–Levin theorem</strong> says that, for any language $L\in\mathrm{NP}$ and input $x$, a Boolean formula $\varphi_x$ can be constructed in polynomial time while preserving the following equivalence:
+A Boolean variable takes one of two values, 0 (false) or 1 (true). A Boolean formula combines Boolean variables with negation $\lnot$, conjunction $\land$, and disjunction $\lor$. A variable or its negation is called a literal.
 
-$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
+Consider
 
-The input $x$ is fixed. The variables of $\varphi_x$ represent bits of a candidate witness and of the verifier's computation history. A formula is satisfiable when some assignment of 0s and 1s to all its variables makes the formula true. More explicitly, for an appropriate number $m$ of variables,
+$$\varphi=(p\lor q)\land(\lnot p\lor r).$$
 
-$$x\in L\quad\Longleftrightarrow\quad \exists w\;R(x,w)=1\quad\Longleftrightarrow\quad \exists\mathbf b\in\{0,1\}^{m}\;\varphi_x(\mathbf b)=1.$$
+Under the assignment $\alpha(p)=0,\alpha(q)=1,\alpha(r)=0$, the first parenthesized expression evaluates to $0\lor1=1$, and the second to $1\lor0=1$. Thus the whole formula is true. Giving every variable in a formula a value of 0 or 1 is called an assignment. If the formula evaluates to true under that assignment, the assignment satisfies the formula. A formula is satisfiable if at least one such assignment exists.
 
-Here $\mathbf b$ is the vector of 0/1 values assigned to the formula's variables.
+<strong>SAT (the Boolean satisfiability problem)</strong> asks whether a Boolean formula $\varphi$ has at least one satisfying assignment. The answer is “yes” if some assignment makes the formula true, and “no” if every assignment makes it false. Formally,
 
-Construct $\varphi_x$ by describing the verifier's computation on $x$ and a candidate $w$. A <strong>computation tableau</strong> is a table with one row for each machine configuration during the computation. A row records tape symbols, the head position, and the control state. The formula requires that the first row matches $x$ and the candidate $w$, that every pair of adjacent rows follows one valid verifier step, and that the final row is accepting.
+$$\mathrm{SAT}=\{\langle\varphi\rangle\mid \exists\alpha\;\varphi(\alpha)=1\}.$$
 
-If an accepting witness $w$ exists, its computation history gives a vector $\mathbf b$ that makes the formula true. Conversely, any $\mathbf b$ that makes the formula true describes an accepting computation and therefore yields a corresponding witness. Thus formula satisfiability is equivalent to $x\in L$. The verifier's runtime is polynomially bounded, so the computation table and formula are also polynomial in size.
+Here $\langle\varphi\rangle$ is a finite encoding of the formula. SAT is in NP because a proposed assignment $\alpha$ can be checked by evaluating each Boolean operation and confirming whether $\varphi(\alpha)=1$. The assignment has at most as many bits as the formula has variables, and the check takes polynomial time in the formula's length.
 
-This correspondence is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP, which makes it NP-complete.
+##### 2.1.3.2 The Cook–Levin theorem and SAT's NP-completeness
+
+The <strong>Cook–Levin theorem</strong> says that, for every language $L\in\mathrm{NP}$ and input $x$, a Boolean formula $\varphi_x$ can be constructed in polynomial time while preserving the equivalence
+
+$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ has a satisfying assignment}.$$
+
+The input $x$ is fixed. Variables of $\varphi_x$ encode bits of a candidate witness and of the verifier's computation history. A <strong>computation tableau</strong> is a table with one row for each machine configuration during the computation. A row records tape symbols, the head position, and the control state. The formula requires that the first row matches input $x$ and candidate witness $w$, that adjacent rows follow valid verifier steps, and that the final row is an accepting state.
+
+If an accepting witness $w$ exists, its computation history gives an assignment that makes $\varphi_x$ true. Conversely, an assignment that makes $\varphi_x$ true describes an accepting computation and therefore yields a corresponding witness. Thus $\varphi_x$ has a satisfying assignment exactly when $x\in L$. Since the verifier runs in polynomial time, the tableau, the formula, and the time needed to construct it are polynomially bounded.
+
+This is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP. A problem is NP-hard if every problem in NP has a polynomial-time many-one reduction to it. A problem is NP-complete if it is NP-hard and also belongs to NP. Therefore, SAT is NP-complete.
+
+##### 2.1.3.3 CNF and 3-SAT
+
+To define 3-SAT, first define a standard form for Boolean formulas. A <strong>clause</strong> is a disjunction of literals. A formula is in <strong>conjunctive normal form (CNF)</strong> if it is a conjunction of clauses. For example,
+
+$$ (p\lor\lnot q\lor r)\land(\lnot p\lor q\lor q) $$
+
+is a CNF formula with two clauses. Under $\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$, the first clause evaluates to $0\lor1\lor0=1$ and the second to $1\lor0\lor0=1$, so this formula is satisfied. <strong>3-SAT</strong> asks whether a CNF formula whose clauses each contain at most three literals has a satisfying assignment. Some definitions require exactly three literals per clause. A clause with fewer than three can be padded by repeating a literal without changing its truth value. For example, $(p\lor q)$ has the same truth value as $(p\lor q\lor q)$. We use the exactly-three convention below, counting each occurrence of a literal. A repeated literal counts as another occurrence.
+
+3-SAT is in NP as well. Given a proposed assignment, evaluate the three literals in each clause and check that every clause is true. This takes polynomial time in the formula's length.
+
+##### 2.1.3.4 Reducing SAT to 3-SAT
+
+To show that 3-SAT is NP-complete, reduce SAT to 3-SAT in polynomial time. Directly converting an arbitrary formula to CNF can make the formula exponentially larger. Instead, use the <strong>Tseitin transformation</strong>. It assigns a fresh variable to each subformula built with negation, conjunction, or disjunction, and adds CNF clauses requiring that variable to equal the subformula's value.
+
+For example, the condition that $z$ represents the value of $a\land b$ is written $z\leftrightarrow(a\land b)$. Here $\leftrightarrow$ means that both sides have the same truth value. This condition is expressed by these three clauses:
+
+$$z\leftrightarrow(a\land b)\quad\Longleftrightarrow\quad(\lnot z\lor a)\land(\lnot z\lor b)\land(z\lor\lnot a\lor\lnot b).$$
+
+Similarly, $z=a\lor b$ is expressed as $(\lnot a\lor z)\land(\lnot b\lor z)\land(a\lor b\lor\lnot z)$, and $z=\lnot a$ as $(a\lor z)\land(\lnot a\lor\lnot z)$. Add a unit clause (a clause with one literal) requiring the variable for the formula's output to be true. Every resulting clause has at most three literals. Pad shorter clauses to exactly three occurrences by repeating a literal. Since each part of the formula contributes only a constant number of clauses, the output size and construction time are polynomial in the original formula's size.
+
+Because the transformation introduces fresh variables, the original and transformed formulas are not logically equivalent over the same variable set. The precise guarantee is that the original formula has a satisfying assignment if and only if the resulting CNF has a satisfying assignment, including values for the fresh variables. This is called preserving satisfiability. Thus SAT reduces to 3-SAT in polynomial time. Polynomial-time many-one reductions compose, so every problem in NP also reduces to 3-SAT. Hence 3-SAT is NP-hard. Together with 3-SAT's membership in NP, this proves that 3-SAT is NP-complete.
 
 #### 2.1.4 From circuit satisfiability to finite-field constraints
 
@@ -774,6 +806,8 @@ In Session 5, we examine how to treat these polynomial representations as codes 
 [6] Ethereum Foundation, “[Shipping an L1 zkEVM #1: Realtime Proving](https://blog.ethereum.org/en/2025/07/10/realtime-proving),” July 10, 2025 — design proposal for proving L1 block execution with multiple zkVMs.
 
 [7] ethereum.org, “[zkEVM for L1 block verification](https://ethereum.org/roadmap/zkevm/),” last updated November 20, 2026 — distinction between L1 block proving and rollup zk-EVMs, with research status.
+
+[8] Massachusetts Institute of Technology, “[18.404J Theory of Computation, Lecture 16: Cook–Levin Theorem](https://live.ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf),” Fall 2020 — lecture notes on 3-SAT NP-completeness and satisfiability-preserving reductions.
 
 ## Suggested classroom questions
 
