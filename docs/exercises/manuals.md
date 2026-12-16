@@ -56,7 +56,7 @@ docker compose run --rm ruby ruby test/ruby/test_examples.rb
 | 応用編 | 現在の教材で実行できる範囲 | 主なツール | 未実装・注意点 |
 | --- | --- | --- | --- |
 | [ERC-20 ZK rollup](../rollup/) | Ruby残高台帳モデル，送金算術のCircom入門回路 | Ruby 4.0.x，Circom／circomlib／snarkjs，Solidity／Foundry（Forge・Anvil），OpenZeppelin Contracts | オフチェーン参照モデルはRuby 4.0.xを基本にする．署名・Merkle木・バッチ証明・L1コントラクトを結んだ完成E2Eは受講者の実装課題．独立復元用TypeScriptのRPCクライアントは未指定 |
-| [入力を隠した推論 ZKML](../zkml/) | Ruby配布コードで小さな整数分類器を学習し，Circom／snarkjsで証明・検証・改ざん拒否を実行 | Ruby 4.0.x，Node.js LTS／npm，`circom2` 0.2.22（Circom 2.2.2），`snarkjs` 0.7.5 | オフチェーンの学習例はRuby 4.0.xを基本にする．証明ツールの版は配布`package.json`に固定．EZKL／ONNXは発展候補で，この教材の配布コードでは未実行 |
+| [入力を隠した推論 ZKML](../zkml/) | Ruby配布コードで小さな整数分類器を学習し，Circom／snarkjsで証明・検証・改ざん拒否を実行 | Ruby 4.0.x，Node.js LTS／npm，`circom2` 0.2.22（Circom 2.2.2），`snarkjs` 0.7.5 | オフチェーンの学習例はRuby 4.0.xを基本にする．証明ツールの版は配布`package.json`に固定．EZKL／ONNXは参考情報のみで，配布コードでは未使用 |
 | [JPKIワレットの投げ銭](../tipping/) | データフロー，公開範囲，脅威・制度上の前提を設計する | 架空データ，表計算またはMarkdown，脅威分析表．将来の試作候補はCircom／snarkjsとFoundry／Anvil | 実装コード・資格形式・署名方式・失効方式は未提供／未決定．本物のJPKI，個人番号，実資産は使わない |
 | [個人情報の最小化](../data-minimization/) | 架空利用者データで，従来方式と最小化方式の保存項目・漏えい時の露出を比較 | 表計算ソフトまたはRuby 4.0.x標準ライブラリ（`csv`） | Ruby 4.0.xを補助プログラムの基本言語にする．ZK属性証明の回路・資格署名形式・発行／失効基盤は未提供／未決定．この課題自体は設計演習 |
 
@@ -72,7 +72,7 @@ docker compose run --rm ruby ruby test/ruby/test_examples.rb
 1. [証明を動かすページ](../zkml/02-proof)から`train.rb`，`classifier.circom`，`package.json`，`run.cjs`を同じ新規フォルダへ保存します．
 2. RubyとNode.js LTS／npmを用意し，`ruby train.rb`，`npm install`，`npm run demo`の順で実行します．`package.json`の指定版を使い，生成された`package-lock.json`も記録します．
 3. 正常な証明の検証と，公開分類結果を変更した場合の拒否を確認します．検証者だけに渡す手順は[単独検証の案内](../zkml/02-proof#検証者に渡すもの)を使います．
-4. より大きなニューラルネットワークを試す場合は，ONNXへ出力できるモデル作成環境と[EZKL公式ドキュメント](https://docs.ezkl.xyz/)を別途調べます．これは配布済みCircom演習とは別ルートで，量子化後の出力差・モデル対応演算・使用版を検証してください．
+4. より大きなニューラルネットワークを検討するときは，量子化後の出力差と，候補の証明ツールが対応する演算を確認します．[EZKL](https://docs.ezkl.xyz/)はONNXモデルを用いる参考例で，このCircom演習では使いません．[開発元の告知](https://github.com/zkonduit/ezkl/commit/cc270a38b72ad435f0fb18551da6ea1b07fbd772)（2026年12月7日）では，公開版を非推奨とし，安全性が重要な用途には使わないよう案内しています．
 
 ### 投げ銭・個人情報最小化：設計演習と試作の境界 {#privacy-tools}
 

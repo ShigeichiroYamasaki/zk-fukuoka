@@ -55,6 +55,6 @@ $$\exists x\in\{0,\ldots,15\}^2:\quad y=f(x)$$
 
 [2] [snarkjs公式実装・操作手順](https://github.com/iden3/snarkjs) — Groth16のセットアップ，証明生成，検証．
 
-[3] [EZKL公式ドキュメント](https://docs.ezkl.xyz/)・[実装リポジトリ](https://github.com/zkonduit/ezkl) — ONNXのモデルを用いたZKMLへの発展．本教材のCircom実装とは別のツールです．
+[3] [EZKL公式ドキュメント](https://docs.ezkl.xyz/)・[実装リポジトリ](https://github.com/zkonduit/ezkl) — ONNXモデルを用いるZKMLの参考例です．このCircom演習では使いません．[開発元の告知](https://github.com/zkonduit/ezkl/commit/cc270a38b72ad435f0fb18551da6ea1b07fbd772)（2026年12月7日）では，公開版を非推奨とし，安全性が重要な用途には使わないよう案内しています．
 
 [ERC-20 ZK rollupの応用編](../rollup/) · [演習トップ](../exercises/)
