@@ -53,6 +53,6 @@ The model is a linear classifier trained on synthetic data, small enough to enum
 
 [2] [snarkjs implementation and manual](https://github.com/iden3/snarkjs): setup, proving and verification.
 
-[3] [EZKL documentation](https://docs.ezkl.xyz/) and [repository](https://github.com/zkonduit/ezkl): an extension route using ONNX models, separate from this Circom implementation.
+[3] [EZKL documentation](https://docs.ezkl.xyz/) and [repository](https://github.com/zkonduit/ezkl): an example of ZKML with ONNX models, separate from this Circom exercise. The [maintainers' notice](https://github.com/zkonduit/ezkl/commit/cc270a38b72ad435f0fb18551da6ea1b07fbd772) (December 7, 2026) deprecates the public version and advises against security-critical use.
 
 [ERC-20 ZK rollup course](../rollup/) · [Exercises](../exercises/)

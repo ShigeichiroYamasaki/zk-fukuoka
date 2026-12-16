@@ -43,6 +43,8 @@ Training writes `model.json`. The supplied circuit already contains these learne
 
 Every run creates a new `build-*` directory. This single-machine educational setup is not a production ceremony or an audited deployment.
 
+The `bn128` name passed to snarkjs in this exercise is an alias for [BN254, which is subject to a security warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Use the exercise only for local learning with synthetic data, not for production proof generation or verification.
+
 ```text
 PASS: 256 circuit outputs and 4 out-of-range rejections
 PASS: 2 Groth16 proofs; 2 changed-label rejections; public signals contain only label
@@ -84,7 +86,7 @@ Functional tests do not experimentally prove zero knowledge. That property relie
 | Bind a particular input | Check $C=\mathrm{Com}(x;r)$ and inference in the same circuit. Use sufficient secret randomness: an unsalted cryptographic hash function output for this tiny domain is brute-forceable |
 | Authenticate the input | Verify an issuer or measurement signature, trusted origin, time and purpose. A commitment alone does not establish truth |
 | Control reuse | Bind request ID and purpose to the proven relation; enforce expiry and reuse policy in the application |
-| Real data and neural networks | Separate training and evaluation; check quantized accuracy and circuit equivalence. Consider EZKL with ONNX |
+| Real data and neural networks | Separate training and evaluation; check quantized accuracy and circuit equivalence. |
 | Operate the system | Fix the model/key mapping, define updates, and measure proving time and memory |
 
 First add an input commitment and test that a proof for another input cannot be substituted for the same record. Then increase model size and measure prover cost. These extensions are not implemented in the supplied code.
@@ -94,4 +96,4 @@ First add an input commitment and test that a proof for another input cannot be 
 - [Circom](https://docs.circom.io/)
 - [circom2 WASM distribution](https://github.com/antimatter15/circom)
 - [snarkjs manual](https://github.com/iden3/snarkjs)
-- [EZKL](https://docs.ezkl.xyz/): an extension option, not executed as part of this example.
+- [EZKL](https://docs.ezkl.xyz/): a reference example for ZKML with ONNX models, not used in this Circom exercise. The [maintainers' notice](https://github.com/zkonduit/ezkl/commit/cc270a38b72ad435f0fb18551da6ea1b07fbd772) (December 7, 2026) deprecates the public version and advises against security-critical use.
