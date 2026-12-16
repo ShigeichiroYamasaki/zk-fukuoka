@@ -520,13 +520,31 @@ This is the error bound for <strong>polynomial identity testing</strong>, the ta
 
 ## 5. AIR: Algebraic Intermediate Representation
 
-### 5.1 A different starting point from R1CS/QAP
+### 5.1 How R1CS/QAP and AIR represent computation
 
-As introduced in Session 3, AIR starts from the execution trace. In this example, arrange the values before and after each loop iteration in a table, then check how one state transitions to the next.
+R1CS and AIR both express computational correctness as constraints. They start from different representations and organize constraints differently.
+
+R1CS treats the values on arithmetic-circuit wires as variables and expresses each gate's correctness as a constraint row. For example, a multiplication gate $a\cdot b=c$ is represented by one R1CS constraint. Constraints are made for all gates, and a wire shared by multiple gates refers to the same variable. QAP takes an R1CS constraint system that has already been constructed and combines its row checks into a polynomial divisibility condition. R1CS therefore represents the computation as constraints, while QAP transforms those constraints into a polynomial form used by proof systems.
+
+AIR starts from an execution trace rather than a list of circuit gates. Each row records the state at one time step. AIR constrains the same transition rule between adjacent states and also constrains conditions such as the initial state and final state. For a loop or other repeated computation, the states can be arranged in a table and the transition rule applied to each adjacent pair.
+
+Compare them using repeated squaring, $u_{t+1}=u_t^2$. An R1CS representation of three squarings has three multiplication-gate constraints, $u_0u_0=u_1$, $u_1u_1=u_2$, and $u_2u_2=u_3$. QAP combines those constraint rows into one divisibility condition. AIR records $u_0,u_1,u_2,u_3$ in a trace and applies the same transition equation $u_{t+1}-u_t^2=0$ for $t=0,1,2$. It also adds boundary constraints to specify where the computation starts and ends.
+
+Thus, the difference is whether constraints are built from circuit gates or from state transitions in an execution trace. Both express finite-field computation as constraints, and a sequential computation with a fixed finite number of steps can also be expanded into a circuit. The representations make different structures natural.
 
 ### 5.2 Transition and boundary constraints
 
-The transition constraints introduced in Session 3 apply the step rule between adjacent rows. Boundary constraints fix values such as the initial and final states. Correct transitions do not establish the intended computation if either boundary is wrong. This example checks the squaring transition separately from the initial value 3 and final value 16.
+Section 5.1 showed that AIR builds constraints from state transitions in an execution trace. This section makes the two roles of those constraints explicit. A **transition constraint** checks that the states recorded in adjacent rows follow one step of the program. A **boundary constraint** fixes values at specified rows, such as the initial state, public input, final state, or public output. The first checks how each step connects to the next. The second specifies where the computation starts and ends.
+
+In this example, the state is $u_t$, and each step squares it over $\mathbb F_{17}$. The transition constraint checks, for each adjacent pair of rows, that the next state is the square of the current state:
+
+$$u_{t+1}-u_t^2=0\quad\text{in }\mathbb F_{17}\qquad(t=0,1,2)$$
+
+The boundary constraints require the initial state to be 3 and the final state to be 16:
+
+$$u_0-3=0,\qquad u_3-16=0\quad\text{in }\mathbb F_{17}$$
+
+Each equation is evaluated in $\mathbb F_{17}$, so arithmetic is modulo 17. Transition constraints apply to each adjacent pair for which a next row exists. The last row has no next row, so it receives no transition constraint. Section 5.4 explains why including the last row here would create an unintended cyclic condition.
 
 <span id="figure-04-3"></span>
 <span id="caption-04-3"></span>
@@ -535,26 +553,30 @@ The transition constraints introduced in Session 3 apply the step rule between a
 
 <p class="table-caption" id="table-caption-04-1"><strong>Table 04-1：AIR: rows track time and constraints check transitions</strong></p>
 
-| Time t | State sₜ | Relation to check |
+| Time $t$ | State $u_t$ | Condition to check |
 | --- | --- | --- |
-| 0 | 3 | Initial boundary: s₀=3 |
-| 1 | 9 | 9 ≡ 3² mod 17 |
-| 2 | 13 | 13 ≡ 9² mod 17 |
-| 3 | 16 | 16 ≡ 13² mod 17 / final boundary: s₃=16 |
+| 0 | 3 | Initial boundary $u_0=3$ and transition $u_1=u_0^2$ |
+| 1 | 9 | Transition $u_2=u_1^2$ |
+| 2 | 13 | Transition $u_3=u_2^2$ |
+| 3 | 16 | Final boundary $u_3=16$. No transition constraint follows this row |
 
 </div>
 
-Example trace over F₁₇ with sₜ₊₁=sₜ² and s₀=3. Transition constraints link adjacent rows; boundary constraints apply to specified rows.
+The state sequence $3,9,13,16$ satisfies the three transitions $3^2=9$, $9^2\equiv13\pmod{17}$, and $13^2\equiv16\pmod{17}$. Its first and last values also satisfy the boundary constraints $u_0=3$ and $u_3=16$. Together, these conditions describe the computation that starts at 3, squares three times, and ends at 16.
+
+Two counterexamples show why both kinds are needed. The sequence $3,8,13,16$ has the required endpoints, but its first transition is invalid because $8\ne3^2\pmod{17}$. The sequence $4,16,1,1$ follows the squaring rule at every step, but it violates both the required initial and final values. Transition constraints alone do not specify where the computation starts. Boundary constraints alone do not check the intermediate computation.
+
+After each trace column is interpolated as a polynomial, these conditions still need to be checked. Interpolating a table does not prove that it is a valid execution. Sections 5.4 and 5.5 express the transition and boundary conditions as polynomial divisibility relations and connect them to low-degree testing.
 
 [Follow the deposit/withdrawal example: AIR](../exercises/session-04#air)
 
-### 5.3 Shared structure and different starting points
+### 5.3 Correctness requirements shared by constraint systems
 
-R1CS and AIR both express computational correctness as finite-field constraints. Fix the public input and check whether values for the witness and intermediate steps satisfy all constraints. Include input, range, and output conditions when needed.
+Both R1CS and AIR fix the public input and check whether the witness and intermediate values satisfy all constraints. When constructing a constraint system, identify which parts of the program's specification each condition represents. Include the input conditions, computation rules, value ranges, termination conditions, and output conditions needed for the claimed correctness.
 
-They differ in how they organize those constraints. R1CS starts from circuit gates and wires. QAP combines R1CS rows into polynomial divisibility. AIR starts from an execution trace and constrains transitions between rows, along with initial and final conditions.
+Range and related constraints matter because the equations are evaluated over a finite field. For example, 18 and 1 are the same field element in $\mathbb F_{17}$. When representing integer computation over a finite field, the constraints must also specify value ranges and how carries or overflow are handled, so that field operations represent the intended integer operations. Omitting an output or termination condition can leave assignments that follow the intermediate computation rules but do not represent the intended result.
 
-No method is always best. Choose the representation that makes the target computation’s constraints natural. Writing constraints alone does not provide zero knowledge or cryptographic security.
+R1CS and AIR describe constraint relations, so the designer must encode the intended computation correctly. QAP converts the existing R1CS constraints into a polynomial form; it cannot supply conditions omitted from the original system. Constructing constraints alone also does not provide zero knowledge or cryptographic security. A zero-knowledge proof system using those constraints can verify satisfaction without revealing the witness.
 
 ### 5.4 A worked trace-to-polynomial example {#air-worked-math}
 
