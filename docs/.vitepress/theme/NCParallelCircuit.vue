@@ -43,9 +43,9 @@ const mobile = makeTree([28, 74, 120, 166, 212, 258, 304, 350], 38, 34, 38, [148
 </script>
 
 <template>
-  <figure id="figure-04-9" class="nc-parallel-circuit" aria-labelledby="nc-parallel-circuit-caption">
+  <figure id="figure-04-6" class="nc-parallel-circuit" aria-labelledby="nc-parallel-circuit-caption">
     <figcaption id="nc-parallel-circuit-caption">
-      <span>{{ tx('図 04-9', 'Figure 04-9') }}</span>
+      <span>{{ tx('図 04-6', 'Figure 04-6') }}</span>
       <strong>{{ tx('8入力のAND回路を均衡な二分木で計算する', 'A balanced tree computes the AND of eight input bits') }}</strong>
     </figcaption>
 

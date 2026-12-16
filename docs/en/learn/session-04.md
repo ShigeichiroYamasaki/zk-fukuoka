@@ -12,6 +12,7 @@ next:
 import ArithmetizationPaths from "../../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
+import R1CSQAPPrivacyFlow from "../../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
 import NCParallelCircuit from "../../.vitepress/theme/NCParallelCircuit.vue";
 import PPolyAdviceFamily from "../../.vitepress/theme/PPolyAdviceFamily.vue";
@@ -252,11 +253,11 @@ A <strong>circuit family</strong> is a sequence of circuits $C_n$, one for each 
 
 <strong>Circuit size</strong> is the total number of gates and measures the amount of work. <strong>Depth</strong> is the number of gates on the longest input-to-output path; with enough processors, it measures the number of sequential rounds. The distinction is summarized below.
 
-As a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-9, gates that do not depend on one another can be evaluated at the same time.
+As a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-6, gates that do not depend on one another can be evaluated at the same time.
 
 <NCParallelCircuit en />
 
-The circuit in Figure 04-9 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. This regular circuit family can be generated from the input length using logarithmic space, so it is logspace uniform. Its size is polynomial and its depth is polylogarithmic, which places the AND decision problem in NC.
+The circuit in Figure 04-6 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. This regular circuit family can be generated from the input length using logarithmic space, so it is logspace uniform. Its size is polynomial and its depth is polylogarithmic, which places the AND decision problem in NC.
 
 | Measure | P | NC |
 | --- | --- | --- |
@@ -276,7 +277,7 @@ Therefore, a complexity-class label alone does not determine implementation spee
 
 P/poly does not require an efficient algorithm that generates $C_n$ from $n$. This is the difference from P, which uses one efficient algorithm, and from NC as defined here, which uses a uniform circuit family. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the circuit family can be generated efficiently.
 
-Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-10 shows how a different value of $b_n$ can be built into the circuit for each input length.
+Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-7 shows how a different value of $b_n$ can be built into the circuit for each input length.
 
 <PPolyAdviceFamily en />
 
@@ -393,7 +394,7 @@ All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same fiel
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-6 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
+Figure 04-8 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 <ArithmetizationWorkedExample :en="true" />
 
@@ -417,6 +418,14 @@ R1CS reuses the same variable across constraints, so equality of those occurrenc
 ### 4.1 From R1CS to QAP
 
 For the mathematical prerequisites and basic QAP construction, see [Session 3, Section 3.5](./session-03#qap-polynomial-prerequisites). Here we apply those ideas to the R1CS matrices constructed in Section 3.
+
+Assume the usual setting in which the R1CS constraint system and public input are public. R1CS specifies which assignments satisfy the constraints for a public input. The prover supplies a witness containing private inputs and auxiliary intermediate values. Let $\mathbf x$ denote the public input and $\mathbf w$ the private witness and auxiliary values; the complete assignment vector, including the constant 1, is $\mathbf z=(1,\mathbf x,\mathbf w)$. The prover can check every R1CS row using $\mathbf z$. But sending $\mathbf z$ itself to the verifier would reveal its private coordinates.
+
+A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-9 contrasts keeping the assignment vector inside the prover with disclosing it directly.
+
+<R1CSQAPPrivacyFlow :en="true" />
+
+The following subsections show how QAP maps each R1CS constraint row to a polynomial evaluation point. This polynomial encoding changes how the constraints are represented; it is distinct from the cryptographic mechanism that hides private values.
 
 #### 4.1.1 Assign a point to each constraint row
 
@@ -450,7 +459,7 @@ The points are distinct, so the linear factors $(X-r_i)$ are pairwise coprime; t
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X).$$
 
-Figure 04-7 uses the same three constraint rows as Figure 04-6. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Figure 04-10 uses the same three constraint rows as Figure 04-8. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
@@ -629,7 +638,7 @@ In an IOP, “fixing a table” means choosing it before seeing the verifier’s
 
 #### The order of an AIR/FRI-based STARK interaction
 
-Figure 04-8 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
+Figure 04-11 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
 
 **Step 1 — Fix the trace.** The prover computes the trace table over the extended evaluation domain and commits to it as $C_T$.
 

@@ -6,9 +6,9 @@ const t = (ja, en) => props.en ? en : ja;
 </script>
 
 <template>
-  <figure id="figure-04-6" class="r1cs-figure" aria-labelledby="r1cs-figure-caption">
+  <figure id="figure-04-8" class="r1cs-figure" aria-labelledby="r1cs-figure-caption">
     <figcaption id="r1cs-figure-caption">
-      <span>{{ en ? 'Figure 04-6' : '図 04-6' }}</span>
+      <span>{{ en ? 'Figure 04-8' : '図 04-8' }}</span>
       <strong>{{ t('算術回路のワイヤとR1CSの制約行', 'Circuit wires and R1CS constraint rows') }}</strong>
     </figcaption>
     <p class="lead">{{ t('𝔽₁₀₁上で x=3 とする．同じ計算のワイヤを，R1CSでは一つの割当ベクトル z の座標として共有する．右の表は，回路の関係がどの制約行になるかを示す．', 'Work over 𝔽₁₀₁ with x=3. R1CS represents the same circuit wires as shared coordinates of one assignment vector z. The table maps each circuit relation to its constraint row.') }}</p>

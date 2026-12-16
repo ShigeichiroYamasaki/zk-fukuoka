@@ -12,6 +12,7 @@ next:
 import ArithmetizationPaths from "../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../.vitepress/theme/ArithmetizationQAPMap.vue";
+import R1CSQAPPrivacyFlow from "../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../.vitepress/theme/IopCommitmentSequence.vue";
 import NCParallelCircuit from "../.vitepress/theme/NCParallelCircuit.vue";
 import PPolyAdviceFamily from "../.vitepress/theme/PPolyAdviceFamily.vue";
@@ -260,11 +261,11 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 サイズは計算に使う仕事量の目安である．深さは並列計算の段数の目安である．
 
-具体例として，$n$ 個のビットがすべて1かを判定するAND回路を考える．8入力なら，二つずつをANDゲートに入れ，その出力を次の層でまとめていく．図 04-9の各層では，互いに依存しないゲートを同時に計算できる．
+具体例として，$n$ 個のビットがすべて1かを判定するAND回路を考える．8入力なら，二つずつをANDゲートに入れ，その出力を次の層でまとめていく．図 04-6の各層では，互いに依存しないゲートを同時に計算できる．
 
 <NCParallelCircuit />
 
-図 04-9の回路は，ゲートが7個，深さが3である．一般に $n$ 個の入力を均衡な二分木でまとめる回路族は，ゲート数が $n-1$，深さが $\lceil\log_2 n\rceil$ となる．この規則的な回路族は入力長から対数空間で生成できるため，対数空間一様である．したがって，回路サイズは多項式，深さは多項式対数以下となり，AND判定はNCに属する．
+図 04-6の回路は，ゲートが7個，深さが3である．一般に $n$ 個の入力を均衡な二分木でまとめる回路族は，ゲート数が $n-1$，深さが $\lceil\log_2 n\rceil$ となる．この規則的な回路族は入力長から対数空間で生成できるため，対数空間一様である．したがって，回路サイズは多項式，深さは多項式対数以下となり，AND判定はNCに属する．
 
 | 観点 | P | NC |
 | --- | --- | --- |
@@ -284,7 +285,7 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 P/polyでは，回路を入力長から効率よく作れることまでは求めない．Pの計算は多項式サイズ回路で表せるため $P\subseteq P/poly$ だが，P/polyに属するだけでは回路族を効率よく生成できるとは限らない．
 
-この違いを具体例で見る．固定したビット列 $b_1,b_2,\ldots$ を選び，$L_B=\{1^n\mid n\ge1,\ b_n=1\}$ とする．長さ $n$ の入力 $x$ を受け取る回路 $C_n$ は，すべての入力ビットが1であり，回路に定数として埋め込んだ $b_n$ も1である場合にだけ受理する．図 04-10は，長さごとに $b_n$ の値を回路へ埋め込む様子を示す．
+この違いを具体例で見る．固定したビット列 $b_1,b_2,\ldots$ を選び，$L_B=\{1^n\mid n\ge1,\ b_n=1\}$ とする．長さ $n$ の入力 $x$ を受け取る回路 $C_n$ は，すべての入力ビットが1であり，回路に定数として埋め込んだ $b_n$ も1である場合にだけ受理する．図 04-7は，長さごとに $b_n$ の値を回路へ埋め込む様子を示す．
 
 <PPolyAdviceFamily />
 
@@ -402,7 +403,7 @@ $$\mathbf r(\mathbf z')=\begin{pmatrix}3\\8\\35\end{pmatrix}\circ\begin{pmatrix}
 
 この例で検査するのは，有限体上の等式である．整数の金額を扱う場合は，[入出金の例](../exercises/session-04#program)のように範囲制約と剰余による回り込みも検討する．
 
-図 04-6では，$G_1$ と $G_2$ の乗算関係がR1CSの第1・第2行になることを確認する．第3行は加算ゲート一つに対応するのではない．出力条件 $s+x+5=y$ を，線形結合と定数1の積として一行にまとめている．同じワイヤ $x$ や $t$ は，行をまたいでも同じ割当ベクトルの座標を参照する．
+図 04-8では，$G_1$ と $G_2$ の乗算関係がR1CSの第1・第2行になることを確認する．第3行は加算ゲート一つに対応するのではない．出力条件 $s+x+5=y$ を，線形結合と定数1の積として一行にまとめている．同じワイヤ $x$ や $t$ は，行をまたいでも同じ割当ベクトルの座標を参照する．
 
 <ArithmetizationWorkedExample />
 
@@ -428,6 +429,14 @@ PLONKは，回路の計算を多項式制約で検査する証明方式である
 ### 4.1 R1CSからQAPへ
 
 QAPの数学的な前提と基本構成は[第3回・3.5節](./session-03#qap-polynomial-prerequisites)を参照する．ここでは，第3節で作ったR1CS行列にその考え方を適用する．
+
+ここでは，R1CSの制約系と公開入力が公開されている通常の設定を考える．R1CSは，公開入力に対してどの変数への値割り当てが制約を満たすかを定める．証明者は，秘密入力や計算途中の補助値を含むウィットネスを用意する．公開入力を $\mathbf x$，秘密入力と補助値をまとめたウィットネスを $\mathbf w$ とし，定数1も含めた完全な割当ベクトルを $\mathbf z=(1,\mathbf x,\mathbf w)$ と書く．証明者はこの $\mathbf z$ を使ってR1CSの全行を検査できるが，$\mathbf z$ をそのまま検証者に渡すと，秘密の成分まで明らかになる．
+
+ゼロ知識証明で確かめたいのは，公開入力 $\mathbf x$ に対して，R1CSの制約を満たす秘密の $\mathbf w$ が存在することである．QAPは，このR1CSの行ごとの検査を多項式の整除性条件へまとめる．ただし，QAPだけで $\mathbf w$ が隠れるわけではない．ウィットネスを明かさずに検証者を納得させる性質は，QAPを利用するGroth16などのゼロ知識証明方式が与える．図 04-9は，割当ベクトルを証明者の内部に保つ場合と，そのまま開示する場合を比べている．
+
+<R1CSQAPPrivacyFlow />
+
+以降では，まずQAPがR1CSの各制約行をどのように多項式の評価点へ対応させるかを見る．ここでの多項式化は制約の表現を変えるものであり，秘密値を隠す暗号学的処理とは区別する．
 
 #### 4.1.1 制約行を評価点に対応させる
 
@@ -461,7 +470,7 @@ $$Z(X)=\prod_{i=1}^{M}(X-r_i)$$
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X)$$
 
-図 04-7は，図 04-6と同じ三つの制約行を使う．例えば，$r_1=1$ では $\mathcal A(1)=3$，$\mathcal B(1)=3$，$\mathcal C(1)=9$ であり，$3\cdot3-9=0$ が第1行の検査に対応する．同じことを三つの点で同時に表すのがQAPである．
+図 04-10は，図 04-8と同じ三つの制約行を使う．例えば，$r_1=1$ では $\mathcal A(1)=3$，$\mathcal B(1)=3$，$\mathcal C(1)=9$ であり，$3\cdot3-9=0$ が第1行の検査に対応する．同じことを三つの点で同時に表すのがQAPである．
 
 <ArithmetizationQAPMap />
 
@@ -646,7 +655,7 @@ IOPで「表を固定する」とは，証明者がチャレンジを見る前�
 
 #### STARKの対話の順序
 
-代表的なAIR/FRI型STARKの対話を図 04-8 に示す．図の $C_T$ は拡大評価領域上のトレース表を固定するコミットメント，$C_Q$ は合成多項式の評価表を固定するコミットメントである．
+代表的なAIR/FRI型STARKの対話を図 04-11 に示す．図の $C_T$ は拡大評価領域上のトレース表を固定するコミットメント，$C_Q$ は合成多項式の評価表を固定するコミットメントである．
 
 **手順1：トレース表を固定する．** 証明者は，拡大評価領域上のトレース表を作ってコミットする．この図ではコミットメントを $C_T$ と表す．
 
