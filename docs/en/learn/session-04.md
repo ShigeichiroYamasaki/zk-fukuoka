@@ -332,6 +332,21 @@ The AND condition in the figure abbreviates a multi-input AND, which can be expa
 
 For implementation choices, inspect a computation’s actual depth, width, and repetition pattern rather than relying only on a class name. AIR arranges states over time; R1CS arranges constraints between variables. Which representation is convenient depends on the computation.
 
+### 2.3 Summary: from Cook–Levin to R1CS and AIR
+
+The connection can now be summarized. For an NP decision problem, input $x$ has answer yes exactly when there is a witness $w$ accepted by the verifier. The Cook–Levin theorem fixes $x$ and maps the existence of such an accepting witness and valid computation history, in polynomial time, to the satisfiability of a Boolean formula. Circuit satisfiability is another representation of the same NP-complete problem, as explained above. Acceptance of the original input therefore corresponds to the existence of an assignment satisfying the constructed formula.
+
+Arithmetization for zero-knowledge proofs takes another step. It replaces Boolean variables and logic gates with arithmetic constraints over a finite field. A bit $b$ is constrained by $b(b-1)=0$, and each gate receives its own equation. This preserves the correspondence between satisfying Boolean assignments and assignments of finite-field values that satisfy all constraints. This is the arithmetization step. The Cook–Levin theorem itself does not directly produce finite-field constraints.
+
+From there, two representations are useful, depending on the computation:
+
+| Route | Representation of the computation | Form of the constraints |
+| --- | --- | --- |
+| Circuit to R1CS | Make each wire of an arithmetic circuit a variable. | Collect gate relations as constraints on products of linear combinations. QAP later combines the resulting R1CS constraints into polynomial divisibility. |
+| Execution trace to AIR | Arrange the state at each step as a row. | Express transitions between adjacent states and the initial and final states as polynomial constraints. |
+
+The Cook–Levin theorem establishes the generality of reducing NP decision problems to satisfiability. R1CS expresses the operations of a circuit as constraints, while AIR expresses the state transitions of a sequential execution as constraints. AIR is not a format directly output by the Cook–Levin theorem. Both are arithmetization methods that preserve the correspondence between a valid computation and an assignment satisfying the constraints.
+
 ---
 
 ## 3. R1CS: Rank-1 Constraint System
