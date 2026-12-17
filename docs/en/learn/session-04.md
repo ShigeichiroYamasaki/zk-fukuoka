@@ -23,7 +23,7 @@ import PPolyAdviceFamily from "../../.vitepress/theme/PPolyAdviceFamily.vue";
 
 <strong>Author: Shigeichiro Yamasaki (山崎重一郎)</strong><br>
 Created: September 26, 2026<br>
-Last updated: December 16, 2026
+Last updated: December 17, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -91,7 +91,7 @@ Thus, $f_P(3)=10$. This description specifies the correct output for each input 
 
 #### 1.2.2 Preserve denotational meaning with arithmetic constraints
 
-For this example, the <strong>constraint relation</strong> $C_P$ returns 1 exactly when both constraints hold, and 0 otherwise. Here, $t$ is the intermediate value:
+For this example, define the <strong>program-specific constraint predicate</strong> $C_P$. It returns 1 exactly when both constraints hold, and 0 otherwise. Here, $t$ is the intermediate value:
 
 $$
 C_P(x,y,t)=1\quad\Longleftrightarrow\quad(x\cdot x=t)\land((t+1)\cdot1=y).
@@ -171,9 +171,9 @@ f_P(r)=y
 \exists w\;C_P(r,y,w)=1.
 $$
 
-Here $C_P$ represents all constraints, and $w$ contains intermediate values or an execution trace. This equivalence has two directions. A correct execution must yield a satisfying $w$; every satisfying $w$ must describe a valid execution. The first direction alone would still allow an incorrect execution to satisfy the constraints.
+Here $C_P$ is the constraint predicate for program $P$, and $w$ contains intermediate values or an execution trace. This equivalence has two directions. A correct execution must yield a satisfying $w$; every satisfying $w$ must describe a valid execution. The first direction alone would still allow an incorrect execution to satisfy the constraints.
 
-A proof system proves that an assignment satisfying $C_P$ exists for the public input. Its soundness does not by itself guarantee that $C_P$ preserves the meaning of the original program. We must separately verify the two-way correspondence between program semantics and the R1CS or AIR encoding. For loops and branches, the execution bound, branch conditions, and termination conditions must also be included. See the [program semantics guide](./program-semantics) for details.
+A proof system proves that an assignment satisfying program $P$'s constraint predicate $C_P$ exists for the public input. Its soundness does not by itself guarantee that $C_P$ preserves the meaning of the original program. We must separately verify the two-way correspondence between program semantics and the R1CS or AIR encoding. For loops and branches, the execution bound, branch conditions, and termination conditions must also be included. See the [program semantics guide](./program-semantics) for details.
 
 The table summarizes the roles of the three forms. R1CS and AIR express a computation as constraints; QAP combines an already defined R1CS system using polynomials.
 
@@ -202,9 +202,13 @@ In other words, the decision problem answers “yes” exactly when at least one
 
 #### 2.1.2 Constraint relations: existence of a satisfying assignment
 
-Arithmetization checks whether the public input $x$, witness $w$, and intermediate values $\mathbf z$ satisfy all constraints. Write this condition as a <strong>constraint relation</strong> $\mathcal R_C(x,w,\mathbf z)\in\{0,1\}$. The value $\mathcal R_C=1$ means that assignment $(w,\mathbf z)$ satisfies every constraint for public input $x$. The constraint system therefore defines the language
+In arithmetization, the general <strong>constraint relation</strong> $\mathcal R_C$ is the set of tuples $(x,w,\mathbf z)$ that satisfy all constraints, where $x$ is public input, $w$ is a witness, and $\mathbf z$ contains intermediate values. Define the 0/1 <strong>membership predicate</strong> $r_C$ by
 
-$$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;\mathcal R_C(x,w,\mathbf z)=1\}.$$
+$$r_C(x,w,\mathbf z)=1\quad\Longleftrightarrow\quad(x,w,\mathbf z)\in\mathcal R_C.$$
+
+The constraint system therefore defines the language
+
+$$L_{\mathcal R_C}=\{x\mid\exists w,\mathbf z\;(x,w,\mathbf z)\in\mathcal R_C\}.$$
 
 <strong>QAP and AIR are not languages; they are ways to represent constraint relations for a computation.</strong> The accepted inputs are determined only after specifying the computation, which inputs are public, and which constraints must hold. QAP represents an existing constraint system with polynomials; AIR represents constraints over an execution trace.
 
