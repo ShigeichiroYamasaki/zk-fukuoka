@@ -16,17 +16,14 @@ import BooleanCircuitOverview from "../../.vitepress/theme/BooleanCircuitOvervie
 import CircuitSatExample from "../../.vitepress/theme/CircuitSatExample.vue";
 import R1CSQAPPrivacyFlow from "../../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
-import CircuitFamilyUniformity from "../../.vitepress/theme/CircuitFamilyUniformity.vue";
 import CookLevinConstruction from "../../.vitepress/theme/CookLevinConstruction.vue";
-import NCParallelCircuit from "../../.vitepress/theme/NCParallelCircuit.vue";
-import PPolyAdviceFamily from "../../.vitepress/theme/PPolyAdviceFamily.vue";
 </script>
 
 # Session 4: Arithmetization techniques and complexity theory
 
 <strong>Author: Shigeichiro Yamasaki (山崎重一郎)</strong><br>
 Created: September 26, 2026<br>
-Last updated: December 18, 2026
+Last updated: December 19, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -331,64 +328,16 @@ where $w$ is the witness input, $\mathbf h$ contains intermediate wire values, a
 
 The Cook–Levin theorem reduces general NP problems to satisfiability, but it does not directly produce finite-field constraints. The gate-by-gate translation above supplies that additional step from a Boolean circuit to R1CS. QAP then combines the R1CS constraints into a polynomial divisibility condition. Building AIR from an execution trace is a different arithmetization route, in which state transitions, rather than circuit gates, become constraints.
 
-### 2.2 Connections to circuit complexity classes
+### 2.2 Representing computation with circuits and execution traces
 
-Circuit complexity studies not just one circuit but a collection indexed by input length. A <strong>circuit family</strong> is a sequence $(C_1,C_2,C_3,\ldots)$ that assigns one circuit $C_n$ to each input length $n$. Circuit $C_n$ takes inputs of length $n$. For a decision problem, output 1 means accept and 0 means reject. A family decides language $L$ if, for every $n$ and every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$. Thus, each circuit applies the same decision rule to inputs of its own length.
+When choosing an arithmetization representation, inspect the unit used to describe the computation. A circuit represents operation gates and dependencies between the values flowing along their wires. An execution trace represents the state at each step and the transition from one state to the next.
 
-As an example, consider the rule that accepts exactly when every input bit is 1. Circuit $C_2$ takes two bits, $C_4$ takes four, and $C_8$ takes eight. They all compute the same rule, but their sizes change with the input length. Figure 04-9 shows members of this family and how a procedure can generate the circuit for a selected input length.
-
-Defining a circuit family as “one circuit $C_n$ for every $n$” does not by itself say how to obtain each circuit's description. <strong>Uniformity</strong> specifies that there is a procedure for generating the description of $C_n$ from the input length, together with a bound on the resources that procedure may use. Uniformity is a condition on the family as a whole, not on an individual circuit.
-
-Here we use <strong>logspace uniformity</strong>. A uniform generator receives $1^n$—a string of $n$ ones—to specify the input length, and outputs the gate-and-wire description of $C_n$. Its work space is limited to $O(\log n)$. It does not need to store the full description in work space and can emit it in sequence. For the 8-input AND circuit, for example, the generator can list the gates connecting pairs of inputs and then output the connections to the next level. It needs only enough work space to keep track of the current level and gate indices.
-
-Uniformity has several variants, depending on the time or work-space bound imposed on the generator. We use logspace uniformity here to make the convention precise.
-
-<CircuitFamilyUniformity en />
-
-[Circuit size and depth](./terms/complexity) count gates and the number of gates on the longest input-to-output path, respectively. For a circuit family, we study how the size and depth of $C_n$ grow with $n$.
-
-- <strong>P</strong> is the class of decision problems solvable in polynomial time. <strong>NC (Nick's Class)</strong> is the class of decision problems solvable by logspace-uniform circuit families with polynomial size and polylogarithmic depth. Polylogarithmic means $(\log n)^k$ for a fixed $k$. Gates at the same level can run in parallel, so NC captures efficient parallel computation.
-
-Circuit size is a measure of total work. Circuit depth is a measure of the number of parallel rounds.
-
-For a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-10, gates that do not depend on one another can be evaluated at the same time.
-
-<NCParallelCircuit en />
-
-The circuit in Figure 04-10 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. The generator can enumerate each gate and connection from the input length and gate indices. It therefore emits the description without storing the whole circuit, using $O(\log n)$ work space for the indices. The circuit family has polynomial size and logarithmic depth, so it is logspace uniform and the AND decision problem belongs to NC.
-
-| Measure | P | NC |
-| --- | --- | --- |
-| Time perspective | Polynomial time sequentially | Polylogarithmic rounds in parallel |
-| Circuit size | Polynomial | Polynomial |
-| Circuit depth | May be polynomial | Restricted to polylogarithmic |
-
-Under this definition, <strong>NC is contained in P (NC $\subseteq$ P)</strong>. A polynomial-size circuit can be evaluated one gate at a time in polynomial time. Whether the reverse inclusion, <strong>P $\subseteq$ NC</strong>, holds is unknown. If it did, every polynomial-time problem would have a polynomial-size circuit of polylogarithmic depth, meaning that every such computation could be parallelized efficiently. It is generally conjectured that $P\ne NC$, but no proof separating the classes is known.
-
-A circuit that repeats a state update where each state depends on the preceding one has depth $n$ when written directly. That depth alone does not prove that the problem has no shallower circuit. NC classifies a problem using a family of suitable circuits, one for each input length, rather than the depth of one particular implementation.
-
-A complexity-class label alone does not determine implementation speed. For a concrete computation, identify which parts can run in parallel and which must wait for an earlier state. Then decide whether a circuit or a time-ordered state representation is more convenient.
-
-<strong>P/poly</strong> is the class of languages decidable by polynomial-size Boolean circuit families without a uniformity requirement. Unlike a uniform family, P/poly does not require one common procedure that generates each $C_n$ from the input length. Formally, a language $L$ is in P/poly if there is a polynomial $p$ and a family of circuits $(C_n)_{n\ge0}$ such that each $C_n$ has size at most $p(n)$ and, for every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$.
-
-P/poly does not require an efficient algorithm that generates $C_n$ from $n$. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the family can be generated efficiently.
-
-Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-11 shows how a different value of $b_n$ can be built into the circuit for each input length.
-
-<PPolyAdviceFamily en />
-
-The AND condition in the figure abbreviates a multi-input AND, which can be expanded as a tree of two-input AND gates. Each circuit $C_n$ then has size $O(n)$. No procedure is required to compute the sequence $b_1,b_2,\ldots$. Choosing a sequence that no algorithm can generate makes $L_B$ undecidable, while a polynomial-size circuit family with each $b_n$ built in still exists. This theoretical example illustrates nonuniformity.
-
-NC appears here to distinguish circuit size from depth, treating total work and the number of parallel rounds as separate measures. This perspective helps compare a circuit representation with an execution trace by examining dependencies in the computation. P/poly is a supplementary boundary case: without uniformity, having a circuit for every input length does not guarantee a procedure that can generate those circuits. Uniformity is unnecessary for translating one fixed circuit into constraints, but a system that constructs circuits or constraints as the input length changes needs an explicit generation procedure. Neither NC nor P/poly establishes the generality of arithmetization by R1CS, QAP, or AIR.
-
-#### Circuits and execution traces: units for representing computation
-
-A circuit and an execution trace represent the same computation using different units. A circuit represents operation gates and the dependencies between the values flowing along their wires. An execution trace represents the state at each step and the transition from one state to the next. The distinction can be organized by the conditions checked during arithmetization.
+Circuit size is the number of gates. Circuit depth is the number of gates on the longest dependency path from an input to an output. Size estimates the total computational work, while depth helps estimate how many rounds of computation dependencies require. Gates that do not depend on one another can be evaluated in parallel.
 
 | Aspect | Circuit representation | Execution-trace representation |
 | --- | --- | --- |
 | Unit of computation | Operation gates and dependencies between their values | State at each step and transitions between states |
-| Organization | A directed acyclic graph built for each input length | A table of states ordered by time |
+| Organization | A directed acyclic graph of gates and wires | A table of states ordered by time |
 | Condition checked by arithmetization | Each gate output equals the result of its operation | Each next state follows the transition rule |
 | Representative constraint form | R1CS and related forms | AIR |
 
@@ -398,9 +347,9 @@ $$u_0=0,\qquad u_{i+1}=u_i+a_i$$
 
 An execution trace records the input $a_i$ and accumulated value $u_i$ in each row. AIR imposes a transition condition stating that the next accumulated value equals the current value plus the input. The same form of constraint can be applied at every step of a repeated computation.
 
-A circuit expands a computation with a fixed number of iterations into addition gates for those iterations. When each result in an accumulation feeds the next operation, this direct expansion has a long dependency path. Gate count estimates total work, while circuit depth estimates the number of parallel rounds. If the order of addition may be changed, a tree-shaped circuit can reduce the depth. The discussion of NC connects to this perspective by measuring such parallelization through circuit depth.
+A circuit expands a computation with a fixed number of iterations into gates for those iterations. When each result in an accumulation feeds the next operation, this direct expansion has a long dependency path. If the order of addition may be changed, a tree-shaped circuit can reduce the depth.
 
-Fixed-iteration computations can be expanded into circuits, and computations described by state transitions can be represented as execution traces. To choose a representation, inspect the computation's depth, width, and repetition pattern, along with the circuit's gate count or the trace's number of rows and state width, and the resulting constraint count. These quantities help estimate proving cost. The actual cost also depends on the arithmetization and proof-system implementation.
+Fixed-iteration computations can be expanded into circuits, and computations described by state transitions can be represented as execution traces. The same computation may admit both representations. To choose one, inspect dependencies and repetition patterns, along with the circuit's gate count or the trace's number of rows and state width, and the resulting constraint count. These quantities help estimate proving cost. The actual cost also depends on the arithmetization and proof-system implementation.
 
 ### 2.3 Summary: from Cook–Levin to R1CS and AIR
 
@@ -417,7 +366,6 @@ From there, two representations are useful, depending on the computation:
 
 The Cook–Levin theorem establishes the generality of reducing NP decision problems to satisfiability. R1CS expresses the operations of a circuit as constraints, while AIR expresses the state transitions of a sequential execution as constraints. AIR is not a format directly output by the Cook–Levin theorem. Both are arithmetization methods that preserve the correspondence between a valid computation and an assignment satisfying the constraints.
 
-NC and P/poly are not theorems used to justify this translation. NC provides a way to read circuit depth as a measure of parallelization, while P/poly supplements the discussion by distinguishing the existence of a circuit family from the ability to generate it. In this lesson's arithmetization argument, the central steps are the Cook–Levin theorem and the constructions that encode gates or state transitions as finite-field constraints.
 
 ---
 
@@ -445,7 +393,7 @@ This dot product is a sum of products over a finite field, not a measure of real
 
 Each matrix multiplication is linear, but multiplying the resulting entries makes <strong>R1CS a system of polynomial equations of degree at most two, not a system of linear equations</strong>.
 
-Matrices $A,B,C$ are not the circuit wires themselves. First, place each wire value in a coordinate of the assignment vector $\mathbf z$. Then, for each constraint row, record the coefficients of the left linear combination in $A$, the right linear combination in $B$, and the right-hand side in $C$. For example, if multiplication gate $G_1$ computes $x\cdot x=t$, then with $\mathbf z=(1,x,t,s,y)^T$, its coefficient vectors are $a_1=(0,1,0,0,0)^T$, $b_1=(0,1,0,0,0)^T$, and $c_1=(0,0,1,0,0)^T$. Their transposes are the first rows of the matrices, so $a_1^T\mathbf z=x$, $b_1^T\mathbf z=x$, and $c_1^T\mathbf z=t$. This row therefore expresses $x\cdot x=t$. Figure 04-12 shows the correspondence between circuit wires and coefficient-matrix rows.
+Matrices $A,B,C$ are not the circuit wires themselves. First, place each wire value in a coordinate of the assignment vector $\mathbf z$. Then, for each constraint row, record the coefficients of the left linear combination in $A$, the right linear combination in $B$, and the right-hand side in $C$. For example, if multiplication gate $G_1$ computes $x\cdot x=t$, then with $\mathbf z=(1,x,t,s,y)^T$, its coefficient vectors are $a_1=(0,1,0,0,0)^T$, $b_1=(0,1,0,0,0)^T$, and $c_1=(0,0,1,0,0)^T$. Their transposes are the first rows of the matrices, so $a_1^T\mathbf z=x$, $b_1^T\mathbf z=x$, and $c_1^T\mathbf z=t$. This row therefore expresses $x\cdot x=t$. Figure 04-9 shows the correspondence between circuit wires and coefficient-matrix rows.
 
 <ArithmetizationWorkedExample :en="true" />
 
@@ -498,11 +446,11 @@ Every column of $Q_i$ is a scalar multiple of $a_i$, so its rank is at most one.
 Use the relation “I know $x$ satisfying $x^3+x+5=35$.” Name the intermediate values and express their relationships as constraints. Include the output condition of 35.
 Work over $K=\mathbb F_{101}$ and set $t=x^2$, $s=tx$, and $y=s+x+5$. Take $y=35$ as the public input and $(x,t,s)$ as the witness. For readability, reorder the coordinates as $\mathbf z=(1,x,t,s,y)^T$. Coordinate order is a convention, but the proof system must fix which coordinates are public.
 
-[Figure 04-12](#figure-04-12) shows how each constraint is read as “left linear combination × right linear combination = result linear combination,” with the corresponding coefficients recorded in matrices $A,B,C$. In this coordinate order, the coefficient row for $\lambda_0+\lambda_xx+\lambda_tt+\lambda_ss+\lambda_yy$ is $(\lambda_0,\lambda_x,\lambda_t,\lambda_s,\lambda_y)$. Since the first coordinate is the constant 1, the constant 5 goes in the first position of its coefficient row.
+[Figure 04-9](#figure-04-9) shows how each constraint is read as “left linear combination × right linear combination = result linear combination,” with the corresponding coefficients recorded in matrices $A,B,C$. In this coordinate order, the coefficient row for $\lambda_0+\lambda_xx+\lambda_tt+\lambda_ss+\lambda_yy$ is $(\lambda_0,\lambda_x,\lambda_t,\lambda_s,\lambda_y)$. Since the first coordinate is the constant 1, the constant 5 goes in the first position of its coefficient row.
 
-Construct separate coefficient rows for the left expression, right expression, and result of each constraint. For the first constraint, $x\cdot x=t$, the row selecting $x$ goes into $A$ and $B$, while the row selecting $t$ goes into $C$. Thus, row 1 of both $A$ and $B$ is $(0,1,0,0,0)$, and row 1 of $C$ is $(0,0,1,0,0)$. In Figure 04-12, the two input wires $x$ and output wire $t$ of $G_1$ correspond to these three rows.
+Construct separate coefficient rows for the left expression, right expression, and result of each constraint. For the first constraint, $x\cdot x=t$, the row selecting $x$ goes into $A$ and $B$, while the row selecting $t$ goes into $C$. Thus, row 1 of both $A$ and $B$ is $(0,1,0,0,0)$, and row 1 of $C$ is $(0,0,1,0,0)$. In Figure 04-9, the two input wires $x$ and output wire $t$ of $G_1$ correspond to these three rows.
 
-Apply the same procedure to the second constraint, $t\cdot x=s$. Row 2 of $A$ is $(0,0,1,0,0)$, row 2 of $B$ is $(0,1,0,0,0)$, and row 2 of $C$ is $(0,0,0,1,0)$. Write the third constraint, $s+x+5=y$, as $(5+x+s)\cdot1=y$. Its three coefficient rows are therefore $(5,1,0,1,0)$, $(1,0,0,0,0)$, and $(0,0,0,0,1)$, respectively. This is the output condition labeled $C_3$ in Figure 04-12.
+Apply the same procedure to the second constraint, $t\cdot x=s$. Row 2 of $A$ is $(0,0,1,0,0)$, row 2 of $B$ is $(0,1,0,0,0)$, and row 2 of $C$ is $(0,0,0,1,0)$. Write the third constraint, $s+x+5=y$, as $(5+x+s)\cdot1=y$. Its three coefficient rows are therefore $(5,1,0,1,0)$, $(1,0,0,0,0)$, and $(0,0,0,0,1)$, respectively. This is the output condition labeled $C_3$ in Figure 04-9.
 
 Finally, stack the coefficient rows of $A$ from constraints 1 through 3, in order. Stack the rows of $B$ and $C$ in the same order. The result is the following triple of matrices. A row index identifies a constraint, and a column index identifies a coordinate of $\mathbf z$.
 
@@ -540,7 +488,7 @@ All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same fiel
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-12 mapped the coefficient rows to the circuit wires. Here, we substitute concrete values into that representation. The multiplication relations at $G_1$ and $G_2$ become rows 1 and 2. Row 3 does not correspond to a single addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
+Figure 04-9 mapped the coefficient rows to the circuit wires. Here, we substitute concrete values into that representation. The multiplication relations at $G_1$ and $G_2$ become rows 1 and 2. Row 3 does not correspond to a single addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 [Follow the deposit/withdrawal example: R1CS](../exercises/session-04#r1cs)
 
@@ -565,7 +513,7 @@ For the mathematical prerequisites and basic QAP construction, see [Session 3, S
 
 Assume the usual setting in which the R1CS constraint system and public input are public. R1CS specifies which assignments satisfy the constraints for a public input. The prover supplies a witness containing private inputs and auxiliary intermediate values. Let $\mathbf x$ denote the public input and $\mathbf w$ the private witness and auxiliary values; the complete assignment vector, including the constant 1, is $\mathbf z=(1,\mathbf x,\mathbf w)$. The prover can check every R1CS row using $\mathbf z$. But sending $\mathbf z$ itself to the verifier would reveal its private coordinates.
 
-A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-13 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
+A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-10 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
 
 <R1CSQAPPrivacyFlow :en="true" />
 
@@ -603,7 +551,7 @@ The points are distinct, so the linear factors $(X-r_i)$ are pairwise coprime; t
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X).$$
 
-Figure 04-14 uses the same three constraint rows as Figure 04-12. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Figure 04-11 uses the same three constraint rows as Figure 04-9. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
@@ -804,7 +752,7 @@ In an IOP, “fixing a table” means choosing it before seeing the verifier’s
 
 #### The order of an AIR/FRI-based STARK interaction
 
-Figure 04-15 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
+Figure 04-12 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
 
 **Step 1 — Fix the trace.** The prover computes the trace table over the extended evaluation domain and commits to it as $C_T$.
 

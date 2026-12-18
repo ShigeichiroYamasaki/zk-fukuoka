@@ -6,7 +6,7 @@ outline: [2, 3]
 
 [Session 4](../session-04) · [Term guide](./) · [Prerequisites](../foundations)
 
-Updated: September 27, 2026
+Updated: December 19, 2026
 
 ## A reduction translates problems
 
@@ -40,7 +40,7 @@ No. The immediate implication runs the other way: use a B solver after translati
 
 ## Read next
 
-[Polynomial time, circuit size and depth, P and NC](./complexity)
+[Complexity: polynomial time, circuit size and depth](./complexity)
 
 ## Further reading
 

@@ -2,7 +2,7 @@
 
 88 topics extracted from the current text of Sessions 1–15, organized into 11 subject areas. Each session link opens the relevant section, so you can follow a concept from its definition to its applications and comparisons.
 
-Updated: December 6, 2026
+Updated: December 19, 2026
 
 [New to the subject? Start with prerequisites and supplementary resources.](./foundations)
 
@@ -71,7 +71,7 @@ Updated: December 6, 2026
 | Arthur–Merlin, public coins and round counts | [Session 1 §2.1](./session-01#_2-1-arthur–merlin-games) |
 | IP = PSPACE | [Session 1 §2.2](./session-01#_2-2-ip-pspace-presenting-the-result) / [Session 15 §3.1](./session-15#_3-1-revisiting-the-sumcheck-protocol) |
 | Cook–Levin, SAT, CircuitSAT and NP-completeness | [Session 4 §2.1](./session-04#_2-1-why-this-theorem-underpins-arithmetization) / [Explanation](./terms/reductions) / [Circuits](./terms/circuits) |
-| NC, P, P/poly and circuit uniformity | [Session 4 §2.2](./session-04#_2-2-connections-to-circuit-complexity-classes) / [Explanation](./terms/complexity) |
+| Circuit size, depth and execution-trace representations | [Session 4 §2.2](./session-04#_2-2-representing-computation-with-circuits-and-execution-traces) / [Explanation](./terms/complexity) |
 | Randomized PIT algorithms and one-sided error | [Session 3 §4.4](./session-03#_4-4-the-complexity-theoretic-significance) |
 | The PCP theorem and verification with few queries | [Session 10 §1.1](./session-10#_1-1-what-is-a-pcp) / [Session 10 §1.2](./session-10#_1-2-statement-of-the-pcp-theorem) |
 | Hardness of approximation and connections to MAX-3SAT | [Session 10 §2.1](./session-10#_2-1-why-does-the-pcp-theorem-connect-to-approximation-algorithms) |

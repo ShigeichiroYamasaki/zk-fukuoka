@@ -30,9 +30,9 @@ const matrixRows = [
 </script>
 
 <template>
-  <figure id="figure-04-12" class="r1cs-figure" aria-labelledby="r1cs-figure-caption">
+  <figure id="figure-04-9" class="r1cs-figure" aria-labelledby="r1cs-figure-caption">
     <figcaption id="r1cs-figure-caption">
-      <span>{{ en ? 'Figure 04-12' : '図 04-12' }}</span>
+      <span>{{ en ? 'Figure 04-9' : '図 04-9' }}</span>
       <strong>{{ t('算術回路のワイヤから行列 A，B，C の行を作る', 'From arithmetic-circuit wires to rows of matrices A, B, and C') }}</strong>
     </figcaption>
     <p class="lead">{{ t('回路の各ワイヤの値を割当ベクトル z の座標にする．各制約行の係数を三つの行列に分け，左側の線形結合を A，右側を B，結果側を C に記録する．', 'Put each circuit-wire value in a coordinate of the assignment vector z. For each constraint, record the coefficients of its left linear combination in A, its right combination in B, and its result in C.') }}</p>

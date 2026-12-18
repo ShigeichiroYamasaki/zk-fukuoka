@@ -4,17 +4,17 @@ const t = (ja, en) => props.en ? en : ja;
 </script>
 
 <template>
-  <figure id="figure-04-14" class="qap-map" aria-labelledby="qap-map-caption">
+  <figure id="figure-04-11" class="qap-map" aria-labelledby="qap-map-caption">
     <figcaption id="qap-map-caption">
-      <span>{{ en ? 'Figure 04-14' : '図 04-14' }}</span>
-      <strong>{{ t('図 04-12のR1CS行をQAPの整除性へつなぐ', 'Connect Figure 04-12’s R1CS rows to QAP divisibility') }}</strong>
+      <span>{{ en ? 'Figure 04-11' : '図 04-11' }}</span>
+      <strong>{{ t('図 04-9のR1CS行をQAPの整除性へつなぐ', 'Connect Figure 04-9’s R1CS rows to QAP divisibility') }}</strong>
     </figcaption>
-    <p class="lead">{{ t('図 04-12と同じ割当 (1,3,9,27,35) を使う．制約行を評価点に移し，行ごとの検査値を補間多項式にまとめる．', 'Use the same assignment (1,3,9,27,35) as Figure 04-12. Map each constraint row to an evaluation point, then combine the row values into interpolation polynomials.') }}</p>
+    <p class="lead">{{ t('図 04-9と同じ割当 (1,3,9,27,35) を使う．制約行を評価点に移し，行ごとの検査値を補間多項式にまとめる．', 'Use the same assignment (1,3,9,27,35) as Figure 04-9. Map each constraint row to an evaluation point, then combine the row values into interpolation polynomials.') }}</p>
 
     <div class="table-wrap">
       <table>
         <caption>{{ t('回路の関係から，制約行と評価点へ', 'From circuit relations to constraint rows and evaluation points') }}</caption>
-        <thead><tr><th>{{ t('図 04-12の対応・評価点', 'Circuit relation / point') }}</th><th class="math zk-math-label">𝒜(rᵢ)</th><th class="math zk-math-label">ℬ(rᵢ)</th><th class="math zk-math-label">𝒞(rᵢ)</th><th>{{ t('残差', 'Residual') }}</th></tr></thead>
+        <thead><tr><th>{{ t('図 04-9の対応・評価点', 'Circuit relation / point') }}</th><th class="math zk-math-label">𝒜(rᵢ)</th><th class="math zk-math-label">ℬ(rᵢ)</th><th class="math zk-math-label">𝒞(rᵢ)</th><th>{{ t('残差', 'Residual') }}</th></tr></thead>
         <tbody>
           <tr><th><span class="math zk-math-label">G₁：x·x=t</span><br><span class="point">1，r₁=1</span></th><td>3</td><td>3</td><td>9</td><td class="math zk-math-label">3·3−9=0</td></tr>
           <tr><th><span class="math zk-math-label">G₂：t·x=s</span><br><span class="point">2，r₂=2</span></th><td>9</td><td>3</td><td>27</td><td class="math zk-math-label">9·3−27=0</td></tr>

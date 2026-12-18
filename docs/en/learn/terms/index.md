@@ -1,6 +1,6 @@
 # Session 4: A guide to prerequisite terms
 
-Updated: December 3, 2026
+Updated: December 19, 2026
 
 Use these explanations alongside Session 4. Each page develops a term through a definition, a worked example, its role in arithmetization and a self-check with an answer. You can read in order or open only the terms you need.
 
@@ -18,7 +18,7 @@ The shared arithmetic example uses $x^3+x+5=35$ over $\mathbb F_{101}$. Integer 
 | [Circuits, gates and wires](./circuits) | How do operations and wires represent a program? |
 | [Constraints, assignments and satisfiability](./constraints) | How do satisfying assignments represent correct executions? |
 | [Polynomial-time reductions, NP-completeness and Cook–Levin](./reductions) | Why can general NP verification be expressed by circuits? |
-| [Polynomial time, circuit size and depth, P and NC](./complexity) | How do input size, work and dependency depth differ? |
+| [Complexity: polynomial time, circuit size and depth](./complexity) | How do input size, work and dependency depth differ? |
 | [Linear combinations, dot products, matrices and rank one](./linear-algebra) | What do the R1CS matrices select and multiply? |
 | [Interpolation, vanishing polynomials and divisibility](./polynomials) | How do many constraints become one divisibility condition? |
 | [Execution traces, states, transitions and boundaries](./execution-traces) | How is correctness expressed over time? |

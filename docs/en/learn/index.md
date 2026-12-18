@@ -6,7 +6,7 @@ outline: [2, 3]
 
 * 2026/09/07
 * Shigeichiro Yamasaki
-* Last updated: December 11, 2026
+* Last updated: December 19, 2026
 
 ::: info Draft syllabus
 A proposed three-act, 15-session curriculum. Dates, instructors, and venues are to be determined. This is an English translation of the Japanese proposal.
@@ -83,7 +83,7 @@ Each session makes explicit both the cryptographic perspective (connections to s
 
 [Session 4 lecture](./session-04) · [Exercise](../exercises/session-04)
 
-- Build on Session 3's arithmetic-circuit, execution-trace, and polynomial foundations; use Cook–Levin and circuit complexity (NC, P, and uniformity) to translate computations with public inputs, witnesses, and intermediate values into constraints.
+- Build on Session 3's arithmetic-circuit, execution-trace, and polynomial foundations; explain how Cook–Levin reduces NP decision problems to satisfiability, then connect circuit and execution-trace representations to constraints over public inputs, witnesses, and intermediate values.
 - Derive R1CS as linear maps plus quadratic constraints over a finite field; study matrix dimensions, sparsity, Booleanity, and range constraints.
 - Compare R1CS-to-QAP interpolation and divisibility by a vanishing polynomial with AIR execution traces, transition constraints, and boundary constraints.
 - Trace a balance-of-deposits-and-withdrawals example through R1CS/QAP and AIR, including integer range constraints and wraparound modulo the field.
