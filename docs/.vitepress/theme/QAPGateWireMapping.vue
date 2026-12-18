@@ -7,72 +7,72 @@ const tx = (ja, en) => props.en ? en : ja;
  <figure class="qap-gate-wire" :id="`figure-${number}`" :aria-labelledby="`caption-${number}`">
   <figcaption :id="`caption-${number}`">
    <span>{{ tx('図', 'Figure') }} {{ number }}</span>
-   <strong>{{ tx('乗算ゲートのワイヤから係数行列の一行を作る', 'From a multiplication gate’s wires to one row of the coefficient matrices') }}</strong>
+   <strong>{{ tx('一般の乗算ゲートから係数行列の一行を作る', 'From a general multiplication gate to one row of the coefficient matrices') }}</strong>
   </figcaption>
   <p class="qgw-lead">
-   {{ tx('例の第1ゲートだけを取り出す．同じ入力ワイヤ r₀ は二つの入力欄に入り，出力ワイヤ r₁ を作る．', 'Focus on the first gate in the example. The input wire r₀ feeds both input slots, and the gate produces output wire r₁.') }}
+   {{ tx('異なる二つの入力ワイヤ x，y の値を掛け，出力ワイヤ t に結果を出すゲートを考える．', 'Consider a gate that multiplies values on two distinct input wires, x and y, and puts the result on output wire t.') }}
   </p>
 
   <section class="qgw-circuit" :aria-label="tx('乗算ゲートとワイヤ', 'Multiplication gate and wires')">
-   <h3>{{ tx('算術回路の一部分', 'Part of the arithmetic circuit') }}</h3>
-   <svg viewBox="0 0 360 270" role="img" :aria-label="tx('上の入力ワイヤ r₀ が分岐し，乗算ゲート G₁ の二つの入力に入り，出力ワイヤ r₁ が下へ出る図', 'The input wire r₀ branches to both inputs of multiplication gate G₁, which outputs wire r₁ below')">
+   <h3>{{ tx('左入力・右入力・出力を持つ乗算ゲート', 'A multiplication gate with left input, right input, and output') }}</h3>
+   <svg viewBox="0 0 360 270" role="img" :aria-label="tx('入力ワイヤ x と y が乗算ゲート G₁ に入り，出力ワイヤ t が下へ出る図', 'Input wires x and y enter multiplication gate G₁, which outputs wire t below')">
     <defs>
      <marker id="qgw-arrow-ja" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
       <path d="M0 0 L8 4 L0 8 Z" />
      </marker>
     </defs>
-    <rect class="qgw-source" x="105" y="12" width="150" height="44" rx="9" />
-    <text class="qgw-math" x="180" y="40" text-anchor="middle">r₀ = 3</text>
-    <path class="qgw-wire" d="M180 56 V76" />
-    <circle class="qgw-junction" cx="180" cy="76" r="3.5" />
-    <path class="qgw-wire" d="M180 76 C162 81 148 91 166 108" marker-end="url(#qgw-arrow-ja)" />
-    <path class="qgw-wire" d="M180 76 C198 81 212 91 194 108" marker-end="url(#qgw-arrow-ja)" />
-    <text class="qgw-wire-label qgw-math" x="143" y="97" text-anchor="middle">r₀</text>
-    <text class="qgw-wire-label qgw-math" x="217" y="97" text-anchor="middle">r₀</text>
+    <rect class="qgw-source" x="20" y="12" width="135" height="44" rx="9" />
+    <text class="qgw-math" x="87.5" y="40" text-anchor="middle">x = 3</text>
+    <rect class="qgw-source" x="205" y="12" width="135" height="44" rx="9" />
+    <text class="qgw-math" x="272.5" y="40" text-anchor="middle">y = 5</text>
+    <path class="qgw-wire" d="M87.5 56 C105 79 135 83 166 108" marker-end="url(#qgw-arrow-ja)" />
+    <path class="qgw-wire" d="M272.5 56 C255 79 225 83 194 108" marker-end="url(#qgw-arrow-ja)" />
+    <text class="qgw-wire-label qgw-math" x="127" y="89" text-anchor="middle">x</text>
+    <text class="qgw-wire-label qgw-math" x="233" y="89" text-anchor="middle">y</text>
     <circle class="qgw-gate" cx="180" cy="139" r="34" />
     <text class="qgw-gate-id qgw-math" x="180" y="130" text-anchor="middle">G₁</text>
     <text class="qgw-gate-op" x="180" y="158" text-anchor="middle">×</text>
     <path class="qgw-wire" d="M180 173 V222" marker-end="url(#qgw-arrow-ja)" />
-    <text class="qgw-math qgw-wire-label" x="197" y="201">r₁</text>
+    <text class="qgw-math qgw-wire-label" x="197" y="201">t</text>
     <rect class="qgw-output" x="105" y="222" width="150" height="42" rx="9" />
-    <text class="qgw-math" x="180" y="249" text-anchor="middle">r₁ = 9</text>
+    <text class="qgw-math" x="180" y="249" text-anchor="middle">t = 15</text>
    </svg>
   </section>
 
   <section class="qgw-assignment" :aria-label="tx('割当ベクトルの座標とワイヤの対応', 'Assignment-vector coordinates and their wires')">
    <h3>{{ tx('ワイヤ値を割当ベクトルの座標に並べる', 'Place wire values in assignment-vector coordinates') }}</h3>
-   <p>{{ tx('この例では，定数1とワイヤ値を次の順に並べる．行列の列は，この座標順に対応する．', 'In this example, list the constant 1 and wire values in this order. The matrix columns follow these coordinates.') }}</p>
-   <p class="qgw-formula qgw-math">z = (z₀, z₁, z₂, z₃)ᵀ = (1, r₀, r₁, r₂)ᵀ = (1, 3, 9, 10)ᵀ</p>
+   <p>{{ tx('定数1と三つのワイヤ値を次の順に並べる．行列の列は，この座標順に対応する．', 'List the constant 1 and the three wire values in this order. The matrix columns follow these coordinates.') }}</p>
+   <p class="qgw-formula qgw-math">z = (z₀, z₁, z₂, z₃)ᵀ = (1, x, y, t)ᵀ = (1, 3, 5, 15)ᵀ</p>
    <div class="qgw-table-wrap">
     <table>
      <thead><tr><th>{{ tx('座標', 'Coordinate') }}</th><th>z₀</th><th>z₁</th><th>z₂</th><th>z₃</th></tr></thead>
      <tbody>
-      <tr><th>{{ tx('値・ワイヤ', 'Value / wire') }}</th><td>1</td><td>r₀ = 3</td><td>r₁ = 9</td><td>r₂ = 10</td></tr>
-      <tr><th>{{ tx('このゲートでの役割', 'Role at this gate') }}</th><td>{{ tx('定数', 'constant') }}</td><td>{{ tx('入力', 'input') }}</td><td>{{ tx('出力', 'output') }}</td><td>{{ tx('未使用', 'unused') }}</td></tr>
+      <tr><th>{{ tx('値・ワイヤ', 'Value / wire') }}</th><td>1</td><td>x = 3</td><td>y = 5</td><td>t = 15</td></tr>
+      <tr><th>{{ tx('ゲートでの役割', 'Gate role') }}</th><td>{{ tx('定数', 'constant') }}</td><td>{{ tx('左入力', 'left input') }}</td><td>{{ tx('右入力', 'right input') }}</td><td>{{ tx('出力', 'output') }}</td></tr>
      </tbody>
     </table>
    </div>
   </section>
 
   <section class="qgw-rows" :aria-label="tx('三つの係数行と乗算制約', 'Three coefficient rows and the multiplication constraint')">
-   <h3>{{ tx('三つの行が，入力側二つと出力側一つを選ぶ', 'The three rows select two inputs and one output') }}</h3>
-   <p>{{ tx('係数1は使う座標を選び，係数0は使わない座標を示す．', 'A coefficient of 1 selects a coordinate; a coefficient of 0 leaves it unused.') }}</p>
+   <h3>{{ tx('A，B，C の係数行がゲートの三つの役割に対応する', 'The coefficient rows of A, B, and C match the gate’s three roles') }}</h3>
+   <p>{{ tx('A の行が左入力 x，B の行が右入力 y，C の行が出力 t の座標を選ぶ．係数1は使う座標を選び，係数0は使わない座標を示す．', 'The row of A selects the left input x, the row of B selects the right input y, and the row of C selects output t. A coefficient of 1 selects a coordinate; 0 leaves it unused.') }}</p>
    <div class="qgw-table-wrap">
     <table class="qgw-coefficients">
      <thead><tr><th>{{ tx('係数行', 'Coefficient row') }}</th><th>z₀</th><th>z₁</th><th>z₂</th><th>z₃</th><th>{{ tx('選ぶワイヤ', 'Selected wire') }}</th></tr></thead>
      <tbody>
-      <tr><th class="qgw-math">a₁ᵀ</th><td>0</td><td class="selected">1</td><td>0</td><td>0</td><td>r₀</td></tr>
-      <tr><th class="qgw-math">b₁ᵀ</th><td>0</td><td class="selected">1</td><td>0</td><td>0</td><td>r₀</td></tr>
-      <tr><th class="qgw-math">c₁ᵀ</th><td>0</td><td>0</td><td class="selected">1</td><td>0</td><td>r₁</td></tr>
+      <tr><th class="qgw-math">a₁ᵀ</th><td>0</td><td class="selected">1</td><td>0</td><td>0</td><td>x</td></tr>
+      <tr><th class="qgw-math">b₁ᵀ</th><td>0</td><td>0</td><td class="selected">1</td><td>0</td><td>y</td></tr>
+      <tr><th class="qgw-math">c₁ᵀ</th><td>0</td><td>0</td><td>0</td><td class="selected">1</td><td>t</td></tr>
      </tbody>
     </table>
    </div>
-   <p class="qgw-formula qgw-math">a₁ᵀz = r₀ = 3，　b₁ᵀz = r₀ = 3，　c₁ᵀz = r₁ = 9</p>
-   <p class="qgw-equation qgw-math">(a₁ᵀz)(b₁ᵀz) = c₁ᵀz　⟺　3 × 3 = 9</p>
+   <p class="qgw-formula qgw-math">a₁ᵀz = x = 3，　b₁ᵀz = y = 5，　c₁ᵀz = t = 15</p>
+   <p class="qgw-equation qgw-math">(a₁ᵀz)(b₁ᵀz) = c₁ᵀz　⟺　3 × 5 = 15</p>
   </section>
 
   <p class="qgw-note">
-   {{ tx('この制約では，Aの第1行とBの第1行が入力 r₀ を選び，Cの第1行が出力 r₁ を選ぶ．他の座標の係数は0である．このようにして各制約の係数行を積み重ねると，三つの行列 A，B，C ができる．', 'For this constraint, the first rows of A and B select input r₀, and the first row of C selects output r₁. The other coordinates have coefficient 0. Stacking the coefficient rows for all constraints forms the three matrices A, B, and C.') }}
+   {{ tx('この制約では，Aの第1行が左入力 x，Bの第1行が右入力 y，Cの第1行が出力 t を選ぶ．他の座標の係数は0である．このように各制約の係数行を積み重ねると，三つの行列 A，B，C ができる．', 'For this constraint, the first row of A selects left input x, the first row of B selects right input y, and the first row of C selects output t. The other coordinates have coefficient 0. Stacking the coefficient rows for all constraints forms the three matrices A, B, and C.') }}
   </p>
  </figure>
 </template>

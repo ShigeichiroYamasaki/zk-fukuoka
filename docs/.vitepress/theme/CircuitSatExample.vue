@@ -26,9 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <path d="M150 190 C150 218 230 212 230 249" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C370 212 290 210 290 249" :marker-end="`url(#${markerId})`" />
-          <path d="M260 308 V330" :marker-end="`url(#${markerId})`" />
+          <path d="M150 190 C150 218 230 215 230 251" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C370 212 290 215 290 251" :marker-end="`url(#${markerId})`" />
+          <path d="M260 314 V330" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
           <rect x="45" y="24" width="84" height="44" rx="9" />
@@ -41,14 +41,14 @@ const t = (ja, en) => props.en ? en : ja;
           <text class="math-label zk-math-label" x="260" y="358" text-anchor="middle">o=1</text>
         </g>
         <g class="gates">
-          <path class="and-gate" d="M100 122 H200 C197 159 176 190 150 190 C124 190 103 159 100 122 Z" />
+          <path class="and-gate" d="M100 122 H200 A50 68 0 0 1 100 122 Z" />
           <text class="op" x="150" y="150" text-anchor="middle">AND</text>
           <text class="value" x="150" y="176" text-anchor="middle">1</text>
           <path class="not-gate" d="M340 122 H400 L370 158 Z" />
           <circle class="inversion" cx="370" cy="166" r="7" />
           <text class="op" x="414" y="148" text-anchor="start">NOT</text>
           <text class="value" x="392" y="194" text-anchor="start">0</text>
-          <path class="or-gate" d="M205 240 C224 243 245 255 260 263 C275 255 296 243 315 240 C307 263 284 297 260 308 C236 297 213 263 205 240 Z" />
+          <path class="or-gate" d="M205 240 C222 243 244 258 260 270 C276 258 298 243 315 240 C304 272 283 302 260 314 C237 302 216 272 205 240 Z" />
           <text class="op" x="260" y="283" text-anchor="middle">OR</text>
           <text class="value" x="260" y="301" text-anchor="middle">1</text>
         </g>

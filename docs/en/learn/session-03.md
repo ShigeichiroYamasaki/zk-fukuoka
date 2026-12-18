@@ -320,7 +320,7 @@ Thus $F(1)=F(2)=0$, the quotient is $H=X+3$, and the remainder is zero. In contr
 
 Section 1 defined an **arithmetic constraint** as a polynomial equation expressing a gate's input-output relation, and a **candidate assignment** as the tuple of wire values substituted into those equations. Substituting the candidate assignment gives one number for each constraint. This number is its **residual**; the constraint is satisfied when the residual is zero. For example, if the values of the left factor, right factor, and right-hand side of constraint $j$ are $\lambda_j$, $\mu_j$, and $\nu_j$, then its residual is $\rho_j=\lambda_j\mu_j-\nu_j$.
 
-A **QAP (Quadratic Arithmetic Program)** assigns a distinct evaluation point $a_j$ to each arithmetic constraint. Interpolate the left-factor values, right-factor values, and right-hand-side values across the constraints to obtain polynomials $A(X),B(X),C(X)$, and set $F(X)=A(X)B(X)-C(X)$. Then
+A **QAP (Quadratic Arithmetic Program)** represents arithmetic constraints with polynomials and combines them into one divisibility condition. Assign a distinct evaluation point $a_j$ to the $j$th constraint. Substitute the candidate assignment into that constraint's left factor, right factor, and right-hand side to obtain values $\lambda_j,\mu_j,\nu_j$. For a simple multiplication gate $x\cdot y=t$, these are the values on its left-input wire $x$, right-input wire $y$, and output wire $t$. Figure 03-8 shows this correspondence for a gate with two distinct inputs. In a general constraint, each factor or the right-hand side may be a linear form combining several wire values. Interpolate the left-factor, right-factor, and right-hand-side values across the constraint points to obtain polynomials $A(X),B(X),C(X)$. By interpolation, $A(a_j)=\lambda_j$, $B(a_j)=\mu_j$, and $C(a_j)=\nu_j$. Set $F(X)=A(X)B(X)-C(X)$. Then
 
 $$F(a_j)=A(a_j)B(a_j)-C(a_j)=\lambda_j\mu_j-\nu_j=\rho_j.$$
 
@@ -355,15 +355,15 @@ The symbol $\circ$ denotes the **Hadamard product**, which multiplies correspond
 
 There are three matrices because each constraint in this **standard form** has three coefficient lists: one for the first factor, one for the second factor, and one for the right-hand side. This is not specific to the two gates in Figure 03-9; it is shared by QAP constraints expressed in this form. It does not mean that every arithmetization must use three matrices. A computation that does not fit the form directly may first be split into several constraints by introducing intermediate values.
 
-A **wire** carries an input or an intermediate value through a circuit. The matrix columns correspond to the coordinates of the candidate assignment, which lists the constant and wire values. Figure 03-8 uses the first gate of the square-and-add-one computation to show this correspondence.
+A **wire** carries an input or an intermediate value through a circuit. The matrix columns correspond to the coordinates of the candidate assignment, which lists the constant and wire values. Figure 03-8 uses a multiplication gate with distinct input wires $x,y$ and output wire $t$ to show which wire value each of the three coefficient rows selects.
 
 <QAPGateWireMapping number="03-8" :en="true" />
 
-In Figure 03-8, the candidate assignment is ordered as $\mathbf z=(1,r_0,r_1,r_2)^T$, so $z_0=1$, $z_1=r_0$, $z_2=r_1$, and $z_3=r_2$. The first gate $G_1$ imposes $r_0\cdot r_0=r_1$. Its coefficient rows for the first and second factors are both $\mathbf a_1^T=\mathbf b_1^T=(0,1,0,0)$, selecting the input wire $r_0$. The row for the right-hand side is $\mathbf c_1^T=(0,0,1,0)$, selecting output wire $r_1$. Thus,
+In Figure 03-8, the candidate assignment is $\mathbf z=(1,x,y,t)^T=(1,3,5,15)^T$. The multiplication gate $G_1$ imposes $x\cdot y=t$. The coefficient row $\mathbf a_1^T=(0,1,0,0)$ for the left factor selects input wire $x$; $\mathbf b_1^T=(0,0,1,0)$ for the right factor selects input wire $y$; and $\mathbf c_1^T=(0,0,0,1)$ for the right-hand side selects output wire $t$. Thus,
 
 $$ (\mathbf a_1^T\mathbf z)(\mathbf b_1^T\mathbf z)=\mathbf c_1^T\mathbf z $$
 
-represents $3\cdot3=9$ for this assignment. A coefficient 1 selects a coordinate; a 0 leaves it unused in this constraint. Stacking these coefficient rows for all constraints forms the three matrices $\mathbf A,\mathbf B,\mathbf C$. The figure shows only the correspondence for the first gate. The addition condition is also put in standard form and added as another row.
+represents $3\cdot5=15$ for this assignment. A coefficient 1 selects a coordinate; a 0 leaves it unused in this constraint. Stacking these coefficient rows for all constraints forms the three matrices $\mathbf A,\mathbf B,\mathbf C$. The figure shows the correspondence for one multiplication gate. In the earlier square-and-add-one computation, both inputs of the first gate are the same wire $r_0$, so the rows of $\mathbf A$ and $\mathbf B$ both select the coordinate for $r_0$. The addition condition for the complete computation is also put in standard form and added as another row.
 
 For the complete example, the candidate assignment, including the constant $1$, is the column vector
 

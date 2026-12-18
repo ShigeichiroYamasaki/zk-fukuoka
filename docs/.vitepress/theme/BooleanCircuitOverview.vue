@@ -26,9 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <path d="M150 182 C150 210 230 205 230 244" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C370 207 290 205 290 244" :marker-end="`url(#${markerId})`" />
-          <path d="M260 293 V320" :marker-end="`url(#${markerId})`" />
+          <path d="M150 182 C150 210 230 208 230 246" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C370 207 290 208 290 246" :marker-end="`url(#${markerId})`" />
+          <path d="M260 300 V320" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
           <rect x="55" y="26" width="64" height="42" rx="9" />
@@ -41,12 +41,12 @@ const t = (ja, en) => props.en ? en : ja;
           <text class="math-label zk-math-label" x="260" y="345" text-anchor="middle">o</text>
         </g>
         <g class="gates">
-          <path class="and-gate" d="M100 122 H200 C197 153 176 182 150 182 C124 182 103 153 100 122 Z" />
+          <path class="and-gate" d="M100 122 H200 A50 60 0 0 1 100 122 Z" />
           <text class="gate-name" x="150" y="153" text-anchor="middle">AND</text>
           <path class="not-gate" d="M340 122 H400 L370 158 Z" />
           <circle class="inversion" cx="370" cy="166" r="7" />
           <text class="gate-name" x="414" y="148" text-anchor="start">NOT</text>
-          <path class="or-gate" d="M205 235 C224 238 245 250 260 258 C275 250 296 238 315 235 C307 258 284 282 260 293 C236 282 213 258 205 235 Z" />
+          <path class="or-gate" d="M205 235 C222 238 244 253 260 264 C276 253 298 238 315 235 C304 265 283 290 260 300 C237 290 216 265 205 235 Z" />
           <text class="gate-name" x="260" y="275" text-anchor="middle">OR</text>
         </g>
       </svg>
