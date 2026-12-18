@@ -81,12 +81,24 @@ const t = (ja, en) => props.en ? en : ja;
       <p>{{ t('x は式の構成時に固定され，w と計算履歴を表すビットが変数として残る．', 'The value of x is fixed during construction; the bits for w and the computation history remain variables.') }}</p>
     </div>
 
-    <div class="equivalence" :aria-label="t('φₓが充足可能であること，受理するウィットネスの存在，xがLに属することは同値', 'φₓ is satisfiable exactly when an accepting witness exists and x belongs to L')">
+    <div class="equivalence-wide" :aria-label="t('φₓが充足可能であること，受理するウィットネスの存在，xがLに属することは同値', 'φₓ is satisfiable exactly when an accepting witness exists and x belongs to L')">
       <span class="math">φₓ は充足可能</span>
-      <span class="iff" aria-hidden="true">⇕</span>
+      <span class="iff" aria-hidden="true">⇔</span>
       <span>{{ t('ある w で V(x,w) が受理する', 'V accepts for some witness w') }}</span>
-      <span class="iff" aria-hidden="true">⇕</span>
+      <span class="iff" aria-hidden="true">⇔</span>
       <span class="math">x ∈ L</span>
+    </div>
+    <div class="equivalence-mobile" :aria-label="t('同値関係を二つに分けて表示', 'The equivalence is shown as two pairwise steps')">
+      <div class="equivalence-pair">
+        <span class="math">φₓ は充足可能</span>
+        <span class="iff" aria-hidden="true">⇔</span>
+        <span>{{ t('ある w で V(x,w) が受理する', 'V accepts for some witness w') }}</span>
+      </div>
+      <div class="equivalence-pair">
+        <span>{{ t('ある w で V(x,w) が受理する', 'V accepts for some witness w') }}</span>
+        <span class="iff" aria-hidden="true">⇔</span>
+        <span class="math">x ∈ L</span>
+      </div>
     </div>
 
     <p class="note">
@@ -129,9 +141,12 @@ const t = (ja, en) => props.en ? en : ja;
 .condition p{font-size:13px}
 .formula-box{display:grid;justify-items:center;gap:4px;text-align:center}
 .formula-box .math{font-size:15px;line-height:1.6}
-.equivalence{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 12px;margin-top:10px;padding:10px;border:1px solid var(--cl-accent);border-radius:9px;background:var(--cl-card);text-align:center;font-weight:700}
+.equivalence-wide,.equivalence-pair{display:flex;justify-content:center;align-items:center;gap:7px 12px;padding:10px;border:1px solid var(--cl-accent);border-radius:9px;background:var(--cl-card);text-align:center;font-weight:700}
+.equivalence-wide{flex-wrap:nowrap;margin-top:10px}
+.equivalence-mobile{display:none}
+.equivalence-wide>span,.equivalence-pair>span{min-width:0}
 .iff{color:var(--cl-accent);font-size:20px}
 .math{font-family:var(--zk-math-font-family,"Times New Roman",serif);font-style:italic}
 .note{margin:10px 0 0;color:var(--cl-muted);font-size:13px;line-height:1.55}
-@media(max-width:560px){.cook-levin-figure{padding:12px}.conditions{grid-template-columns:1fr}.condition{padding:9px}.instance-row{gap:5px}.instance{padding:8px 5px}.instance p{font-size:13px}.join{font-size:20px}.tableau-row{grid-template-columns:40px 1fr;padding:7px}.equivalence{gap:4px 8px}.formula-box .math{font-size:14px}}
+@media(max-width:560px){.cook-levin-figure{padding:12px}.conditions{grid-template-columns:1fr}.condition{padding:9px}.instance-row{gap:5px}.instance{padding:8px 5px}.instance p{font-size:13px}.join{font-size:20px}.tableau-row{grid-template-columns:40px 1fr;padding:7px}.equivalence-wide{display:none}.equivalence-mobile{display:grid;gap:7px;margin-top:10px}.equivalence-pair{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:5px;padding:8px 6px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.equivalence-pair .iff{font-size:18px}.formula-box .math{font-size:14px}}
 </style>
