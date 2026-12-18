@@ -441,6 +441,10 @@ This dot product is a sum of products over a finite field, not a measure of real
 
 Each matrix multiplication is linear, but multiplying the resulting entries makes <strong>R1CS a system of polynomial equations of degree at most two, not a system of linear equations</strong>.
 
+Matrices $A,B,C$ are not the circuit wires themselves. First, place each wire value in a coordinate of the assignment vector $\mathbf z$. Then, for each constraint row, record the coefficients of the left linear combination in $A$, the right linear combination in $B$, and the right-hand side in $C$. For example, if multiplication gate $G_1$ computes $x\cdot x=t$, then with $\mathbf z=(1,x,t,s,y)^T$, its coefficient vectors are $a_1=(0,1,0,0,0)^T$, $b_1=(0,1,0,0,0)^T$, and $c_1=(0,0,1,0,0)^T$. Their transposes are the first rows of the matrices, so $a_1^T\mathbf z=x$, $b_1^T\mathbf z=x$, and $c_1^T\mathbf z=t$. This row therefore expresses $x\cdot x=t$. Figure 04-12 shows the correspondence between circuit wires and coefficient-matrix rows.
+
+<ArithmetizationWorkedExample :en="true" />
+
 ### 3.2 Why “rank-1”? A concrete example
 
 #### The general outer product and its rank
@@ -524,9 +528,7 @@ All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same fiel
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-12 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
-
-<ArithmetizationWorkedExample :en="true" />
+Figure 04-12 mapped the coefficient rows to the circuit wires. Here, we substitute concrete values into that representation. The multiplication relations at $G_1$ and $G_2$ become rows 1 and 2. Row 3 does not correspond to a single addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 [Follow the deposit/withdrawal example: R1CS](../exercises/session-04#r1cs)
 
