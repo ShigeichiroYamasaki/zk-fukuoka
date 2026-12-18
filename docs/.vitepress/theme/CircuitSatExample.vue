@@ -23,12 +23,12 @@ const t = (ja, en) => props.en ? en : ja;
           </marker>
         </defs>
         <g class="wires">
-          <path d="M87 68 C87 95 122 95 122 122" :marker-end="`url(#${markerId})`" />
-          <path d="M192 68 C192 95 178 95 178 122" :marker-end="`url(#${markerId})`" />
+          <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
+          <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <path d="M145 186 C145 215 226 210 230 240" :marker-end="`url(#${markerId})`" />
-          <path d="M370 186 C370 215 291 210 290 240" :marker-end="`url(#${markerId})`" />
-          <path d="M260 304 V330" :marker-end="`url(#${markerId})`" />
+          <path d="M150 190 C150 218 230 212 230 249" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C370 212 290 210 290 249" :marker-end="`url(#${markerId})`" />
+          <path d="M260 308 V330" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
           <rect x="45" y="24" width="84" height="44" rx="9" />
@@ -41,15 +41,16 @@ const t = (ja, en) => props.en ? en : ja;
           <text class="math-label zk-math-label" x="260" y="358" text-anchor="middle">o=1</text>
         </g>
         <g class="gates">
-          <rect x="90" y="122" width="110" height="64" rx="15" />
-          <text class="op" x="145" y="149" text-anchor="middle">AND</text>
-          <text class="value" x="145" y="173" text-anchor="middle">1</text>
-          <rect x="325" y="122" width="90" height="64" rx="15" />
-          <text class="op" x="370" y="149" text-anchor="middle">NOT</text>
-          <text class="value" x="370" y="173" text-anchor="middle">0</text>
-          <rect x="205" y="240" width="110" height="64" rx="15" />
-          <text class="op" x="260" y="267" text-anchor="middle">OR</text>
-          <text class="value" x="260" y="291" text-anchor="middle">1</text>
+          <path class="and-gate" d="M100 122 H200 C197 159 176 190 150 190 C124 190 103 159 100 122 Z" />
+          <text class="op" x="150" y="150" text-anchor="middle">AND</text>
+          <text class="value" x="150" y="176" text-anchor="middle">1</text>
+          <path class="not-gate" d="M340 122 H400 L370 158 Z" />
+          <circle class="inversion" cx="370" cy="166" r="7" />
+          <text class="op" x="414" y="148" text-anchor="start">NOT</text>
+          <text class="value" x="392" y="194" text-anchor="start">0</text>
+          <path class="or-gate" d="M205 240 C224 243 245 255 260 263 C275 255 296 243 315 240 C307 263 284 297 260 308 C236 297 213 263 205 240 Z" />
+          <text class="op" x="260" y="283" text-anchor="middle">OR</text>
+          <text class="value" x="260" y="301" text-anchor="middle">1</text>
         </g>
       </svg>
     </div>
@@ -71,7 +72,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .arrowhead{fill:var(--cs-accent)}
 .terminals rect{fill:var(--cs-card);stroke:var(--cs-line);stroke-width:1.8}
 .terminals text{fill:var(--cs-ink);font-size:18px;font-style:italic}
-.gates rect{fill:var(--cs-card);stroke:var(--cs-accent);stroke-width:2.3}
+.gates path,.gates circle{fill:var(--cs-card);stroke:var(--cs-accent);stroke-width:2.3}
 .gates .op{fill:var(--cs-ink);font:650 16px/1 system-ui,sans-serif}
 .gates .value{fill:var(--cs-accent);font:700 17px/1 system-ui,sans-serif}
 .formula{margin:4px auto 7px;text-align:center;font-size:16px}

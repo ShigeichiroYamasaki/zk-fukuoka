@@ -23,11 +23,11 @@ const t = (ja, en) => props.en ? en : ja;
           </marker>
         </defs>
         <g class="wires">
-          <path d="M87 68 C87 95 122 95 122 122" :marker-end="`url(#${markerId})`" />
-          <path d="M192 68 C192 95 178 95 178 122" :marker-end="`url(#${markerId})`" />
+          <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
+          <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <path d="M145 180 C145 208 226 205 230 235" :marker-end="`url(#${markerId})`" />
-          <path d="M370 180 C370 208 291 205 290 235" :marker-end="`url(#${markerId})`" />
+          <path d="M150 182 C150 210 230 205 230 244" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C370 207 290 205 290 244" :marker-end="`url(#${markerId})`" />
           <path d="M260 293 V320" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
@@ -41,12 +41,13 @@ const t = (ja, en) => props.en ? en : ja;
           <text class="math-label zk-math-label" x="260" y="345" text-anchor="middle">o</text>
         </g>
         <g class="gates">
-          <rect x="90" y="122" width="110" height="58" rx="15" />
-          <text x="145" y="158" text-anchor="middle">AND</text>
-          <rect x="325" y="122" width="90" height="58" rx="15" />
-          <text x="370" y="158" text-anchor="middle">NOT</text>
-          <rect x="205" y="235" width="110" height="58" rx="15" />
-          <text x="260" y="271" text-anchor="middle">OR</text>
+          <path class="and-gate" d="M100 122 H200 C197 153 176 182 150 182 C124 182 103 153 100 122 Z" />
+          <text class="gate-name" x="150" y="153" text-anchor="middle">AND</text>
+          <path class="not-gate" d="M340 122 H400 L370 158 Z" />
+          <circle class="inversion" cx="370" cy="166" r="7" />
+          <text class="gate-name" x="414" y="148" text-anchor="start">NOT</text>
+          <path class="or-gate" d="M205 235 C224 238 245 250 260 258 C275 250 296 238 315 235 C307 258 284 282 260 293 C236 282 213 258 205 235 Z" />
+          <text class="gate-name" x="260" y="275" text-anchor="middle">OR</text>
         </g>
       </svg>
     </div>
@@ -67,8 +68,8 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .arrowhead{fill:var(--bc-accent)}
 .terminals rect{fill:var(--bc-card);stroke:var(--bc-line);stroke-width:1.8}
 .terminals text{fill:var(--bc-ink);font-size:20px;font-style:italic}
-.gates rect{fill:var(--bc-card);stroke:var(--bc-accent);stroke-width:2.3}
-.gates text{fill:var(--bc-ink);font:650 17px/1 system-ui,sans-serif}
+.gates path,.gates circle{fill:var(--bc-card);stroke:var(--bc-accent);stroke-width:2.3}
+.gates .gate-name{fill:var(--bc-ink);font:650 14px/1 system-ui,sans-serif}
 .note{color:var(--bc-muted)}
 @media(max-width:600px){.boolean-circuit{padding:12px}.diagram{width:100%}.lead,.note{font-size:14px}}
 </style>
