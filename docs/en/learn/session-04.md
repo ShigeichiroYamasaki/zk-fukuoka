@@ -15,6 +15,7 @@ import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.
 import R1CSQAPPrivacyFlow from "../../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
 import CircuitFamilyUniformity from "../../.vitepress/theme/CircuitFamilyUniformity.vue";
+import CookLevinConstruction from "../../.vitepress/theme/CookLevinConstruction.vue";
 import NCParallelCircuit from "../../.vitepress/theme/NCParallelCircuit.vue";
 import PPolyAdviceFamily from "../../.vitepress/theme/PPolyAdviceFamily.vue";
 </script>
@@ -240,6 +241,8 @@ $$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
 
 The input $x$ is fixed. Variables of $\varphi_x$ encode bits of a candidate witness and of the verifier's computation history. A <strong>computation tableau</strong> is a table with one row for each machine configuration during the computation. A row records tape symbols, the head position, and the control state. The formula requires that the first row matches input $x$ and candidate witness $w$, that adjacent rows follow valid verifier steps, and that the final row is an accepting state.
 
+<CookLevinConstruction en />
+
 If an accepting witness $w$ exists, its computation history gives an assignment that makes $\varphi_x$ true. Conversely, an assignment that makes $\varphi_x$ true describes an accepting computation and therefore yields a corresponding witness. Thus $\varphi_x$ is satisfiable exactly when $x\in L$. Since the verifier runs in polynomial time, the tableau, the formula, and the time needed to construct it are polynomially bounded.
 
 This is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP. A problem is NP-hard if every problem in NP has a polynomial-time many-one reduction to it. A problem is NP-complete if it is NP-hard and also belongs to NP. Therefore, SAT is NP-complete.
@@ -290,7 +293,7 @@ where $\mathbf z$ contains intermediate wire values and $q_i$ are the bit and ga
 
 Circuit complexity studies not just one circuit but a collection indexed by input length. A <strong>circuit family</strong> is a sequence $(C_1,C_2,C_3,\ldots)$ that assigns one circuit $C_n$ to each input length $n$. Circuit $C_n$ takes inputs of length $n$. For a decision problem, output 1 means accept and 0 means reject. A family decides language $L$ if, for every $n$ and every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$. Thus, each circuit applies the same decision rule to inputs of its own length.
 
-As an example, consider the rule that accepts exactly when every input bit is 1. Circuit $C_2$ takes two bits, $C_4$ takes four, and $C_8$ takes eight. They all compute the same rule, but their sizes change with the input length. Figure 04-6 shows members of this family and how a procedure can generate the circuit for a selected input length.
+As an example, consider the rule that accepts exactly when every input bit is 1. Circuit $C_2$ takes two bits, $C_4$ takes four, and $C_8$ takes eight. They all compute the same rule, but their sizes change with the input length. Figure 04-7 shows members of this family and how a procedure can generate the circuit for a selected input length.
 
 Defining a circuit family as “one circuit $C_n$ for every $n$” does not by itself say how to obtain each circuit's description. <strong>Uniformity</strong> specifies that there is a procedure for generating the description of $C_n$ from the input length, together with a bound on the resources that procedure may use. Uniformity is a condition on the family as a whole, not on an individual circuit.
 
@@ -306,11 +309,11 @@ Uniformity has several variants, depending on the time or work-space bound impos
 
 Circuit size is a measure of total work. Circuit depth is a measure of the number of parallel rounds.
 
-For a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-7, gates that do not depend on one another can be evaluated at the same time.
+For a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-8, gates that do not depend on one another can be evaluated at the same time.
 
 <NCParallelCircuit en />
 
-The circuit in Figure 04-7 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. The generator can enumerate each gate and connection from the input length and gate indices. It therefore emits the description without storing the whole circuit, using $O(\log n)$ work space for the indices. The circuit family has polynomial size and logarithmic depth, so it is logspace uniform and the AND decision problem belongs to NC.
+The circuit in Figure 04-8 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. The generator can enumerate each gate and connection from the input length and gate indices. It therefore emits the description without storing the whole circuit, using $O(\log n)$ work space for the indices. The circuit family has polynomial size and logarithmic depth, so it is logspace uniform and the AND decision problem belongs to NC.
 
 | Measure | P | NC |
 | --- | --- | --- |
@@ -328,7 +331,7 @@ A complexity-class label alone does not determine implementation speed. For a co
 
 P/poly does not require an efficient algorithm that generates $C_n$ from $n$. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the family can be generated efficiently.
 
-Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-8 shows how a different value of $b_n$ can be built into the circuit for each input length.
+Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-9 shows how a different value of $b_n$ can be built into the circuit for each input length.
 
 <PPolyAdviceFamily en />
 
@@ -479,7 +482,7 @@ All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same fiel
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-9 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
+Figure 04-10 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 <ArithmetizationWorkedExample :en="true" />
 
@@ -506,7 +509,7 @@ For the mathematical prerequisites and basic QAP construction, see [Session 3, S
 
 Assume the usual setting in which the R1CS constraint system and public input are public. R1CS specifies which assignments satisfy the constraints for a public input. The prover supplies a witness containing private inputs and auxiliary intermediate values. Let $\mathbf x$ denote the public input and $\mathbf w$ the private witness and auxiliary values; the complete assignment vector, including the constant 1, is $\mathbf z=(1,\mathbf x,\mathbf w)$. The prover can check every R1CS row using $\mathbf z$. But sending $\mathbf z$ itself to the verifier would reveal its private coordinates.
 
-A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-10 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
+A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-11 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
 
 <R1CSQAPPrivacyFlow :en="true" />
 
@@ -544,7 +547,7 @@ The points are distinct, so the linear factors $(X-r_i)$ are pairwise coprime; t
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X).$$
 
-Figure 04-11 uses the same three constraint rows as Figure 04-9. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Figure 04-12 uses the same three constraint rows as Figure 04-10. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
@@ -745,7 +748,7 @@ In an IOP, “fixing a table” means choosing it before seeing the verifier’s
 
 #### The order of an AIR/FRI-based STARK interaction
 
-Figure 04-12 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
+Figure 04-13 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
 
 **Step 1 — Fix the trace.** The prover computes the trace table over the extended evaluation domain and commits to it as $C_T$.
 

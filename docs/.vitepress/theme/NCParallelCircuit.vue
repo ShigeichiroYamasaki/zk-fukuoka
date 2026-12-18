@@ -43,10 +43,10 @@ const mobile = makeTree([28, 74, 120, 166, 212, 258, 304, 350], 38, 34, 38, [148
 </script>
 
 <template>
-  <figure id="figure-04-7" class="nc-parallel-circuit" aria-labelledby="nc-parallel-circuit-caption">
+  <figure id="figure-04-8" class="nc-parallel-circuit" aria-labelledby="nc-parallel-circuit-caption">
     <figcaption id="nc-parallel-circuit-caption">
-      <span>{{ tx('図 04-7', 'Figure 04-7') }}</span>
-      <strong>{{ tx('8入力のAND回路を均衡な二分木で計算する', 'A balanced tree computes the AND of eight input bits') }}</strong>
+      <span>{{ tx('図 04-8', 'Figure 04-8') }}</span>
+      <strong>{{ tx('入力8個のAND回路を均衡な二分木で計算する', 'A balanced tree computes the AND of eight input bits') }}</strong>
     </figcaption>
 
     <svg class="nc-desktop" viewBox="0 0 760 430" role="img" :aria-label="tx('8個の入力ビットを3層のANDゲートでまとめる回路．第1層に4個，第2層に2個，第3層に1個のゲートがある．', 'An AND circuit combines eight input bits in three layers, with four gates in level one, two in level two, and one in level three.')">
