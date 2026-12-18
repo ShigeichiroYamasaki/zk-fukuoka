@@ -14,13 +14,14 @@ import PolynomialVisual from "../../.vitepress/theme/PolynomialVisual.vue";
 import PolynomialRepresentations from "../../.vitepress/theme/PolynomialRepresentations.vue";
 import WitnessPolynomialExample from "../../.vitepress/theme/WitnessPolynomialExample.vue";
 import ExecutionTraceOverview from "../../.vitepress/theme/ExecutionTraceOverview.vue";
+import QAPGateWireMapping from "../../.vitepress/theme/QAPGateWireMapping.vue";
 </script>
 
 # Session 3: Polynomials for Representing Computation and Probabilistic Checking
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 15, 2026
+Last updated: December 18, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -352,9 +353,19 @@ $$ (\mathbf A\mathbf z)\circ(\mathbf B\mathbf z)=\mathbf C\mathbf z,$$
 
 The symbol $\circ$ denotes the **Hadamard product**, which multiplies corresponding vector entries. For example, $(2,5)^T\circ(3,4)^T=(6,20)^T$.
 
-There are three matrices because each constraint in this **standard form** has three coefficient lists: one for the first factor, one for the second factor, and one for the right-hand side. This is not specific to the two gates in Figure 03-8; it is shared by QAP constraints expressed in this form. It does not mean that every arithmetization must use three matrices. A computation that does not fit the form directly may first be split into several constraints by introducing intermediate values.
+There are three matrices because each constraint in this **standard form** has three coefficient lists: one for the first factor, one for the second factor, and one for the right-hand side. This is not specific to the two gates in Figure 03-9; it is shared by QAP constraints expressed in this form. It does not mean that every arithmetization must use three matrices. A computation that does not fit the form directly may first be split into several constraints by introducing intermediate values.
 
-A wire carries an input or an intermediate value through the circuit. The next example applies the general form above to the square-and-add-one computation in Figure 03-8. Its candidate assignment, including the constant $1$, is the column vector
+A **wire** carries an input or an intermediate value through a circuit. The matrix columns correspond to the coordinates of the candidate assignment, which lists the constant and wire values. Figure 03-8 uses the first gate of the square-and-add-one computation to show this correspondence.
+
+<QAPGateWireMapping number="03-8" :en="true" />
+
+In Figure 03-8, the candidate assignment is ordered as $\mathbf z=(1,r_0,r_1,r_2)^T$, so $z_0=1$, $z_1=r_0$, $z_2=r_1$, and $z_3=r_2$. The first gate $G_1$ imposes $r_0\cdot r_0=r_1$. Its coefficient rows for the first and second factors are both $\mathbf a_1^T=\mathbf b_1^T=(0,1,0,0)$, selecting the input wire $r_0$. The row for the right-hand side is $\mathbf c_1^T=(0,0,1,0)$, selecting output wire $r_1$. Thus,
+
+$$ (\mathbf a_1^T\mathbf z)(\mathbf b_1^T\mathbf z)=\mathbf c_1^T\mathbf z $$
+
+represents $3\cdot3=9$ for this assignment. A coefficient 1 selects a coordinate; a 0 leaves it unused in this constraint. Stacking these coefficient rows for all constraints forms the three matrices $\mathbf A,\mathbf B,\mathbf C$. The figure shows only the correspondence for the first gate. The addition condition is also put in standard form and added as another row.
+
+For the complete example, the candidate assignment, including the constant $1$, is the column vector
 
 $$\mathbf z=(1,r_0,r_1,r_2)^T=(1,3,9,10)^T.$$
 
@@ -376,11 +387,11 @@ expresses both constraints, $r_0\cdot r_0=r_1$ and $(r_1+1)\cdot1=r_2$, in one v
 
 The second row represents an **addition gate** in the original circuit. We write $r_1+1=r_2$ as $(r_1+1)\cdot1=r_2$ to put the constraint into the common form “product of two linear forms equals a linear form.” The factor $1$ is the constant wire already included in $\mathbf z$; this notation does not add a multiplication gate to the original computation.
 
-The preceding $F,G$ example isolates the algebraic idea; Figure 03-8 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
+The preceding $F,G$ example isolates the algebraic idea; Figure 03-9 applies it to the computation from Section 1, placing its two gate conditions at distinct points.
 
-<StudyDiagram id="03-15" number="03-8" :en="true" />
+<StudyDiagram id="03-15" number="03-9" :en="true" />
 
-In Figure 03-8, each table row is one arithmetic constraint, and the final column gives its residual after substituting the candidate assignment. Here, $\rho_1=3\cdot3-9=0$ and $\rho_2=10\cdot1-10=0$. Interpolating the values at the constraint points and combining them as $F(X)=A(X)B(X)-C(X)$ gives $F(X)=3X^2+8X+6$. This polynomial is not identically zero, but it evaluates to zero at the constraint points 1 and 2 and is divisible by the vanishing polynomial $Z_D(X)$. The residual polynomial records the residuals at the constraint points.
+In Figure 03-9, each table row is one arithmetic constraint, and the final column gives its residual after substituting the candidate assignment. Here, $\rho_1=3\cdot3-9=0$ and $\rho_2=10\cdot1-10=0$. Interpolating the values at the constraint points and combining them as $F(X)=A(X)B(X)-C(X)$ gives $F(X)=3X^2+8X+6$. This polynomial is not identically zero, but it evaluates to zero at the constraint points 1 and 2 and is divisible by the vanishing polynomial $Z_D(X)$. The residual polynomial records the residuals at the constraint points.
 
 The figure uses a simple order: substitute $\mathbf z$ into each row's linear forms, then interpolate the resulting values at constraint points $a_j$ to obtain $A(X),B(X),C(X)$. In the standard QAP definition, first interpolate the columns of the constraint matrices to obtain per-wire polynomials $A_i(X),B_i(X),C_i(X)$, then combine them using the assignment coordinates $z_i$:
 
@@ -420,9 +431,9 @@ FRI is an IOP that performs a **proximity test**. It tests whether a candidate t
 
 For this session's motivating example, think of the oracle as the general computation's **execution trace** from Section 1, or an evaluation table obtained by encoding that trace as a polynomial. An execution trace records the state at each computation step. Given the public input and output, we want to check that the initial state matches the input, each step follows the program's transition rule, and the final state matches the output. Reading every step of a large computation is costly, so we use an IOP to query only selected entries of a trace-derived table. Reading a few entries of a raw table is not enough by itself to verify the whole computation; an encoding of the constraints and consistency checks are also needed. FRI, introduced next, tests whether a table is close to evaluations of a low-degree polynomial. It does not by itself check the computation's transition rules.
 
-Figure 03-9 illustrates a **public-coin** IOP using a trace-derived evaluation table. A query is not a request for the prover to send a new message; it is the verifier's local read from a fixed oracle. The figure does not decide whether the table came from a low-degree polynomial. The next section explains how a few queries can test that property.
+Figure 03-10 illustrates a **public-coin** IOP using a trace-derived evaluation table. A query is not a request for the prover to send a new message; it is the verifier's local read from a fixed oracle. The figure does not decide whether the table came from a low-degree polynomial. The next section explains how a few queries can test that property.
 
-<StudyDiagram id="03-13" number="03-9" :en="true" />
+<StudyDiagram id="03-13" number="03-10" :en="true" />
 
 ### 3.7 FRI: proximity testing for low-degree polynomial evaluation tables {#fri-proximity-testing}
 
@@ -450,9 +461,9 @@ The verifier does not possess a particular polynomial $f$ or its evaluation tabl
 
 A **proximity test** checks this kind of closeness without reading the entire table. The verifier queries a small number of randomly chosen locations and decides probabilistically whether the candidate table is close to one with the required property. FRI (Fast Reed–Solomon Interactive Oracle Proof of Proximity) is an IOP that tests proximity to Reed–Solomon codewords, that is, evaluation tables of low-degree polynomials. FRI does not reconstruct the closest polynomial; it tests the claim that the candidate table is within a specified distance of one.
 
-Starting with degree bound 255 in this example, each fold reduces both the table size and the degree bound: $1024\to512\to256\to128\to64\to32\to16\to8\to4$, and $255\to127\to63\to31\to15\to7\to3\to1\to0$. The final table has four points, and the verifier can check whether it is the evaluation table of a degree-zero, or constant, polynomial. Instead of reading all 1024 entries, the verifier checks folding consistency at a small number of randomly selected positions. Figure 03-10 shows this interaction. The relative-distance example alone does not guarantee that FRI accepts a candidate table. FRI has completeness for valid low-degree evaluation tables and soundness that rejects tables beyond the specified proximity threshold with high probability. The soundness error depends on protocol parameters such as the query count. Session 6 covers the complete protocol checks.
+Starting with degree bound 255 in this example, each fold reduces both the table size and the degree bound: $1024\to512\to256\to128\to64\to32\to16\to8\to4$, and $255\to127\to63\to31\to15\to7\to3\to1\to0$. The final table has four points, and the verifier can check whether it is the evaluation table of a degree-zero, or constant, polynomial. Instead of reading all 1024 entries, the verifier checks folding consistency at a small number of randomly selected positions. Figure 03-11 shows this interaction. The relative-distance example alone does not guarantee that FRI accepts a candidate table. FRI has completeness for valid low-degree evaluation tables and soundness that rejects tables beyond the specified proximity threshold with high probability. The soundness error depends on protocol parameters such as the query count. Session 6 covers the complete protocol checks.
 
-<StudyDiagram id="03-14" number="03-10" :en="true" />
+<StudyDiagram id="03-14" number="03-11" :en="true" />
 
 FRI's evaluation tables and challenges use finite-field arithmetic. Some constructions choose challenges or evaluation points from an **extension field**, which has more elements than the base field. Here, the **evaluation domain** is the set $D$ of input points at which the polynomial is evaluated. A larger challenge set can help reduce the chance that a false relation passes by coincidence; this connects to the Schwartz–Zippel bound in Section 4.2. FRI does not require an extension field: the field and evaluation domain depend on the protocol's security and efficiency choices.
 
@@ -460,9 +471,9 @@ FRI's evaluation tables and challenges use finite-field arithmetic. Some constru
 
 The previous section introduced FRI as an IOP that tests the proximity of a candidate table to low-degree polynomial evaluation tables. Here we focus on the **folding** operation that reduces the table. It combines the values at $x$ and $-x$ using a challenge $\alpha$ and places one resulting value at $x^2$. Equations and a numerical example make this operation concrete.
 
-FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-11 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
+FRI repeats folding, so both the evaluation-table size and the degree bound shrink at each stage. Figure 03-12 illustrates a sequence in which the table size decreases from 64 to 4 and the degree bound from 16 to 1, halving at each round. These counts illustrate the progression; they are not fixed parameters for every FRI implementation.
 
-<StudyDiagram id="03-11" number="03-11" :en="true" />
+<StudyDiagram id="03-11" number="03-12" :en="true" />
 
 Folding does not mean arbitrarily discarding half the table, and it is different from convolution in signal processing. Nor does the ability to compute a folded table prove that the original table came from a low-degree polynomial. This section explains the operation itself; Session 6 covers the complete FRI protocol, including post-commitment challenges, query consistency checks, and the final degree test.
 
@@ -484,11 +495,11 @@ $$\operatorname{Fold}_{\alpha}[f](x^2)
 
 For a low-degree input polynomial, this is the evaluation table of $f_{\mathrm{even}}(Y)+\alpha f_{\mathrm{odd}}(Y)$, with half the degree bound. Replacing $x$ by $-x$ gives the same value.
 
-Figure 03-12 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
+Figure 03-13 summarizes this correspondence: two values in the original table yield the even and odd parts, which are combined with the challenge to form the next table.
 
-<StudyDiagram id="03-8" number="03-12" :en="true" />
+<StudyDiagram id="03-8" number="03-13" :en="true" />
 
-Figure 03-12 separates the before-and-after evaluation tables into two scatter plots. The left shows the eight original entries $(x,f(x))$; the right shows the four folded entries $(Y,f'(Y))$, with horizontal coordinates $x$ and $Y=x^2$, respectively. Two circles with the same number and color on the left form one pair and correspond to the square with that number and color on the right. The summary above the plots shows the number of evaluation points shrinking from 8 to 4 and the degree bound changing from less than 4 to less than 2. Coordinates use integer representatives from 0 to 16 for elements of $\mathbb F_{17}$, and arithmetic is modulo 17. These are finite-field values, so the points are not connected like a real-number graph. Table 03-3 works through all four pairs. For pair 2, $(x,-x)=(2,15)$, the values $f(2)=1$ and $f(15)=11$ give 6 for both the even and odd parts; the new value at $Y=4$ is $f'(4)=6+2\cdot6=1$.
+Figure 03-13 separates the before-and-after evaluation tables into two scatter plots. The left shows the eight original entries $(x,f(x))$; the right shows the four folded entries $(Y,f'(Y))$, with horizontal coordinates $x$ and $Y=x^2$, respectively. Two circles with the same number and color on the left form one pair and correspond to the square with that number and color on the right. The summary above the plots shows the number of evaluation points shrinking from 8 to 4 and the degree bound changing from less than 4 to less than 2. Coordinates use integer representatives from 0 to 16 for elements of $\mathbb F_{17}$, and arithmetic is modulo 17. These are finite-field values, so the points are not connected like a real-number graph. Table 03-3 works through all four pairs. For pair 2, $(x,-x)=(2,15)$, the values $f(2)=1$ and $f(15)=11$ give 6 for both the even and odd parts; the new value at $Y=4$ is $f'(4)=6+2\cdot6=1$.
 
 In the table, let $E=f_{\mathrm{even}}(Y)$ and $O=f_{\mathrm{odd}}(Y)$. The last column is $E+2O$; every value is reduced modulo 17.
 
@@ -528,9 +539,9 @@ $$h(X)=f(X)-g(X)=X^2-4X+3=(X-1)(X-3).$$
 
 At $X=1$ or $X=3$, the difference is zero, so a test at either point misses the fact that the polynomials differ. At $X=0$, however, $h(0)=3$, and one evaluation detects the mismatch. Thus $h(r)\ne0$ proves that the polynomials differ, while $h(r)=0$ alone does not prove identity.
 
-<StudyDiagram id="03-9" number="03-13" :en="true" />
+<StudyDiagram id="03-9" number="03-14" :en="true" />
 
-Figure 03-13 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
+Figure 03-14 shows the two graphs crossing at $x=1$ and $x=3$, while their values differ at $x=0$. The real-number plot is only an intuition for why agreement at one point does not establish polynomial identity. The Schwartz–Zippel probability bound is derived from the number of roots over a finite field, not from this real graph.
 
 The polynomials in the diagram must be fixed before the test point is chosen. Otherwise, a prover that sees the point could select a polynomial having that point as a root. Section 4.2 shows that for a fixed polynomial of degree at most $d$, the chance of such an accidental zero at a random point is at most $d/|S|$.
 
@@ -548,9 +559,9 @@ To compare two polynomials, take $h=f-g$. If they differ, $h$ is nonzero, so acc
 
 What becomes small here is the number of points checked. Computing an evaluation is not automatically cheap. The argument also fails if polynomials can be chosen after seeing the test point. A proof system must fix them first and authenticate the required evaluations.
 
-Figure 03-13 introduced this example as a graph. Here, Figure 03-14 and Table 03-4 count the candidate points where the difference is zero. Figure 03-15 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
+Figure 03-14 introduced this example as a graph. Here, Figure 03-15 and Table 03-4 count the candidate points where the difference is zero. Figure 03-16 then extends the picture to multiple variables, where zeros can form a grid rather than a set of at most $d$ points.
 
-<PolynomialVisual kind="testing" number="14" :en="true" />
+<PolynomialVisual kind="testing" number="15" :en="true" />
 
 
 
