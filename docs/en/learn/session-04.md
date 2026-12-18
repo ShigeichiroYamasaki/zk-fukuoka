@@ -42,7 +42,7 @@ New to NP relations, circuits or constraints? Open the [Session 4 term guide](./
 
 Last session introduced a way to test polynomial identities at random points. This session develops the arithmetization introduced in Session 3 and asks how to express computational correctness as a concrete constraint system.
 
-We compare two routes: from an arithmetic circuit to R1CS and QAP, and from an execution trace to AIR. We also examine why general computation can be represented by circuits and constraints, using the Cook–Levin theorem and circuit complexity.
+We compare two routes: from an arithmetic circuit (a circuit that computes over a finite field using addition and multiplication gates) to R1CS (Rank-1 Constraint System) and QAP, and from an execution trace to AIR. We also examine why general computation can be represented by circuits and constraints, using the Cook–Levin theorem and circuit complexity.
 
 By the end of this session, you should be able to:
 
@@ -261,31 +261,75 @@ is a CNF formula with two clauses. Under $\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$, 
 
 #### 2.1.4 From circuit satisfiability to finite-field constraints
 
-For arithmetization, we move directly from SAT to circuit satisfiability without reducing SAT to 3-SAT. A Boolean formula can be represented directly as a Boolean circuit whose gates are its logical operations. A <strong>Boolean circuit</strong> is a computation graph whose AND, OR, NOT, and other logic gates are connected by wires. <strong>CircuitSAT (the circuit satisfiability problem)</strong> asks whether some choice of input bits makes the circuit output 1; it is also NP-complete.
+This section rewrites the acceptance condition of a Boolean circuit as arithmetic constraints over a finite field. The bridge has two steps. First, represent the bits 0 and 1 as field elements, and express each logic gate with an arithmetic formula over the field. Then record the relationships among wire values as R1CS constraints. These steps preserve the answer to CircuitSAT's question, “Does some input bit string make the output 1?”, as the answer to whether some assignment satisfies all R1CS constraints.
+
+##### 2.1.4.1 What CircuitSAT asks
+
+For arithmetization, we move directly from SAT to circuit satisfiability without reducing SAT to 3-SAT. A <strong>Boolean circuit</strong> is a computation graph whose AND, OR, NOT, and other logic gates are connected by wires. <strong>CircuitSAT (the circuit satisfiability problem)</strong> asks whether some choice of input bits makes the circuit output 1. A Boolean formula can be represented directly as a Boolean circuit by connecting its logical operations as gates.
 
 <BooleanCircuitOverview en />
 
-The example in Figure 04-8 illustrates a CircuitSAT instance.
+Figure 04-8 shows a concrete CircuitSAT instance using the circuit in Figure 04-7.
 
 <CircuitSatExample en />
 
-Expand a verifier $V(x,w)$ into a circuit and fix the public input $x$ to obtain $C_x$:
+With input $(a,b,c)=(1,1,1)$, the circuit outputs $o=1$. This single input is enough for the answer to CircuitSAT to be yes. CircuitSAT does not ask whether every input makes the output 1. It asks whether at least one such input exists.
+
+An NP verifier $V(x,w)$ can also be expanded into a Boolean circuit. Fix the public input $x$ in that circuit and leave the candidate witness $w$ as its input. Call the resulting circuit $C_x$:
 
 $$C_x(w)=1\quad\Longleftrightarrow\quad V(x,w)=1.$$
 
-Since the verifier runs in polynomial time, the circuit has polynomially many gates. This lets us represent a general NP verification procedure as a circuit.
+Since the verifier runs in polynomial time, the number of circuit gates is polynomial in the input length. Thus, $x\in L$ means that the output of $C_x$ is 1 for at least one accepting witness $w$. The circuit $C_x$ can be constructed from $x$ in polynomial time, so this gives a polynomial-time reduction from any problem in NP to CircuitSAT. CircuitSAT also belongs to NP because a proposed input can be checked by evaluating its gates in polynomial time. Therefore, CircuitSAT is NP-complete. So far, we have represented NP verification as computation on bits. We have not yet obtained constraints over a finite field.
 
-Cook–Levin establishes this general reduction to satisfiability; it does not itself provide constraints over a finite field. To arithmetize the circuit, each Boolean gate must be replaced by arithmetic constraints while preserving the correspondence between accepted inputs and satisfying assignments.
+##### 2.1.4.2 Representing bits with finite-field variables
 
-A <strong>linear combination</strong> is a sum of variables multiplied by coefficients. An <strong>R1CS constraint</strong> is an arithmetic constraint over a finite field in which the product of two linear combinations equals a third. If $\mathbf v$ is an assignment to the variables and $\ell_1,\ell_2,\ell_3$ are linear combinations, its form is
+The wires of a Boolean circuit carry bits, either 0 or 1. We can use those same values as elements of a finite field $\mathbb F$. But $\mathbb F$ may contain elements besides 0 and 1. If a wire variable were allowed to take any field element other than 0 or 1, the assignment might satisfy equations without representing a Boolean computation.
+
+For each wire variable $r$ that represents a bit, impose
+
+$$r(r-1)=0.$$
+
+Fields have no zero divisors, so this product is zero only when $r=0$ or $r-1=0$. The constraint therefore restricts $r$ to 0 or 1, preserving its meaning as a Boolean wire.
+
+##### 2.1.4.3 Replacing logic gates with arithmetic constraints
+
+Like a Boolean circuit, an arithmetic circuit assigns variables to its wires. They differ in the values and operations they use. Boolean circuits carry 0/1 values and use AND, OR, and NOT. Arithmetic circuits carry finite-field elements and use addition and multiplication. The CircuitSAT inputs and logic-gate outputs must still be bits. Thus, we use field equations while also enforcing the bit constraints introduced above.
+
+When inputs are restricted to 0 and 1, each Boolean gate can be expressed by a field formula. In Figure 04-7, let $p=a\land b$, $n=\lnot c$, and $o=p\lor n$. The corresponding formulas are:
+
+<strong>Linear combination</strong> means a sum of variables multiplied by field coefficients. To represent a constant term, the assignment vector includes a coordinate fixed to 1. An <strong>R1CS constraint</strong> is a finite-field equation in which a product of two linear combinations equals a third linear combination. If $\mathbf v$ is a variable assignment and $\ell_1,\ell_2,\ell_3$ are linear combinations, its form is
 
 $$\ell_1(\mathbf v)\ell_2(\mathbf v)=\ell_3(\mathbf v).$$
 
-R1CS represents a computation by collecting constraints of this form; its matrix representation is introduced in Section 3. For a bit $b$, the constraint $b(b-1)=0$ forces $b$ to be 0 or 1. In a field, a product is zero only if at least one factor is zero; this property is called having no zero divisors. Thus either $b=0$ or $b-1=0$. For input bits $a,b$ and output bit $c$, AND is expressed as $ab=c$, NOT as $c=1-a$, and OR as $ab=a+b-c$. Each gate condition has the R1CS form above. Fix the public input, constrain input and intermediate wires to be bits, and require output $o=1$. Then
+<div class="captioned-table" id="table-04-1" role="group" aria-labelledby="table-caption-04-1">
 
-$$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}^{m}q_i(x,w,\mathbf z)=0\;\land\;o=1\right)$$
+<p class="table-caption" id="table-caption-04-1"><strong>Table 04-1：Map Boolean gates to finite-field R1CS constraints</strong></p>
 
-where $\mathbf z$ contains intermediate wire values and $q_i$ are the bit and gate constraints. The translation is correct when an accepting witness exists exactly when a satisfying assignment exists. Implementations can encode arithmetic circuits directly as R1CS, or build AIR constraints from an execution trace. Cook–Levin specifies neither route; it supplies the theoretical reason general NP computation can be treated through satisfiability and then arithmetized.
+| Boolean gate | Arithmetic formula | Constraint over the finite field |
+| --- | --- | --- |
+| AND: $p=a\land b$ | $p=ab$ | $(a)(b)=p$ |
+| NOT: $n=\lnot c$ | $n=1-c$ | $(1)(1-c)=n$ |
+| OR: $o=p\lor n$ | $o=p+n-pn$ | $(p)(n)=p+n-o$ |
+
+</div>
+
+The OR constraint is obtained by rearranging $o=p+n-pn$. Since $a,b,c,p,n,o$ represent bits, impose $r(r-1)=0$ for each of them as well. Every gate equation in the table and every bit constraint now has the R1CS form. Collecting these constraints gives an R1CS; its matrix representation is introduced in Section 3.
+
+R1CS is not itself an arithmetic circuit. An arithmetic circuit displays the computation as gates and wires. R1CS records the equations that the wire values must satisfy for each gate to be correct. An implementation may translate an arithmetic circuit into R1CS, or may create constraints directly from Boolean gates. Both approaches express the circuit's acceptance condition as a finite-field constraint-satisfaction problem.
+
+##### 2.1.4.4 Correspondence between CircuitSAT and constraint satisfaction
+
+For input $(a,b,c)=(1,1,1)$ in Figure 04-8, the AND output is $p=1$, the NOT output is $n=0$, and the OR output is $o=1$. These values satisfy every gate equation and bit constraint, as well as the output condition $o=1$. For a different input, $(1,0,1)$, the gate outputs are $p=0$, $n=0$, and $o=0$. The gate equations still hold, but the output condition fails. Thus, a correctly computed circuit output is not enough; it must also be 1 for the input to solve CircuitSAT.
+
+The correspondence works in both directions. If some circuit input makes the output 1, assigning each wire its computed value gives a finite-field assignment satisfying all constraints. Conversely, if an assignment satisfies all constraints, the bit conditions force every wire to be 0 or 1, and the gate equations enforce the corresponding Boolean operations. It therefore describes a circuit input whose output is 1. A satisfying assignment exists exactly when the CircuitSAT answer is yes.
+
+For a verifier circuit with fixed public input $x$, write this equivalence as
+
+$$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf h\;\left(\bigwedge_{i=1}^{m}q_i(x,w,\mathbf h)=0\;\land\;o=1\right)$$
+
+where $w$ is the witness input, $\mathbf h$ contains intermediate wire values, and the $q_i$ are the bit and gate constraints. The output condition $o=1$ is also a constraint. This step produces an R1CS describing the computation; it does not by itself give a zero-knowledge proof that hides the witness.
+
+The Cook–Levin theorem reduces general NP problems to satisfiability, but it does not directly produce finite-field constraints. The gate-by-gate translation above supplies that additional step from a Boolean circuit to R1CS. QAP then combines the R1CS constraints into a polynomial divisibility condition. Building AIR from an execution trace is a different arithmetization route, in which state transitions, rather than circuit gates, become constraints.
 
 ### 2.2 Connections to circuit complexity classes
 
@@ -635,9 +679,9 @@ Each equation is evaluated in $\mathbb F_{17}$, so arithmetic is modulo 17. Tran
 <span id="figure-04-3"></span>
 <span id="caption-04-3"></span>
 
-<div class="captioned-table" id="table-04-1" role="group" aria-labelledby="table-caption-04-1">
+<div class="captioned-table" id="table-04-2" role="group" aria-labelledby="table-caption-04-2">
 
-<p class="table-caption" id="table-caption-04-1"><strong>Table 04-1：AIR: rows track time and constraints check transitions</strong></p>
+<p class="table-caption" id="table-caption-04-2"><strong>Table 04-2：AIR: rows track time and constraints check transitions</strong></p>
 
 | Time $t$ | State $u_t$ | Condition to check |
 | --- | --- | --- |
@@ -668,9 +712,9 @@ R1CS and AIR describe constraint relations, so the designer must encode the inte
 
 Over $K=\mathbb F_{17}$, start at 3 and square three times. The rule $u_{i+1}=u_i^2$ produces $3\to9\to13\to16$. Take initial value 3 and final value 16 as public conditions. Set the evaluation-point generator to $\omega=4$. It has order four in $\mathbb F_{17}^{*}$, so time $i$ is associated with the point $\omega^i$.
 
-<div class="captioned-table" id="table-04-2" role="group" aria-labelledby="table-caption-04-2">
+<div class="captioned-table" id="table-04-3" role="group" aria-labelledby="table-caption-04-3">
 
-<p class="table-caption" id="table-caption-04-2"><strong>Table 04-2：Trace and evaluation points for three successive squarings</strong></p>
+<p class="table-caption" id="table-caption-04-3"><strong>Table 04-3：Trace and evaluation points for three successive squarings</strong></p>
 
 | Time $i$ | Point $\omega^i$ | State $u_i$ | Next-state relation |
 |---:|---:|---:|---|
