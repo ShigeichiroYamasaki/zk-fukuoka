@@ -18,7 +18,7 @@ const t = (ja, en) => props.en ? en : ja;
       <section class="instance fixed-input">
         <span class="eyebrow">{{ t('固定する入力', 'Fixed input') }}</span>
         <strong class="math">x</strong>
-        <p>{{ t('論理式 φₓ の作成時に値を固定する', 'Its value is fixed when constructing φₓ') }}</p>
+        <p>{{ t('論理式 ϕₓ の作成時に値を固定する', 'Its value is fixed when constructing ϕₓ') }}</p>
       </section>
       <span class="join" aria-hidden="true">+</span>
       <section class="instance witness-input">
@@ -77,12 +77,12 @@ const t = (ja, en) => props.en ? en : ja;
 
     <div class="formula-box">
       <span class="eyebrow">{{ t('三つの条件をすべて満たす式を作る', 'Conjoin all three conditions into one formula') }}</span>
-      <strong class="math">φₓ = Initₓ ∧ Step ∧ Accept</strong>
+      <strong class="math">ϕₓ = Initₓ ∧ Step ∧ Accept</strong>
       <p>{{ t('x は式の構成時に固定され，w と計算履歴を表すビットが変数として残る．', 'The value of x is fixed during construction; the bits for w and the computation history remain variables.') }}</p>
     </div>
 
-    <div class="equivalence-wide" :aria-label="t('φₓが充足可能であること，受理するウィットネスの存在，xがLに属することは同値', 'φₓ is satisfiable exactly when an accepting witness exists and x belongs to L')">
-      <span class="math">φₓ は充足可能</span>
+    <div class="equivalence-wide" :aria-label="t('ϕₓが充足可能であること，受理するウィットネスの存在，xがLに属することは同値', 'ϕₓ is satisfiable exactly when an accepting witness exists and x belongs to L')">
+      <span class="math">ϕₓ は充足可能</span>
       <span class="iff" aria-hidden="true">⇔</span>
       <span>{{ t('ある w で V(x,w) が受理する', 'V accepts for some witness w') }}</span>
       <span class="iff" aria-hidden="true">⇔</span>
@@ -90,7 +90,7 @@ const t = (ja, en) => props.en ? en : ja;
     </div>
     <div class="equivalence-mobile" :aria-label="t('同値関係を二つに分けて表示', 'The equivalence is shown as two pairwise steps')">
       <div class="equivalence-pair">
-        <span class="math">φₓ は充足可能</span>
+        <span class="math">ϕₓ は充足可能</span>
         <span class="iff" aria-hidden="true">⇔</span>
         <span>{{ t('ある w で V(x,w) が受理する', 'V accepts for some witness w') }}</span>
       </div>
