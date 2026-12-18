@@ -379,6 +379,8 @@ Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define 
 
 The AND condition in the figure abbreviates a multi-input AND, which can be expanded as a tree of two-input AND gates. Each circuit $C_n$ then has size $O(n)$. No procedure is required to compute the sequence $b_1,b_2,\ldots$. Choosing a sequence that no algorithm can generate makes $L_B$ undecidable, while a polynomial-size circuit family with each $b_n$ built in still exists. This theoretical example illustrates nonuniformity.
 
+NC appears here to distinguish circuit size from depth, treating total work and the number of parallel rounds as separate measures. This perspective helps compare a circuit representation with an execution trace by examining dependencies in the computation. P/poly is a supplementary boundary case: without uniformity, having a circuit for every input length does not guarantee a procedure that can generate those circuits. Uniformity is unnecessary for translating one fixed circuit into constraints, but a system that constructs circuits or constraints as the input length changes needs an explicit generation procedure. Neither NC nor P/poly establishes the generality of arithmetization by R1CS, QAP, or AIR.
+
 #### Circuits and execution traces: units for representing computation
 
 A circuit and an execution trace represent the same computation using different units. A circuit represents operation gates and the dependencies between the values flowing along their wires. An execution trace represents the state at each step and the transition from one state to the next. The distinction can be organized by the conditions checked during arithmetization.
@@ -414,6 +416,8 @@ From there, two representations are useful, depending on the computation:
 | Execution trace to AIR | Arrange the state at each step as a row. | Express transitions between adjacent states and the initial and final states as polynomial constraints. |
 
 The Cook–Levin theorem establishes the generality of reducing NP decision problems to satisfiability. R1CS expresses the operations of a circuit as constraints, while AIR expresses the state transitions of a sequential execution as constraints. AIR is not a format directly output by the Cook–Levin theorem. Both are arithmetization methods that preserve the correspondence between a valid computation and an assignment satisfying the constraints.
+
+NC and P/poly are not theorems used to justify this translation. NC provides a way to read circuit depth as a measure of parallelization, while P/poly supplements the discussion by distinguishing the existence of a circuit family from the ability to generate it. In this lesson's arithmetization argument, the central steps are the Cook–Levin theorem and the constructions that encode gates or state transitions as finite-field constraints.
 
 ---
 
