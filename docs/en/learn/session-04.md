@@ -494,6 +494,14 @@ Every column of $Q_i$ is a scalar multiple of $a_i$, so its rank is at most one.
 Use the relation “I know $x$ satisfying $x^3+x+5=35$.” Name the intermediate values and express their relationships as constraints. Include the output condition of 35.
 Work over $K=\mathbb F_{101}$ and set $t=x^2$, $s=tx$, and $y=s+x+5$. Take $y=35$ as the public input and $(x,t,s)$ as the witness. For readability, reorder the coordinates as $\mathbf z=(1,x,t,s,y)^T$. Coordinate order is a convention, but the proof system must fix which coordinates are public.
 
+[Figure 04-12](#figure-04-12) shows how each constraint is read as “left linear combination × right linear combination = result linear combination,” with the corresponding coefficients recorded in matrices $A,B,C$. In this coordinate order, the coefficient row for $\lambda_0+\lambda_xx+\lambda_tt+\lambda_ss+\lambda_yy$ is $(\lambda_0,\lambda_x,\lambda_t,\lambda_s,\lambda_y)$. Since the first coordinate is the constant 1, the constant 5 goes in the first position of its coefficient row.
+
+Construct separate coefficient rows for the left expression, right expression, and result of each constraint. For the first constraint, $x\cdot x=t$, the row selecting $x$ goes into $A$ and $B$, while the row selecting $t$ goes into $C$. Thus, row 1 of both $A$ and $B$ is $(0,1,0,0,0)$, and row 1 of $C$ is $(0,0,1,0,0)$. In Figure 04-12, the two input wires $x$ and output wire $t$ of $G_1$ correspond to these three rows.
+
+Apply the same procedure to the second constraint, $t\cdot x=s$. Row 2 of $A$ is $(0,0,1,0,0)$, row 2 of $B$ is $(0,1,0,0,0)$, and row 2 of $C$ is $(0,0,0,1,0)$. Write the third constraint, $s+x+5=y$, as $(5+x+s)\cdot1=y$. Its three coefficient rows are therefore $(5,1,0,1,0)$, $(1,0,0,0,0)$, and $(0,0,0,0,1)$, respectively. This is the output condition labeled $C_3$ in Figure 04-12.
+
+Finally, stack the coefficient rows of $A$ from constraints 1 through 3, in order. Stack the rows of $B$ and $C$ in the same order. The result is the following triple of matrices. A row index identifies a constraint, and a column index identifies a coordinate of $\mathbf z$.
+
 $$
 A=\begin{pmatrix}0&1&0&0&0\\0&0&1&0&0\\5&1&0&1&0\end{pmatrix},\quad
 B=\begin{pmatrix}0&1&0&0&0\\0&1&0&0&0\\1&0&0&0&0\end{pmatrix},\quad
