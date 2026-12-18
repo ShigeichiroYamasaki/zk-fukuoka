@@ -12,6 +12,8 @@ next:
 import ArithmetizationPaths from "../../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
+import BooleanCircuitOverview from "../../.vitepress/theme/BooleanCircuitOverview.vue";
+import CircuitSatExample from "../../.vitepress/theme/CircuitSatExample.vue";
 import R1CSQAPPrivacyFlow from "../../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
 import CircuitFamilyUniformity from "../../.vitepress/theme/CircuitFamilyUniformity.vue";
@@ -247,31 +249,27 @@ If an accepting witness $w$ exists, its computation history gives an assignment 
 
 This is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP. A problem is NP-hard if every problem in NP has a polynomial-time many-one reduction to it. A problem is NP-complete if it is NP-hard and also belongs to NP. Therefore, SAT is NP-complete.
 
-##### 2.1.3.3 CNF and 3-SAT
+##### 2.1.3.3 Supplement: CNF and 3-SAT
 
-To define 3-SAT, first define a standard form for Boolean formulas. A <strong>clause</strong> is a disjunction of literals. A formula is in <strong>conjunctive normal form (CNF)</strong> if it is a conjunction of clauses. For example,
+This subsection introduces CNF, a standard form for Boolean formulas, and 3-SAT, a restricted version. A <strong>clause</strong> is a disjunction of literals. A formula is in <strong>conjunctive normal form (CNF)</strong> if it is a conjunction of clauses. For example,
 
 $$ (p\lor\lnot q\lor r)\land(\lnot p\lor q\lor q) $$
 
-is a CNF formula with two clauses. Under $\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$, the first clause evaluates to $0\lor1\lor0=1$ and the second to $1\lor0\lor0=1$, so this formula is satisfied. <strong>3-SAT</strong> asks whether a CNF formula whose clauses each contain at most three literals has a satisfying assignment. Some definitions require exactly three literals per clause. A clause with fewer than three can be padded by repeating a literal without changing its truth value. For example, $(p\lor q)$ has the same truth value as $(p\lor q\lor q)$. We use the exactly-three convention below, counting each occurrence of a literal. A repeated literal counts as another occurrence.
+is a CNF formula with two clauses. Under $\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$, the first clause evaluates to $0\lor1\lor0=1$ and the second to $1\lor0\lor0=1$, so the formula is satisfied. <strong>3-SAT</strong> asks whether a CNF formula whose clauses each contain at most three literals has a satisfying assignment.
 
-3-SAT is in NP as well. Given a proposed assignment, evaluate the three literals in each clause and check that every clause is true. This takes polynomial time in the formula's length.
-
-##### 2.1.3.4 Reducing SAT to 3-SAT
-
-To show that 3-SAT is NP-complete, reduce SAT to 3-SAT in polynomial time. Directly converting an arbitrary formula to CNF can make the formula exponentially larger. Instead, use the <strong>Tseitin transformation</strong>. It assigns a fresh variable to each subformula built with negation, conjunction, or disjunction, and adds CNF clauses requiring that variable to equal the subformula's value.
-
-For example, the condition that $z$ represents the value of $a\land b$ is written $z\leftrightarrow(a\land b)$. Here $\leftrightarrow$ means that both sides have the same truth value. This condition is expressed by these three clauses:
-
-$$z\leftrightarrow(a\land b)\quad\Longleftrightarrow\quad(\lnot z\lor a)\land(\lnot z\lor b)\land(z\lor\lnot a\lor\lnot b).$$
-
-Similarly, $z=a\lor b$ is expressed as $(\lnot a\lor z)\land(\lnot b\lor z)\land(a\lor b\lor\lnot z)$, and $z=\lnot a$ as $(a\lor z)\land(\lnot a\lor\lnot z)$. Add a unit clause (a clause with one literal) requiring the variable for the formula's output to be true. Every resulting clause has at most three literals. Pad shorter clauses to exactly three occurrences by repeating a literal. Since each part of the formula contributes only a constant number of clauses, the output size and construction time are polynomial in the original formula's size.
-
-Because the transformation introduces fresh variables, the original and transformed formulas are not logically equivalent over the same variable set. The precise guarantee is that the original formula has a satisfying assignment if and only if the resulting CNF has a satisfying assignment, including values for the fresh variables. This is called preserving satisfiability. Thus SAT reduces to 3-SAT in polynomial time. Polynomial-time many-one reductions compose, so every problem in NP also reduces to 3-SAT. Hence 3-SAT is NP-hard. Together with 3-SAT's membership in NP, this proves that 3-SAT is NP-complete.
+3-SAT is an example of a problem with bounded clause length. Here we introduce only its definition and do not prove its NP-completeness.
 
 #### 2.1.4 From circuit satisfiability to finite-field constraints
 
-For arithmetization, it is useful to use the circuit version of satisfiability. A <strong>Boolean circuit</strong> is a computation graph whose AND, OR, NOT, and other logic gates are connected by wires. <strong>CircuitSAT (the circuit satisfiability problem)</strong> asks whether some choice of input bits makes the circuit output 1; it is also NP-complete. Expand a verifier $V(x,w)$ into a circuit and fix the public input $x$ to obtain $C_x$:
+For arithmetization, we move directly from SAT to circuit satisfiability without reducing SAT to 3-SAT. A Boolean formula can be represented directly as a Boolean circuit whose gates are its logical operations. A <strong>Boolean circuit</strong> is a computation graph whose AND, OR, NOT, and other logic gates are connected by wires. <strong>CircuitSAT (the circuit satisfiability problem)</strong> asks whether some choice of input bits makes the circuit output 1; it is also NP-complete.
+
+<BooleanCircuitOverview en />
+
+The example in Figure 04-8 illustrates a CircuitSAT instance.
+
+<CircuitSatExample en />
+
+Expand a verifier $V(x,w)$ into a circuit and fix the public input $x$ to obtain $C_x$:
 
 $$C_x(w)=1\quad\Longleftrightarrow\quad V(x,w)=1.$$
 
@@ -293,7 +291,7 @@ where $\mathbf z$ contains intermediate wire values and $q_i$ are the bit and ga
 
 Circuit complexity studies not just one circuit but a collection indexed by input length. A <strong>circuit family</strong> is a sequence $(C_1,C_2,C_3,\ldots)$ that assigns one circuit $C_n$ to each input length $n$. Circuit $C_n$ takes inputs of length $n$. For a decision problem, output 1 means accept and 0 means reject. A family decides language $L$ if, for every $n$ and every $x\in\{0,1\}^n$, $C_n(x)=1$ exactly when $x\in L$. Thus, each circuit applies the same decision rule to inputs of its own length.
 
-As an example, consider the rule that accepts exactly when every input bit is 1. Circuit $C_2$ takes two bits, $C_4$ takes four, and $C_8$ takes eight. They all compute the same rule, but their sizes change with the input length. Figure 04-7 shows members of this family and how a procedure can generate the circuit for a selected input length.
+As an example, consider the rule that accepts exactly when every input bit is 1. Circuit $C_2$ takes two bits, $C_4$ takes four, and $C_8$ takes eight. They all compute the same rule, but their sizes change with the input length. Figure 04-9 shows members of this family and how a procedure can generate the circuit for a selected input length.
 
 Defining a circuit family as “one circuit $C_n$ for every $n$” does not by itself say how to obtain each circuit's description. <strong>Uniformity</strong> specifies that there is a procedure for generating the description of $C_n$ from the input length, together with a bound on the resources that procedure may use. Uniformity is a condition on the family as a whole, not on an individual circuit.
 
@@ -309,11 +307,11 @@ Uniformity has several variants, depending on the time or work-space bound impos
 
 Circuit size is a measure of total work. Circuit depth is a measure of the number of parallel rounds.
 
-For a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-8, gates that do not depend on one another can be evaluated at the same time.
+For a concrete example, consider an AND circuit that tests whether all $n$ input bits are 1. With eight inputs, pair them in AND gates and combine the outputs in successive levels. At each level in Figure 04-10, gates that do not depend on one another can be evaluated at the same time.
 
 <NCParallelCircuit en />
 
-The circuit in Figure 04-8 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. The generator can enumerate each gate and connection from the input length and gate indices. It therefore emits the description without storing the whole circuit, using $O(\log n)$ work space for the indices. The circuit family has polynomial size and logarithmic depth, so it is logspace uniform and the AND decision problem belongs to NC.
+The circuit in Figure 04-10 has seven gates and depth three. In general, a balanced binary tree for $n$ inputs has $n-1$ gates and depth $\lceil\log_2 n\rceil$. The generator can enumerate each gate and connection from the input length and gate indices. It therefore emits the description without storing the whole circuit, using $O(\log n)$ work space for the indices. The circuit family has polynomial size and logarithmic depth, so it is logspace uniform and the AND decision problem belongs to NC.
 
 | Measure | P | NC |
 | --- | --- | --- |
@@ -331,7 +329,7 @@ A complexity-class label alone does not determine implementation speed. For a co
 
 P/poly does not require an efficient algorithm that generates $C_n$ from $n$. A polynomial-time computation has polynomial-size circuits, so $P\subseteq P/poly$; membership in P/poly alone does not show that the family can be generated efficiently.
 
-Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-9 shows how a different value of $b_n$ can be built into the circuit for each input length.
+Here is a concrete illustration. Fix a bit sequence $b_1,b_2,\ldots$ and define $L_B=\{1^n\mid n\ge1,\ b_n=1\}$. A circuit $C_n$ receives an input $x$ of length $n$ and accepts only when every input bit is 1 and the constant $b_n$ embedded in that circuit is also 1. Figure 04-11 shows how a different value of $b_n$ can be built into the circuit for each input length.
 
 <PPolyAdviceFamily en />
 
@@ -482,7 +480,7 @@ All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same fiel
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-10 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
+Figure 04-12 shows how multiplication relations $G_1$ and $G_2$ become R1CS rows 1 and 2. Row 3 is not one addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 <ArithmetizationWorkedExample :en="true" />
 
@@ -509,7 +507,7 @@ For the mathematical prerequisites and basic QAP construction, see [Session 3, S
 
 Assume the usual setting in which the R1CS constraint system and public input are public. R1CS specifies which assignments satisfy the constraints for a public input. The prover supplies a witness containing private inputs and auxiliary intermediate values. Let $\mathbf x$ denote the public input and $\mathbf w$ the private witness and auxiliary values; the complete assignment vector, including the constant 1, is $\mathbf z=(1,\mathbf x,\mathbf w)$. The prover can check every R1CS row using $\mathbf z$. But sending $\mathbf z$ itself to the verifier would reveal its private coordinates.
 
-A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-11 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
+A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-13 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
 
 <R1CSQAPPrivacyFlow :en="true" />
 
@@ -547,7 +545,7 @@ The points are distinct, so the linear factors $(X-r_i)$ are pairwise coprime; t
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X).$$
 
-Figure 04-12 uses the same three constraint rows as Figure 04-10. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Figure 04-14 uses the same three constraint rows as Figure 04-12. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
@@ -748,7 +746,7 @@ In an IOP, “fixing a table” means choosing it before seeing the verifier’s
 
 #### The order of an AIR/FRI-based STARK interaction
 
-Figure 04-13 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
+Figure 04-15 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
 
 **Step 1 — Fix the trace.** The prover computes the trace table over the extended evaluation domain and commits to it as $C_T$.
 
@@ -863,7 +861,7 @@ In Session 5, we examine how to treat these polynomial representations as codes 
 
 [7] ethereum.org, “[zkEVM for L1 block verification](https://ethereum.org/roadmap/zkevm/),” last updated November 20, 2026 — distinction between L1 block proving and rollup zk-EVMs, with research status.
 
-[8] Massachusetts Institute of Technology, “[18.404J Theory of Computation, Lecture 16: Cook–Levin Theorem](https://live.ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf),” Fall 2020 — lecture notes on 3-SAT NP-completeness and satisfiability-preserving reductions.
+[8] Massachusetts Institute of Technology, “[18.404J Theory of Computation, Lecture 16: Cook–Levin Theorem](https://live.ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf),” Fall 2020 — lecture notes presenting the Cook–Levin construction.
 
 ## Suggested classroom questions
 

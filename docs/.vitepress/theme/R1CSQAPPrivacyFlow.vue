@@ -4,9 +4,9 @@ const t = (ja, en) => props.en ? en : ja;
 </script>
 
 <template>
-  <figure id="figure-04-11" class="r1cs-qap-sequence" aria-labelledby="r1cs-qap-sequence-caption">
+  <figure id="figure-04-13" class="r1cs-qap-sequence" aria-labelledby="r1cs-qap-sequence-caption">
     <figcaption id="r1cs-qap-sequence-caption">
-      <span>{{ t('図 04-11', 'Figure 04-11') }}</span>
+      <span>{{ t('図 04-13', 'Figure 04-13') }}</span>
       <strong>{{ t('証明者がウィットネスを保ち，QAPに基づく証明を検証者へ渡す流れ', 'The prover keeps the witness and sends a QAP-based proof to the verifier') }}</strong>
     </figcaption>
 

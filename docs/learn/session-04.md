@@ -12,6 +12,8 @@ next:
 import ArithmetizationPaths from "../.vitepress/theme/ArithmetizationPaths.vue";
 import ArithmetizationWorkedExample from "../.vitepress/theme/ArithmetizationWorkedExample.vue";
 import ArithmetizationQAPMap from "../.vitepress/theme/ArithmetizationQAPMap.vue";
+import BooleanCircuitOverview from "../.vitepress/theme/BooleanCircuitOverview.vue";
+import CircuitSatExample from "../.vitepress/theme/CircuitSatExample.vue";
 import R1CSQAPPrivacyFlow from "../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../.vitepress/theme/IopCommitmentSequence.vue";
 import CircuitFamilyUniformity from "../.vitepress/theme/CircuitFamilyUniformity.vue";
@@ -255,31 +257,27 @@ $$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ は充足可能}$$
 
 これは，第1回で定義した多項式時間 many-one 還元である．任意のNP問題をSATへ還元できるため，SATはNP困難である．さらにSATはNPにも属する．NP困難とは，NPに属するすべての問題から多項式時間 many-one 還元があることをいう．NP完全とは，NP困難であり，かつNPにも属することである．したがってSATはNP完全である．
 
-##### 2.1.3.3 CNFと3-SAT
+##### 2.1.3.3 補足：CNFと3-SAT
 
-3-SATへ進むために，論理式の標準的な形を定義する．節とは，リテラルを論理和で結んだ式である．連言標準形（CNF）とは，節を論理積で結んだ式である．例えば，
+ここでは，論理式の標準的な形であるCNFと，その制限形である3-SATを紹介する．節とは，リテラルを論理和で結んだ式である．連言標準形（CNF）とは，節を論理積で結んだ式である．例えば，
 
 $$ (p\lor\lnot q\lor r)\land(\lnot p\lor q\lor q) $$
 
-は二つの節からなるCNFである．例えば，$\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$ なら，第一の節は $0\lor1\lor0=1$，第二の節は $1\lor0\lor0=1$ となり，式を満たす．<strong>3-SAT</strong>は，各節が高々3個のリテラルを含むCNFについて，満たす割当が存在するかを判定する問題である．「ちょうど3個」とする定義もあるが，2個以下の節では同じリテラルを重ねれば真偽を変えずに3個にできる．例えば $(p\lor q)$ は $(p\lor q\lor q)$ と同じ真偽値を持つ．以降はこの方法で，各節をちょうど3個のリテラルの出現で表す定義を用いる．同じリテラルを複数回書いた場合も，それぞれ一つの出現として数える．
+は二つの節からなるCNFである．例えば，$\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$ なら，第一の節は $0\lor1\lor0=1$，第二の節は $1\lor0\lor0=1$ となり，式を満たす．<strong>3-SAT</strong>は，各節が高々3個のリテラルを含むCNFについて，満たす割当が存在するかを判定する問題である．
 
-3-SATもNPに属する．候補割当を受け取り，各節の3個のリテラルを評価すれば，すべての節が真かを式の大きさに対して多項式時間で確かめられる．
-
-##### 2.1.3.4 SATから3-SATへの還元
-
-3-SATがNP完全であることを示すには，SATを3-SATへ多項式時間で還元する．任意の論理式をそのままCNFへ変形する方法では，式の大きさが指数的に増える場合がある．そこで，<strong>Tseitin変換</strong>を使う．これは，否定・論理積・論理和で作られた各部分式に新しい変数を割り当て，その変数が部分式の値と一致する条件をCNFで加える方法である．
-
-例えば，$z$ が $a\land b$ の値を表す条件は，$z\leftrightarrow(a\land b)$ と書ける．ここで $\leftrightarrow$ は，左右の式が同じ真偽値を持つことを表す．この条件は，次の三つの節で表せる．
-
-$$z\leftrightarrow(a\land b)\quad\Longleftrightarrow\quad(\lnot z\lor a)\land(\lnot z\lor b)\land(z\lor\lnot a\lor\lnot b)$$
-
-同様に，$z=a\lor b$ は $(\lnot a\lor z)\land(\lnot b\lor z)\land(a\lor b\lor\lnot z)$，$z=\lnot a$ は $(a\lor z)\land(\lnot a\lor\lnot z)$ で表せる．最後に，式全体の出力を表す変数を真にする単位節（リテラル一つだけの節）を加える．この構成で得られる節の長さは高々3である．短い節はリテラルを重ねてちょうど3個の出現にそろえる．論理式の各部分ごとに定数個の節を加えるため，出力の大きさと変換時間は元の式の大きさに対して多項式である．
-
-新しい変数を導入するため，変換前後の論理式が同じ変数に対して論理的に同値なのではない．正確には，元の式が満たす割当を持つことと，変換後のCNFが新しい変数も含めて満たす割当を持つことが同値である．この性質を充足可能性を保つ変換という．したがって，SATは3-SATへ多項式時間で還元できる．多項式時間 many-one 還元は合成できるため，任意のNP問題も3-SATへ還元できる．よって3-SATはNP困難である．3-SAT自身もNPに属するため，3-SATはNP完全である．
+3-SATは節の長さを制限した問題の例である．ここではその定義だけを紹介し，NP完全性の証明は扱わない．
 
 #### 2.1.4 回路充足性から有限体上の制約へ
 
-算術化では，SATと同じくNP完全である回路版の充足問題を使う．<strong>ブール回路（Boolean circuit）</strong>とは，AND，OR，NOTなどの論理ゲート（logic gate）をワイヤでつないだ計算のグラフである．<strong>CircuitSAT（circuit satisfiability problem，回路充足可能性問題）</strong>とは，入力ビットを選んで回路の出力を1にできるかを問う判定問題である．検証器 $V(x,w)$ の計算を回路 $C_x$ に展開し，公開入力 $x$ を固定すれば，
+算術化では，SATから3-SATへの還元を経ず，回路版の充足問題を使う．ブール論理式は，論理演算をゲートとして結んだブール回路にそのまま表せるためである．<strong>ブール回路（Boolean circuit）</strong>とは，AND，OR，NOTなどの論理ゲート（logic gate）をワイヤでつないだ計算のグラフである．<strong>CircuitSAT（circuit satisfiability problem，回路充足可能性問題）</strong>とは，入力ビットを選んで回路の出力を1にできるかを問う判定問題である．
+
+<BooleanCircuitOverview />
+
+CircuitSATの一例を，図 04-8で確かめる．
+
+<CircuitSatExample />
+
+検証器 $V(x,w)$ の計算を回路 $C_x$ に展開し，公開入力 $x$ を固定すれば，
 
 $$C_x(w)=1\quad\Longleftrightarrow\quad V(x,w)=1$$
 
@@ -301,7 +299,7 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 回路計算量を考えるときは，一つの回路だけでなく，入力長ごとの回路の集まりを見る．<strong>回路族</strong>とは，入力長 $n$ ごとに一つの回路 $C_n$ を対応させた列 $(C_1,C_2,C_3,\ldots)$ である．$C_n$ は，長さ $n$ の入力を受け取る．判定問題では，出力が1なら受理，0なら拒否を表す．言語 $L$ を回路族が判定するとは，すべての $n$ と $x\in\{0,1\}^n$ について，$C_n(x)=1$ と $x\in L$ が同値になることである．このように，同じ判定規則をそれぞれの入力長に合った回路で計算する．
 
-例として，入力ビットがすべて1かを判定する規則を考える．$C_2$ は2ビット，$C_4$ は4ビット，$C_8$ は8ビットを受け取る．どの回路も「すべての入力が1なら受理する」という同じ規則を計算するが，入力数に応じて異なる大きさの回路になる．図 04-7は，この回路族の例と，入力長から個々の回路を作る手続きの関係を示す．
+例として，入力ビットがすべて1かを判定する規則を考える．$C_2$ は2ビット，$C_4$ は4ビット，$C_8$ は8ビットを受け取る．どの回路も「すべての入力が1なら受理する」という同じ規則を計算するが，入力数に応じて異なる大きさの回路になる．図 04-9は，この回路族の例と，入力長から個々の回路を作る手続きの関係を示す．
 
 回路族を「各 $n$ に対して $C_n$ が一つずつ存在する」とだけ定めても，各回路の記述をどのように得るかは決まらない．<strong>一様性</strong>とは，入力長 $n$ から対応する回路 $C_n$ の記述を生成する手続きがあること，およびその手続きにどの計算資源を許すかを定める性質である．一様性は一つの回路の性質ではなく，回路族全体についての条件である．
 
@@ -317,11 +315,11 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 サイズは計算に使う仕事量の目安である．深さは並列計算の段数の目安である．
 
-具体例として，$n$ 個のビットがすべて1かを判定するAND回路を考える．8入力なら，二つずつをANDゲートに入れ，その出力を次の層でまとめていく．図 04-8の各層では，互いに依存しないゲートを同時に計算できる．
+具体例として，$n$ 個のビットがすべて1かを判定するAND回路を考える．8入力なら，二つずつをANDゲートに入れ，その出力を次の層でまとめていく．図 04-10の各層では，互いに依存しないゲートを同時に計算できる．
 
 <NCParallelCircuit />
 
-図 04-8の回路は，ゲートが7個，深さが3である．一般に $n$ 個の入力を均衡な二分木でまとめる回路族は，ゲート数が $n-1$，深さが $\lceil\log_2 n\rceil$ となる．各ゲートとその接続は，入力長とゲート番号から順に列挙できる．そのため生成器は，回路全体を記憶せず，ゲート番号などを保持する $O(\log n)$ の作業領域で記述を出力できる．回路サイズは多項式，深さは対数程度なので，この回路族は対数空間一様であり，AND判定はNCに属する．
+図 04-10の回路は，ゲートが7個，深さが3である．一般に $n$ 個の入力を均衡な二分木でまとめる回路族は，ゲート数が $n-1$，深さが $\lceil\log_2 n\rceil$ となる．各ゲートとその接続は，入力長とゲート番号から順に列挙できる．そのため生成器は，回路全体を記憶せず，ゲート番号などを保持する $O(\log n)$ の作業領域で記述を出力できる．回路サイズは多項式，深さは対数程度なので，この回路族は対数空間一様であり，AND判定はNCに属する．
 
 | 観点 | P | NC |
 | --- | --- | --- |
@@ -339,7 +337,7 @@ $$x\in L\quad\Longleftrightarrow\quad \exists w,\mathbf z\;\left(\bigwedge_{i=1}
 
 P/polyでは，回路を入力長から効率よく作れることまでは求めない．Pの計算は多項式サイズ回路で表せるため $P\subseteq P/poly$ だが，P/polyに属するだけでは回路族を効率よく生成できるとは限らない．
 
-この違いを具体例で見る．固定したビット列 $b_1,b_2,\ldots$ を選び，$L_B=\{1^n\mid n\ge1,\ b_n=1\}$ とする．長さ $n$ の入力 $x$ を受け取る回路 $C_n$ は，すべての入力ビットが1であり，回路に定数として埋め込んだ $b_n$ も1である場合にだけ受理する．図 04-9は，長さごとに $b_n$ の値を回路へ埋め込む様子を示す．
+この違いを具体例で見る．固定したビット列 $b_1,b_2,\ldots$ を選び，$L_B=\{1^n\mid n\ge1,\ b_n=1\}$ とする．長さ $n$ の入力 $x$ を受け取る回路 $C_n$ は，すべての入力ビットが1であり，回路に定数として埋め込んだ $b_n$ も1である場合にだけ受理する．図 04-11は，長さごとに $b_n$ の値を回路へ埋め込む様子を示す．
 
 <PPolyAdviceFamily />
 
@@ -491,7 +489,7 @@ $$\mathbf r(\mathbf z')=\begin{pmatrix}3\\8\\35\end{pmatrix}\circ\begin{pmatrix}
 
 この例で検査するのは，有限体上の等式である．整数の金額を扱う場合は，[入出金の例](../exercises/session-04#program)のように範囲制約と剰余による回り込みも検討する．
 
-図 04-10では，$G_1$ と $G_2$ の乗算関係がR1CSの第1・第2行になることを確認する．第3行は加算ゲート一つに対応するのではない．出力条件 $s+x+5=y$ を，線形結合と定数1の積として一行にまとめている．同じワイヤ $x$ や $t$ は，行をまたいでも同じ割当ベクトルの座標を参照する．
+図 04-12では，$G_1$ と $G_2$ の乗算関係がR1CSの第1・第2行になることを確認する．第3行は加算ゲート一つに対応するのではない．出力条件 $s+x+5=y$ を，線形結合と定数1の積として一行にまとめている．同じワイヤ $x$ や $t$ は，行をまたいでも同じ割当ベクトルの座標を参照する．
 
 <ArithmetizationWorkedExample />
 
@@ -520,7 +518,7 @@ QAPの数学的な前提と基本構成は[第3回・3.5節](./session-03#qap-po
 
 ここでは，R1CSの制約系と公開入力が公開されている通常の設定を考える．R1CSは，公開入力に対してどの変数への値割り当てが制約を満たすかを定める．証明者は，秘密入力や計算途中の補助値を含むウィットネスを用意する．公開入力を $\mathbf x$，秘密入力と補助値をまとめたウィットネスを $\mathbf w$ とし，定数1も含めた完全な割当ベクトルを $\mathbf z=(1,\mathbf x,\mathbf w)$ と書く．証明者はこの $\mathbf z$ を使ってR1CSの全行を検査できるが，$\mathbf z$ をそのまま検証者に渡すと，秘密の成分まで明らかになる．
 
-ゼロ知識証明で確かめたいのは，公開入力 $\mathbf x$ に対して，R1CSの制約を満たす秘密の $\mathbf w$ が存在することである．QAPは，このR1CSの行ごとの検査を多項式の整除性条件へまとめる．ただし，QAPだけで $\mathbf w$ が隠れるわけではない．ウィットネスを明かさずに検証者を納得させる性質は，QAPを利用するGroth16などのゼロ知識証明方式が与える．図 04-11は，証明者が内部で $\mathbf z=(1,\mathbf x,\mathbf w)$ を作り，QAPの整除性に対応する証明 $\pi$ だけを検証者へ送り，検証者が公開情報とともに確かめる順序を示す．
+ゼロ知識証明で確かめたいのは，公開入力 $\mathbf x$ に対して，R1CSの制約を満たす秘密の $\mathbf w$ が存在することである．QAPは，このR1CSの行ごとの検査を多項式の整除性条件へまとめる．ただし，QAPだけで $\mathbf w$ が隠れるわけではない．ウィットネスを明かさずに検証者を納得させる性質は，QAPを利用するGroth16などのゼロ知識証明方式が与える．図 04-13は，証明者が内部で $\mathbf z=(1,\mathbf x,\mathbf w)$ を作り，QAPの整除性に対応する証明 $\pi$ だけを検証者へ送り，検証者が公開情報とともに確かめる順序を示す．
 
 <R1CSQAPPrivacyFlow />
 
@@ -558,7 +556,7 @@ $$Z(X)=\prod_{i=1}^{M}(X-r_i)$$
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X)$$
 
-図 04-12は，図 04-10と同じ三つの制約行を使う．例えば，$r_1=1$ では $\mathcal A(1)=3$，$\mathcal B(1)=3$，$\mathcal C(1)=9$ であり，$3\cdot3-9=0$ が第1行の検査に対応する．同じことを三つの点で同時に表すのがQAPである．
+図 04-14は，図 04-12と同じ三つの制約行を使う．例えば，$r_1=1$ では $\mathcal A(1)=3$，$\mathcal B(1)=3$，$\mathcal C(1)=9$ であり，$3\cdot3-9=0$ が第1行の検査に対応する．同じことを三つの点で同時に表すのがQAPである．
 
 <ArithmetizationQAPMap />
 
@@ -763,7 +761,7 @@ IOPで「表を固定する」とは，証明者がチャレンジを見る前�
 
 #### STARKの対話の順序
 
-代表的なAIR/FRI型STARKの対話を図 04-13 に示す．図の $C_T$ は拡大評価領域上のトレース表を固定するコミットメント，$C_Q$ は合成多項式の評価表を固定するコミットメントである．
+代表的なAIR/FRI型STARKの対話を図 04-15 に示す．図の $C_T$ は拡大評価領域上のトレース表を固定するコミットメント，$C_Q$ は合成多項式の評価表を固定するコミットメントである．
 
 **手順1：トレース表を固定する．** 証明者は，拡大評価領域上のトレース表を作ってコミットする．この図ではコミットメントを $C_T$ と表す．
 
@@ -880,7 +878,7 @@ Scrollの技術文書は，現行の証明システムとして，汎用zkVMで�
 
 [7] ethereum.org, "[zkEVM for L1 block verification](https://ethereum.org/roadmap/zkevm/)," last updated November 20, 2026 — L1ブロック検証とロールアップ向けzk-EVMの区別，研究状況の解説．
 
-[8] Massachusetts Institute of Technology, "[18.404J Theory of Computation, Lecture 16: Cook–Levin Theorem](https://live.ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf)," Fall 2020 — 3-SATのNP完全性と充足可能性を保つ還元に関する講義資料．
+[8] Massachusetts Institute of Technology, "[18.404J Theory of Computation, Lecture 16: Cook–Levin Theorem](https://live.ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf)," Fall 2020 — Cook–Levin定理の構成を扱う講義資料．
 
 ## 講義中に使える発問例
 

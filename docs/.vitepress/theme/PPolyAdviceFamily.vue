@@ -10,9 +10,9 @@ const examples = [
 </script>
 
 <template>
-  <figure id="figure-04-9" class="ppoly-family" aria-labelledby="ppoly-family-caption">
+  <figure id="figure-04-11" class="ppoly-family" aria-labelledby="ppoly-family-caption">
     <figcaption id="ppoly-family-caption">
-      <span>{{ tx('図 04-9', 'Figure 04-9') }}</span>
+      <span>{{ tx('図 04-11', 'Figure 04-11') }}</span>
       <strong>{{ tx('入力長ごとに別の回路を用意する P/poly の例', 'A P/poly example with a separate circuit for each input length') }}</strong>
     </figcaption>
 

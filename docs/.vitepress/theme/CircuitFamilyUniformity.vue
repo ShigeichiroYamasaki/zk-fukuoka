@@ -9,9 +9,9 @@ const members = [
 </script>
 
 <template>
-  <figure id="figure-04-7" class="circuit-family" aria-labelledby="circuit-family-caption">
+  <figure id="figure-04-9" class="circuit-family" aria-labelledby="circuit-family-caption">
     <figcaption id="circuit-family-caption">
-      <span>{{ tx('図 04-7', 'Figure 04-7') }}</span>
+      <span>{{ tx('図 04-9', 'Figure 04-9') }}</span>
       <strong>{{ tx('入力長ごとの回路族と，一様な回路生成', 'A circuit family indexed by input length and a uniform generator') }}</strong>
     </figcaption>
 
