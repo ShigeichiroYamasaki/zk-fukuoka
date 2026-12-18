@@ -26,9 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <path d="M150 182 C150 210 230 208 230 246" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C370 207 290 208 290 246" :marker-end="`url(#${markerId})`" />
-          <path d="M260 300 V320" :marker-end="`url(#${markerId})`" />
+          <path d="M150 190 C150 216 205 209 205 235" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C370 210 315 210 315 235" :marker-end="`url(#${markerId})`" />
+          <path d="M260 310 V320" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
           <rect x="55" y="26" width="64" height="42" rx="9" />
@@ -41,13 +41,15 @@ const t = (ja, en) => props.en ? en : ja;
           <text class="math-label zk-math-label" x="260" y="345" text-anchor="middle">o</text>
         </g>
         <g class="gates">
-          <path class="and-gate" d="M100 122 H200 A50 60 0 0 1 100 122 Z" />
-          <text class="gate-name" x="150" y="153" text-anchor="middle">AND</text>
+          <!-- Standard AND symbol rotated for top-to-bottom data flow. -->
+          <path class="and-gate" d="M100 122 H200 V145 A50 45 0 0 1 100 145 V122 Z" />
+          <text class="gate-name" x="150" y="164" text-anchor="middle">AND</text>
           <path class="not-gate" d="M340 122 H400 L370 158 Z" />
           <circle class="inversion" cx="370" cy="166" r="7" />
           <text class="gate-name" x="414" y="148" text-anchor="start">NOT</text>
-          <path class="or-gate" d="M205 235 C222 238 244 253 260 264 C276 253 298 238 315 235 C304 265 283 290 260 300 C237 290 216 265 205 235 Z" />
-          <text class="gate-name" x="260" y="275" text-anchor="middle">OR</text>
+          <!-- Standard OR symbol has a concave input side and a pointed output. -->
+          <path class="or-gate" d="M205 235 Q260 285 315 235 C306 264 285 294 260 310 C235 294 214 264 205 235 Z" />
+          <text class="gate-name" x="260" y="298" text-anchor="middle">OR</text>
         </g>
       </svg>
     </div>
