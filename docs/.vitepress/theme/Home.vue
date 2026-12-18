@@ -39,7 +39,7 @@ const lastUpdated = computed(() => {
   <main class="zk-home">
     <section class="share-hero">
       <h1 class="sr-only">{{ t('ZK Fukuoka ゼロ知識証明技術者になろう', 'ZK Fukuoka — Become a zero-knowledge engineer.') }}</h1>
-      <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="540" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．福岡で数学を学び，コードを書き，仲間とつくる．', 'ZK Fukuoka. Become a zero-knowledge engineer. Learn the math, write the code, and build together in Fukuoka.')" />
+      <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="540" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．右上に日本列島の輪郭と福岡を示すマーカーがある．福岡で数学を学び，コードを書き，仲間とつくる．', 'ZK Fukuoka. Become a zero-knowledge engineer. An outline map of Japan in the upper right marks Fukuoka. Learn the math, write the code, and build together in Fukuoka.')" />
       <div class="hero-actions share-hero-actions">
         <a class="button primary" href="#lesson-materials">{{ t('授業資料を見る', 'Browse lecture materials') }} ↗</a>
         <a class="text-link" :href="link('events.html')">{{ t('今後のイベントカレンダー', 'Upcoming event calendar') }} →</a>

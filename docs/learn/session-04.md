@@ -23,7 +23,7 @@ import PPolyAdviceFamily from "../.vitepress/theme/PPolyAdviceFamily.vue";
 
 <strong>著者名：山崎重一郎</strong><br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月17日
+最終更新日付：2026年12月18日
 
 [各回の授業](./sessions) · [専門用語集](./glossary) · [トピック別](./topics) · [シラバスの第4回](./#session-4) · [第4回の演習](../exercises/session-04)
 
@@ -234,7 +234,7 @@ $$\varphi=(p\lor q)\land(\lnot p\lor r)$$
 
 を考える．割当 $\alpha(p)=0,\alpha(q)=1,\alpha(r)=0$ では，左の括弧は $0\lor1=1$，右の括弧は $1\lor0=1$ である．したがって $\varphi$ 全体も真になる．式のすべての変数に0または1を与えることを割当と呼ぶ．割当のもとで式が真になれば，その割当は式を満たす（充足する）という．そのような割当が少なくとも一つ存在するとき，式は充足可能である．
 
-<strong>SAT（Boolean satisfiability problem，ブール充足可能性問題）</strong>は，ブール論理式 $\varphi$ が満たす割当を少なくとも一つ持つかを判定する問題である．式を真にする割当があれば答えは yes，どの割当でも真にならなければ no である．形式的には，
+<strong>SAT（Boolean satisfiability problem，ブール充足可能性問題）</strong>は，ブール論理式 $\varphi$ が充足可能であるかどうかを判定する問題である．すなわち，$\varphi$ を真にする割当が少なくとも一つあれば答えは yes，どの割当でも真にならなければ no である．形式的には，
 
 $$\mathrm{SAT}=\{\langle\varphi\rangle\mid \exists\alpha\;\varphi(\alpha)=1\}$$
 
@@ -244,11 +244,11 @@ $$\mathrm{SAT}=\{\langle\varphi\rangle\mid \exists\alpha\;\varphi(\alpha)=1\}$$
 
 <strong>Cook–Levin定理</strong>は，任意の言語 $L\in\mathrm{NP}$ と入力 $x$ から，多項式時間でブール論理式 $\varphi_x$ を作り，次の同値性を保てることをいう．
 
-$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ は満たす割当を持つ}$$
+$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ は充足可能}$$
 
 ここで $x$ は固定する入力である．$\varphi_x$ の変数には，候補ウィットネスと検証器の計算履歴を表すビットを置く．検証器の各時点の状態を行に並べた表を，計算履歴（computation tableau）という．行にはテープ記号，読み取り位置，制御状態を記録する．論理式には，初期行が入力 $x$ と候補ウィットネス $w$ に対応すること，隣り合う行が検証器の正しい一ステップの遷移でつながること，最後の行が受理状態であることを条件として入れる．
 
-受理するウィットネス $w$ があれば，その計算履歴を表す変数への割当が $\varphi_x$ を真にする．反対に，$\varphi_x$ を真にする割当があれば，そこに記録された履歴は受理計算を表し，対応するウィットネスが得られる．したがって，式が満たす割当を持つことと，$x$ が $L$ に属することが同値になる．検証器の実行時間が多項式で抑えられるため，計算履歴の表と論理式の大きさ，および式を作る時間も多項式で抑えられる．
+受理するウィットネス $w$ があれば，その計算履歴を表す変数への割当が $\varphi_x$ を真にする．反対に，$\varphi_x$ を真にする割当があれば，そこに記録された履歴は受理計算を表し，対応するウィットネスが得られる．したがって，$\varphi_x$ が充足可能であることと $x\in L$ は同値である．検証器の実行時間が多項式で抑えられるため，計算履歴の表と論理式の大きさ，および式を作る時間も多項式で抑えられる．
 
 これは，第1回で定義した多項式時間 many-one 還元である．任意のNP問題をSATへ還元できるため，SATはNP困難である．さらにSATはNPにも属する．NP困難とは，NPに属するすべての問題から多項式時間 many-one 還元があることをいう．NP完全とは，NP困難であり，かつNPにも属することである．したがってSATはNP完全である．
 

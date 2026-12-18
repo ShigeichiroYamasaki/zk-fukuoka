@@ -23,7 +23,7 @@ import PPolyAdviceFamily from "../../.vitepress/theme/PPolyAdviceFamily.vue";
 
 <strong>Author: Shigeichiro Yamasaki (山崎重一郎)</strong><br>
 Created: September 26, 2026<br>
-Last updated: December 17, 2026
+Last updated: December 18, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -226,7 +226,7 @@ $$\varphi=(p\lor q)\land(\lnot p\lor r).$$
 
 Under the assignment $\alpha(p)=0,\alpha(q)=1,\alpha(r)=0$, the first parenthesized expression evaluates to $0\lor1=1$, and the second to $1\lor0=1$. Thus the whole formula is true. Giving every variable in a formula a value of 0 or 1 is called an assignment. If the formula evaluates to true under that assignment, the assignment satisfies the formula. A formula is satisfiable if at least one such assignment exists.
 
-<strong>SAT (the Boolean satisfiability problem)</strong> asks whether a Boolean formula $\varphi$ has at least one satisfying assignment. The answer is “yes” if some assignment makes the formula true, and “no” if every assignment makes it false. Formally,
+<strong>SAT (the Boolean satisfiability problem)</strong> is the decision problem of determining whether a Boolean formula $\varphi$ is satisfiable. In other words, the answer is “yes” if at least one assignment makes $\varphi$ true, and “no” if every assignment makes it false. Formally,
 
 $$\mathrm{SAT}=\{\langle\varphi\rangle\mid \exists\alpha\;\varphi(\alpha)=1\}.$$
 
@@ -236,11 +236,11 @@ Here $\langle\varphi\rangle$ is a finite encoding of the formula. SAT is in NP b
 
 The <strong>Cook–Levin theorem</strong> says that, for every language $L\in\mathrm{NP}$ and input $x$, a Boolean formula $\varphi_x$ can be constructed in polynomial time while preserving the equivalence
 
-$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ has a satisfying assignment}.$$
+$$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
 
 The input $x$ is fixed. Variables of $\varphi_x$ encode bits of a candidate witness and of the verifier's computation history. A <strong>computation tableau</strong> is a table with one row for each machine configuration during the computation. A row records tape symbols, the head position, and the control state. The formula requires that the first row matches input $x$ and candidate witness $w$, that adjacent rows follow valid verifier steps, and that the final row is an accepting state.
 
-If an accepting witness $w$ exists, its computation history gives an assignment that makes $\varphi_x$ true. Conversely, an assignment that makes $\varphi_x$ true describes an accepting computation and therefore yields a corresponding witness. Thus $\varphi_x$ has a satisfying assignment exactly when $x\in L$. Since the verifier runs in polynomial time, the tableau, the formula, and the time needed to construct it are polynomially bounded.
+If an accepting witness $w$ exists, its computation history gives an assignment that makes $\varphi_x$ true. Conversely, an assignment that makes $\varphi_x$ true describes an accepting computation and therefore yields a corresponding witness. Thus $\varphi_x$ is satisfiable exactly when $x\in L$. Since the verifier runs in polynomial time, the tableau, the formula, and the time needed to construct it are polynomially bounded.
 
 This is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP. A problem is NP-hard if every problem in NP has a polynomial-time many-one reduction to it. A problem is NP-complete if it is NP-hard and also belongs to NP. Therefore, SAT is NP-complete.
 
