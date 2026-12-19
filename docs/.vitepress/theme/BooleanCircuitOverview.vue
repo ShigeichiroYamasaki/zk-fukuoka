@@ -18,7 +18,7 @@ const t = (ja, en) => props.en ? en : ja;
     <div class="diagram" :aria-label="t('AND，NOT，ORの論理ゲートをつなぎ，出力 o を計算するブール回路', 'Boolean circuit connecting AND, NOT, and OR gates to compute output o')">
       <svg viewBox="0 0 480 365" role="img" :aria-label="t('入力 a と b がANDゲートへ，入力 c がNOTゲートへ進み，その二つの結果がORゲートでまとめられて出力 o になる．', 'Inputs a and b feed an AND gate, input c feeds a NOT gate, and the two results feed an OR gate whose output is o.')">
         <defs>
-          <marker :id="markerId" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+          <marker :id="markerId" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
             <path d="M0 0 L9 4.5 L0 9 Z" class="arrowhead" />
           </marker>
         </defs>
@@ -26,9 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <!-- The two wires meet the rotated MIL-style input curve once, at symmetric points. -->
-          <path d="M150 190 C180 190 210 205 240 235" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C340 173 310 205 280 235" :marker-end="`url(#${markerId})`" />
+          <!-- Wires leave each source gate vertically, curve between gates, and enter the OR gate vertically. -->
+          <path d="M150 190 V205 C150 215 240 210 240 220 V235" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 V190 C370 200 280 210 280 220 V235" :marker-end="`url(#${markerId})`" />
           <path d="M260 310 V320" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">

@@ -18,7 +18,7 @@ const t = (ja, en) => props.en ? en : ja;
     <div class="diagram" :aria-label="t('入力 a=1，b=1，c=1をブール回路へ入れ，出力 o=1を得るCircuitSATの例', 'CircuitSAT example with inputs a=1, b=1, c=1 producing output o=1')">
       <svg viewBox="0 0 480 390" role="img" :aria-label="t('a=1とb=1からAND出力1，c=1からNOT出力0を作り，ORゲートの出力は1となる．', 'Inputs a=1 and b=1 give AND output 1; c=1 gives NOT output 0; the OR gate outputs 1.')">
         <defs>
-          <marker :id="markerId" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+          <marker :id="markerId" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
             <path d="M0 0 L9 4.5 L0 9 Z" class="arrowhead" />
           </marker>
         </defs>
@@ -26,9 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <!-- The two wires meet the rotated MIL-style input curve once, at symmetric points. -->
-          <path d="M150 190 C180 190 210 210 240 240" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C340 173 310 210 280 240" :marker-end="`url(#${markerId})`" />
+          <!-- Wires leave each source gate vertically, curve between gates, and enter the OR gate vertically. -->
+          <path d="M150 190 V205 C150 215 240 215 240 225 V240" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 V190 C370 200 280 215 280 225 V240" :marker-end="`url(#${markerId})`" />
           <path d="M260 318 V330" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
