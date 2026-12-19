@@ -26,8 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <path d="M150 190 C150 219 205 214 205 240" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C370 217 315 210 315 240" :marker-end="`url(#${markerId})`" />
+          <!-- OR inputs enter symmetrically one quarter inward along its curved input edge. -->
+          <path d="M150 190 C150 223 205 226 232 259" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C370 223 315 226 288 259" :marker-end="`url(#${markerId})`" />
           <path d="M260 318 V330" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
