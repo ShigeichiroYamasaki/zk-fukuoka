@@ -26,9 +26,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
           <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
-          <!-- OR inputs enter symmetrically one quarter inward along its curved input edge. -->
-          <path d="M150 190 C150 220 205 220 232 254" :marker-end="`url(#${markerId})`" />
-          <path d="M370 173 C370 220 315 220 288 254" :marker-end="`url(#${markerId})`" />
+          <!-- The two wires meet the rotated MIL-style input curve once, at symmetric points. -->
+          <path d="M150 190 C180 190 210 205 240 235" :marker-end="`url(#${markerId})`" />
+          <path d="M370 173 C340 173 310 205 280 235" :marker-end="`url(#${markerId})`" />
           <path d="M260 310 V320" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
@@ -48,9 +48,9 @@ const t = (ja, en) => props.en ? en : ja;
           <path class="not-gate" d="M340 122 H400 L370 158 Z" />
           <circle class="inversion" cx="370" cy="166" r="7" />
           <text class="gate-name" x="414" y="148" text-anchor="start">NOT</text>
-          <!-- Standard OR symbol has a concave input side and a pointed output. -->
-          <path class="or-gate" d="M205 235 Q260 285 315 235 C306 264 285 294 260 310 C235 294 214 264 205 235 Z" />
-          <text class="gate-name" x="260" y="298" text-anchor="middle">OR</text>
+          <!-- The reference's MIL OR silhouette is rotated 90 degrees for top-to-bottom flow. -->
+          <path class="or-gate" d="M220 220 C220 250 235 291 260 310 C285 291 300 250 300 220 Q260 260 220 220 Z" />
+          <text class="gate-name" x="260" y="280" text-anchor="middle">OR</text>
         </g>
       </svg>
     </div>
