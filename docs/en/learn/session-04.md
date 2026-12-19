@@ -375,20 +375,18 @@ A circuit expands a computation with a fixed number of iterations into gates for
 
 Fixed-iteration computations can be expanded into circuits, and computations described by state transitions can be represented as execution traces. The same computation may admit both representations. To choose one, inspect dependencies and repetition patterns, along with the circuit's gate count or the trace's number of rows and state width, and the resulting constraint count. These quantities help estimate proving cost. The actual cost also depends on the arithmetization and proof-system implementation.
 
-### 2.3 Summary: from Cook–Levin to R1CS and AIR
+### 2.3 Summary: from NP acceptance to SAT and arithmetization
 
-The connection can now be summarized. For an NP decision problem, input $x$ has answer yes exactly when there is a witness $w$ accepted by the verifier. The Cook–Levin theorem fixes $x$ and maps the existence of such an accepting witness and valid computation history, in polynomial time, to the satisfiability of a Boolean formula. Circuit satisfiability is another representation of the same NP-complete problem, as explained above. Acceptance of the original input therefore corresponds to the existence of an assignment satisfying the constructed formula.
+The Cook–Levin theorem says that, for a fixed input $x$, a yes-instance of an NP decision problem can be mapped in polynomial time to the satisfiability of a Boolean formula encoding an accepting witness and computation history. Rows of the tableau record the configurations of a nondeterministic Turing machine over time. The formula checks the initial configuration, every permitted transition between adjacent configurations, and the accepting state.
 
-Arithmetization for zero-knowledge proofs takes another step. It replaces Boolean variables and logic gates with arithmetic constraints over a finite field. A bit $b$ is constrained by $b(b-1)=0$, and each gate receives its own equation. This preserves the correspondence between satisfying Boolean assignments and assignments of finite-field values that satisfy all constraints. This is the arithmetization step. The Cook–Levin theorem itself does not directly produce finite-field constraints.
+Zero-knowledge proofs use this generality to express acceptance conditions as constraints. There are two paths. One represents the Cook–Levin formula or verifier as a Boolean circuit, then replaces its gates with finite-field constraints. The other forms constraints from an execution trace that records the verifier's computation step by step.
 
-From there, two representations are useful, depending on the computation:
-
-| Route | Representation of the computation | Form of the constraints |
+| Path | Starting point and representation | Arithmetization |
 | --- | --- | --- |
-| Circuit to R1CS | Make each wire of an arithmetic circuit a variable. | Collect gate relations as constraints on products of linear combinations. QAP later combines the resulting R1CS constraints into polynomial divisibility. |
-| Execution trace to AIR | Arrange the state at each step as a row. | Express transitions between adjacent states and the initial and final states as polynomial constraints. |
+| Circuit to R1CS, then QAP | Use a Boolean circuit for the Cook–Levin formula or a verifier circuit with fixed input $x$ and witness $w$ as its input. Represent each wire value as a variable. | Express bit conditions and gate relations as finite-field equations and collect them in R1CS. QAP combines the R1CS constraints into polynomial divisibility. |
+| Execution trace to AIR | Record the finite execution of a deterministic verifier on fixed input $x$ and candidate witness $w$ as rows of successive states. | Express transitions between adjacent states, the initial state containing the input, and the accepting final state as polynomial constraints. |
 
-The Cook–Levin theorem establishes the generality of reducing NP decision problems to satisfiability. R1CS expresses the operations of a circuit as constraints, while AIR expresses the state transitions of a sequential execution as constraints. AIR is not a format directly output by the Cook–Levin theorem. Both are arithmetization methods that preserve the correspondence between a valid computation and an assignment satisfying the constraints.
+For the execution-trace path, the nondeterministic choices of an NP computation are included in witness $w$, so the verifier on fixed $(x,w)$ runs deterministically. Acceptance of $x$ corresponds to the existence of an accepted witness and a valid execution trace for that witness. A Cook–Levin tableau and an AIR trace are similar in that both list states in time order. Cook–Levin encodes the tableau as a Boolean formula and reduces the problem to SAT. AIR represents the trace transitions and boundaries with polynomial constraints over a finite field. AIR is therefore not a format directly output by the Cook–Levin theorem. It is a separate way to constrain the acceptance condition.
 
 
 ---
