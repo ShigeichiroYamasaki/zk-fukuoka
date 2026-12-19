@@ -33,7 +33,7 @@ Represent a Boolean circuit as a directed graph, with gates as nodes and value-c
 
 In a top-to-bottom circuit, wires leave a gate output vertically and enter the destination gate vertically. When two gates are horizontally offset, preserve these vertical segments at the connections and join them with one smooth curve. Ensure a curve does not cross a gate outline before its intended endpoint, and that each input wire touches the outline at only one intended point. End the arrowhead at that input position on the gate outline.
 
-When AND and OR gates appear in the same diagram, keep their widths similar. Leave enough space for gate names and value labels. Where practical, make the wires entering a gate and the wire leaving that gate comparable in length, so the layout does not look unbalanced. For an OR gate that combines outputs from multiple preceding gates, compare the lengths of its input wires and output wire. Review the curves, gates, and labels together to balance the figure’s visual center and symmetry.
+When AND and OR gates appear in the same diagram, keep their widths similar. Leave enough space for gate names and value labels. To balance the whole circuit, compare the input leads from the terminal boxes to the first gates with the output lead from the final gate to the output terminal, and keep them similar in length where practical. Consider whitespace and the placement of curves, gates, and labels as well as wire length when balancing the figure’s visual center and symmetry.
 
 ### Figure sizing and readability
 
