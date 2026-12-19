@@ -238,11 +238,11 @@ The <strong>Cook–Levin theorem</strong> says that, for every language $L\in\ma
 
 $$x\in L\quad\Longleftrightarrow\quad \varphi_x\text{ is satisfiable}.$$
 
-The input $x$ is fixed. Variables of $\varphi_x$ encode bits of a candidate witness and of the verifier's computation history. A <strong>computation tableau</strong> is a table with one row for each machine configuration during the computation. A row records tape symbols, the head position, and the control state. The formula requires that the first row matches input $x$ and candidate witness $w$, that adjacent rows follow valid verifier steps, and that the final row is an accepting state.
+The input $x$ is fixed. In the standard presentation of the Cook–Levin theorem, a nondeterministic Turing machine $M$ guesses a candidate witness $w$ and runs the verifier $V(x,w)$. A configuration consists of the tape symbols, the read/write head position, and the control state. A <strong>computation tableau</strong> is a table whose rows list configurations in time order, starting with the initial one. Each cell records a tape symbol, and the cell under the head also records the control state. The formula $\varphi_x$ requires the first row to match fixed input $x$, every adjacent pair of rows to follow one permitted step of $M$, and the final row to be accepting.
 
 <CookLevinConstruction en />
 
-If an accepting witness $w$ exists, its computation history gives an assignment that makes $\varphi_x$ true. Conversely, an assignment that makes $\varphi_x$ true describes an accepting computation and therefore yields a corresponding witness. Thus $\varphi_x$ is satisfiable exactly when $x\in L$. Since the verifier runs in polynomial time, the tableau, the formula, and the time needed to construct it are polynomially bounded.
+The figure uses a small machine to show how tape symbols, the head, and the control state are recorded in each configuration, and how one of the nondeterministic branches can accept. For a general language $L$, if a witness $w$ is accepted, then $M$ can guess $w$ and has an accepting computation history. The corresponding assignment makes $\varphi_x$ true. Conversely, any assignment satisfying $\varphi_x$ describes a valid history ending in an accepting state, and therefore gives an accepted witness. Thus $\varphi_x$ is satisfiable exactly when $x\in L$. Since $M$ runs in polynomial time, the tableau, the formula, and the time needed to construct it are polynomially bounded.
 
 This is a polynomial-time many-one reduction, as defined in Session 1. Every NP problem reduces to SAT, so SAT is NP-hard. SAT is also in NP. A problem is NP-hard if every problem in NP has a polynomial-time many-one reduction to it. A problem is NP-complete if it is NP-hard and also belongs to NP. Therefore, SAT is NP-complete.
 
@@ -255,6 +255,30 @@ $$ (p\lor\lnot q\lor r)\land(\lnot p\lor q\lor q) $$
 is a CNF formula with two clauses. Under $\alpha(p)=0,\alpha(q)=0,\alpha(r)=0$, the first clause evaluates to $0\lor1\lor0=1$ and the second to $1\lor0\lor0=1$, so the formula is satisfied. <strong>3-SAT</strong> asks whether a CNF formula whose clauses each contain at most three literals has a satisfying assignment.
 
 3-SAT is an example of a problem with bounded clause length. Here we introduce only its definition and do not prove its NP-completeness.
+
+##### 2.1.3.4 Example: reduce 2-colorability of a three-vertex path to SAT
+
+This example follows a small NP decision problem through the Cook–Levin construction. In the 2-colorability problem, assign one of two colors to every graph vertex so that the endpoints of each edge have different colors. Let the fixed input graph $G$ be the path with vertices $A,B,C$ and edges $\{A,B\}$ and $\{B,C\}$.
+
+Represent the two colors by bits. A coloring $a,b,c\in\{0,1\}$ is a witness. The verifier checks $a\ne b$ for edge $\{A,B\}$ and $b\ne c$ for edge $\{B,C\}$. The witness $(a,b,c)=(0,1,0)$ passes both checks, so this graph is a yes-instance. The problem is in NP because a proposed coloring can be checked by comparing the endpoint colors of every edge in polynomial time.
+
+In the Cook–Levin construction, fix the graph $G$ and let a nondeterministic Turing machine $M_G$ guess a coloring and verify it. Figure 04-6 uses a separate small machine to show how tape symbols and states are recorded in cells. It does not depict the full computation of $M_G$. For this example, the formula requires the guessed colors and edge checks to form a valid computation that reaches an accepting state. If $\mathbf T$ denotes all Boolean variables for the tableau, the Cook–Levin formula has the conceptual form
+
+$$\Phi_G(\mathbf T)=\mathrm{Init}_G(\mathbf T)\land\mathrm{Step}_{M_G}(\mathbf T)\land\mathrm{Accept}(\mathbf T).$$
+
+$\mathrm{Init}_G$ describes an initial configuration containing the fixed input $G$. $\mathrm{Step}_{M_G}$ requires adjacent configurations to follow permitted transitions of $M_G$. $\mathrm{Accept}$ requires the final configuration to be accepting. Thus, $\Phi_G$ is satisfiable exactly when an accepting coloring exists for $G$.
+
+For this small example, instead of writing out all the auxiliary variables for the computation tableau, we can translate the verifier's edge checks directly into a SAT formula over the color bits. For a general graph $G=(V,E)$, let $c_v$ be the color bit assigned to each vertex $v$. Define
+
+$$\psi_G(\{c_v\}_{v\in V})=\bigwedge_{\{u,v\}\in E}\bigl((c_u\lor c_v)\land(\lnot c_u\lor\lnot c_v)\bigr).$$
+
+For each edge, $(c_u\lor c_v)$ rules out assigning 0 to both endpoints, while $(\lnot c_u\lor\lnot c_v)$ rules out assigning 1 to both. Together, they allow only different endpoint colors. The input graph $G$ has edges $\{A,B\}$ and $\{B,C\}$, so the formula expands to
+
+$$\psi_G(a,b,c)=(a\lor b)\land(\lnot a\lor\lnot b)\land(b\lor c)\land(\lnot b\lor\lnot c).$$
+
+The first two clauses express $a\ne b$, and the last two express $b\ne c$. Substituting $(a,b,c)=(0,1,0)$ makes all four clauses true, so $\psi_G$ is satisfiable. This gives a concrete SAT yes-instance corresponding to the graph-coloring input. For a triangle, adding two more clauses for $c\ne a$ makes the formula unsatisfiable, since three bits cannot all have pairwise different values.
+
+The formula $\psi_G$ is a compact rewrite of the conditions checked by this tiny verifier. The general Cook–Levin construction directly includes auxiliary variables for tape cells and machine configurations, along with constraints for valid transitions. Because this verifier is simple, we can manually simplify those conditions to an equivalent formula over only the color bits. In general, the theorem guarantees that the tableau formula can be constructed in polynomial time and preserves satisfiability. It does not say the resulting formula is always as short as this example. 2-colorability can itself be solved efficiently, so this example illustrates how NP verification corresponds to SAT rather than NP-hardness.
 
 #### 2.1.4 From circuit satisfiability to finite-field constraints
 

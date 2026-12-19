@@ -23,8 +23,8 @@ const t = (ja, en) => props.en ? en : ja;
           </marker>
         </defs>
         <g class="wires">
-          <path d="M87 68 C87 95 125 95 125 122" :marker-end="`url(#${markerId})`" />
-          <path d="M192 68 C192 95 175 95 175 122" :marker-end="`url(#${markerId})`" />
+          <path d="M87 68 C87 95 130 95 130 122" :marker-end="`url(#${markerId})`" />
+          <path d="M192 68 C192 95 170 95 170 122" :marker-end="`url(#${markerId})`" />
           <path d="M370 68 V122" :marker-end="`url(#${markerId})`" />
           <!-- Wires leave each source gate vertically, curve between gates, and enter the OR gate vertically. -->
           <path d="M150 190 V205 C150 215 240 210 240 220 V235" :marker-end="`url(#${markerId})`" />
@@ -43,7 +43,7 @@ const t = (ja, en) => props.en ? en : ja;
         </g>
         <g class="gates">
           <!-- Standard AND symbol rotated for top-to-bottom data flow. -->
-          <path class="and-gate" d="M105 122 H195 V145 A45 45 0 0 1 105 145 V122 Z" />
+          <path class="and-gate" d="M110 122 H190 V145 A40 40 0 0 1 110 145 V122 Z" />
           <text class="gate-name" x="150" y="164" text-anchor="middle">AND</text>
           <path class="not-gate" d="M340 122 H400 L370 158 Z" />
           <circle class="inversion" cx="370" cy="166" r="7" />
