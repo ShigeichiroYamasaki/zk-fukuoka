@@ -16,7 +16,7 @@ const t = (ja, en) => props.en ? en : ja;
       {{ t('同じ回路に a=1，b=1，c=1 を入力すると，ANDは1，NOTは0，ORの出力は1になる．', 'For the same circuit, setting a=1, b=1, and c=1 makes AND output 1, NOT output 0, and OR output 1.') }}
     </p>
     <div class="diagram" :aria-label="t('入力 a=1，b=1，c=1をブール回路へ入れ，出力 o=1を得るCircuitSATの例', 'CircuitSAT example with inputs a=1, b=1, c=1 producing output o=1')">
-      <svg viewBox="0 0 480 390" role="img" :aria-label="t('a=1とb=1からAND出力1，c=1からNOT出力0を作り，ORゲートの出力は1となる．', 'Inputs a=1 and b=1 give AND output 1; c=1 gives NOT output 0; the OR gate outputs 1.')">
+      <svg viewBox="0 0 480 485" role="img" :aria-label="t('a=1とb=1からAND出力1，c=1からNOT出力0を作り，ORゲートの出力は1となる．', 'Inputs a=1 and b=1 give AND output 1; c=1 gives NOT output 0; the OR gate outputs 1.')">
         <defs>
           <marker :id="markerId" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
             <path d="M0 0 L9 4.5 L0 9 Z" class="arrowhead" />
@@ -29,7 +29,7 @@ const t = (ja, en) => props.en ? en : ja;
           <!-- Wires leave each source gate vertically, curve between gates, and enter the OR gate vertically. -->
           <path d="M150 190 V205 C150 215 240 215 240 225 V240" :marker-end="`url(#${markerId})`" />
           <path d="M370 173 V190 C370 200 280 215 280 225 V240" :marker-end="`url(#${markerId})`" />
-          <path d="M260 318 V330" :marker-end="`url(#${markerId})`" />
+          <path d="M260 315 V435" :marker-end="`url(#${markerId})`" />
         </g>
         <g class="terminals">
           <rect x="45" y="24" width="84" height="44" rx="9" />
@@ -38,12 +38,12 @@ const t = (ja, en) => props.en ? en : ja;
           <text class="math-label zk-math-label" x="192" y="52" text-anchor="middle">b=1</text>
           <rect x="328" y="24" width="84" height="44" rx="9" />
           <text class="math-label zk-math-label" x="370" y="52" text-anchor="middle">c=1</text>
-          <rect x="220" y="330" width="80" height="42" rx="9" />
-          <text class="math-label zk-math-label" x="260" y="358" text-anchor="middle">o=1</text>
+          <rect x="220" y="435" width="80" height="42" rx="9" />
+          <text class="math-label zk-math-label" x="260" y="463" text-anchor="middle">o=1</text>
         </g>
         <g class="gates">
           <!-- Standard AND symbol rotated for top-to-bottom data flow. -->
-          <path class="and-gate" d="M100 122 H200 V145 A50 45 0 0 1 100 145 V122 Z" />
+          <path class="and-gate" d="M105 122 H195 V145 A45 45 0 0 1 105 145 V122 Z" />
           <text class="op" x="150" y="161" text-anchor="middle">AND</text>
           <text class="value" x="150" y="183" text-anchor="middle">1</text>
           <path class="not-gate" d="M340 122 H400 L370 158 Z" />

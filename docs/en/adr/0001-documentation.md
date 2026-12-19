@@ -27,6 +27,14 @@ Draw arithmetic circuits as directed graphs: operation gates are nodes, and wire
 
 Use Figure 03-4 as a reference layout. Align the input, gate column, and output on a shared centerline where possible. For a multiplication gate receiving the same value twice, draw the two input wires as left-right mirror curves. Show dependencies between successive gates with a vertical centerline wire, and constants with short horizontal wires. When the computation itself has asymmetric fan-out, do not force symmetry; balance the outer curves, whitespace, and label positions around the diagram's visual center. Never introduce wire crossings or imply that distinct values are equal merely to make the drawing symmetrical.
 
+### Symbols and wiring in Boolean-circuit diagrams (added 2026-12-19)
+
+Represent a Boolean circuit as a directed graph, with gates as nodes and value-carrying wires as directed edges. Arrange computation to flow from top to bottom. Draw gates with standard logic symbols rather than plain boxes. Draw AND with a flat input side and a semicircular output side, OR with a concave input edge and a pointed output, and NOT as a triangle with a small inversion bubble. A symbol may be rotated for a vertical layout, provided its input and output sides remain clear. For the symbol shapes, refer to the MIL-symbol examples in [Kyoto Sangyo University’s “Logic Circuits (1)”](https://www.cc.kyoto-su.ac.jp/~kbys/kiso/logic/logic3.html).
+
+In a top-to-bottom circuit, wires leave a gate output vertically and enter the destination gate vertically. When two gates are horizontally offset, preserve these vertical segments at the connections and join them with one smooth curve. Ensure a curve does not cross a gate outline before its intended endpoint, and that each input wire touches the outline at only one intended point. End the arrowhead at that input position on the gate outline.
+
+When AND and OR gates appear in the same diagram, keep their widths similar. Leave enough space for gate names and value labels. Where practical, make the wires entering a gate and the wire leaving that gate comparable in length, so the layout does not look unbalanced. For an OR gate that combines outputs from multiple preceding gates, compare the lengths of its input wires and output wire. Review the curves, gates, and labels together to balance the figure’s visual center and symmetry.
+
 ### Figure sizing and readability
 
 - On desktop, keep text inside diagrams, charts, and circuit drawings close to body-text size (about 1×, usually 14–18 CSS px). Normally keep the figure frame close to the prose column and use 760 CSS px as a practical maximum width. Size SVGs according to their `viewBox` and label sizes; do not enlarge a figure merely to fill a wide display. Titles and other purposeful emphasis may be slightly larger than body text.
