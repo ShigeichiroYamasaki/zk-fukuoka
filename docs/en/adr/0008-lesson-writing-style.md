@@ -13,6 +13,8 @@ In lesson prose, define a technical term briefly before using it to develop an e
 
 Each sentence should make one point. Split long sentences and use concise declarative prose. Avoid unnecessary repetition. Do not omit mathematical conditions, scope, exceptions, or security caveats. Brevity must not reduce logical or technical accuracy.
 
+Do not leave logical relations between sentences and paragraphs for readers to infer when a connective can make them clear. Choose connectives that match the relation, such as cause or consequence, contrast or qualification, sequence or addition, and examples. Do not add connectives mechanically. Check that each connective accurately describes the relation in the text.
+
 Explanations in figures and tables should use terms consistently with the prose. Japanese and English versions need not use matching sentence structures, but they must preserve the same definitions, properties, purposes, and logical relationships.
 
 ## Alternatives
@@ -21,7 +23,7 @@ Term explanations could live only in a glossary. This would shorten lesson pages
 
 ## Consequences
 
-The order of definition and explanation becomes clear, helping beginners follow the material. Editors should review first uses of terms, sentence length, and correspondence with figures and tables.
+The order of definition and explanation, as well as the logical relations between sentences and paragraphs, becomes clearer. Editors should review first uses of terms, sentence length, connective choices, and correspondence with figures and tables.
 
 ## Review conditions
 
