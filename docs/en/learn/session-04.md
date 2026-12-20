@@ -388,13 +388,21 @@ Fix an input $x$ and an NP verifier $V$. The Cook–Levin theorem gives a polyno
 
 The theorem gives a general way to encode NP acceptance as SAT. It does not itself output finite-field constraints or a zero-knowledge proof. Translating a SAT formula or Boolean circuit into arithmetic constraints requires an additional arithmetization step.
 
-#### 2.3.2 SNARK tools work with circuit constraints
+#### 2.3.2 Practical translation to SAT: bounded model checking
+
+Bounded model checking (BMC) expands a program's execution to a specified number of steps or depth, then asks a SAT solver whether an execution in that range violates a property. CBMC takes a C/C++ program and assertions to check, unwinds loops up to configured bounds, and translates the resulting execution conditions into a SAT formula [12][13].
+
+The formula represents the existence of an input and execution path that follow the program's rules and violate an assertion. If the formula is satisfiable, its satisfying assignment can be used to recover a counterexample input and path. If it is unsatisfiable, there is no counterexample within the encoded bound. Unless the loop and recursion bounds are known to cover all relevant executions, this result alone does not prove safety beyond those bounds.
+
+These tools, like the Cook–Levin construction, turn computational conditions into SAT satisfiability. Their translation is specialized to a programming language and execution bound. Cook–Levin encodes the computation history of an NP verifier in general form. CBMC analyzes C/C++ operations and control flow to build a formula for finding bounded counterexamples. CBMC is therefore a practical, model-specific verifier that uses SAT translation, rather than a general-purpose compiler that emits the Cook–Levin tableau for every NP problem.
+
+#### 2.3.3 SNARK tools work with circuit constraints
 
 In practical SNARK development, the developer describes the relation to be proved as a circuit or a constraint system. For example, Circom compiles a circuit written in the Circom language into R1CS and code for computing the witness [9]. snarkjs takes the R1CS and the computed witness to perform setup, proof generation, and verification [10]. snarkjs is not a general-purpose compiler that accepts an arbitrary NP problem and converts it to a SAT formula using the Cook–Levin construction.
 
 The proof system then processes the constraint representation in a protocol-specific way. Groth16 combines R1CS constraints into QAP polynomial divisibility [2]. PLONK-family systems use a different arithmetization and polynomial commitment [10]. In either case, the proof establishes that a witness satisfying the constraints exists. Witness hiding and succinct proofs come from the chosen zero-knowledge proof protocol, not from Cook–Levin.
 
-#### 2.3.3 STARK tools work with execution traces and AIR
+#### 2.3.4 STARK tools work with execution traces and AIR
 
 An AIR-based STARK records a program or virtual-machine computation in an execution trace. It expresses the initial and final states and transitions between adjacent steps as polynomial constraints. The prover commits to trace evaluations and uses FRI, among other checks, to establish the required low-degree and constraint properties [3][11]. The RISC Zero zkVM documentation describes this flow from program execution to a trace, AIR constraints, and FRI [11].
 
@@ -405,6 +413,7 @@ Cook–Levin tableaux and STARK execution traces share the idea of ordering comp
 | Role | Input and intermediate representation | What is checked |
 | --- | --- | --- |
 | Cook–Levin theoretical reduction | $x$, verifier $V$, and Boolean formula $\varphi_{V,x}$ encoding a computation history | SAT represents whether an accepting witness and computation history exist |
+| SAT-based bounded model checking | A program, a property to check, and an execution-unwinding bound | SAT determines whether an execution within the bound violates the property |
 | Circuit-based SNARK tools | A described circuit, R1CS, and a proving witness | A witness satisfying the finite-field constraints exists |
 | AIR-based STARK tools | A program or virtual machine, execution trace, and AIR | An accepting trace satisfies transition and boundary constraints |
 
@@ -918,6 +927,10 @@ In Session 5, we examine how to treat these polynomial representations as codes 
 [10] iden3, "[snarkjs README](https://github.com/iden3/snarkjs/blob/master/README.md)," accessed December 20, 2026 — documents the Circom circuit workflow and snarkjs setup, proving, and verification commands.
 
 [11] RISC Zero, "[The RISC Zero STARK Protocol](https://dev.risczero.com/proof-system/proof-system-sequence-diagram)," accessed December 20, 2026 — documents the zkVM execution trace, AIR constraints, and FRI flow.
+
+[12] Clarke, E., Kroening, D., and Lerda, F., “[A Tool for Checking ANSI-C Programs](https://www.kroening.com/papers/tacas2004.pdf),” in *Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2004)*, Lecture Notes in Computer Science, vol. 2988, pp. 168–176, 2004 — SAT-based verification of C programs using bounded model checking.
+
+[13] CPROVER, “[CBMC: Bounded Model Checker for C and C++](https://www.cprover.org/cbmc/),” accessed December 20, 2026 — official project documentation describing supported languages, loop unwinding, and SAT/SMT-based checking.
 
 ## Suggested classroom questions
 
