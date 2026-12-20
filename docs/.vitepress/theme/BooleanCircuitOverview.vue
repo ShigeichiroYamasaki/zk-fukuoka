@@ -7,9 +7,9 @@ const t = (ja, en) => props.en ? en : ja;
 </script>
 
 <template>
-  <figure id="figure-04-7" class="boolean-circuit" aria-labelledby="boolean-circuit-caption">
+  <figure id="figure-04-8" class="boolean-circuit" aria-labelledby="boolean-circuit-caption">
     <figcaption id="boolean-circuit-caption">
-      <span>{{ t('図 04-7', 'Figure 04-7') }}</span>
+      <span>{{ t('図 04-8', 'Figure 04-8') }}</span>
       <strong>{{ t('ブール回路は論理ゲートを有向グラフでつなぐ', 'A Boolean circuit connects logic gates as a directed graph') }}</strong>
     </figcaption>
     <p class="lead">

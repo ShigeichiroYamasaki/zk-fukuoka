@@ -7,9 +7,9 @@ const t = (ja, en) => props.en ? en : ja;
 </script>
 
 <template>
-  <figure id="figure-04-8" class="circuit-sat-example" aria-labelledby="circuit-sat-caption">
+  <figure id="figure-04-9" class="circuit-sat-example" aria-labelledby="circuit-sat-caption">
     <figcaption id="circuit-sat-caption">
-      <span>{{ t('図 04-8', 'Figure 04-8') }}</span>
+      <span>{{ t('図 04-9', 'Figure 04-9') }}</span>
       <strong>{{ t('入力を一つ選び，回路の出力が1になるかを確かめる', 'Choose an input and check whether the circuit outputs 1') }}</strong>
     </figcaption>
     <p class="lead">

@@ -14,6 +14,7 @@ import ArithmetizationWorkedExample from "../../.vitepress/theme/Arithmetization
 import ArithmetizationQAPMap from "../../.vitepress/theme/ArithmetizationQAPMap.vue";
 import BooleanCircuitOverview from "../../.vitepress/theme/BooleanCircuitOverview.vue";
 import CircuitSatExample from "../../.vitepress/theme/CircuitSatExample.vue";
+import TwoColorSatReduction from "../../.vitepress/theme/TwoColorSatReduction.vue";
 import R1CSQAPPrivacyFlow from "../../.vitepress/theme/R1CSQAPPrivacyFlow.vue";
 import IopCommitmentSequence from "../../.vitepress/theme/IopCommitmentSequence.vue";
 import CookLevinConstruction from "../../.vitepress/theme/CookLevinConstruction.vue";
@@ -23,7 +24,7 @@ import CookLevinConstruction from "../../.vitepress/theme/CookLevinConstruction.
 
 <strong>Author: Shigeichiro Yamasaki (山崎重一郎)</strong><br>
 Created: September 26, 2026<br>
-Last updated: December 19, 2026
+Last updated: December 20, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 4 in the syllabus](./#session-4) · [Session 4 exercises](../exercises/session-04)
 
@@ -276,7 +277,11 @@ For each edge, $(c_u\lor c_v)$ rules out assigning 0 to both endpoints, while $(
 
 $$\psi_G(a,b,c)=(a\lor b)\land(\lnot a\lor\lnot b)\land(b\lor c)\land(\lnot b\lor\lnot c).$$
 
-The first two clauses express $a\ne b$, and the last two express $b\ne c$. Substituting $(a,b,c)=(0,1,0)$ makes all four clauses true, so $\psi_G$ is satisfiable. This gives a concrete SAT yes-instance corresponding to the graph-coloring input. For a triangle, adding two more clauses for $c\ne a$ makes the formula unsatisfiable, since three bits cannot all have pairwise different values.
+Figure 04-7 shows how the coloring is mapped to SAT variables and how each edge condition becomes two clauses. Under $(a,b,c)=(0,1,0)$, the endpoint bits differ on both edges, so all four clauses are true.
+
+<TwoColorSatReduction :en="true" />
+
+The first two clauses express $a\ne b$, and the last two express $b\ne c$. As Figure 04-7 shows, assigning $(a,b,c)=(0,1,0)$ satisfies $\psi_G$. This gives a concrete SAT yes-instance corresponding to the graph-coloring input. For a triangle, adding two more clauses for $c\ne a$ makes the formula unsatisfiable, since three bits cannot all have pairwise different values.
 
 The formula $\psi_G$ is a compact rewrite of the conditions checked by this tiny verifier. The general Cook–Levin construction directly includes auxiliary variables for tape cells and machine configurations, along with constraints for valid transitions. Because this verifier is simple, we can manually simplify those conditions to an equivalent formula over only the color bits. In general, the theorem guarantees that the tableau formula can be constructed in polynomial time and preserves satisfiability. It does not say the resulting formula is always as short as this example. 2-colorability can itself be solved efficiently, so this example illustrates how NP verification corresponds to SAT rather than NP-hardness.
 
@@ -290,7 +295,7 @@ For arithmetization, we move directly from SAT to circuit satisfiability without
 
 <BooleanCircuitOverview en />
 
-Figure 04-8 shows a concrete CircuitSAT instance using the circuit in Figure 04-7.
+Figure 04-9 shows a concrete CircuitSAT instance using the circuit in Figure 04-8.
 
 <CircuitSatExample en />
 
@@ -316,7 +321,7 @@ Fields have no zero divisors, so this product is zero only when $r=0$ or $r-1=0$
 
 Like a Boolean circuit, an arithmetic circuit assigns variables to its wires. They differ in the values and operations they use. Boolean circuits carry 0/1 values and use AND, OR, and NOT. Arithmetic circuits carry finite-field elements and use addition and multiplication. The CircuitSAT inputs and logic-gate outputs must still be bits. Thus, we use field equations while also enforcing the bit constraints introduced above.
 
-When inputs are restricted to 0 and 1, each Boolean gate can be expressed by a field formula. In Figure 04-7, let $p=a\land b$, $n=\lnot c$, and $o=p\lor n$. The corresponding formulas are:
+When inputs are restricted to 0 and 1, each Boolean gate can be expressed by a field formula. In Figure 04-8, let $p=a\land b$, $n=\lnot c$, and $o=p\lor n$. The corresponding formulas are:
 
 <strong>Linear combination</strong> means a sum of variables multiplied by field coefficients. To represent a constant term, the assignment vector includes a coordinate fixed to 1. An <strong>R1CS constraint</strong> is a finite-field equation in which a product of two linear combinations equals a third linear combination. If $\mathbf v$ is a variable assignment and $\ell_1,\ell_2,\ell_3$ are linear combinations, its form is
 
@@ -340,7 +345,7 @@ R1CS is not itself an arithmetic circuit. An arithmetic circuit displays the com
 
 ##### 2.1.4.4 Correspondence between CircuitSAT and constraint satisfaction
 
-For input $(a,b,c)=(1,1,1)$ in Figure 04-8, the AND output is $p=1$, the NOT output is $n=0$, and the OR output is $o=1$. These values satisfy every gate equation and bit constraint, as well as the output condition $o=1$. For a different input, $(1,0,1)$, the gate outputs are $p=0$, $n=0$, and $o=0$. The gate equations still hold, but the output condition fails. Thus, a correctly computed circuit output is not enough; it must also be 1 for the input to solve CircuitSAT.
+For input $(a,b,c)=(1,1,1)$ in Figure 04-9, the AND output is $p=1$, the NOT output is $n=0$, and the OR output is $o=1$. These values satisfy every gate equation and bit constraint, as well as the output condition $o=1$. For a different input, $(1,0,1)$, the gate outputs are $p=0$, $n=0$, and $o=0$. The gate equations still hold, but the output condition fails. Thus, a correctly computed circuit output is not enough; it must also be 1 for the input to solve CircuitSAT.
 
 The correspondence works in both directions. If some circuit input makes the output 1, assigning each wire its computed value gives a finite-field assignment satisfying all constraints. Conversely, if an assignment satisfies all constraints, the bit conditions force every wire to be 0 or 1, and the gate equations enforce the corresponding Boolean operations. It therefore describes a circuit input whose output is 1. A satisfying assignment exists exactly when the CircuitSAT answer is yes.
 
@@ -415,7 +420,7 @@ This dot product is a sum of products over a finite field, not a measure of real
 
 Each matrix multiplication is linear, but multiplying the resulting entries makes <strong>R1CS a system of polynomial equations of degree at most two, not a system of linear equations</strong>.
 
-Matrices $A,B,C$ are not the circuit wires themselves. First, place each wire value in a coordinate of the assignment vector $\mathbf z$. Then, for each constraint row, record the coefficients of the left linear combination in $A$, the right linear combination in $B$, and the right-hand side in $C$. For example, if multiplication gate $G_1$ computes $x\cdot x=t$, then with $\mathbf z=(1,x,t,s,y)^T$, its coefficient vectors are $a_1=(0,1,0,0,0)^T$, $b_1=(0,1,0,0,0)^T$, and $c_1=(0,0,1,0,0)^T$. Their transposes are the first rows of the matrices, so $a_1^T\mathbf z=x$, $b_1^T\mathbf z=x$, and $c_1^T\mathbf z=t$. This row therefore expresses $x\cdot x=t$. Figure 04-9 shows the correspondence between circuit wires and coefficient-matrix rows.
+Matrices $A,B,C$ are not the circuit wires themselves. First, place each wire value in a coordinate of the assignment vector $\mathbf z$. Then, for each constraint row, record the coefficients of the left linear combination in $A$, the right linear combination in $B$, and the right-hand side in $C$. For example, if multiplication gate $G_1$ computes $x\cdot x=t$, then with $\mathbf z=(1,x,t,s,y)^T$, its coefficient vectors are $a_1=(0,1,0,0,0)^T$, $b_1=(0,1,0,0,0)^T$, and $c_1=(0,0,1,0,0)^T$. Their transposes are the first rows of the matrices, so $a_1^T\mathbf z=x$, $b_1^T\mathbf z=x$, and $c_1^T\mathbf z=t$. This row therefore expresses $x\cdot x=t$. Figure 04-10 shows the correspondence between circuit wires and coefficient-matrix rows.
 
 <ArithmetizationWorkedExample :en="true" />
 
@@ -468,11 +473,11 @@ Every column of $Q_i$ is a scalar multiple of $a_i$, so its rank is at most one.
 Use the relation “I know $x$ satisfying $x^3+x+5=35$.” Name the intermediate values and express their relationships as constraints. Include the output condition of 35.
 Work over $K=\mathbb F_{101}$ and set $t=x^2$, $s=tx$, and $y=s+x+5$. Take $y=35$ as the public input and $(x,t,s)$ as the witness. For readability, reorder the coordinates as $\mathbf z=(1,x,t,s,y)^T$. Coordinate order is a convention, but the proof system must fix which coordinates are public.
 
-[Figure 04-9](#figure-04-9) shows how each constraint is read as “left linear combination × right linear combination = result linear combination,” with the corresponding coefficients recorded in matrices $A,B,C$. In this coordinate order, the coefficient row for $\lambda_0+\lambda_xx+\lambda_tt+\lambda_ss+\lambda_yy$ is $(\lambda_0,\lambda_x,\lambda_t,\lambda_s,\lambda_y)$. Since the first coordinate is the constant 1, the constant 5 goes in the first position of its coefficient row.
+[Figure 04-10](#figure-04-10) shows how each constraint is read as “left linear combination × right linear combination = result linear combination,” with the corresponding coefficients recorded in matrices $A,B,C$. In this coordinate order, the coefficient row for $\lambda_0+\lambda_xx+\lambda_tt+\lambda_ss+\lambda_yy$ is $(\lambda_0,\lambda_x,\lambda_t,\lambda_s,\lambda_y)$. Since the first coordinate is the constant 1, the constant 5 goes in the first position of its coefficient row.
 
-Construct separate coefficient rows for the left expression, right expression, and result of each constraint. For the first constraint, $x\cdot x=t$, the row selecting $x$ goes into $A$ and $B$, while the row selecting $t$ goes into $C$. Thus, row 1 of both $A$ and $B$ is $(0,1,0,0,0)$, and row 1 of $C$ is $(0,0,1,0,0)$. In Figure 04-9, the two input wires $x$ and output wire $t$ of $G_1$ correspond to these three rows.
+Construct separate coefficient rows for the left expression, right expression, and result of each constraint. For the first constraint, $x\cdot x=t$, the row selecting $x$ goes into $A$ and $B$, while the row selecting $t$ goes into $C$. Thus, row 1 of both $A$ and $B$ is $(0,1,0,0,0)$, and row 1 of $C$ is $(0,0,1,0,0)$. In Figure 04-10, the two input wires $x$ and output wire $t$ of $G_1$ correspond to these three rows.
 
-Apply the same procedure to the second constraint, $t\cdot x=s$. Row 2 of $A$ is $(0,0,1,0,0)$, row 2 of $B$ is $(0,1,0,0,0)$, and row 2 of $C$ is $(0,0,0,1,0)$. Write the third constraint, $s+x+5=y$, as $(5+x+s)\cdot1=y$. Its three coefficient rows are therefore $(5,1,0,1,0)$, $(1,0,0,0,0)$, and $(0,0,0,0,1)$, respectively. This is the output condition labeled $C_3$ in Figure 04-9.
+Apply the same procedure to the second constraint, $t\cdot x=s$. Row 2 of $A$ is $(0,0,1,0,0)$, row 2 of $B$ is $(0,1,0,0,0)$, and row 2 of $C$ is $(0,0,0,1,0)$. Write the third constraint, $s+x+5=y$, as $(5+x+s)\cdot1=y$. Its three coefficient rows are therefore $(5,1,0,1,0)$, $(1,0,0,0,0)$, and $(0,0,0,0,1)$, respectively. This is the output condition labeled $C_3$ in Figure 04-10.
 
 Finally, stack the coefficient rows of $A$ from constraints 1 through 3, in order. Stack the rows of $B$ and $C$ in the same order. The result is the following triple of matrices. A row index identifies a constraint, and a column index identifies a coordinate of $\mathbf z$.
 
@@ -510,7 +515,7 @@ All calculations are in $\mathbb F_{101}$, where $-3$ and $98$ are the same fiel
 
 Here $y=35$ is fixed as the public input that specifies the proposition being verified. If $y$ were freely chosen, these three rows would not enforce output 35. A design hardcoding that output can add $(y-35)\cdot1=0$. These equations are over a finite field; integer applications such as balances additionally need range and wraparound analysis, as in the [deposit/withdrawal example](../exercises/session-04#program).
 
-Figure 04-9 mapped the coefficient rows to the circuit wires. Here, we substitute concrete values into that representation. The multiplication relations at $G_1$ and $G_2$ become rows 1 and 2. Row 3 does not correspond to a single addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
+Figure 04-10 mapped the coefficient rows to the circuit wires. Here, we substitute concrete values into that representation. The multiplication relations at $G_1$ and $G_2$ become rows 1 and 2. Row 3 does not correspond to a single addition gate. It combines the output condition $s+x+5=y$ into one row using a linear combination and the constant 1. The same wires $x$ and $t$ refer to the same coordinates of the assignment vector across all rows.
 
 [Follow the deposit/withdrawal example: R1CS](../exercises/session-04#r1cs)
 
@@ -535,7 +540,7 @@ For the mathematical prerequisites and basic QAP construction, see [Session 3, S
 
 Assume the usual setting in which the R1CS constraint system and public input are public. R1CS specifies which assignments satisfy the constraints for a public input. The prover supplies a witness containing private inputs and auxiliary intermediate values. Let $\mathbf x$ denote the public input and $\mathbf w$ the private witness and auxiliary values; the complete assignment vector, including the constant 1, is $\mathbf z=(1,\mathbf x,\mathbf w)$. The prover can check every R1CS row using $\mathbf z$. But sending $\mathbf z$ itself to the verifier would reveal its private coordinates.
 
-A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-10 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
+A zero-knowledge proof aims to establish that, for public input $\mathbf x$, some private $\mathbf w$ satisfies the R1CS constraints. QAP combines the row-by-row R1CS checks into a polynomial divisibility condition. QAP alone, however, does not hide $\mathbf w$. The property that convinces the verifier without disclosing the witness comes from a zero-knowledge proof system, such as Groth16, that uses QAP. Figure 04-11 shows the sequence: the prover forms $\mathbf z=(1,\mathbf x,\mathbf w)$ internally, sends only a proof $\pi$ for the QAP divisibility relation, and the verifier checks it with the public information.
 
 <R1CSQAPPrivacyFlow :en="true" />
 
@@ -573,7 +578,7 @@ The points are distinct, so the linear factors $(X-r_i)$ are pairwise coprime; t
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X).$$
 
-Figure 04-11 uses the same three constraint rows as Figure 04-9. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
+Figure 04-12 uses the same three constraint rows as Figure 04-10. For example, at $r_1=1$, $\mathcal A(1)=3$, $\mathcal B(1)=3$, and $\mathcal C(1)=9$, so $3\cdot3-9=0$ is exactly the check from row 1. QAP represents all three row checks at once.
 
 <ArithmetizationQAPMap :en="true" />
 
@@ -774,7 +779,7 @@ In an IOP, “fixing a table” means choosing it before seeing the verifier’s
 
 #### The order of an AIR/FRI-based STARK interaction
 
-Figure 04-12 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
+Figure 04-13 shows a representative AIR/FRI-based STARK interaction. The label $C_T$ denotes the commitment to the trace table over the extended evaluation domain; $C_Q$ denotes the commitment to the composition-polynomial evaluation table.
 
 **Step 1 — Fix the trace.** The prover computes the trace table over the extended evaluation domain and commits to it as $C_T$.
 
