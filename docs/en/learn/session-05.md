@@ -121,19 +121,55 @@ RS code over F₇ of degree &lt;2, evaluated at 0–4. With n=5 and d=2, minimum
 
 ### 2.4 Code rate and relative distance {#rs-parameters}
 
-Session 3, Section 3.4 defined Hamming distance and derived the RS minimum-distance formula. Here we add two quantities needed to compare information-theoretic bounds. There are $q^d$ codewords and $q^n$ possible length-$n$ words. The **code rate** $R$ is the amount of information represented by a codeword divided by its length:
+To compare RS codes, look separately at how much information they can carry and how far apart their codewords are. The **code rate** and **relative minimum distance** measure these two properties.
 
-$$R=\frac{\log_q|\mathcal C|}{n}=\frac{d}{n},\qquad \text{redundant symbols}=n-d.$$
+A length-$n$ word has $q$ possible symbols in each position, so there are $q^n$ possible words. A polynomial of degree less than $d$ is determined by its $d$ coefficients, giving $q^d$ possible polynomials. If there are $n>d$ distinct evaluation points, the root bound from Session 3 implies that two different polynomials cannot give the same evaluation table. Thus the RS code has $|\mathcal C|=q^d$ codewords.
 
-The minimum distance $\delta=n-d+1$ counts differing positions. The **relative minimum distance** $\delta/n$ is the fraction of positions that differ. We use these two quantities to read the Hamming bound and channel capacity below.
+The code rate $R$ is the information carried by one codeword divided by the number $n$ of transmitted symbols. Using base-$q$ logarithms,
+
+$$R=\frac{\log_q|\mathcal C|}{n}=\frac{d}{n}.$$
+
+Here $\log_q|\mathcal C|=d$ counts the information needed to select one codeword, measured in $q$-ary symbols. The code has $n-d$ symbols of redundancy. This does not designate particular evaluation positions as redundant. It is the difference between the word length and the code's number of degrees of freedom. A higher rate allows more codewords at the same length, but leaves less room to separate them.
+
+The minimum distance $\delta$ is the smallest number of positions in which two distinct codewords differ. For an RS code, $\delta=n-d+1$. The relative minimum distance $\delta/n$ divides this distance by the word length so that codes of different lengths can be compared. For RS codes,
+
+$$\frac{\delta}{n}=\frac{n-d+1}{n}=1-R+\frac1n.$$
+
+Thus, at fixed length $n$, increasing the degree bound $d$ raises the rate but lowers the relative minimum distance. With a smaller distance, the range of arbitrary-position errors that can be guaranteed correctable also shrinks. Figure 05-4 compares two RS codes with $n=5$.
+
+<Session05TheoryFigure stage="parameters" number="05-4" en />
+
+In Figure 05-4, raising the degree bound from $2$ to $4$ increases the number of codewords from $7^2=49$ to $7^4=2401$. The rate rises from $0.4$ to $0.8$. At the same time, minimum distance falls from $4$ to $2$, and relative minimum distance falls from $0.8$ to $0.4$. This illustrates the basic tradeoff between information rate and resistance to errors.
 
 ### 2.5 Errors, erasures, and uniqueness
 
-Substitute the RS distance formula into the error-and-erasure uniqueness condition derived in Session 3, Section 3.4. If $t$ errors have unknown positions and $e$ erasures have known positions, then
+#### 2.5.1 What is known about an error or an erasure?
+
+An **error** is a received symbol with the wrong value. The decoder sees a value but does not know which position is wrong. An **erasure** is a position whose value is missing. The decoder does not know the value, but it does know the position. Figure 05-5 shows this difference.
+
+<Session05TheoryFigure stage="errorsErasures" number="05-5" en />
+
+Correcting errors at unknown positions is harder. Even when the received word contains the same number of wrong values, knowing their positions makes it easier to narrow down the candidates. That is why the minimum-distance accounting gives an unknown-position error weight two and a known-position erasure weight one. The next argument derives this difference by comparing two candidate codewords.
+
+#### 2.5.2 When can two candidates not both fit?
+
+Let $y$ be a received word of length $n$. Let $E$ be the set of positions whose values are erased, with $|E|=e$. Suppose two distinct codewords $c$ and $c'$ are both consistent with $y$ and each differs from the known received symbols in at most $t$ positions. Let $A$ be the positions outside $E$ where $c$ differs from $y$, and let $B$ be the positions outside $E$ where $c'$ differs from $y$. Each set has size at most $t$.
+
+The two codewords may differ at all erased positions. Outside $E$, they can differ only in positions belonging to $A$ or $B$. Therefore,
+
+$$d_H(c,c')\le |E|+|A|+|B|\le e+2t.$$
+
+But distinct codewords are separated by at least the minimum distance $\delta$. If $2t+e<\delta$, two different codewords cannot both fit the received word. This is the **unique-decoding guarantee for a mixture of errors and erasures**.
+
+For an RS code, $\delta=n-d+1$. Since $t$ and $e$ are integers, the condition can be written as
 
 $$2t+e<\delta\quad\Longleftrightarrow\quad 2t+e\le n-d.$$
 
-Thus up to $\lfloor(n-d)/2\rfloor$ errors alone, or $n-d$ erasures alone, can be corrected. Uniqueness is a mathematical guarantee; finding the unique answer efficiently is a separate algorithmic question. Section 5 gives a concrete decoding calculation.
+Thus up to $\lfloor(n-d)/2\rfloor$ errors alone, or $n-d$ erasures alone, can be guaranteed correctable. For the $[5,2,4]_7$ code, $\delta=4$. One error and one erasure give $2\cdot1+1=3<4$, so unique decoding is guaranteed.
+
+At the boundary, uniqueness may fail. The two codewords $(1,3,5,0,2)$ and $(1,1,1,1,1)$ used in Section 2.3 differ at evaluation points $x=1,2,3,4$. If the received values are $(1,?,?,0,1)$, positions $x=1,2$ are erased, and each codeword differs from the known received values in at most one position. Here $t=1,e=2$, so $2t+e=4=\delta$. Unique decoding is not guaranteed.
+
+We have shown a mathematical guarantee that the correct codeword is unique. A separate method is needed to find it efficiently. Section 5 gives a concrete decoding calculation.
 
 
 ---
@@ -167,13 +203,13 @@ The distinction is reflected in what the probability is taken over. For a channe
 
 In this course, an evaluation table of a low-degree polynomial is an RS codeword. A dishonest prover may choose a table far from every valid codeword. Hamming distance counts the differing positions without a probability assumption. A proximity test aims to find a far table by querying a small number of positions instead of reading every entry. Distance describes the worst case; the testing protocol's analysis supplies the guarantee from few queries. FRI in Session 6 is a concrete example.
 
-<Session05EvaluationFigure stage="models" number="05-4" en />
+<Session05EvaluationFigure stage="models" number="05-7" en />
 
-Figure 05-4 starts with the same codeword in both panels. The channel model considers one received example produced according to a probability law; the Hamming model considers one error pattern whose positions and values may be chosen. The next figure shows how probability is assigned in a proof system.
+Figure 05-7 starts with the same codeword in both panels. The channel model considers one received example produced according to a probability law; the Hamming model considers one error pattern whose positions and values may be chosen. The next figure shows how probability is assigned in a proof system.
 
-<Session05TheoryFigure stage="models" number="05-5" en />
+<Session05TheoryFigure stage="models" number="05-8" en />
 
-In the left side of Figure 05-5, the transmitted word is fixed and the channel's probabilistic noise is the random variable. On the right, the false statement and dishonest prover are fixed, and the verifier's query is the random variable. The invalid data is chosen to favor the prover, yet the acceptance probability must still be small. This is why worst-case distance and testing properties matter in proof systems.
+In the left side of Figure 05-8, the transmitted word is fixed and the channel's probabilistic noise is the random variable. On the right, the false statement and dishonest prover are fixed, and the verifier's query is the random variable. The invalid data is chosen to favor the prover, yet the acceptance probability must still be small. This is why worst-case distance and testing properties matter in proof systems.
 
 ### 3.3 Deriving the Hamming bound from ball volume
 
@@ -205,7 +241,7 @@ $$R\le1-\frac1n\log_q V_q(n,t).$$
 
 This is the **Hamming bound**, also called the **sphere-packing bound**. It is a necessary condition for a code that uniquely corrects every error pattern up to that radius. The inequality alone does not prove that such a code exists or give an efficient decoding algorithm.
 
-<Session05TheoryFigure stage="hamming" number="05-6" en />
+<Session05TheoryFigure stage="hamming" number="05-9" en />
 
 For a concrete example, consider a $[7,3,5]_7$ RS code. It has length $7$, $7^3$ codewords, and minimum distance $5$. The largest integer $t$ satisfying $2t<5$ is $t=2$, so radius-2 balls do not overlap. The volume of one ball is
 
@@ -241,7 +277,7 @@ $$h_q(\eta)=\eta\log_q(q-1)-\eta\log_q\eta-(1-\eta)\log_q(1-\eta).$$
 
 In this channel, relabeling the input symbols relabels the transition probabilities in the same way. Averaging all symbol permutations of any input distribution gives the uniform distribution. Symmetry leaves mutual information unchanged under each permutation, and concavity means that the averaged, uniform distribution has at least as much mutual information. Thus uniform input achieves the maximum, and $C_q=1-h_q(\eta)$ in units of $q$-ary symbols per use. In bits, the capacity is $(1-h_q(\eta))\log_2q$. In other words, subtract the uncertainty introduced by the channel from the maximum information in one symbol.
 
-<Session05TheoryFigure stage="shannon" number="05-7" en />
+<Session05TheoryFigure stage="shannon" number="05-10" en />
 
 #### 3.4.3 Binary example and comparison of guarantees
 
@@ -291,7 +327,7 @@ A Johnson-type radius for RS is $J=n-\sqrt{n(d-1)}$. Guruswami–Sudan decoding 
 
 For $n=7,d=3$, unique decoding guarantees two errors, while $J=7-\sqrt{14}\approx3.258$ includes a list-decoding radius of three errors. Coding information alone need not identify which candidate was sent. Nor can this radius be substituted directly for FRI soundness error: folding and query analysis are additional requirements.
 
-<Session05EvaluationFigure stage="list" number="05-8" en />
+<Session05EvaluationFigure stage="list" number="05-11" en />
 
 
 ---
@@ -322,7 +358,7 @@ $$E=(X-1)(X-4)=X^2+2X+4,\qquad Q=X^4+4X^3+2X^2+3X+4.$$
 
 At corrupted points both $E$ and $Q$ vanish; elsewhere $r_i=f(x_i)$. Dividing $Q$ by $E$ leaves zero remainder and recovers $f=X^2+2X+1$. Finally re-evaluate and check disagreement with the received word in at most two positions. This uses both field division on coefficients and polynomial division with remainder.
 
-<Session05EvaluationFigure stage="exercise" number="05-9" en />
+<Session05EvaluationFigure stage="exercise" number="05-12" en />
 
 ### 5.2 Complexity and the distinction from FRI testing
 

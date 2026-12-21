@@ -6,6 +6,31 @@ const props = defineProps({
 });
 
 const figureText = {
+  parameters: [
+    ['符号率と相対距離のトレードオフ', 'The tradeoff between code rate and relative distance'],
+    ['長さ n=5，有限体 F₇ のRS符号で比較する', 'Compare RS codes of length n=5 over F₇'],
+    ['次数上限 d=2', 'Degree bound d=2'],
+    ['次数上限 d=4', 'Degree bound d=4'],
+    ['符号語の個数', 'Number of codewords'],
+    ['符号率 R', 'Code rate R'],
+    ['冗長度 n−d', 'Redundancy n−d'],
+    ['最小距離 δ', 'Minimum distance δ'],
+    ['相対最小距離 δ/n', 'Relative minimum distance δ/n'],
+    ['保証できる誤り数 t', 'Guaranteed error count t'],
+    ['棒はすべて0から1までの同じ目盛である．', 'All bars use the same scale from 0 to 1.'],
+  ],
+  errorsErasures: [
+    ['誤りと消失では，復号器が得る情報が違う', 'Errors and erasures give the decoder different information'],
+    ['誤り：値はあるが，どの位置が誤りか分からない', 'Error: a value is present, but its location is unknown'],
+    ['消失：どの位置か分かるが，値が分からない', 'Erasure: the location is known, but its value is missing'],
+    ['送信語 c（正解の比較用，復号器には見えない）', 'Sent word c (shown as ground truth, hidden from the decoder)'],
+    ['受信語 r', 'Received word r'],
+    ['位置 x=1 の値が変わった．復号器には誤り位置を知らせない．', 'The value at x=1 changed. The decoder is not told where the error is.'],
+    ['位置 x=2 が消失した．復号器は欠けた位置を知っている．', 'Position x=2 is erased. The decoder knows which value is missing.'],
+    ['誤り t 個は距離を最大 2t 使い，消失 e 個は最大 e 使う．', 't errors use up to 2t distance; e erasures use up to e.'],
+    ['一意復号を保証する条件', 'Condition for guaranteed unique decoding'],
+    ['δ=4 なら，t=1 と e=1 は 2+1=3<4 なので保証範囲に入る．', 'For δ=4, t=1 and e=1 give 2+1=3<4, within the guarantee.'],
+  ],
   models: [
     ['通信路のモデルと証明系のモデルを区別する', 'Distinguishing a channel model from a proof-system model'],
     ['確率的な通信路', 'Probabilistic channel'],
@@ -67,7 +92,80 @@ const capacityPoint = capacityCoordinate(0.1);
       <strong>{{ text(0) }}</strong>
     </figcaption>
 
-    <template v-if="stage === 'models'">
+    <template v-if="stage === 'parameters'">
+      <p class="s05-parameter-lead">{{ text(1) }}．{{ en ? 'There are 7⁵ possible length-5 words in total.' : '全体の長さ5の語は7⁵個ある．' }}</p>
+      <div class="s05-parameter-grid">
+        <section class="s05-parameter-card">
+          <h4>{{ text(2) }}</h4>
+          <dl>
+            <div><dt>{{ text(4) }}</dt><dd>7² = 49</dd></div>
+            <div><dt>{{ text(5) }}</dt><dd>2/5 = 0.4</dd></div>
+            <div><dt>{{ text(6) }}</dt><dd>3</dd></div>
+            <div><dt>{{ text(7) }}</dt><dd>4</dd></div>
+            <div><dt>{{ text(8) }}</dt><dd>4/5 = 0.8</dd></div>
+            <div><dt>{{ text(9) }}</dt><dd>⌊(4−1)/2⌋ = 1</dd></div>
+          </dl>
+          <div class="s05-parameter-bars">
+            <span>{{ text(5) }}</span><div><i style="width:40%"></i></div>
+            <span>{{ text(8) }}</span><div><i style="width:80%"></i></div>
+          </div>
+        </section>
+        <section class="s05-parameter-card">
+          <h4>{{ text(3) }}</h4>
+          <dl>
+            <div><dt>{{ text(4) }}</dt><dd>7⁴ = 2401</dd></div>
+            <div><dt>{{ text(5) }}</dt><dd>4/5 = 0.8</dd></div>
+            <div><dt>{{ text(6) }}</dt><dd>1</dd></div>
+            <div><dt>{{ text(7) }}</dt><dd>2</dd></div>
+            <div><dt>{{ text(8) }}</dt><dd>2/5 = 0.4</dd></div>
+            <div><dt>{{ text(9) }}</dt><dd>⌊(2−1)/2⌋ = 0</dd></div>
+          </dl>
+          <div class="s05-parameter-bars">
+            <span>{{ text(5) }}</span><div><i style="width:80%"></i></div>
+            <span>{{ text(8) }}</span><div><i style="width:40%"></i></div>
+          </div>
+        </section>
+      </div>
+      <p class="s05-figure-note">{{ text(10) }}</p>
+    </template>
+
+    <template v-else-if="stage === 'errorsErasures'">
+      <p class="s05-parameter-lead">{{ en ? 'An [5,2,4]₇ RS code has minimum distance δ=4. The sent word is shown only as ground truth; the decoder does not see it.' : '[5,2,4]₇ のRS符号であり，最小距離は δ=4 である．送信語は正解を示すために描き，復号器には見えない．' }}</p>
+      <div class="s05-error-erasure-grid">
+        <section class="s05-error-card">
+          <h4>{{ text(1) }}</h4>
+          <div class="s05-word-label">{{ text(3) }}</div>
+          <div class="s05-symbol-row">
+            <span v-for="(symbol, index) in ['1','3','5','0','2']" :key="'ec'+index"><small>x={{ index }}</small><b>{{ symbol }}</b></span>
+          </div>
+          <div class="s05-word-label">{{ text(4) }}</div>
+          <div class="s05-symbol-row">
+            <span v-for="(symbol, index) in ['1','4','5','0','2']" :key="'er'+index" :class="{ 's05-changed-symbol': index === 1 }"><small>x={{ index }}</small><b>{{ symbol }}</b></span>
+          </div>
+          <p>{{ text(5) }}</p>
+        </section>
+        <section class="s05-erasure-card">
+          <h4>{{ text(2) }}</h4>
+          <div class="s05-word-label">{{ text(3) }}</div>
+          <div class="s05-symbol-row">
+            <span v-for="(symbol, index) in ['1','3','5','0','2']" :key="'cc'+index"><small>x={{ index }}</small><b>{{ symbol }}</b></span>
+          </div>
+          <div class="s05-word-label">{{ text(4) }}</div>
+          <div class="s05-symbol-row">
+            <span v-for="(symbol, index) in ['1','3','?','0','2']" :key="'cr'+index" :class="{ 's05-erased-symbol': index === 2 }"><small>x={{ index }}</small><b>{{ symbol }}</b></span>
+          </div>
+          <p>{{ text(6) }}</p>
+        </section>
+      </div>
+      <div class="s05-erasure-rule">
+        <strong>{{ text(8) }}</strong>
+        <b>2t + e &lt; δ</b>
+      </div>
+      <p class="s05-figure-note">{{ text(7) }}</p>
+      <p class="s05-figure-note">{{ text(9) }}</p>
+    </template>
+
+    <template v-else-if="stage === 'models'">
       <div class="s05-model-grid">
       <section class="s05-model-card">
         <h4>{{ text(1) }}</h4>
@@ -164,11 +262,13 @@ const capacityPoint = capacityCoordinate(0.1);
 :global(.dark) .s05-theory-figure{--s05-ink:#eff5fc;--s05-muted:#c9d8e8;--s05-line:#6c829b;--s05-paper:#19283b;--s05-card:#22364d;--s05-accent:#9debd9;--s05-tint:#173e3a}
 .s05-theory-figure figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:16px;font-size:17px;line-height:1.6}.s05-theory-number{color:var(--s05-accent);font:700 15px/1.5 ui-monospace,monospace;white-space:nowrap}
 .s05-model-grid,.s05-shannon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.s05-model-card,.s05-channel-card,.s05-capacity-card{min-width:0;padding:14px;border:1px solid var(--s05-line);border-radius:10px;background:var(--s05-card)}.s05-model-card h4,.s05-channel-card h4,.s05-capacity-card h4{margin:0 0 10px;font-size:15px;line-height:1.45}.s05-flow-node{padding:9px 10px;border:1px solid var(--s05-line);border-radius:8px;background:var(--s05-paper);text-align:center;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.s05-flow-down{text-align:center;color:var(--s05-accent);font-weight:800;line-height:1.4}.s05-model-card p,.s05-channel-card p,.s05-capacity-card p,.s05-figure-note{margin:10px 0 0;color:var(--s05-muted);font-size:13px;line-height:1.65}.s05-adversarial{border-color:var(--s05-accent)}.s05-adversarial .s05-flow-node:first-of-type{background:var(--s05-tint)}
+.s05-parameter-lead{margin:0 0 12px;text-align:center;color:var(--s05-muted);font-size:14px}.s05-parameter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s05-parameter-card{min-width:0;padding:12px;border:1px solid var(--s05-line);border-radius:10px;background:var(--s05-card)}.s05-parameter-card h4{margin:0 0 9px;text-align:center;font-size:15px}.s05-parameter-card dl{margin:0}.s05-parameter-card dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:5px 2px;border-bottom:1px solid var(--s05-line);font-size:13px;line-height:1.45}.s05-parameter-card dt{color:var(--s05-muted)}.s05-parameter-card dd{margin:0;font-weight:700;text-align:right}.s05-parameter-bars{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px 9px;margin-top:11px;font-size:12px}.s05-parameter-bars>div{height:10px;overflow:hidden;border-radius:6px;background:var(--s05-paper)}.s05-parameter-bars i{display:block;height:100%;border-radius:6px;background:var(--s05-accent)}
+.s05-error-erasure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s05-error-card,.s05-erasure-card{min-width:0;padding:12px;border:1px solid var(--s05-line);border-radius:10px;background:var(--s05-card)}.s05-error-card h4,.s05-erasure-card h4{min-height:2.8em;margin:0 0 8px;text-align:center;font-size:14px;line-height:1.4}.s05-word-label{margin:8px 0 4px;color:var(--s05-muted);font-size:12px;text-align:center}.s05-symbol-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.s05-symbol-row>span{display:grid;min-width:0;gap:3px;justify-items:center;padding:5px 2px;border:1px solid var(--s05-line);border-radius:6px;background:var(--s05-paper)}.s05-symbol-row small{font-size:10px;color:var(--s05-muted)}.s05-symbol-row b{font-size:16px}.s05-symbol-row .s05-changed-symbol{border:2px solid var(--s05-accent);background:var(--s05-tint)}.s05-symbol-row .s05-erased-symbol{border:2px dashed var(--s05-accent);background:var(--s05-tint)}.s05-error-card p,.s05-erasure-card p{margin:8px 0 0;color:var(--s05-muted);font-size:12px;line-height:1.55}.s05-erasure-rule{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:9px;background:var(--s05-tint);text-align:center}.s05-erasure-rule b{font-size:18px}
 .s05-probability-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.s05-probability-row section{display:grid;gap:5px;min-width:0;padding:10px;border-radius:9px;background:var(--s05-card);text-align:center}.s05-probability-row b{font-size:13px}.s05-probability-row code{display:block;overflow-wrap:anywhere;color:var(--s05-ink);font-size:13px}.s05-probability-row small{color:var(--s05-muted);font-size:12px;line-height:1.5}
 .s05-hamming-universe{padding:12px;border:2px solid var(--s05-line);border-radius:12px;background:var(--s05-card)}.s05-universe-label{display:block;text-align:center;font-size:14px}.s05-ball-layout{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;max-width:600px;margin:14px auto 4px}.s05-hamming-ball{display:flex;aspect-ratio:1.2/1;max-width:190px;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;border:2px solid var(--s05-accent);border-radius:50%;background:var(--s05-tint);text-align:center}.s05-hamming-ball b{font-size:14px}.s05-center{display:grid;width:30px;height:30px;place-items:center;border-radius:50%;background:var(--s05-accent);color:var(--s05-card);font-weight:800}.s05-hamming-ball small{color:var(--s05-muted);font-size:12px}.s05-distance-label{max-width:120px;color:var(--s05-accent);font-size:13px;font-weight:700;text-align:center}.s05-ball-definition{margin:12px 0;padding:9px 11px;border-left:3px solid var(--s05-accent);background:var(--s05-card);font-size:14px;line-height:1.6;overflow-wrap:anywhere}.s05-count-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:11px;border-radius:9px;background:var(--s05-tint);text-align:center;font-size:13px;line-height:1.5}.s05-count-line span{display:inline-flex;align-items:center;gap:4px}.s05-count-line b{font-size:15px}.s05-figure-note{text-align:center}
 .s05-channel-card table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}.s05-channel-card th,.s05-channel-card td{padding:7px 5px;border:1px solid var(--s05-line)}.s05-channel-card thead th{background:var(--s05-tint)}.s05-chart-y{color:var(--s05-muted);font-size:12px}.s05-capacity-card svg{display:block;width:100%;height:auto}.s05-chart-grid{fill:none;stroke:var(--s05-line);stroke-width:1.3}.s05-capacity-curve{fill:none;stroke:var(--s05-accent);stroke-width:4;stroke-linecap:round}.s05-capacity-point{fill:var(--s05-card);stroke:var(--s05-accent);stroke-width:3}.s05-chart-ticks{display:flex;justify-content:space-between;margin:-3px 4px 0 34px;color:var(--s05-muted);font-size:12px}.s05-chart-x{text-align:center;color:var(--s05-muted);font-size:12px}
 .s05-capacity-card svg{overflow:visible}.s05-y-tick{fill:var(--s05-muted);font:12px ui-sans-serif,system-ui,sans-serif}.s05-capacity-curve{stroke-linejoin:round}
-@media(max-width:620px){.s05-theory-figure{padding:15px 12px}.s05-model-grid,.s05-shannon-grid,.s05-probability-row{grid-template-columns:1fr;gap:10px}.s05-ball-layout{gap:6px}.s05-hamming-ball{aspect-ratio:1/1;max-width:132px;padding:5px}.s05-hamming-ball b{font-size:13px}.s05-hamming-ball small{font-size:11px}.s05-distance-label{font-size:12px}.s05-count-line{gap:5px;padding:9px 6px}.s05-count-line b{font-size:14px}}
+@media(max-width:620px){.s05-theory-figure{padding:15px 12px}.s05-model-grid,.s05-shannon-grid,.s05-probability-row,.s05-parameter-grid,.s05-error-erasure-grid{grid-template-columns:1fr;gap:10px}.s05-error-card h4,.s05-erasure-card h4{min-height:0}.s05-ball-layout{gap:6px}.s05-hamming-ball{aspect-ratio:1/1;max-width:132px;padding:5px}.s05-hamming-ball b{font-size:13px}.s05-hamming-ball small{font-size:11px}.s05-distance-label{font-size:12px}.s05-count-line{gap:5px;padding:9px 6px}.s05-count-line b{font-size:14px}}
 @media(max-width:380px){.s05-ball-layout{grid-template-columns:1fr auto 1fr;gap:3px}.s05-hamming-ball{max-width:105px}.s05-distance-label{max-width:84px;font-size:11px}}
 @media print{.s05-theory-figure{break-inside:avoid}}
 </style>
