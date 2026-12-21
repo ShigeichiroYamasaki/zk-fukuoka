@@ -11,13 +11,14 @@ next:
 <script setup>
 import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 import Session05EvaluationFigure from "../../.vitepress/theme/Session05EvaluationFigure.vue";
+import Session05TheoryFigure from "../../.vitepress/theme/Session05TheoryFigure.vue";
 </script>
 
 # Session 5: Error-correcting codes and the information-theoretic perspective
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 13, 2026
+Last updated: December 21, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 5 in the syllabus](./#session-5) · [Session 5 exercises](../exercises/session-05)
 
@@ -82,25 +83,25 @@ Construct coefficient and evaluation fields in [Session 3: finite fields from ir
 
 ### 2.1 Definition
 
-Consider the encoding that maps every polynomial of degree less than $d$, from $\{f \in \mathbb{F}[X] : \deg f < d\}$, to its vector of values on an evaluation set $D = \{x_1, \dots, x_n\} \subseteq \mathbb{F}$, with $n > d$:
+Session 3, Section 3.4 defined Reed–Solomon (RS) codes as evaluation words of degree-bounded polynomials over a finite field. Here we fix notation for the later discussion. Let the coefficient field be $K=\mathbb F_q$, let $D=(x_1,\ldots,x_n)$ be an ordered list of distinct evaluation points, and let $1\le d<n$.
 
-$$f \mapsto (f(x_1), f(x_2), \dots, f(x_n))$$
+$$\mathcal C=\{(f(x_1),\ldots,f(x_n)):f\in K[X],\ \deg f<d\}\subseteq K^n.$$
 
-This mapping is a Reed–Solomon code. After fixing the polynomial, we evaluate it at more points than are needed to determine it. The extra values are not unrelated data; they come from the same polynomial. That relationship supplies redundancy. Read Session 3’s interpolation now as a representation that protects information.
+This is an RS code. The codeword length is $n$, its dimension is $d$, and each field element is one symbol. A polynomial of degree less than $d$ is determined by $d$ coefficients, but we evaluate it at $n$ points. The extra $n-d$ symbols provide redundancy. Session 3’s interpolation property now serves as a structure for protecting information.
 
 <Session05EvaluationFigure stage="encoding" number="05-2" en />
 
 ### 2.2 Minimum distance
 
-If two messages produce almost identical tables, a few errors may make them indistinguishable. Measure the minimum number of positions at which distinct codewords differ: the **minimum distance**. For the Reed–Solomon code with the preceding degree bound, it is:
+Recall the minimum distance derived for RS codes in Session 3, Section 3.4. Its value is
 
 $$\delta = n - d + 1$$
 
-This follows from the fact established in Session 3: a nonzero polynomial of degree at most $d-1$ has at most $d-1$ roots. Equivalently, two distinct codewords can agree at no more than $d-1$ evaluation points. A larger minimum distance allows more errors to be corrected.
+Two distinct codewords differ by a nonzero polynomial of degree at most $d-1$. By the root bound proved in Session 3, they agree at no more than $d-1$ positions and therefore differ at least $n-d+1$ positions. Session 3 also showed that this lower bound is attained by constructing a polynomial with $d-1$ chosen evaluation points as roots. A larger minimum distance allows more errors to be corrected.
 
 ### 2.3 Error-correcting capability
 
-For minimum distance $\delta$, changing at most $\lfloor(\delta-1)/2\rfloor$ positions around each codeword gives disjoint neighborhoods. This is why unique correction is possible. Reed–Solomon codes attain the Singleton bound for length $n$ and dimension $d$, making them MDS codes. Notice how distance determines the number of correctable errors.
+For minimum distance $\delta$, errors in at most $t$ positions can be uniquely corrected when $2t<\delta$. Thus up to $\lfloor(\delta-1)/2\rfloor$ errors can be corrected. An RS code attains $\delta=n-d+1$, the Singleton bound $\delta\le n-d+1$ for a code of length $n$ and dimension $d$. Codes attaining this bound are called MDS codes.
 
 <div class="captioned-table" id="table-05-1" role="group" aria-labelledby="table-caption-05-1">
 
@@ -118,33 +119,21 @@ RS code over F₇ of degree &lt;2, evaluated at 0–4. With n=5 and d=2, minimum
 
 <StudyDiagram id="05-4" number="05-3" en />
 
-### 2.4 Parameters and distances in equations {#rs-parameters}
+### 2.4 Code rate and relative distance {#rs-parameters}
 
-Let $K=\mathbb F_q$ and $1\le d<n\le q$. Here $d$ is the **number of coefficients, or code dimension**, not the actual degree. Read a message $(a_0,\ldots,a_{d-1})\in K^d$ as $f(X)=\sum_{i=0}^{d-1}a_iX^i$ and evaluate at $n$ ordered, distinct points:
+Session 3, Section 3.4 defined Hamming distance and derived the RS minimum-distance formula. Here we add two quantities needed to compare information-theoretic bounds. There are $q^d$ codewords and $q^n$ possible length-$n$ words. The **code rate** $R$ is the amount of information represented by a codeword divided by its length:
 
-$$\mathcal C=\operatorname{RS}_{K,D,d}=\{(f(x_1),\ldots,f(x_n)):\deg f<d\}\subseteq K^n.$$
+$$R=\frac{\log_q|\mathcal C|}{n}=\frac{d}{n},\qquad \text{redundant symbols}=n-d.$$
 
-Evaluation is linear and, by the root bound with $n\ge d$, injective. Thus $|\mathcal C|=q^d$. The **rate** is $R=\log_q|\mathcal C|/n=d/n$, with $n-d$ redundant symbols. Message and codeword information amounts are $d\log_2q$ and $n\log_2q$ bits respectively; fixed-length implementations may require rounding or other encoding overhead.
-
-For words $u,v\in K^n$, define **Hamming distance** and **relative distance**:
-
-$$d_H(u,v)=|\{i:u_i\ne v_i\}|,\qquad \Delta(u,v)=d_H(u,v)/n.$$
-
-A changed symbol counts as one regardless of how many of its bits change. Our $\delta=n-d+1$ counts positions; relative minimum distance is $\delta/n$.
-
-Distinct $f,g$ differ by a nonzero polynomial of degree at most $d-1$, so they agree at at most $d-1$ evaluation points. Distance is at least $n-d+1$. Equality is attained by comparing zero with $h(X)=\prod_{j=1}^{d-1}(X-x_j)$, whose roots are exactly those $d-1$ domain points. For $d=1$, use the empty product 1. This proves the exact distance, not just a lower bound.
-
-For the Singleton bound, delete any $\delta-1$ coordinates. Distinct codewords remain distinct, leaving length $n-\delta+1$. Hence $q^d\le q^{n-\delta+1}$ and $\delta\le n-d+1$. RS attains this upper bound and is therefore MDS.
+The minimum distance $\delta=n-d+1$ counts differing positions. The **relative minimum distance** $\delta/n$ is the fraction of positions that differ. We use these two quantities to read the Hamming bound and channel capacity below.
 
 ### 2.5 Errors, erasures, and uniqueness
 
-If a received word $r$ is within $t$ errors of two codewords $c,c'$, the triangle inequality gives $d_H(c,c')\le2t$. Thus $2t<\delta$ ensures at most one candidate, yielding $t\le\lfloor(\delta-1)/2\rfloor$.
-
-An **erasure** has a known missing location, unlike an error whose location and value are unknown. Any $d$ surviving RS evaluations allow interpolation, so $n-d$ erasures are recoverable. With $t$ errors and $e$ erasures, the unique-decoding guarantee is
+Substitute the RS distance formula into the error-and-erasure uniqueness condition derived in Session 3, Section 3.4. If $t$ errors have unknown positions and $e$ erasures have known positions, then
 
 $$2t+e<\delta\quad\Longleftrightarrow\quad 2t+e\le n-d.$$
 
-Uniqueness is a mathematical property; finding the answer efficiently is a separate algorithmic question. Section 5 gives a concrete decoding calculation.
+Thus up to $\lfloor(n-d)/2\rfloor$ errors alone, or $n-d$ erasures alone, can be corrected. Uniqueness is a mathematical guarantee; finding the unique answer efficiently is a separate algorithmic question. Section 5 gives a concrete decoding calculation.
 
 
 ---
@@ -161,7 +150,9 @@ The **Shannon model** specifies a probabilistic channel; independent symbol erro
 
 ### 3.2 Why this distinction matters for proof systems
 
-A verifier cannot assume that a prover’s errors are independent random noise. The prover may choose positions and values that are likely to pass inspection. We therefore need worst-case properties, such as distance from codewords. Randomizing the verifier’s queries is different from assuming the errors themselves are random.
+In a channel model, a probability law specifies how errors arise after transmission. Decoding error probability is measured over the random noise generated by the channel. A prover in a proof system is not channel noise. A dishonest prover may deliberately choose data that is likely to pass, taking the public input and checking procedure into account.
+
+The distinction is reflected in what the probability is taken over. For a channel, fix a codeword and measure decoding error over the channel randomness. For a proof system, fix a false statement and measure the acceptance probability over the verifier's randomness against data chosen by a dishonest prover. Soundness requires this probability to remain small even for the prover whose strategy is most likely to pass. In other words, the verifier's query is random, while the invalid data is not assumed to arise from a natural random process.
 
 <div class="captioned-table" id="table-05-2" role="group" aria-labelledby="table-caption-05-2">
 
@@ -174,33 +165,89 @@ A verifier cannot assume that a prover’s errors are independent random noise. 
 
 </div>
 
-Verifier randomness randomizes checks on adversarial data; it does not assume cheating behaves like natural random noise.
+In this course, an evaluation table of a low-degree polynomial is an RS codeword. A dishonest prover may choose a table far from every valid codeword. Hamming distance counts the differing positions without a probability assumption. A proximity test aims to find a far table by querying a small number of positions instead of reading every entry. Distance describes the worst case; the testing protocol's analysis supplies the guarantee from few queries. FRI in Session 6 is a concrete example.
 
 <Session05EvaluationFigure stage="models" number="05-4" en />
 
+Figure 05-4 starts with the same codeword in both panels. The channel model considers one received example produced according to a probability law; the Hamming model considers one error pattern whose positions and values may be chosen. The next figure shows how probability is assigned in a proof system.
+
+<Session05TheoryFigure stage="models" number="05-5" en />
+
+In the left side of Figure 05-5, the transmitted word is fixed and the channel's probabilistic noise is the random variable. On the right, the false statement and dishonest prover are fixed, and the verifier's query is the random variable. The invalid data is chosen to favor the prover, yet the acceptance probability must still be small. This is why worst-case distance and testing properties matter in proof systems.
+
 ### 3.3 Deriving the Hamming bound from ball volume
 
-The number of words obtained by changing at most $t$ symbols of a length-$n$ word is
+#### 3.3.1 Hamming balls and their volume
+
+First define a **Hamming ball**. Given a length-$n$ word $c$, the radius-$t$ Hamming ball consists of words that differ from $c$ in at most $t$ positions:
+
+$$B_t(c)=\{u\in\Sigma^n:d_H(u,c)\le t\}.$$
+
+Here $\Sigma$ is an alphabet of $q$ symbols, and $d_H$ counts the positions at which two words differ. There are $q^n$ words of length $n$. To obtain a word that differs from the center in exactly $i$ positions, choose those positions in $\binom ni$ ways and choose one of the $q-1$ alternative symbols at each. Thus the number of words in the ball, called its volume, is
 
 $$V_q(n,t)=\sum_{i=0}^{t}\binom ni(q-1)^i.$$
 
-Choose $i$ positions and one of $q-1$ different values at each. If $2t<\delta$, the balls around codewords are disjoint and must fit within $q^n$ words:
+#### 3.3.2 Disjoint balls and the Hamming bound
 
-$$|\mathcal C|V_q(n,t)\le q^n,\qquad R\le1-\frac1n\log_q V_q(n,t).$$
+Now consider radius-$t$ balls around codewords of a code with minimum distance $\delta$. Under unique decoding, each received word must identify a single transmitted codeword. If a word $u$ lay in balls around two distinct codewords $c_1,c_2$, it would not identify one of them. The triangle inequality would give
 
-This is a necessary bound, not an achievability guarantee. For a $[7,3,5]_7$ RS code, $t=2$ gives $V_7(7,2)=1+7\cdot6+21\cdot36=799$ and $7^3\cdot799=274057\le7^7=823543$. Attaining Singleton does not imply attaining Hamming with equality.
+$$d_H(c_1,c_2)\le d_H(c_1,u)+d_H(u,c_2)\le 2t.$$
+
+But distinct codewords are at distance at least $\delta$. Therefore, if $2t<\delta$, these balls cannot overlap.
+
+There are $|\mathcal C|$ codewords, and each ball contains $V_q(n,t)$ words. Since the balls are disjoint and all fit among the $q^n$ possible words of length $n$,
+
+$$|\mathcal C|V_q(n,t)\le q^n.$$
+
+Take base-$q$ logarithms of both sides and divide by $n$. Using the code rate $R=\frac1n\log_q|\mathcal C|$ gives
+
+$$R\le1-\frac1n\log_q V_q(n,t).$$
+
+This is the **Hamming bound**, also called the **sphere-packing bound**. It is a necessary condition for a code that uniquely corrects every error pattern up to that radius. The inequality alone does not prove that such a code exists or give an efficient decoding algorithm.
+
+<Session05TheoryFigure stage="hamming" number="05-6" en />
+
+For a concrete example, consider a $[7,3,5]_7$ RS code. It has length $7$, $7^3$ codewords, and minimum distance $5$. The largest integer $t$ satisfying $2t<5$ is $t=2$, so radius-2 balls do not overlap. The volume of one ball is
+
+$$V_7(7,2)=1+\binom71 6+\binom72 6^2=1+42+756=799.$$
+
+All codeword balls together contain $7^3\cdot799=274057$ words, no more than the $7^7=823543$ possible words. This checks that the example obeys the Hamming bound; it does not show that the bound is attained. An MDS code can attain the Singleton bound without attaining the Hamming bound with equality.
 
 ### 3.4 Reading Shannon capacity through entropy
 
-Specify the channel: a memoryless **$q$-ary symmetric channel** preserves its input with probability $1-\eta$ and otherwise selects uniformly from the other $q-1$ symbols. For $0\le\eta\le1-1/q$, capacity in $q$-ary symbols per channel use is
+#### 3.4.1 Entropy and the channel
 
-$$C_q=1-h_q(\eta),\qquad h_q(\eta)=\eta\log_q(q-1)-\eta\log_q\eta-(1-\eta)\log_q(1-\eta),$$
+Let $X$ be the input random variable and $Y$ the output after one use of a channel. **Entropy** measures the uncertainty of a random variable. The base-$q$ entropy
 
-with $0\log0=0$. In bits it is $(1-h_q(\eta))\log_2q$: intuitively, one symbol's information minus uncertainty introduced by noise.
+$$H_q(X)=-\sum_x\Pr[X=x]\log_q\Pr[X=x]$$
 
-For the binary symmetric channel, $h_2(\eta)=-\eta\log_2\eta-(1-\eta)\log_2(1-\eta)$. At $\eta=0.1$, capacity is approximately 0.531 bits per use. Below capacity, codes exist with decoding error tending to zero as blocklength grows. This does not promise zero error at finite length, automatic capacity achievement by RS, or an efficient decoder.
+is $1$ when one of $q$ symbols is chosen uniformly. Its unit is a $q$-ary symbol. A term with probability zero is defined as $0\log_q0=0$.
 
-Entropy also appears in Hamming: for fixed $q$ and $t/n\to\tau$ with $0<\tau<1-1/q$, $\frac1n\log_qV_q(n,t)\to h_q(\tau)$. But Hamming bounds correction of **every error pattern of weight at most $t$**, whereas Shannon measures error under a **specified probabilistic channel**. Similar formulas describe different guarantees.
+Consider a **$q$-ary symmetric channel**. It outputs the input with probability $1-\eta$, and with probability $\eta$ chooses uniformly among the other $q-1$ symbols. Here, errors in different uses are independent, given the inputs, so the channel has no memory. The conditional probabilities define the channel model, and $\eta$ is the probability that one use outputs a symbol different from its input. We use $0\le\eta\le1-1/q$.
+
+#### 3.4.2 Deriving capacity from mutual information
+
+The mutual information $I_q(X;Y)=H_q(Y)-H_q(Y\mid X)$ measures how much knowing the input reduces uncertainty about the output. **Channel capacity** is the maximum mutual information over input distributions:
+
+$$C_q=\max_{P_X}I_q(X;Y).$$
+
+We can find this maximum from entropy. If $X$ is uniform over the $q$ symbols, symmetry makes $Y$ uniform as well, so $H_q(Y)=1$. Given $X$, the output stays the same with probability $1-\eta$, and each other symbol occurs with probability $\eta/(q-1)$. Conditional entropy $H_q(Y\mid X)$ is the remaining uncertainty about $Y$ after the input is known, averaged over the input distribution. For this channel,
+
+$$H_q(Y\mid X)=-(1-\eta)\log_q(1-\eta)-\eta\log_q\frac{\eta}{q-1}.$$
+
+Set
+
+$$h_q(\eta)=\eta\log_q(q-1)-\eta\log_q\eta-(1-\eta)\log_q(1-\eta).$$
+
+In this channel, relabeling the input symbols relabels the transition probabilities in the same way. Averaging all symbol permutations of any input distribution gives the uniform distribution. Symmetry leaves mutual information unchanged under each permutation, and concavity means that the averaged, uniform distribution has at least as much mutual information. Thus uniform input achieves the maximum, and $C_q=1-h_q(\eta)$ in units of $q$-ary symbols per use. In bits, the capacity is $(1-h_q(\eta))\log_2q$. In other words, subtract the uncertainty introduced by the channel from the maximum information in one symbol.
+
+<Session05TheoryFigure stage="shannon" number="05-7" en />
+
+#### 3.4.3 Binary example and comparison of guarantees
+
+For the binary symmetric channel, $q=2$ and $h_2(\eta)=-\eta\log_2\eta-(1-\eta)\log_2(1-\eta)$. At $\eta=0.1$, $h_2(0.1)\approx0.469$, so capacity is approximately $1-0.469=0.531$ bits per channel use. Shannon's coding theorem says that as blocklength grows, codes exist below capacity whose decoding error probability can be made arbitrarily small. Conversely, above capacity, the decoding error cannot tend to zero. The theorem does not promise zero error at finite length, automatic capacity achievement by RS, or an efficient decoder.
+
+Entropy also appears in the Hamming bound. For fixed $q$ and $t/n\to\tau$ with $0<\tau<1-1/q$, the exponential growth of ball volume satisfies $\frac1n\log_qV_q(n,t)\to h_q(\tau)$. This is a combinatorial count of words within relative radius $\tau$. By contrast, $h_q(\eta)$ in Shannon capacity measures uncertainty under a channel with error probability $\eta$. Although the formulas look alike, the Hamming bound is necessary for correcting **every error pattern of weight at most $t$**, while Shannon capacity describes rates at which errors can be made small for a **specified probabilistic channel**.
 
 
 ---
@@ -244,7 +291,7 @@ A Johnson-type radius for RS is $J=n-\sqrt{n(d-1)}$. Guruswami–Sudan decoding 
 
 For $n=7,d=3$, unique decoding guarantees two errors, while $J=7-\sqrt{14}\approx3.258$ includes a list-decoding radius of three errors. Coding information alone need not identify which candidate was sent. Nor can this radius be substituted directly for FRI soundness error: folding and query analysis are additional requirements.
 
-<Session05EvaluationFigure stage="list" number="05-5" en />
+<Session05EvaluationFigure stage="list" number="05-8" en />
 
 
 ---
@@ -275,7 +322,7 @@ $$E=(X-1)(X-4)=X^2+2X+4,\qquad Q=X^4+4X^3+2X^2+3X+4.$$
 
 At corrupted points both $E$ and $Q$ vanish; elsewhere $r_i=f(x_i)$. Dividing $Q$ by $E$ leaves zero remainder and recovers $f=X^2+2X+1$. Finally re-evaluate and check disagreement with the received word in at most two positions. This uses both field division on coefficients and polynomial division with remainder.
 
-<Session05EvaluationFigure stage="exercise" number="05-6" en />
+<Session05EvaluationFigure stage="exercise" number="05-9" en />
 
 ### 5.2 Complexity and the distinction from FRI testing
 
