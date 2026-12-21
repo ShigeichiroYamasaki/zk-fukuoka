@@ -260,11 +260,21 @@ Reed–Solomon (RS) codes evaluate a degree-bounded polynomial over a finite fie
 
 Evaluate $f(X)=X^2+1$ over $\mathbb F_7$ at $D=(0,1,2,3,4)$. The resulting sequence is $(1,2,5,3,3)$. This polynomial has three coefficients, while five evaluation values are sent, adding redundancy to the original data. A **position** is a coordinate or slot in the sequence where a symbol (a finite-field element) is stored; it is not the symbol itself. The evaluation point $x=2$ corresponds to the third coordinate, whose symbol is $f(2)=5$. In the left panel, that symbol has changed to 1, but the receiver is not told which coordinate changed. Comparing the received sequence with evaluations of degree-at-most-2 polynomials uniquely identifies the original sequence in this example. In the right panel, the second and fourth coordinates, corresponding to $x=1$ and $x=3$, are blank. Since their positions are known, interpolate a degree-at-most-2 polynomial from the three remaining evaluations to recover the missing symbols $f(1)=2$ and $f(3)=3$.
 
-This codeword has 5 coordinates, so its length is $n=5$. The polynomial has degree at most 2, or degree less than $k=3$. The distance between two codewords is the number of coordinates where their values differ. This is the Hamming distance; the smallest such distance among distinct codewords is the minimum distance $d$. The lower table in Figure 03-7 counts this distance in one example.
+Now define distance for codes in general, independently of Reed–Solomon codes. An **alphabet** is the set from which symbols are drawn. A **code** is a set of symbol sequences of the same length $n$ over a common alphabet, and each sequence in it is a **codeword**. The number of positions where two codewords $u$ and $v$ contain different symbols is their **Hamming distance**:
+
+$$d_H(u,v)=|\{i\in\{1,\ldots,n\}\mid u_i\ne v_i\}|.$$
+
+If a code $C$ contains at least two codewords, its **minimum distance** is the smallest Hamming distance among all pairs of distinct codewords:
+
+$$d(C)=\min_{u,v\in C,\ u\ne v}d_H(u,v).$$
+
+The lower part of Figure 03-7 illustrates these definitions with abstract symbol sequences, separately from the finite-field polynomial example.
 
 <StudyDiagram id="03-12" number="03-7" :en="true" />
 
-Now define the terms precisely. One element of the finite field is a **symbol**. An **error** is a symbol changed at a position that is not known in advance; an **erasure** is a missing value whose position is known.
+The codewords $c_1,c_2,c_3$ in the lower section are length-5 sequences over the alphabet $\{a,b,c\}$. Codewords $c_1$ and $c_2$ differ at positions 2 and 5, so their Hamming distance is 2. The three pairwise distances are 2, 3, and 3. Each edge in the graph represents a codeword pair and is labelled by its Hamming distance. The smallest edge label, 2, is the minimum distance of this code. This abstract code illustrates the general concept and is separate from the RS evaluation example.
+
+In an RS code, each finite-field element is one **symbol**. An **error** is a symbol changed at a position that is not known in advance; an **erasure** is a missing value whose position is known.
 
 For the general definition, let $\mathbb F_q$ be a finite field with $q$ elements, and let $D=(a_1,\ldots,a_n)$ be $n$ distinct evaluation points. For $1\le k\le n\le q$, define the evaluation sequence of a polynomial $f$ of degree less than $k$ by
 
@@ -280,11 +290,11 @@ $$
 
 The elements of this RS code are the **codewords**. Each codeword contains $n$ symbols, so $n$ is the code's **length**. The set from which symbols are drawn, here $\mathbb F_q$, is the **alphabet**. A polynomial of degree less than $k$ has $k$ coefficients. Evaluations at $n\ge k$ distinct points determine it uniquely: otherwise the difference of two such polynomials would have degree at most $k-1$ and at least $k$ roots. Thus the codewords form a $k$-dimensional vector space over $\mathbb F_q$; $k$ is the code's **dimension**.
 
-RS code parameters are written $[n,k,d]_q$. The distance between two codewords is the number of coordinates where their values differ; this is the **Hamming distance**. The **minimum distance** $d$ is the smallest Hamming distance among all pairs of distinct codewords. In $[n,k,d]_q$, $n$ is the length, $k$ the dimension, and $\mathbb F_q$ the alphabet. For an RS code,
+RS code parameters are written $[n,k,d]_q$. Here $n$ is the length, $k$ is the dimension, $d$ is the minimum distance defined above, and $\mathbb F_q$ is the alphabet. For an RS code,
 
 $$d=n-k+1.$$
 
-The lower part of Figure 03-7 shows the evaluation sequences of $f(X)=X^2+1$ and $g(X)=f(X)+X(X-1)$. They agree at the two positions for $x=0,1$ and differ at the other three. The bound beneath the table shows the general rule: at most $k-1$ agreeing positions means at least $n-k+1$ differing positions. Here $n=5$ and $k=3$, so the lower bound is $5-3+1=3$. Since these two sequences differ in exactly three positions, this pair attains the bound.
+This formula says that evaluating two distinct polynomials of degree less than $k$ at $n$ distinct points produces sequences that differ in at least $n-k+1$ positions.
 
 More generally, distinct codewords are evaluations of distinct polynomials of degree at most $k-1$. Their difference is nonzero, so by the root-count theorem it can vanish at no more than $k-1$ evaluation points. These roots are exactly the positions where the two sequences agree. Out of $n$ positions, they must therefore differ in at least $n-(k-1)=n-k+1$ positions. Conversely, choose $k-1$ points from $D$ and form a degree-$(k-1)$ polynomial having exactly those roots. Its evaluation vector is nonzero at exactly $n-k+1$ positions, so the lower bound is attained and the minimum distance is exactly $d=n-k+1$.
 

@@ -311,16 +311,16 @@ export const diagrams = {
     "section": "3.4",
     "type": "rs-correction",
     "title": [
-      "Reed–Solomon符号：訂正例と最小距離",
-      "Reed–Solomon codes: correction examples and minimum distance"
+      "RS符号の訂正例と，一般の符号語の距離",
+      "An RS correction example and distances between general codewords"
     ],
     "lead": [
-      "上の二図は値の復元を示す．下段では二つの次数2以下の多項式の評価列を位置ごとに比べる．表の下には，一致位置の上限 k−1 から，相違位置の下限 n−k+1=d が導かれる一般則を示す．",
-      "The upper graphs show value recovery. The lower table compares two evaluation sequences from degree-at-most-2 polynomials. The bound beneath it shows the general rule: at most k−1 agreements imply at least n−k+1=d differences."
+      "上の二図はRS符号で値を訂正・復元する例である．下段はRS符号に限らない一般の符号を使い，ハミング距離を数えて最小距離を選ぶ方法を示す．",
+      "The upper panels show correction and recovery with an RS code. The lower section uses a general code, not an RS-specific example, to show how Hamming distances are counted and how the minimum distance is selected."
     ],
       "alt": [
-        "上段は一つの値が変わった受信列を元の評価列と比べ，下段は位置が分かる二つの欠落値を残りの評価値から補間して復元する．下の表は二つの符号語が二位置で一致し，三位置で異なる例を示す．さらに，一致位置は高々k−1，相違位置は少なくともn−k+1となる一般的な距離の下限を示す．",
-        "The upper panels compare a received sequence with one changed value to the original and recover two missing values at known positions by interpolation. The lower table shows two codewords that agree at two coordinates and differ at three. A bound below the table summarizes the general rule: at most k−1 agreements imply at least n−k+1 differences."
+        "上段は有限体上のRS符号を用いて誤りを訂正し，消失値を補間で復元する例である．下段は記号列c1,c2,c3からなる一般の符号について，位置ごとに異なる記号の数を数え，三組の距離2,3,3の最小値が最小距離2になることを示す．",
+        "The upper panels show an RS code over a finite field correcting an error and recovering erased values by interpolation. The lower section uses a general code with codewords c1, c2, and c3. It counts symbol mismatches by position and shows that the minimum of the three pairwise distances 2, 3, and 3 is the minimum distance 2."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
@@ -368,33 +368,46 @@ export const diagrams = {
         ]
       }
     ],
-    "distance": {
-      "title": ["二つの評価列で最小距離を数える", "Count the distance between two evaluation sequences"],
+    "generalDistance": {
+      "title": ["一般の符号で見るハミング距離と最小距離", "Hamming distance and minimum distance in a general code"],
       "intro": [
-        "g(X)=f(X)+X(X−1) も次数2以下である．差 f(x)−g(x) が0の位置では列が一致し，0でない位置では異なる．",
-        "g(X)=f(X)+X(X−1) also has degree at most 2. The sequences agree where f(x)−g(x)=0 and differ where it is nonzero."
+        "符号語は，同じ長さの記号列である．表の各列が一つの位置を表し，記号が異なる位置を数えると二符号語間のハミング距離になる．",
+        "Codewords are symbol sequences of the same length. Each table column is one position. Counting the positions with different symbols gives the Hamming distance between two codewords."
       ],
-      "positionLabel": ["評価点／位置", "Evaluation point / position"],
-      "coordinates": [0, 1, 2, 3, 4],
-      "rows": [
-        { "label": ["f(X)=X²+1", "f(X)=X²+1"], "values": [1, 2, 5, 3, 3] },
-        { "label": ["g(X)=f(X)+X(X−1)", "g(X)=f(X)+X(X−1)"], "values": [1, 2, 0, 2, 1] },
-        { "label": ["差 f(x)−g(x) mod 7", "Difference f(x)−g(x) mod 7"], "values": [0, 0, 5, 1, 2] }
+      "positionLabel": ["位置", "Position"],
+      "positions": ["1", "2", "3", "4", "5"],
+      "codewords": [
+        { "label": ["符号語 c₁", "Codeword c₁"], "values": ["a", "a", "b", "c", "b"], "isCompared": true },
+        { "label": ["符号語 c₂", "Codeword c₂"], "values": ["a", "c", "b", "c", "a"], "isCompared": true },
+        { "label": ["符号語 c₃", "Codeword c₃"], "values": ["b", "c", "a", "c", "b"], "isCompared": false }
       ],
-      "differences": [false, false, true, true, true],
-      "comparisonLabel": ["列どうしの比較", "Compare the sequences"],
-      "equalLabel": ["一致", "same"],
-      "differentLabel": ["相違", "different"],
-      "agreementBoundLabel": ["一致できる位置数", "Maximum agreeing positions"],
-      "differenceBoundLabel": ["異なる位置数", "Minimum differing positions"],
+      "mismatchPositions": [2, 5],
+      "mismatchNote": [
+        "色の付いた欄は c₁ と c₂ の相違位置である．二つの記号列は位置2と5で異なるため，ハミング距離(c₁,c₂)=2 である．",
+        "The shaded cells mark where c₁ and c₂ differ. They differ at positions 2 and 5, so the Hamming distance between them is 2."
+      ],
+      "nodes": [
+        { "label": "c₁", "x": 85, "y": 150 },
+        { "label": "c₂", "x": 315, "y": 150 },
+        { "label": "c₃", "x": 200, "y": 45 }
+      ],
+      "pairs": [
+        { "key": "c1-c2", "from": 0, "to": 1, "label": "Hamming(c₁,c₂)=2", "labelX": 200, "labelY": 203, "labelWidth": 142, "shortest": true },
+        { "key": "c1-c3", "from": 0, "to": 2, "label": "Hamming(c₁,c₃)=3", "labelX": 92, "labelY": 94, "labelWidth": 142, "shortest": false },
+        { "key": "c2-c3", "from": 1, "to": 2, "label": "Hamming(c₂,c₃)=3", "labelX": 308, "labelY": 94, "labelWidth": 142, "shortest": false }
+      ],
+      "graphAlt": [
+        "三つの符号語を頂点とし，辺にハミング距離を記したグラフ．距離は2，3，3で，最小の辺の値2が最小距離である．",
+        "A graph with three codeword vertices and edges labelled by Hamming distance. The edge distances are 2, 3, and 3, so the minimum edge value, 2, is the minimum distance."
+      ],
       "result": [
-        "この例では一致は2位置，相違は3位置であり，距離は3である．一般式もn=5，k=3からd=n−k+1=3を与えるため，この二符号語が下限を達成している．",
-        "In this example, the codewords agree at two positions and differ at three, so their distance is 3. With n=5 and k=3, the general formula gives d=n−k+1=3, so this pair attains the lower bound."
+        "符号全体 C={c₁,c₂,c₃} では，異なる符号語の組の距離は2,3,3である．その最小値がこの符号の最小距離であり，d(C)=2 となる．",
+        "For the code C={c₁,c₂,c₃}, the pairwise distances are 2, 3, and 3. The smallest of these is the code's minimum distance, so d(C)=2."
       ]
     },
     "note": [
-      "上部のグラフは，横軸が評価点，縦軸が F₇ の元の代表値（0〜6）である．有限体の値は離散的なので点を線で結ばない．下段の色分けは，一致する二成分と異なる三成分を区別する．",
-      "In the upper graphs, the horizontal axis is the evaluation point and the vertical axis shows representatives 0–6 of F₇. These values are discrete, so the points are not joined. In the lower table, shading distinguishes the two matching coordinates from the three differing ones."
+      "上部のグラフは，横軸が評価点，縦軸が F₇ の元の代表値（0〜6）である．有限体の値は離散的なので点を線で結ばない．下段の記号列は抽象的なアルファベットの例であり，最下段の頂点グラフでは辺のラベルが符号語間のハミング距離を表す．",
+      "In the upper graphs, the horizontal axis is the evaluation point and the vertical axis shows representatives 0–6 of F₇. These values are discrete, so the points are not joined. The lower symbol sequences use an abstract alphabet. In the bottom graph, each edge label is the Hamming distance between its codeword vertices."
     ]
   },
   "03-3": {
