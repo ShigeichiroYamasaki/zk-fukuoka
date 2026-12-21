@@ -19,7 +19,7 @@ import GraphIsoExample from "../../.vitepress/theme/GraphIsoExample.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 15, 2026
+Last updated: December 21, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 2 in the syllabus](./#session-2) · [Session 2 exercises](../exercises/session-02)
 
@@ -253,9 +253,9 @@ If $G_0,G_1$ are isomorphic, the prover uses secret $\pi$ to answer either chall
 
 The simulator in Figure 02-1 generates the record without witness $\pi$. When $G_0,G_1$ are isomorphic, its record has the same probability distribution as a real interaction. Thus, this example is perfect zero-knowledge for an honest verifier. A verifier that deviates from the prescribed procedure requires a separate argument.
 
-### 2.4 Checking the definition with the Schnorr identification protocol
+### 2.4 Checking the definition with the Schnorr authentication protocol
 
-Use the **Schnorr identification protocol**, studied in detail in Section 4.1, to compare a real view with a simulator's view. Public information consists of a generator $g$ of a cyclic group $G$ of order $q$ and a public value $x=g^w$. Only the prover knows the secret exponent $w$. The witness is an exponent satisfying the relation $x=g^w$.
+Use the **Schnorr authentication protocol**, studied in detail in Section 4.1, to compare a real view with a simulator's view. Public information consists of a generator $g$ of a cyclic group $G$ of order $q$ and a public value $x=g^w$. Only the prover knows the secret exponent $w$. The witness is an exponent satisfying the relation $x=g^w$.
 
 Figure 02-2 shows the message order. The prover samples uniform randomness $r\in\mathbb{Z}_q$ and sends the commitment $t=g^r$. The verifier then sends a uniform challenge $c\in\mathbb{Z}_q$. The prover returns $s=r+cw\pmod q$, and the verifier accepts exactly when
 

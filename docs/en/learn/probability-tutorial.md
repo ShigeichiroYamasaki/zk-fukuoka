@@ -6,7 +6,7 @@ import ProbabilityProtocolComparison from "../../.vitepress/theme/ProbabilityPro
 
 Author: Shigeichiro Yamasaki  
 Created: September 29, 2026  
-Last updated: December 14, 2026
+Last updated: December 21, 2026
 
 Understanding a zero-knowledge proof (a way to check a statement without revealing the secret information behind it) requires specifying what is random, what information each party sees, and when each random choice is made. This page begins with events and random variables, then develops probability distributions, conditional probability, independence, the order of random choices in protocols, expectation, and probability inequalities. It explains how a procedure that tries to tell two probability distributions apart (a distinguisher) is evaluated by comparing its output probabilities, both theoretically and through sample experiments. This leads to comparing the verifier’s record of a real interaction with a record generated without the secret information. The final sections apply these ideas to randomized checks and to limiting the chance that a false statement is accepted.
 
@@ -459,7 +459,15 @@ A **probabilistic polynomial-time algorithm** may use random bits and has runnin
 
 #### Negligible function
 
-A **negligible function** is a function that, for every positive polynomial $p(n)$, is smaller than $1/p(n)$ for all sufficiently large $n$. Equivalently, as $n$ grows, it approaches zero faster than the reciprocal of every polynomial.
+A **negligible function** is a nonnegative function that approaches zero faster than every inverse polynomial. More precisely, a function $\varepsilon:\mathbb{N}\to\mathbb{R}_{\ge 0}$ is negligible exactly when
+
+$$
+\forall c>0,\ \exists N_c\in\mathbb{N},\ \forall n\ge N_c:\quad 0\le\varepsilon(n)<\frac{1}{n^c}.
+$$
+
+This is equivalent to requiring that, for every positive polynomial $p(n)$, we have $\varepsilon(n)<1/p(n)$ for all sufficiently large $n$. Cryptography texts sometimes write $\operatorname{negl}(n)$ for the value of a function satisfying this condition. The notation does not name one particular function. Different occurrences may stand for different negligible functions.
+
+For example, $2^{-n}$ is negligible. In contrast, $1/n^2$ is not negligible because for $c=3$ the inequality $1/n^2<1/n^3$ never holds, however large $n$ becomes.
 
 ##### Closure properties of negligible functions
 
