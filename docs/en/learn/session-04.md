@@ -428,7 +428,27 @@ These approaches share the idea of rewriting an acceptance condition as a finite
 
 ### 3.1 Matrix representation
 
-Write the standard R1CS form introduced in Session 3 using matrices. Collect intermediate values as variables. Let $\mathbf{z}=(1,x_1,\dots,x_n,w_1,\dots,w_m)$ include the constant one, [public inputs and witness](./terms/np-relations). Use three matrices $(A,B,C)$ to impose the following condition.
+Write the standard R1CS form introduced in Session 3 using matrices. Collect intermediate values as variables. Let $\mathbf{z}=(1,x_1,\dots,x_n,w_1,\dots,w_m)^T$ include the constant one, [public inputs and witness](./terms/np-relations). Represent the constraints on this vector with three matrices $(A,B,C)$. Here, $A$ records coefficients for the left linear combination, $B$ for the right linear combination, and $C$ for the linear combination on the right-hand side. For example, with variable order $\mathbf z=(1,x,t)^T$, the multiplication constraint $x\cdot x=t$ gives
+
+$$A=\begin{bmatrix}0&1&0\end{bmatrix},\qquad B=\begin{bmatrix}0&1&0\end{bmatrix},\qquad C=\begin{bmatrix}0&0&1\end{bmatrix}.$$
+
+Multiplying each row by $\mathbf z$ gives $x,x,t$, respectively, so these three matrices encode $x\cdot x=t$.
+
+Repeat this process for every constraint, keeping the columns in the same order as the variables in $\mathbf z$. Use zero for variables absent from an expression, and put a constant term in the first column, whose coordinate is fixed to one. Thus, **each column corresponds to a variable position, and each row corresponds to a constraint. The matrices contain expression coefficients, rather than the assigned variable values.**
+
+For example, with $\mathbf z=(1,x_1,w_1,w_2)^T$, consider
+
+$$(x_1+2w_1)\,w_2=3+w_1.$$
+
+The corresponding rows are:
+
+| Matrix | Expression represented by this row | Coefficients in column order $(1,x_1,w_1,w_2)$ |
+| --- | --- | --- |
+| $A$ | $x_1+2w_1$ | $(0,1,2,0)$ |
+| $B$ | $w_2$ | $(0,0,0,1)$ |
+| $C$ | $3+w_1$ | $(3,0,1,0)$ |
+
+Multiplying these rows by $\mathbf z$ gives $x_1+2w_1$, $w_2$, and $3+w_1$, respectively. For a single constraint, these rows are the complete $1\times4$ matrices $A,B,C$. For additional constraints, append their coefficient rows to the respective matrices while keeping the same column order. Interpret all coefficients as elements of the chosen finite field. The three matrices constructed this way combine all constraints into one equation:
 
 $$(A \mathbf{z}) \circ (B \mathbf{z}) = (C \mathbf{z}).$$
 
