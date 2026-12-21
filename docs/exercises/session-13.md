@@ -1,5 +1,7 @@
 # 第13回の演習：STARKの透明性と実行トレース
 
+更新日：2026年12月21日
+
 [第13回：STARK](../learn/session-13) · [演習トップ](./)
 
 STARKのトレース制約と，透明性・証明サイズの設計上の交換条件を確認する．演習で動かす計算例は，Ruby 4.0系（4.0.x）向けに用意したサイト内のコードを基本にする．
@@ -48,5 +50,5 @@ ruby docs/public/examples/fri_folding.rb
 ruby docs/public/examples/stark_anatomy_ruby/demo.rb
 ```
 
-コードは，有限体演算，Lagrange補間，Merkle木の認証経路，FRIのチャレンジ導出・フォールディング・問い合わせ・最終多項式の次数確認を順に示す．実行トレースの遷移制約と境界制約はデモ内で直接確認する．**このFRI証明はトレースやAIR制約に結び付いていないため，完全なSTARK証明ではなく，ゼロ知識性も実現しない．**小さな体と問い合わせ数1は学習用であり，安全性を持たない．各ファイルの読み方と適用範囲は[サンプルのREADME](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/docs/public/examples/stark_anatomy_ruby/README.md)を参照する．
+コードは，有限体演算，Lagrange補間，Merkle木の認証経路，FRIのチャレンジ導出・フォールディング・問い合わせ・最終多項式の次数確認を順に示す．実行トレースの遷移制約と境界制約はデモ内で直接確認する．<strong>このFRI証明はトレースやAIR制約に結び付いていないため，完全なSTARK証明ではなく，ゼロ知識性も実現しない．</strong>小さな体と問い合わせ数1は学習用であり，安全性を持たない．各ファイルの読み方と適用範囲は[サンプルのREADME](https://github.com/ShigeichiroYamasaki/zk-fukuoka/blob/main/docs/public/examples/stark_anatomy_ruby/README.md)を参照する．
 

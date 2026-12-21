@@ -1,6 +1,7 @@
 # ADR-0008 · Concise, Definition-First Prose in Lesson Materials
 
 - Date: 2026-12-12
+- Last updated: 2026-12-21
 - Status: proposed and reflected on the site; community ratification pending
 
 ## Context
@@ -17,13 +18,15 @@ Do not leave logical relations between sentences and paragraphs for readers to i
 
 Explanations in figures and tables should use terms consistently with the prose. Japanese and English versions need not use matching sentence structures, but they must preserve the same definitions, properties, purposes, and logical relationships.
 
+Use emphasis syntax that the site renderer parses correctly. If `**...**` remains visible next to Japanese text, use `<strong>...</strong>` instead. Keep mathematics outside HTML tags so the site's math syntax remains active. After editing, inspect the rendered page and confirm that emphasis delimiters do not appear as text.
+
 ## Alternatives
 
 Term explanations could live only in a glossary. This would shorten lesson pages, but readers would have to navigate away. Define terms in the lesson at first use as well.
 
 ## Consequences
 
-The order of definition and explanation, as well as the logical relations between sentences and paragraphs, becomes clearer. Editors should review first uses of terms, sentence length, connective choices, and correspondence with figures and tables.
+The order of definition and explanation, as well as the logical relations between sentences and paragraphs, becomes clearer. Editors should review first uses of terms, sentence length, connective choices, correspondence with figures and tables, and rendered emphasis.
 
 ## Review conditions
 

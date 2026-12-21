@@ -315,12 +315,12 @@ export const diagrams = {
       "Reed–Solomon codes: correction examples and minimum distance"
     ],
     "lead": [
-      "上の二図は値の復元を示す．下段では二つの次数2以下の多項式の評価列を位置ごとに比べ，異なる成分数を数える．",
-      "The upper graphs show value recovery. The lower table compares two evaluation sequences from degree-at-most-2 polynomials and counts their differing coordinates."
+      "上の二図は値の復元を示す．下段では二つの次数2以下の多項式の評価列を位置ごとに比べる．表の下には，一致位置の上限 k−1 から，相違位置の下限 n−k+1=d が導かれる一般則を示す．",
+      "The upper graphs show value recovery. The lower table compares two evaluation sequences from degree-at-most-2 polynomials. The bound beneath it shows the general rule: at most k−1 agreements imply at least n−k+1=d differences."
     ],
       "alt": [
-        "上段は一つの値が変わった受信列を元の評価列と比べ，下段は位置が分かる二つの欠落値を残りの評価値から補間して復元する．下の表は f(X)=X²+1 と g(X)=f(X)+X(X−1) を F₇ 上で評価し，x=0,1 の二か所で一致，残る三か所で相違することを示す．",
-        "The upper panel compares a received sequence with one changed value to the original evaluation sequence. The lower panel recovers two missing values at known positions by interpolation. The table evaluates f(X)=X²+1 and g(X)=f(X)+X(X−1) over F₇: they agree at x=0,1 and differ at the other three points."
+        "上段は一つの値が変わった受信列を元の評価列と比べ，下段は位置が分かる二つの欠落値を残りの評価値から補間して復元する．下の表は二つの符号語が二位置で一致し，三位置で異なる例を示す．さらに，一致位置は高々k−1，相違位置は少なくともn−k+1となる一般的な距離の下限を示す．",
+        "The upper panels compare a received sequence with one changed value to the original and recover two missing values at known positions by interpolation. The lower table shows two codewords that agree at two coordinates and differ at three. A bound below the table summarizes the general rule: at most k−1 agreements imply at least n−k+1 differences."
     ],
     "xAxis": ["評価点 x ∈ F₇", "Evaluation point x ∈ F₇"],
     "panels": [
@@ -385,9 +385,11 @@ export const diagrams = {
       "comparisonLabel": ["列どうしの比較", "Compare the sequences"],
       "equalLabel": ["一致", "same"],
       "differentLabel": ["相違", "different"],
+      "agreementBoundLabel": ["一致できる位置数", "Maximum agreeing positions"],
+      "differenceBoundLabel": ["異なる位置数", "Minimum differing positions"],
       "result": [
-        "x=0,1では一致し，x=2,3,4では相違する．異なる位置は3か所なので，この二つの列の距離は3である．",
-        "The sequences agree at x=0,1 and differ at x=2,3,4. They differ in three positions, so their distance is 3."
+        "この例では一致は2位置，相違は3位置であり，距離は3である．一般式もn=5，k=3からd=n−k+1=3を与えるため，この二符号語が下限を達成している．",
+        "In this example, the codewords agree at two positions and differ at three, so their distance is 3. With n=5 and k=3, the general formula gives d=n−k+1=3, so this pair attains the lower bound."
       ]
     },
     "note": [

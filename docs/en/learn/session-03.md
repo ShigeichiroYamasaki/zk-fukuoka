@@ -21,7 +21,7 @@ import QAPGateWireMapping from "../../.vitepress/theme/QAPGateWireMapping.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 18, 2026
+Last updated: December 21, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 3 in the syllabus](./#session-3) · [Supplement · Introductory finite-field exercise](./foundations) · [Session 3 exercises](../exercises/session-03)
 
@@ -260,6 +260,8 @@ Reed–Solomon (RS) codes evaluate a degree-bounded polynomial over a finite fie
 
 Evaluate $f(X)=X^2+1$ over $\mathbb F_7$ at $D=(0,1,2,3,4)$. The resulting sequence is $(1,2,5,3,3)$. This polynomial has three coefficients, while five evaluation values are sent, adding redundancy to the original data. A **position** is a coordinate or slot in the sequence where a symbol (a finite-field element) is stored; it is not the symbol itself. The evaluation point $x=2$ corresponds to the third coordinate, whose symbol is $f(2)=5$. In the left panel, that symbol has changed to 1, but the receiver is not told which coordinate changed. Comparing the received sequence with evaluations of degree-at-most-2 polynomials uniquely identifies the original sequence in this example. In the right panel, the second and fourth coordinates, corresponding to $x=1$ and $x=3$, are blank. Since their positions are known, interpolate a degree-at-most-2 polynomial from the three remaining evaluations to recover the missing symbols $f(1)=2$ and $f(3)=3$.
 
+This codeword has 5 coordinates, so its length is $n=5$. The polynomial has degree at most 2, or degree less than $k=3$. The distance between two codewords is the number of coordinates where their values differ. This is the Hamming distance; the smallest such distance among distinct codewords is the minimum distance $d$. The lower table in Figure 03-7 counts this distance in one example.
+
 <StudyDiagram id="03-12" number="03-7" :en="true" />
 
 Now define the terms precisely. One element of the finite field is a **symbol**. An **error** is a symbol changed at a position that is not known in advance; an **erasure** is a missing value whose position is known.
@@ -278,13 +280,15 @@ $$
 
 The elements of this RS code are the **codewords**. Each codeword contains $n$ symbols, so $n$ is the code's **length**. The set from which symbols are drawn, here $\mathbb F_q$, is the **alphabet**. A polynomial of degree less than $k$ has $k$ coefficients. Evaluations at $n\ge k$ distinct points determine it uniquely: otherwise the difference of two such polynomials would have degree at most $k-1$ and at least $k$ roots. Thus the codewords form a $k$-dimensional vector space over $\mathbb F_q$; $k$ is the code's **dimension**.
 
-RS code parameters are written $[n,k,d]_q$: $n$ is the length, $k$ the dimension, $d$ the **minimum distance** (the smallest number of positions in which distinct codewords differ), and $\mathbb F_q$ the alphabet. For an RS code,
+RS code parameters are written $[n,k,d]_q$. The distance between two codewords is the number of coordinates where their values differ; this is the **Hamming distance**. The **minimum distance** $d$ is the smallest Hamming distance among all pairs of distinct codewords. In $[n,k,d]_q$, $n$ is the length, $k$ the dimension, and $\mathbb F_q$ the alphabet. For an RS code,
 
 $$d=n-k+1.$$
 
-The lower part of Figure 03-7 shows the evaluation sequences of $f(X)=X^2+1$ and $g(X)=f(X)+X(X-1)$. They agree at $x=0,1$ and differ at the other three points. Here $n=5$ and $k=3$, so the number of differing coordinates is $n-k+1=3$.
+The lower part of Figure 03-7 shows the evaluation sequences of $f(X)=X^2+1$ and $g(X)=f(X)+X(X-1)$. They agree at the two positions for $x=0,1$ and differ at the other three. The bound beneath the table shows the general rule: at most $k-1$ agreeing positions means at least $n-k+1$ differing positions. Here $n=5$ and $k=3$, so the lower bound is $5-3+1=3$. Since these two sequences differ in exactly three positions, this pair attains the bound.
 
-More generally, distinct codewords are evaluations of distinct polynomials of degree at most $k-1$. Their difference is nonzero, so by the root-count theorem it can vanish at no more than $k-1$ evaluation points. Thus two codewords differ in at least $n-k+1$ positions. Conversely, choose $k-1$ points from $D$ and form a degree-$(k-1)$ polynomial having exactly those roots. Its evaluation vector is nonzero at exactly $n-k+1$ positions. Hence the minimum distance is exactly $d=n-k+1$. A code with minimum distance $d$ uniquely corrects $t$ errors at unknown positions when $2t<d$, or up to $d-1$ erasures at known positions. This example is a $[5,3,3]_7$ code, so it corrects one error or two erasures. Session 5 develops error-correction capability in more detail.
+More generally, distinct codewords are evaluations of distinct polynomials of degree at most $k-1$. Their difference is nonzero, so by the root-count theorem it can vanish at no more than $k-1$ evaluation points. These roots are exactly the positions where the two sequences agree. Out of $n$ positions, they must therefore differ in at least $n-(k-1)=n-k+1$ positions. Conversely, choose $k-1$ points from $D$ and form a degree-$(k-1)$ polynomial having exactly those roots. Its evaluation vector is nonzero at exactly $n-k+1$ positions, so the lower bound is attained and the minimum distance is exactly $d=n-k+1$.
+
+Minimum distance also explains unique correction. If a received sequence has at most $t$ unknown errors, it is within distance $t$ of the original codeword. If it were also within distance $t$ of a different codeword, those two codewords would be at distance at most $2t$, by the triangle inequality. That contradicts their minimum distance when $2t<d$. Thus the original codeword is the unique candidate. With $e$ erasures at known positions, two candidates that both fit the received symbols could differ only at those $e$ positions. If $e<d$, they cannot be distinct, so up to $d-1$ erasures can be recovered uniquely. This example is a $[5,3,3]_7$ code, so it corrects one error or two erasures. Session 5 develops error-correction capability in more detail.
 
 ### 3.5 The mathematical basis for divisibility with roots and vanishing polynomials {#qap-polynomial-prerequisites}
 

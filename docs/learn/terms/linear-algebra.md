@@ -6,7 +6,7 @@ outline: [2, 3]
 
 [第4回へ戻る](../session-04) · [用語ガイド](./) · [前提知識と補助教材](../foundations)
 
-更新日：2026年10月18日
+更新日：2026年12月21日
 
 このページでは，例を一般の定義式に結び付けて，R1CSの行列が何を計算し，「Rank-1」が何を指すかを説明する．以下の演算は，特に断らない限り体 $K$ 上で行う．ZKの算術化では，通常，有限体 $K=\mathbb F_p$ などを使う．
 
@@ -24,7 +24,7 @@ $$a_1z_1+\cdots+a_nz_n=\sum_{j=1}^{n}a_jz_j$$
 
 $$\mathbf a^T\mathbf z=\sum_{j=1}^{n}a_jz_j\in K$$
 
-となる．これは，$\mathbf a$ と $\mathbf z$ の**内積（ドット積）**であり，結果はベクトルではなく体の要素一つである．ここで「内積」は，標準座標での積和を指す．有限体では実数の内積における正の長さなどは前提にせず，式 $\mathbf a^T\mathbf z$ の代数的な計算だけを使う．
+となる．これは，$\mathbf a$ と $\mathbf z$ の<strong>内積（ドット積）</strong>であり，結果はベクトルではなく体の要素一つである．ここで「内積」は，標準座標での積和を指す．有限体では実数の内積における正の長さなどは前提にせず，式 $\mathbf a^T\mathbf z$ の代数的な計算だけを使う．
 
 例えば $\mathbf z=(1,x,t,s,y)^T$，$\mathbf a=(5,1,0,1,0)^T$ なら，
 
@@ -53,7 +53,7 @@ R1CS（Rank-1 Constraint System）は，体 $K$ 上の変数ベクトル $\mathb
 
 $$A,B,C\in K^{m\times n}$$
 
-で表される $m$ 個の制約である．$\circ$ は**要素ごとの積（Hadamard積）**で，$\mathbf u,\mathbf v\in K^m$ に対して
+で表される $m$ 個の制約である．$\circ$ は<strong>要素ごとの積（Hadamard積）</strong>で，$\mathbf u,\mathbf v\in K^m$ に対して
 
 $$\mathbf u\circ\mathbf v=(u_1v_1,\ldots,u_mv_m)^T$$
 
