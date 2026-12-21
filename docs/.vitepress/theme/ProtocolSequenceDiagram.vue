@@ -35,8 +35,7 @@ const arrowStyle = event => {
         </div>
         <div v-for="(event, index) in events" :key="index" class="ps-event">
           <div class="ps-event-label">
-            <span class="ps-number">{{ index + 1 }}</span>
-            <span v-if="event.kind === 'action'" class="ps-action-actor">{{ actorShort(actors[event.actor]) }}</span>
+            <span class="ps-actor-prefix">{{ actorShort(actors[event.kind === 'action' ? event.actor : event.from]) }}</span>
             <span>{{ tx(event.label) }}</span>
             <small v-if="event.detail">{{ tx(event.detail) }}</small>
           </div>
@@ -63,7 +62,7 @@ const arrowStyle = event => {
             <strong>{{ actorShort(actors[event.actor]) }}</strong>
             <span>{{ en ? 'acts' : '内部処理' }}</span>
           </div>
-          <p><b>{{ index + 1 }}.</b> {{ tx(event.label) }}</p>
+          <p><b class="ps-mobile-actor-prefix">{{ actorShort(actors[event.kind === 'action' ? event.actor : event.from]) }}</b> {{ tx(event.label) }}</p>
           <small v-if="event.detail">{{ tx(event.detail) }}</small>
         </li>
       </ol>
@@ -81,9 +80,9 @@ const arrowStyle = event => {
 .ps-lifelines{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .ps-lifelines span{position:absolute;top:0;bottom:0;border-left:2px solid var(--vp-c-text-2,var(--ps-divider))}
 .ps-event{min-width:0;padding:8px 0 2px}
-.ps-event-label{display:flex;justify-content:center;align-items:baseline;gap:8px;min-height:22px;padding:0 12px;text-align:center;line-height:1.5;overflow-wrap:anywhere}
-.ps-number{flex:none;color:var(--ps-accent);font:700 13px/1.4 ui-monospace,monospace}
-.ps-action-actor{flex:none;color:var(--vp-c-text-2);font-weight:700}
+.ps-event-label{position:relative;z-index:2;display:flex;justify-content:center;align-items:baseline;gap:8px;width:fit-content;max-width:100%;min-height:22px;margin-inline:auto;padding:3px 10px;border-radius:6px;background:var(--ps-card);text-align:center;line-height:1.5;overflow-wrap:anywhere}
+.ps-event-label>span:last-of-type{min-width:0}
+.ps-actor-prefix{flex:none;color:var(--ps-accent);font-weight:800}
 .ps-event-label small{color:var(--vp-c-text-2)}
 .ps-track{position:relative;height:30px;margin:2px 0 0}
 .ps-arrow{position:absolute;top:50%;border-top:2px solid var(--ps-accent);transform:translateY(-50%)}
@@ -101,7 +100,7 @@ const arrowStyle = event => {
  .ps-mobile-route{display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;color:var(--vp-c-brand-1)}
  .ps-mobile-route strong{padding:2px 6px;border:1px solid var(--vp-c-divider);border-radius:5px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);font-size:12px}
  .ps-mobile-route span{font-weight:800;font-size:17px}.ps-mobile-action span{font-size:11px;color:var(--vp-c-text-2)}
- .ps-mobile li p{margin:5px 0 0;font-size:13px}.ps-mobile li p b{color:var(--vp-c-brand-1)}
+ .ps-mobile li p{margin:5px 0 0;font-size:13px}.ps-mobile-actor-prefix{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;background:var(--vp-c-bg-soft);color:var(--vp-c-brand-1)}
  .ps-mobile li>small{display:block;margin-top:4px;color:var(--vp-c-text-2)}
 }
 </style>

@@ -22,12 +22,12 @@ const witnessEvents = [
   { kind: 'action', actor: 1, label: ['公開入力 x と w を使って述語 V(x,w) を計算し，受理または拒否する', 'Compute predicate V(x,w) using public input x and w, then accept or reject'] },
 ];
 const complexityActors = [
-  { name: ['検証者 V', 'Verifier V'], role: ['確率的多項式時間', 'Probabilistic polynomial time'], short: ['V', 'V'] },
   { name: ['証明者 P*', 'Prover P*'], role: ['計算時間に上限なし', 'Unbounded computation time'], short: ['P*', 'P*'] },
+  { name: ['検証者 V', 'Verifier V'], role: ['確率的多項式時間', 'Probabilistic polynomial time'], short: ['V', 'V'] },
 ];
 const complexityEvents = [
-  { kind: 'message', from: 0, to: 1, label: ['ランダムな質問', 'Random challenge'] },
-  { kind: 'message', from: 1, to: 0, label: ['質問に対する応答', 'Response to the challenge'] },
+  { kind: 'message', from: 1, to: 0, label: ['ランダムな質問', 'Random challenge'] },
+  { kind: 'message', from: 0, to: 1, label: ['質問に対する応答', 'Response to the challenge'] },
 ];
 const gmrActors = [
   { name: ['証明者 P', 'Prover P'], role: ['ウィットネス w を知っている', 'Knows the witness w'], short: ['P', 'P'] },
@@ -76,7 +76,7 @@ const numbers = {witness:1,interaction:2,ipPspace:3,gmr:4,graphs:5,motives:6,pro
         </section>
         <section class="ip-interaction" :aria-label="t('対話証明で判定できる問題', 'Problems decidable by interactive proofs')">
           <b class="panel-title">{{ t('対話で判定できる問題のクラス：IP', 'Class of problems decidable by interaction: IP') }}</b>
-          <ProtocolSequenceDiagram :actors="complexityActors" :events="complexityEvents" :en="en" :aria-label="t('IPにおける検証者と証明者のシーケンス図', 'Verifier–prover sequence diagram for IP')" />
+          <ProtocolSequenceDiagram :actors="complexityActors" :events="complexityEvents" :en="en" :aria-label="t('IPにおける証明者と検証者のシーケンス図', 'Prover–verifier sequence diagram for IP')" />
           <p class="class-note">{{ t('図は公開コイン型の質問・応答を示す．この往復を多項式回まで繰り返せるが，任意のIPがこの形式のメッセージだけを使うわけではない．', 'The diagram shows a public-coin challenge and response. This exchange can repeat for polynomially many rounds, but not every IP protocol uses only messages of this form.') }}</p>
           <div class="ip-result zk-math-label">IP = PSPACE</div>
           <p class="class-equation zk-math-label">P ⊆ NP ⊆ IP = PSPACE</p>
