@@ -17,7 +17,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月13日
+最終更新日付：2026年12月21日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第7回](./#session-7) · [第7回の演習](../exercises/session-07)
 
@@ -327,6 +327,31 @@ Shorのアルゴリズムは，十分に大規模で誤り訂正された量子�
 
 量子計算機への耐性は，暗号方式の名前だけで決まらない．何を安全性の根拠にしているかを確かめる必要がある．
 
+#### 3.5.1 格子暗号におけるペアリング相当の機能と研究動向
+
+**格子**とは，いくつかの基底ベクトルの整数係数による線形結合で得られる点の集合である．格子暗号は，格子に関係する計算問題の困難さを安全性の根拠にする．その代表的な問題の一つがSIS（Short Integer Solution）問題である．これは，公開された行列 $A$ と法 $q$ に対し，$A\mathbf{x}=\mathbf{0}\pmod q$ を満たす，零ベクトルでない短い整数ベクトル $\mathbf{x}$ を見つける問題である．Module-SISは，この問題に環や加群の代数的構造を加えた変種である．
+
+双線形ペアリングの特徴は，二つの群要素から，それぞれの指数の積に対応する値を作れることである．この性質を三つ以上の入力に広げた理想的な道具が**多重線形写像**である．たとえば $k$ 個の入力に対して，
+
+$$
+e_k(g^{a_1},\ldots,g^{a_k})=g_T^{a_1a_2\cdots a_k}
+$$
+
+ここで $g$ は入力側，$g_T$ は出力側の群の生成元を表す．この式は，多重線形写像に期待される代数的性質を示す理想化した表現である．$k=2$ の場合は双線形ペアリングと同じ形になる．格子上の**段階付き符号化**（graded encoding）は，この多重線形性を近似的に実現しようとする構成である．符号化された値に段階を付け，同じ段階の値を加算し，段階を進めながら乗算できるようにする．最後に**ゼロテスト**と呼ぶ処理で，最終段階の符号化値が0を表すかどうかを調べ，積を含む関係を確かめることを目指す．
+
+この方向の初期の代表例が，Garg，Gentry，Haleviによる理想格子上の候補多重線形写像である．ただし，多重線形写像は，楕円曲線上の $G_1$ と $G_2$ から $G_T$ へ写す双線形ペアリングそのものではない．安全性の仮定も異なり，初期候補には攻撃や安全性の再評価が続いた．したがって，格子ベースの多重線形写像を，Groth16で使うペアリングの確立済みの置き換えとして扱うことはできない．
+
+最近の格子ベース証明系の多くは，ペアリングをそのまま再現することよりも，格子ベースのコミットメントを直接使う設計を研究している．証明者が短いウィットネスをコミットし，そのウィットネスが制約を満たすことを示す．この構成を，多項式対話型オラクル証明（第10回で扱うPIOP）や多項式コミットメントと組み合わせ，簡潔な証明を作る．安全性には，SISやModule-SISのような格子問題を用いる．
+
+近年の研究では，主に二つの課題に取り組んでいる．一つは，格子ベースの多項式コミットメントを作り，FRIに着想を得た分割とフォールディングで評価値を効率よく証明することである．もう一つは，短いウィットネスの証明を再帰的にまとめ，証明サイズと検証時間を小さくすることである．2026年公開のRoKokoのプレプリントは，証明者の線形時間を保ちながら，通信量と検証時間を漸近的に対数多項式へ抑える構成を提案し，実験では約110 KBの証明を報告している．これは一つの研究稿による評価であり，他方式との数値は設定や測定条件が異なるため，単純比較はできない．
+
+| 研究の方向 | ペアリングとの関係 | 主な未解決課題 |
+| --- | --- | --- |
+| 格子上の多重線形写像・段階付き符号化 | 指数の積を扱う能力を高次化し，ペアリングに近い機能を目指す | 安全性の根拠と具体的な効率を確立し，既存のペアリング方式と同じ用途に安全に使えるか |
+| 格子ベースの多項式コミットメントと簡潔な証明 | ペアリングを置き換えるのではなく，格子問題から証明系を組み立てる | 証明サイズ，検証時間，前処理，安全性仮定の強さを同時に改善すること |
+
+したがって，研究の焦点は「格子版ペアリングを作る」ことだけではない．ペアリングが担っていた簡潔な検証の役割を，格子ベースの別の部品構成で実現できるかが重要な問いである．現時点では，耐量子性を目指す簡潔な証明系の研究は進展しているが，格子ベース方式がペアリング方式を一律に置き換えたとはいえない．
+
 ---
 
 ## 4. 還元証明(Reduction)という考え方
@@ -373,6 +398,7 @@ Shorのアルゴリズムは，十分に大規模で誤り訂正された量子�
 - ペアリングフレンドリーな曲線(BN254, BLS12-381)の実務上の位置づけ
 - 離散対数問題，q-SDH問題，指数知識仮定（KEA）の種類と関係，標準仮定と非標準仮定の違い
 - Shorのアルゴリズムが楕円曲線の離散対数問題に与える影響と，耐量子計算機暗号の基本的な考え方
+- 格子上の多重線形写像と，格子ベースの多項式コミットメント・簡潔な証明系の違いおよび研究課題
 - 還元証明という，暗号学的安全性を仮定への相対化として捉える考え方
 
 次回(第8回)は，多項式コミットメントという，証明系において多項式そのものを「約束」し，あとから特定の点での値を検証可能な形で開示する仕組みを扱う．KZGコミットメント(今日学んだペアリングを利用する)とFRIベースのコミットメント(第6回のFRIを利用する)の両方を，コミットメントスキームの暗号学的な安全性定義(拘束性・隠蔽性)と対応させながら見ていく．
@@ -392,6 +418,18 @@ Shorのアルゴリズムは，十分に大規模で誤り訂正された量子�
 [5] Shor, P. W., [“Algorithms for Quantum Computation: Discrete Logarithms and Factoring,” *Proceedings of the 35th Annual Symposium on Foundations of Computer Science*, pp. 124–134, 1994](https://klein.mit.edu/~shor/papers/algsfqc-dlf.pdf)（量子計算機による素因数分解と離散対数問題の多項式時間アルゴリズム）
 
 [6] National Institute of Standards and Technology, [“What Is Post-Quantum Cryptography?”](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography)（耐量子計算機暗号の概要と，格子・ハッシュを基盤とする方式の説明）
+
+[7] Garg, S., Gentry, C., and Halevi, S., “Candidate Multilinear Maps from Ideal Lattices,” *Advances in Cryptology – EUROCRYPT 2013*, Lecture Notes in Computer Science, vol. 7881, pp. 1–17, 2013. [IACR Cryptology ePrint Archive, Report 2012/610](https://eprint.iacr.org/2012/610)（理想格子に基づく候補多重線形写像）
+
+[8] Coron, J.-S., Lee, M. S., Lepoint, T., and Tibouchi, M., “Cryptanalysis of GGH15 Multilinear Maps,” *IACR Cryptology ePrint Archive*, Report 2015/1037, 2016. [公開論文](https://eprint.iacr.org/2015/1037)（GGH15およびGGH13の一部の変種に対する攻撃）
+
+[9] Fenzi, G., Moghaddas, H., and Nguyen, N. K., “Lattice-Based Polynomial Commitments: Towards Asymptotic and Concrete Efficiency,” *IACR Cryptology ePrint Archive*, Report 2023/846, 2023. [公開論文](https://eprint.iacr.org/2023/846)（格子ベース多項式コミットメントの構成と評価）
+
+[10] Albrecht, M. R., Fenzi, G., Lapiha, O., and Nguyen, N. K., “SLAP: Succinct Lattice-Based Polynomial Commitments from Standard Assumptions,” *IACR Cryptology ePrint Archive*, Report 2023/1469, 2023. [公開論文](https://eprint.iacr.org/2023/1469)（Module-SIS仮定とFRIに着想を得た評価証明を用いる構成）
+
+[11] Klooß, M., Lai, R. W. F., Nguyen, N. K., and Osadnik, M., “RoK, Paper, SISsors – Toolkit for Lattice-based Succinct Arguments,” *IACR Cryptology ePrint Archive*, Report 2024/1972, 2024. [公開論文](https://eprint.iacr.org/2024/1972)（格子ベース簡潔証明の構成要素と課題の整理）
+
+[12] Klooß, M., Lai, R. W. F., Nguyen, N. K., Osadnik, M., and Tucci, L., “RoKoko: Lattice-based Succinct Arguments, a Committed Refinement,” *Open Cryptology*, manuscript 2026/575, 2026. [公開稿](https://opencryptology.org/2026/575/text)（格子ベース簡潔証明における最近の提案。プレプリント）
 
 ## 講義中に使える発問例
 

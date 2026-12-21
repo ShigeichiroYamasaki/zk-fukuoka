@@ -17,7 +17,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 13, 2026
+Last updated: December 21, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 7 in the syllabus](./#session-7) · [Session 7 exercises](../exercises/session-07)
 
@@ -322,6 +322,31 @@ Shor’s algorithm solves integer factorization and the discrete logarithm probl
 
 Resistance to quantum computers does not follow from a scheme’s name alone. Check which problem its security relies on.
 
+#### 3.5.1 Pairing-like capabilities from lattices and current research
+
+A **lattice** is a set of points formed by integer linear combinations of basis vectors. Lattice cryptography bases security on the difficulty of certain computational problems involving lattices. One example is the Short Integer Solution (SIS) problem. Given a public matrix $A$ modulo $q$, the task is to find a nonzero, short integer vector $\mathbf{x}$ such that $A\mathbf{x}=\mathbf{0}\pmod q$. Module-SIS adds algebraic structure from rings and modules to this problem.
+
+A bilinear pairing takes two group elements and produces a value corresponding to the product of their exponents. An ideal tool that extends this property to three or more inputs is a **multilinear map**. For example, a map with $k$ inputs has the form
+
+$$
+e_k(g^{a_1},\ldots,g^{a_k})=g_T^{a_1a_2\cdots a_k}
+$$
+
+Here $g$ is a generator of the input group, and $g_T$ is a generator of the output group. This equation is an idealized representation of the algebraic property sought from a multilinear map. For $k=2$, it has the same form as a bilinear pairing. Lattice-based **graded encodings** aim to approximate this multilinear behavior. They assign levels to encoded values, allow addition at a level, and allow multiplication to advance the level. Finally, a **zero test** checks whether an encoding at the final level represents zero, allowing the construction to test a relation involving products.
+
+An early representative was the candidate multilinear map over ideal lattices by Garg, Gentry, and Halevi. A multilinear map, however, is not itself the bilinear pairing from elliptic-curve groups $G_1$ and $G_2$ to $G_T$. Its security assumptions also differ. Early candidates faced attacks and continuing security reassessments. They should therefore not be treated as an established drop-in replacement for the pairing used by Groth16.
+
+Many recent lattice-based proof systems pursue a different route. Instead of recreating pairings, they use lattice-based commitments directly. A prover commits to a short witness and proves that it satisfies the required constraints. These constructions can be combined with polynomial interactive oracle proofs (PIOPs, covered in Session 10) and polynomial commitments to obtain succinct arguments. Their security is based on lattice problems such as SIS and Module-SIS.
+
+Recent work mainly addresses two challenges. One is to build lattice-based polynomial commitments and prove evaluations efficiently using a split-and-fold approach inspired by FRI. The other is to recursively combine proofs about short witnesses while reducing proof size and verification time. The 2026 RoKoko preprint proposes a construction with linear-time proving and polylogarithmic communication and verification asymptotically, and reports proofs of about 110 KB in its experiments. This is an evaluation reported in one research manuscript. Results across systems depend on different settings and measurement conditions, so the numbers should not be compared directly.
+
+| Research direction | Relationship to pairings | Main open challenge |
+| --- | --- | --- |
+| Multilinear maps and graded encodings over lattices | Extend the ability to handle products of exponents and seek pairing-like capabilities | Establish security and concrete efficiency, and determine whether they can safely serve the same applications as existing pairing systems |
+| Lattice-based polynomial commitments and succinct arguments | Build proof systems from lattice problems instead of replacing pairings directly | Improve proof size, verification time, preprocessing, and the strength of security assumptions together |
+
+The research question is therefore broader than “build a lattice version of a pairing.” It asks whether the succinct verification role played by pairings can be achieved with a different collection of lattice-based components. Research on succinct, post-quantum arguments is progressing, but lattice-based systems have not generally replaced pairing-based systems.
+
 ---
 
 ## 4. Security proofs by reduction
@@ -368,6 +393,7 @@ Today we studied a tool for checking multiplication and the premises for using i
 - The practical role of pairing-friendly curves such as BN254 and BLS12-381.
 - The progression from discrete logarithms to q-SDH and KEA, and the distinction between standard and non-standard assumptions.
 - Shor’s algorithm and its impact on elliptic-curve discrete logarithms, plus the basic idea of post-quantum cryptography.
+- The difference between lattice multilinear maps and lattice-based polynomial commitments and succinct arguments, along with current research challenges.
 - Reductions as a way to establish cryptographic security relative to assumptions.
 
 In Session 8, we will study polynomial commitments: committing to a polynomial and later revealing its value at a chosen point in a verifiable way. We will examine both KZG commitments, which use today's pairings, and FRI-based commitments, which use FRI from Session 6, alongside the cryptographic definitions of binding and hiding.
@@ -387,6 +413,18 @@ In Session 8, we will study polynomial commitments: committing to a polynomial a
 [5] Shor, P. W., [“Algorithms for Quantum Computation: Discrete Logarithms and Factoring,” *Proceedings of the 35th Annual Symposium on Foundations of Computer Science*, pp. 124–134, 1994](https://klein.mit.edu/~shor/papers/algsfqc-dlf.pdf) — polynomial-time quantum algorithms for factoring and discrete logarithms.
 
 [6] National Institute of Standards and Technology, [“What Is Post-Quantum Cryptography?”](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography) — overview of post-quantum cryptography and schemes based on lattices and hashes.
+
+[7] Garg, S., Gentry, C., and Halevi, S., “Candidate Multilinear Maps from Ideal Lattices,” *Advances in Cryptology – EUROCRYPT 2013*, Lecture Notes in Computer Science, vol. 7881, pp. 1–17, 2013. [IACR Cryptology ePrint Archive, Report 2012/610](https://eprint.iacr.org/2012/610) — candidate multilinear maps based on ideal lattices.
+
+[8] Coron, J.-S., Lee, M. S., Lepoint, T., and Tibouchi, M., “Cryptanalysis of GGH15 Multilinear Maps,” *IACR Cryptology ePrint Archive*, Report 2015/1037, 2016. [Public paper](https://eprint.iacr.org/2015/1037) — attacks on GGH15 and some variants of GGH13.
+
+[9] Fenzi, G., Moghaddas, H., and Nguyen, N. K., “Lattice-Based Polynomial Commitments: Towards Asymptotic and Concrete Efficiency,” *IACR Cryptology ePrint Archive*, Report 2023/846, 2023. [Public paper](https://eprint.iacr.org/2023/846) — constructions and evaluations of lattice-based polynomial commitments.
+
+[10] Albrecht, M. R., Fenzi, G., Lapiha, O., and Nguyen, N. K., “SLAP: Succinct Lattice-Based Polynomial Commitments from Standard Assumptions,” *IACR Cryptology ePrint Archive*, Report 2023/1469, 2023. [Public paper](https://eprint.iacr.org/2023/1469) — a construction using the Module-SIS assumption and an FRI-inspired evaluation proof.
+
+[11] Klooß, M., Lai, R. W. F., Nguyen, N. K., and Osadnik, M., “RoK, Paper, SISsors – Toolkit for Lattice-based Succinct Arguments,” *IACR Cryptology ePrint Archive*, Report 2024/1972, 2024. [Public paper](https://eprint.iacr.org/2024/1972) — components and challenges in lattice-based succinct arguments.
+
+[12] Klooß, M., Lai, R. W. F., Nguyen, N. K., Osadnik, M., and Tucci, L., “RoKoko: Lattice-based Succinct Arguments, a Committed Refinement,” *Open Cryptology*, manuscript 2026/575, 2026. [Public manuscript](https://opencryptology.org/2026/575/text) — a recent proposal for lattice-based succinct arguments; preprint.
 
 ## Suggested discussion questions
 
