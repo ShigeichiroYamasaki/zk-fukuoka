@@ -39,13 +39,11 @@ Today completes Act I, purpose and motivation. In the next session, we begin Act
 
 First, consider what “not revealing a secret” means. Last time, we stated a goal: establish knowledge without handing over the secret. Stating that goal does not yet let us decide whether a procedure achieves it.
 
-One might initially think it is enough not to send the witness $w$ to the verifier. That is insufficient, however: the **process** of interaction can itself leak partial information about the witness. Examples include the timing of the prover's responses, statistical biases in those responses, and information accumulated across multiple proofs.
+One might initially think it is enough not to send the witness $w$ to the verifier. That is insufficient, however: the **process** of interaction can itself leak partial information about the witness. Examples include the timing of the prover's responses, statistical biases in those responses, and information accumulated across multiple proofs. Implementation details such as execution time and power consumption can also leak information outside the communication record. These implementation-level information channels are called **side channels**.
 
 How can we formalize “nothing leaks”? Goldwasser, Micali, and Rackoff (abbreviated **GMR**) introduced the **simulator paradigm** in 1985.
 
 ---
-
-Timing and power side channels are not automatically covered by the abstract zero-knowledge definition: its guarantee concerns the verifier view included in the model.
 
 ## 2. Defining zero-knowledge through the simulator paradigm
 
@@ -106,7 +104,7 @@ Assume that the relation $R$ and the language $L_R$ it defines are public. Consi
 For every verifier algorithm $V^*$, assume there is a simulator $S$ that reproduces, without the witness, the information that verifier obtains in the interaction. The computational models are:
 
 - Verifier $V^*$: probabilistic polynomial time.
-- Simulator $S$: polynomial time or expected polynomial time.
+- Simulator $S$: polynomial time or expected polynomial time, as required by the chosen definition. Expected polynomial time means that the expected number of execution steps, over the simulator's randomness, is polynomial in the input length.
 
 Now define the random variables.
 
@@ -166,7 +164,7 @@ Each probability distribution has total mass $1$, so any probability mass gained
 
 #### 2.2.3 Classes of zero-knowledge defined by distinguishers
 
-Below, omit subscripts and write $X,Y$. Compare the family of distributions as input length $n=|x|$ grows, with auxiliary-input length polynomially bounded in $n$. The notation $\mathrm{negl}(n)$ denotes a nonnegative function that eventually becomes smaller than every inverse polynomial; different occurrences may denote different negligible functions.
+Below, omit subscripts and write $X,Y$. Compare the family of distributions as input length $n=|x|$ grows, for all valid pairs $(x,w)$ and admissible auxiliary inputs $z$ of length polynomially bounded in $n$. A nonnegative function $\mathrm{negl}(n)$ is **negligible** if, for every constant $c>0$, there is an $n_0$ such that $\mathrm{negl}(n)<n^{-c}$ for every $n\ge n_0$. Different occurrences may denote different negligible functions.
 
 - **Perfect zero-knowledge:** the real and simulated views have identical probability distributions; equivalently, $\Delta(X,Y)=0$.
 - **Statistical zero-knowledge:** the total variation distance between the real and simulated views is negligible. Thus, even distinguishers with no computational limit can gain only a negligible difference.
@@ -177,9 +175,9 @@ $$\Delta(X,Y)\le\mathrm{negl}(n).$$
 
 $$\operatorname{Adv}^{\mathrm{ZK}}_D(x,w,z)\le\mathrm{negl}(n).$$
 
-  The probabilities include the randomness used to generate the record and $D$'s own randomness. The bound applies to every valid pair $(x,w)$ and every admissible auxiliary input $z$. The distributions themselves need not be close; only the difference available to a resource-bounded distinguisher must be negligible.
+The probabilities include the randomness used to generate the record and $D$'s own randomness. The bound applies to every valid pair $(x,w)$ and every admissible auxiliary input $z$. The distributions themselves need not be close; only the difference available to a resource-bounded distinguisher must be negligible.
 
-An **honest verifier** follows the protocol's prescribed steps. For example, it samples a challenge from the specified distribution and decides accept or reject using the specified verification equation. It may still record and analyze the messages and its own randomness. If its view can be simulated without the witness, this property is called **honest-verifier zero-knowledge (HVZK)**. Distinguish it from zero-knowledge against verifiers that deviate from the protocol, for example by changing how they choose challenges.
+An **honest verifier** follows the protocol's prescribed steps. It samples a challenge from the specified distribution and decides whether to accept using the prescribed verification equation. It may still record and analyze the messages and its own randomness. If its view can be simulated without the witness, this property is called **honest-verifier zero-knowledge (HVZK)**. It is distinguished from zero-knowledge against verifiers that deviate from the protocol. This qualifier can be used with perfect, statistical, or computational zero-knowledge.
 
 ### 2.3 Example: checking the formal definition
 
@@ -231,15 +229,13 @@ $$
 
 The total variation distance computed above is $1/2$, which differs from $D'$'s advantage of $1/4$. For a finite record space, total variation distance is the maximum distinguishing advantage over the sets on which a distinguisher outputs 1. The earlier distinguisher $D$, which outputs 1 when the bits agree, attains this maximum of $1/2$.
 
-The indistinguishability condition concerns the distributions of the random variable $X$, representing the real verifier view, and $Y$, representing the simulator output, for the same fixed public input. Restricting a dishonest prover's power for soundness and restricting a distinguisher's power for zero-knowledge are separate axes. Being an argument does not imply computational zero-knowledge; for example, the original paper for Groth16, a proof system studied in Session 11, proves perfect zero-knowledge.
-
 #### 2.3.2 Checking the definition with graph isomorphism
 
-A **graph isomorphism** is a bijection between vertices that preserves edges and non-edges. Let $G_0,G_1$ be public, and let the secret witness be an isomorphism $\pi:G_0\to G_1$.
+A **graph isomorphism** is a bijection between the vertices of two graphs that preserves edges and non-edges. A bijection pairs each vertex with exactly one vertex and uses every vertex in the target graph. Let $G_0,G_1$ be public, and let the secret witness be an isomorphism $\pi:G_0\to G_1$.
 
 <GraphIsoExample :en="true" />
 
-In the real interaction in Figure 02-1, the prover sends $H=\rho(G_0)$ first, then returns a map from $G_b$ to $H$ for the verifier's challenge $b$. The verifier checks that the map is a bijection and satisfies the following condition for every vertex pair:
+In Figure 02-1, the prover first sends $H=\rho(G_0)$. Here $\rho$ is a uniformly chosen relabeling of the vertices, so $H$ is $G_0$ with its vertex names changed. The verifier then chooses a challenge bit $b\in\{0,1\}$; $G_b$ means $G_0$ when $b=0$ and $G_1$ when $b=1$. The prover returns a map from $G_b$ to $H$. The verifier checks that it is a bijection and preserves the adjacency condition for every vertex pair. Here, $E(G)$ denotes the edge set of graph $G$, and $uv$ denotes the pair of vertices $u,v$:
 
 $$uv\in E(G_b)\quad\Longleftrightarrow\quad f(u)f(v)\in E(H).$$
 
@@ -270,17 +266,15 @@ The simulator in Figure 02-1 generates the record without witness $\pi$. When $G
 
 ### 2.4 Checking the definition with the Schnorr authentication protocol
 
-Use the **Schnorr authentication protocol**, studied in detail in Section 4.1, to compare a real view with a simulator's view. Public information consists of a generator $g$ of a cyclic group $G$ of order $q$ and a public value $x=g^w$. Only the prover knows the secret exponent $w$. The witness is an exponent satisfying the relation $x=g^w$.
+Use the **Schnorr authentication protocol**, studied in detail in Section 4.1, to compare a real view with a simulator's view. Public information includes a cyclic group $G$ of prime order $q$, its generator $g$, and a public value $y=g^w$. A cyclic group is a group in which every element is a power of one element; that element $g$ is called a generator. The order $q$ is the number of elements in $G$. The set $\mathbb{Z}_q$ consists of the residue classes modulo $q$. Sampling uniformly from it means that each of its $q$ elements is chosen with probability $1/q$. Write the public input as $x=(G,q,g,y)$; then $w$ is a witness because it satisfies $y=g^w$. Here an honest prover means one that has a valid witness and follows the prescribed steps.
 
-Figure 02-2 shows the message order. The prover samples uniform randomness $r\in\mathbb{Z}_q$ and sends the commitment $t=g^r$. The verifier then sends a uniform challenge $c\in\mathbb{Z}_q$. The prover returns $s=r+cw\pmod q$, and the verifier accepts exactly when
+Figure 02-2 shows the message order. The prover samples uniform randomness $r\in\mathbb{Z}_q$ and sends the first message $t=g^r$ before the challenge. In the Schnorr protocol, this first message is called a commitment. Here the term refers to the role of fixing and sending a value before the challenge; this is not a definition of general cryptographic commitment schemes. The verifier then sends a uniform challenge $c\in\mathbb{Z}_q$. The prover returns $s=r+cw\pmod q$, and the verifier accepts exactly when
 
-$$g^s=t\,x^c.$$
+$$g^s=t\,y^c.$$
 
-This check is correct because $x=g^w$, so $g^s=g^{r+cw}=g^r(g^w)^c=t\,x^c$. The prover does not send $w$; it sends a response computed using it.
+This check is correct because $y=g^w$, so $g^s=g^{r+cw}=g^r(g^w)^c=t\,y^c$. The prover does not send $w$; it sends a response computed using it.
 
-This verification equation shows that an honest prover with a valid witness $w$ is accepted for every challenge $c$. This is **completeness**.
-
-Soundness needs a distinction here. Ordinary soundness means that a false proposition is unlikely to be accepted. In this setting, however, the public value $x$ is an element of the cyclic group $G$, so some exponent $w$ satisfying $x=g^w$ always exists mathematically. Authentication is about whether the prover knows such a $w$, rather than whether the proposition is true. The relevant guarantee is therefore **knowledge soundness**. A prover that merely guesses the verifier's challenge among $q$ possibilities has acceptance probability $1/q$. If a prover's acceptance probability exceeds this baseline by a non-negligible amount, an extractor can obtain a valid $w$ from its interaction. The extractor's resources and success probability depend on the size of this gap. As Section 4.1 shows, accepting responses to distinct challenges for the same $t$ determine $w$. Thus, under the assumption that discrete logarithms are hard, an efficient attacker cannot raise its acceptance probability noticeably above $1/q$. Section 3 explains knowledge soundness and the role of the extractor.
+This verification equation shows that a prover who has a valid witness $w$ and follows the prescribed steps is accepted for every challenge $c$. This is **completeness**. Next, compare the verifier's view $X=(t,c,s)$ with a simulated view $Y$ generated without the witness to check zero-knowledge.
 
 <SchnorrOverview :en="true" />
 
@@ -297,11 +291,11 @@ Table 02-4 summarizes how the generation order of $t,c,s$ differs between a real
 
 </div>
 
-**Connection to zero-knowledge:** fix public value $x$ and let the verifier's record in a real interaction be the random variable $X=(t,c,s)$. Without using $w$, the simulator first samples uniform $c,s\in\mathbb{Z}_q$ and computes
+**Connection to zero-knowledge:** fix public value $y$ and let the verifier's record in a real interaction be the random variable $X=(t,c,s)$. Without using $w$, the simulator first samples uniform $c,s\in\mathbb{Z}_q$ and computes
 
-$$t=g^s x^{-c}.$$
+$$t=g^s y^{-c}.$$
 
-By construction, this $t$ satisfies $g^s=t\,x^c$. In a real interaction, for each fixed $c$, uniform $r$ makes $s=r+cw$ uniform as well, and then $t=g^r=g^s x^{-c}$. Thus $X$ and the simulator's record $Y=(t,c,s)$ have the same probability distribution. Every distinguisher $D$ therefore has distinguishing advantage $0$. This is why the example is perfect zero-knowledge for an honest verifier.
+By construction, this $t$ satisfies $g^s=t\,y^c$. In a real interaction, for each fixed $c$, uniform $r$ makes $s=r+cw$ uniform as well, and then $t=g^r=g^s y^{-c}$. Thus $X$ and the simulator's record $Y=(t,c,s)$ have the same probability distribution. Every distinguisher $D$ therefore has distinguishing advantage $0$. This is why the example is perfect zero-knowledge for an honest verifier.
 
 The simulator is not replacing the prover in a live interaction. It chooses $c$ before computing $t$, while a real prover must send $t$ before receiving the verifier's challenge. Generating a record with the same distribution does not mean that someone without the witness can answer an unknown challenge.
 
@@ -317,41 +311,28 @@ The protocol-specific baseline for “mere luck” is called the **knowledge err
 
 ### 3.2 How an extractor expresses this guarantee
 
-An extractor is not a device run by the prover or verifier in the ordinary protocol. It is a **hypothetical algorithm used inside a cryptographic security proof**. To prove security by contradiction, first assume that an efficient attacker can make the verifier accept more often than the baseline. Knowledge soundness guarantees an extractor $E$ for such a prover: using the access allowed by the definition, it outputs a valid witness. If that witness can be used to solve a hard problem such as discrete logarithm, then combining the attacker with the extractor gives an efficient algorithm for solving that hard problem. This contradicts the assumption that the problem cannot be solved efficiently. We can then conclude that such an attacker does not exist.
+An extractor is not a device run by the prover or verifier in the ordinary protocol. It is a **hypothetical algorithm used inside a cryptographic security proof**. To prove security by contradiction, first assume that an efficient attacker can make the verifier accept more often than the baseline. Knowledge soundness guarantees an extractor $E$ for such a prover: using the access allowed by the definition, it outputs a valid witness. The **discrete logarithm problem** is, given a generator $g$ and a public value $y=g^w$, to find the exponent $w$. If the extractor can output a valid $w$, combining it with the attacker gives an efficient algorithm for solving this problem. That contradicts the assumption that the problem cannot be solved efficiently, ruling out the assumed attacker.
 
 The extractor does not itself prove the hardness assumption. Knowledge soundness guarantees the extractor's existence; the hardness assumption is then used to rule out an efficient attacker by showing that the attacker and extractor would solve the hard problem. Depending on the proof system, the extractor may **rewind** the prover to the same state and rerun it with a different challenge. The access model, running time, and extraction success probability are all part of the guarantee.
 
-**Now follow this argument in Schnorr.** Let the public value be $x=g^w$, with secret exponent $w$ as the witness. In a security proof, the extractor uses access allowed by the definition (for example, rewinding) to obtain two different challenges $c_1,c_2$ and accepting responses $s_1,s_2$ for the same commitment $t$. Dividing the two verification equations,
-
-$$g^{s_1}=t x^{c_1},\qquad g^{s_2}=t x^{c_2},$$
-
-gives $g^{s_1-s_2}=x^{c_1-c_2}$. The response equation $s_i=r+c_iw$ also gives $s_1-s_2=w(c_1-c_2)$. Since the challenges differ and $q$ is prime, $c_1-c_2$ has an inverse modulo $q$. Thus,
-
-$$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q$$
-
-satisfies $g^{w'}=x$, so it is a valid witness. This derivation of the extraction formula does not use the discrete logarithm hardness assumption.
-
-The security proof next assumes that an efficient attacker, given only public value $x$, can make the verifier accept noticeably more often than the $1/q$ baseline. Knowledge soundness guarantees an extractor that uses this attacker to find an exponent $w'$ such that $g^{w'}=x$. That would solve the discrete logarithm problem efficiently, contradicting the independent hardness assumption. Therefore, no attacker can exceed the baseline by a non-negligible amount. The extractor does not run during an actual login; the server only checks the verification equation.
+**Schnorr example:** if an extractor gets accepting responses to different challenges for the same commitment $t$, the response equations determine the exponent $w$. Section 4.1 derives the calculation from the protocol equations.
 <StudyDiagram id="02-3" en />
 
-### 3.3 The guarantee needed for Schnorr authentication
+### 3.3 A replay-attack example in Schnorr authentication
 
-Follow the security argument step by step.
+Recall the authentication flow and consider the success probability of replaying an old communication record.
 
-1. **What is registered:** The user has a secret exponent $w$ and registers the public value $x=g^w$. The server uses $x$ to check the user; it never receives $w$. Here, $w$ is the witness.
-2. **What happens at login:** After receiving commitment $t$, the server chooses a random challenge $c$ from $q$ possibilities. The user returns response $s$, and the server checks $g^s=t\,x^c$. If the equation holds, it accepts the interaction.
-3. **An attacker who only replays an old record:** Replaying an old transcript $(t,c,s)$ succeeds only if the new challenge matches the recorded $c$. Since there are $q$ possible challenges, this replay succeeds with probability $1/q$. This is the knowledge-error threshold for Schnorr.
-4. **Suppose an attacker can do better:** Assume an attacker can cause acceptance more often than this guessing baseline by a non-negligible amount. Knowledge soundness says that an extractor can use the attacker in the security proof to efficiently obtain the witness $w$ for public value $x$.
+1. **What is registered:** The user has a secret exponent $w$ and registers the public value $y=g^w$. The server uses $y$ to check the user; it never receives $w$. Here, $w$ is the witness.
+2. **What happens at login:** After receiving commitment $t$, the server chooses a random challenge $c$ from $q$ possibilities. The user returns response $s$, and the server checks $g^s=t\,y^c$. If the equation holds, it accepts the interaction.
+3. **An attacker who only replays an old record:** Replaying an old transcript $(t,c,s)$ succeeds only if the new challenge matches the recorded $c$. Since there are $q$ possible challenges, this particular replay attack succeeds with probability $1/q$. It is one simple attack example, not by itself a security proof against all attackers.
 
-This last step connects extraction to security. Computing $w$ from $x=g^w$ is the discrete logarithm problem, which is assumed to be hard. Combining the attacker with the extractor would give an efficient way to solve that problem, contradicting the assumption. We therefore conclude that such an attacker cannot exist under the assumption.
-
-The extractor is a hypothetical algorithm used in the security proof; the server does not run it during an actual login. The server only checks the verification equation. The formal note below distinguishes acceptance probability from extraction success and shows how rewinding works.
+The extractor is a hypothetical algorithm used in the security proof; the server does not run it during an actual login. The server only checks the verification equation. The distinction between acceptance and extraction probabilities, and the role of rewinding, are developed in the following note.
 
 ::: details Formal note: random variables, knowledge error, and the Schnorr example
 
 ### 3.4 Two experiments and their random variables
 
-**Fix public input $x$, the prover algorithm $P^*$, and its private auxiliary information.** The extractor need not receive that information; regard it as incorporated into $P^*$. Execution randomness still changes the outcome. Describe real interaction and extraction as separate experiments.
+Here, $P^*$ denotes a prover algorithm that need not follow the honest procedure. Fix public input $x$, its algorithm, and its private auxiliary information. This explanation assumes a model where the extractor does not receive that auxiliary information directly, but obtains responses through access to $P^*$. A formal definition for a particular protocol must specify its access model. Even with these items fixed, execution randomness remains, so outcomes may vary. Describe real interaction and extraction as separate probability experiments.
 
 **Experiment 1: real interaction between prover and verifier.** Independently sample their random tapes $\rho_P,\rho_V$ and run the interaction. Define the decision random variable
 
@@ -390,23 +371,6 @@ The extractor must output some $w'$ with $(x,w')\in R$. It need not recover the 
 
 These are separate experiments: do not assume $p_{P^*}(x)=e_{P^*}(x,T)$. Nor is $e_{P^*}(x,T)$ the probability of learning a secret by eavesdropping on one accepting transcript. Knowledge soundness connects **the ability to cause acceptance with extraction under specified access and computational resources**.
 
-Fix public input x and prover strategy P\*, including its private information.<br>Do not assume that P\* starts with a witness.
-
-<div class="captioned-table" id="table-02-6" role="group" aria-labelledby="table-caption-02-6">
-
-<p class="table-caption" id="table-caption-02-6"><strong>Table 02-6：Acceptance and extraction: different experiments and random variables</strong></p>
-
-| Item | Explanation | Equation / condition |
-| --- | --- | --- |
-| Real interaction: P\* ↔ V | Sample prover and verifier randomness and interact.<br>V outputs accept or reject.<br>A\_x is the binary decision variable. | p\_&#123;P\*&#125;(x) = Pr[A\_x = 1] |
-| Extraction experiment: E ↔ P\* | E emulates a verifier and invokes P\*.<br>This model permits reruns and rewinding.<br>Output W: valid witness w′ or failure ⊥.<br>B = 1 for (x, W) ∈ R; otherwise B = 0. | W = E\_T^&#123;P\*&#125;(x); e\_&#123;P\*&#125;(x,T) = Pr[B = 1] |
-
-</div>
-
-Knowledge soundness: when acceptance p exceeds knowledge error κ,<br>relate p − κ to extraction success and runtime.<br>p and e are not the same probability.
-
-E is an algorithm in the security proof, not a third participant in normal interaction. Rewound responses share randomness and need not be independent. Section 2’s S outputs a record; E outputs a witness.
-
 ### 3.5 Knowledge error and extraction time
 
 Should one lucky acceptance already count as knowledge? A **knowledge error $\kappa(x)$** supplies a threshold. When $p_{P^*}(x)>\kappa(x)$, relate the gap
@@ -419,11 +383,7 @@ A representative formulation bounds the expected time to obtain a valid witness 
 
 **Preview rewinding through Schnorr.** In Section 4.1's notation, the public value is $y=g^w$ and the challenge $c\in\mathbb{Z}_q$ is uniform over $q$ choices. Guess one $c$, choose a response $s$, and set $t=g^s y^{-c}$: this permits answering that challenge without using a witness. The guessing probability $1/q$ gives the knowledge-error threshold for this protocol.
 
-The extractor rewinds to the state after sending the same commitment $t$ and seeks two accepting responses $s_1,s_2$ to different challenges $c_1,c_2$. If obtained, it computes
-
-$$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q$$
-
-and checks $y=g^{w'}$. Obtaining both accepting responses is a probabilistic event: one acceptance does not guarantee a second.
+If two accepting responses to different challenges are obtained, Section 4.1's equation computes $w'$. Obtaining the second accepting response is probabilistic: one acceptance does not guarantee another.
 
 For example, fix the prover's randomness and post-commitment state so responses are deterministic. If exactly $k$ of the $q$ challenges are accepted in that state, a single acceptance has probability $k/q$. Sampling two independent uniform challenges from the same state gives two distinct accepting challenges with probability
 
@@ -455,9 +415,9 @@ $$y=g^w.$$
 
 The exponent $w$ is the witness. With public input $x=(G,q,g,y)$, the relation is $R_{\mathrm{DL}}=\{(x,w)\mid w\in\mathbb{Z}_q,\ y=g^w\}$.
 
-<div class="captioned-table" id="table-02-7" role="group" aria-labelledby="table-caption-02-7">
+<div class="captioned-table" id="table-02-6" role="group" aria-labelledby="table-caption-02-6">
 
-<p class="table-caption" id="table-caption-02-7"><strong>Table 02-7：Schnorr public input, witness and relation</strong></p>
+<p class="table-caption" id="table-caption-02-6"><strong>Table 02-6：Schnorr public input, witness and relation</strong></p>
 
 | Symbol | Meaning | Who has it? |
 | --- | --- | --- |
@@ -503,9 +463,9 @@ so the two sides agree. This tiny group is exhaustively searchable and is unsuit
 
 If a second accepted response $s_2=8$ to challenge $c_2=5$ is obtained for the same $t=16$, combine it with $c_1=2,s_1=10$ to compute $w'=3$. The extracted witness need not equal the prover's original internal value; it is valid as long as it satisfies $y=g^{w'}$.
 
-<div class="captioned-table" id="table-02-8" role="group" aria-labelledby="table-caption-02-8">
+<div class="captioned-table" id="table-02-7" role="group" aria-labelledby="table-caption-02-7">
 
-<p class="table-caption" id="table-caption-02-8"><strong>Table 02-8：Schnorr numerical example and extraction</strong></p>
+<p class="table-caption" id="table-caption-02-7"><strong>Table 02-7：Schnorr numerical example and extraction</strong></p>
 
 | Stage | Example or check |
 | --- | --- |
@@ -522,25 +482,19 @@ If a second accepted response $s_2=8$ to challenge $c_2=5$ is obtained for the s
 
 In Schnorr, the witness is an exponent $w$, and the group relation $y=g^w$ supports both verification and extraction. For a general program, the claim may be that a given input produces a specified output. The witness may include an input or intermediate computation values, and Schnorr's equation does not automatically apply.
 
-Instead, we translate the program into a collection of constraints that can be checked. Representing a computation with circuits and polynomial constraints is called **arithmetization**. Session 4 introduces R1CS, QAP, and AIR as concrete methods. Arithmetization is not itself a proof; it prepares the claimed computation in a form a proof system can handle.
-
-The key change is that a general computation does not automatically come with Schnorr's convenient verification equation. We must translate the computation into another representation.
+Instead, we translate the program into a collection of checkable constraints. **Arithmetization** represents computational correctness with arithmetic circuits or polynomial constraints. Session 4 introduces three methods: R1CS (Rank-1 Constraint System), which represents circuit multiplication constraints with matrices; QAP (Quadratic Arithmetic Program), which combines constraints into polynomial divisibility; and AIR (Algebraic Intermediate Representation), which expresses execution-trace transitions as constraints. Arithmetization is not itself a proof; it prepares the computation in a form a proof system can handle.
 
 ### 4.3 Large computations: verification cost and succinctness {#succinctness-motivation}
 
-If the verifier must check every step from scratch after the prover performs the computation, outsourcing saves little. Two representative names for proof systems in this area are **zk-SNARK** and **zk-STARK**. SNARK abbreviates “Succinct Non-interactive Arguments of Knowledge,” and STARK abbreviates “Scalable Transparent Arguments of Knowledge”; the prefix zk means zero-knowledge. Both target general computations and aim for efficient proofs or verification. Transparency is also a defining design goal of STARKs: they do not require a secret trusted setup. Sessions 11–13 study their constructions. These systems therefore also aim for **succinctness**: short proofs and low verification costs relative to the original computation.
+If the verifier must check every step from scratch after the prover performs the computation, outsourcing saves little. Two representative names for proof systems in this area are **zk-SNARK** and **zk-STARK**. SNARK abbreviates “Succinct Non-interactive Arguments of Knowledge,” and STARK abbreviates “Scalable Transparent Arguments of Knowledge”; the prefix zk means zero-knowledge. Both target general computations and aim for efficient proofs or verification. Transparency is also a defining design goal of STARKs: they do not require an initial setup that depends on secret information (a trusted setup). Sessions 11–13 study their constructions. The property of keeping proof size and verification cost small relative to the original computation is called **succinctness**.
 
-Distinguish the complexity-theoretic view of interactive proofs from succinctness. In an interactive proof, the verifier is limited to probabilistic polynomial time in the input length, while the prover has no computational bound. IP = PSPACE, introduced in Session 1, shows that such a verifier can use interaction with a prover to verify PSPACE problems. This does not, by itself, guarantee that a proof for a particular large computation is short relative to that computation. The number of rounds, total communication, and the verifier's own computation are separate costs to measure.
-
-**Succinctness** asks how the proof length and verification work compare with the size $N$ of the computation being proved. The goal is to keep both much smaller than redoing the entire computation, even as $N$ grows. For a particular system, check proof size and verifier time separately; one being small does not automatically make the other small.
+Distinguish the complexity-theoretic view of interactive proofs from succinctness. In an interactive proof, the verifier is limited to probabilistic polynomial time in the input length, while the prover has no computational bound. IP = PSPACE, introduced in Session 1, shows that such a verifier can use interaction with a prover to verify PSPACE problems. This does not, by itself, guarantee that a proof for a particular large computation is short relative to that computation. Let $N$ be the size of the computation being proved. Measure proof size and verification time separately, and ask whether the verifier's burden remains smaller than recomputing the whole task as $N$ grows. The number of rounds and total communication are separate costs to measure as well.
 
 Zero-knowledge and succinctness are separate properties. A system may hide the witness yet have a large proof or verification cost; a short proof does not by itself hide the witness. Consider separately what can be represented and the cost of proving and verifying it.
 
 ### 4.4 Extraction must also be designed for each proof system {#general-knowledge-extraction}
 
-In Section 4.1, we computed the exponent $w$ from two accepting responses to the same Schnorr commitment. This works because the response and verification equations directly connect to $w$. For a general program, the witness may contain inputs and intermediate computation values. What should an extractor output, and how can it obtain those values?
-
-First, define the public input and relation $R$ to specify which values count as a witness for a correct computation. Then give an extractor that uses the proof system’s interaction or proof data to output a witness satisfying that relation. Knowledge soundness requires more than listing candidate witness values: within the access model specified by the definition, the extractor must output a valid witness within the specified running time and with the required success probability. It does not inspect the prover’s private memory; its method depends on the proof system.
+In Section 4.1, we computed the exponent $w$ from two accepting responses to the same Schnorr commitment. This works because the response and verification equations directly connect to $w$. For a general computation, the public input and relation $R$ first specify what counts as a valid witness. The extractor does not inspect the prover's private memory; it uses the access method specified for that proof system. Here, distinguish **what the extractor must output** from **the computation representation used by the proof system**.
 
 Figure 02-4 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
 
@@ -552,7 +506,7 @@ $$z=u^2\quad\text{and}\quad y=z+v.$$
 
 If the extractor outputs a pair $(v,z)$ satisfying these checks, it has obtained a witness that accounts for the program's computation. The output need not match the exact values the prover used internally; it must satisfy relation $R$ together with the public values. Listing $(v,z)$, however, only specifies the witness; it does not show how the extractor obtains it.
 
-The witness representation also depends on the computation model. In R1CS, it may be the assignment to private inputs and intermediate circuit wires; in AIR, it may be an execution trace listing the state at each computation step. These describe what the extractor must output, not the extraction procedure itself. For a general computation, the proof system needs its own extractor, together with a proof that the output satisfies relation $R$ and that the required running time and success probability are met.
+The witness representation also depends on the computation model. In R1CS, it may be the assignment to private inputs and intermediate circuit wires; in AIR, it may be an execution trace listing the state at each computation step. These are examples of what an extractor might output, not an extraction procedure. The proof of knowledge soundness must separately establish that the extractor obtains a valid witness with the required running time and success probability.
 
 The next section organizes these questions along two axes: expressiveness and efficiency.
 
@@ -564,11 +518,11 @@ Proof systems can first be compared by asking two questions:
 - **Expressiveness:** What kinds of relations can be proved, from a specific algebraic relation to a general computation?
 - **Efficiency:** How small can the proof and verifier's workload be relative to the original computation? Prover cost and **setup** (preparing the public parameters a proof system needs) must be checked separately. Whether setup requires trust and whether it is circuit-specific or reusable depends on the system.
 
-The **Fiat–Shamir transform** converts a suitable interactive protocol into a non-interactive one, so the prover and verifier no longer need to exchange messages in real time. In a typical interactive protocol, the prover sends a message, the verifier replies with a random challenge, and the prover responds. After the transform, the verifier no longer chooses and sends that challenge. Instead, the prover applies a cryptographic hash function to the public input and messages so far to compute the challenge, then creates the proof together with its response. Later, the verifier recomputes the challenge from the public input and preceding proof messages, then verifies the proof without interacting with the prover. In short, the transform replaces the verifier's challenge step with hash-based challenge generation, allowing the interaction transcript to serve as a non-interactive proof. Applying it mechanically does not make every protocol secure; Session 9 discusses the security conditions in detail.
+The **Fiat–Shamir transform** converts a suitable interactive protocol into a non-interactive one, so the prover and verifier no longer need to exchange messages in real time. A cryptographic hash function maps an input of arbitrary length to a fixed-length value and is designed for cryptographic use. In a typical interactive protocol, the prover sends a message, the verifier replies with a random challenge, and the prover responds. After the transform, the verifier no longer chooses and sends that challenge. Instead, the prover applies a cryptographic hash function to the public input and messages so far to compute the challenge, then creates the proof together with its response. Later, the verifier recomputes the challenge from the public input and preceding proof messages, then verifies the proof without interacting with the prover. In short, the transform makes an interactive protocol non-interactive. Applying it mechanically does not make every protocol secure; Session 9 discusses the security conditions in detail.
 
-<div class="captioned-table" id="table-02-9" role="group" aria-labelledby="table-caption-02-9">
+<div class="captioned-table" id="table-02-8" role="group" aria-labelledby="table-caption-02-8">
 
-<p class="table-caption" id="table-caption-02-9"><strong>Table 02-9：Proof systems by expressiveness and efficiency</strong></p>
+<p class="table-caption" id="table-caption-02-8"><strong>Table 02-8：Proof systems by expressiveness and efficiency</strong></p>
 
 | Expressiveness \ Efficiency | Examples not primarily focused on communication and verification cost | Examples designed to reduce communication and verification cost |
 | --- | --- | --- |
@@ -581,9 +535,9 @@ This table is a rough map. A short Schnorr-type record does not by itself demons
 
 The three properties ask different questions:
 
-<div class="captioned-table" id="table-02-10" role="group" aria-labelledby="table-caption-02-10">
+<div class="captioned-table" id="table-02-9" role="group" aria-labelledby="table-caption-02-9">
 
-<p class="table-caption" id="table-caption-02-10"><strong>Table 02-10：Three independent properties for evaluating proof systems</strong></p>
+<p class="table-caption" id="table-caption-02-9"><strong>Table 02-9：Three independent properties for evaluating proof systems</strong></p>
 
 | Property | Question |
 | --- | --- |
@@ -612,7 +566,7 @@ This completes Act I, purpose and motivation. In Session 3, we begin Act II by d
 
 ## References and further reading
 
-[1] Goldwasser, Micali, Rackoff, “[The Knowledge Complexity of Interactive Proof Systems](https://epubs.siam.org/doi/10.1137/0218012),” 1989. — SIAM, 1989 version
+[1] Goldwasser, Shafi, Silvio Micali, and Charles Rackoff. “[The Knowledge Complexity of Interactive Proof-Systems](https://doi.org/10.1145/22145.22178).” *Proceedings of the 17th Annual ACM Symposium on Theory of Computing (STOC ’85)*, pp. 291–304, 1985. DOI: 10.1145/22145.22178. Revised version: “[The Knowledge Complexity of Interactive Proof Systems](https://epubs.siam.org/doi/10.1137/0218012),” *SIAM Journal on Computing*, 18(1), pp. 186–208, 1989.
 
 [2] Schnorr, “[Efficient Signature Generation by Smart Cards](https://link.springer.com/article/10.1007/BF00196725),” *Journal of Cryptology*, 1991. — Springer publication page / [Public manuscript PDF (German National Library)](https://d-nb.info/1156214580/34)
 

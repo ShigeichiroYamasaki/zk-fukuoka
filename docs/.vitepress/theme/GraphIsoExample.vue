@@ -20,7 +20,7 @@ const protocolEvents = [
       <span class="gi-number">{{ en ? 'Figure 02-1' : '図 02-1' }}</span>
       <strong>{{ tx('グラフ同型性：ウィットネス，対話，シミュレーション', 'Graph isomorphism: witness, interaction, and simulation') }}</strong>
     </figcaption>
-    <p class="gi-intro">{{ tx('公開入力は二つのグラフ G₀ と G₁．中央の H は，証明者が頂点名をランダムに付け替えて作り，最初に送るコミットである．', 'The public input is the pair G₀ and G₁. The central graph H is the prover’s commitment, formed by randomly relabeling vertices and sent first.') }}</p>
+    <p class="gi-intro">{{ tx('公開入力は二つのグラフ G₀ と G₁．中央の H は，証明者が G₀ の頂点名をランダムに付け替えて作り，検証者のチャレンジより先に送る第1メッセージである．', 'The public input is the pair G₀ and G₁. The central graph H is the prover’s first message, formed by randomly relabeling the vertices of G₀ and sent before the verifier’s challenge.') }}</p>
     <div class="gi-graphs-wide" role="img" :aria-label="tx('G₀ から中央の H へは ρ，G₁ から H へは ρ∘π⁻¹ が対応する．π は秘密のウィットネスで a→3，b→1，c→5，d→2，e→4 に写す', 'ρ maps G₀ to central H; ρ∘π⁻¹ maps G₁ to H. Secret witness π maps a→3, b→1, c→5, d→2, e→4')">
       <svg viewBox="0 0 760 250" aria-hidden="true">
         <defs><marker id="gi-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor" /></marker></defs>
@@ -71,7 +71,7 @@ const protocolEvents = [
     </div>
     <p class="gi-map-caption">{{ tx('矢印はチャレンジ b に応じて返す H への写像を表す．π は G₀ と G₁ の同型を示す秘密のウィットネスで，a→3，b→1，c→5，d→2，e→4 と対応づける．', 'The arrows show the map to H returned for each challenge b. The secret witness π is an isomorphism from G₀ to G₁, mapping a→3, b→1, c→5, d→2, e→4.') }}</p>
 
-    <h4>{{ tx('実際の対話：コミットの後にチャレンジが来る', 'Real interaction: the challenge follows the commitment') }}</h4>
+    <h4>{{ tx('実際の対話：第1メッセージの後にチャレンジが来る', 'Real interaction: the challenge follows the first message') }}</h4>
     <ProtocolSequenceDiagram :actors="protocolActors" :events="protocolEvents" :en="en" :aria-label="tx('グラフ同型性プロトコルのシーケンス図', 'Graph-isomorphism protocol sequence diagram')" />
 
     <div class="gi-simulator"><strong>{{ tx('正直な検証者に対するシミュレータ', 'Simulator for an honest verifier') }}</strong><p>{{ tx('チャレンジ ', 'Choose the challenge ') }}b{{ tx(' と，頂点のランダムな付け替え φ', ' and a random relabeling φ') }}<sub>b</sub>{{ tx(' を先に選ぶ．次に H=φ', ' first. Then set H=φ') }}<sub>b</sub>({{ tx('G', 'G') }}<sub>b</sub>){{ tx(' として記録を作る．ウィットネス π を使わずに，実際の記録と同じ確率分布を生成する．', '. This generates a record with the same probability distribution as a real transcript, without using witness π.') }}</p></div>

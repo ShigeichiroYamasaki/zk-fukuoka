@@ -62,8 +62,8 @@ export const diagrams = {
           "1. Assume an attacker exists"
         ],
         "body": [
-          "攻撃者 A は公開値 x = gʷ を入力され，チャレンジを当てるだけの基準 1/q を無視できる程度に上回って受理させる，と仮定する．",
-          "Attacker A receives public value x = gʷ and is assumed to cause acceptance noticeably more often than the 1/q challenge-guessing baseline."
+          "攻撃者 A は公開値 y = gʷ を入力され，チャレンジを当てるだけの基準 1/q を無視できる程度に上回って受理させる，と仮定する．",
+          "Attacker A receives public value y = gʷ and is assumed to cause acceptance noticeably more often than the 1/q challenge-guessing baseline."
         ],
       },
       {
@@ -83,10 +83,10 @@ export const diagrams = {
           "3. This solves the discrete logarithm problem"
         ],
         "body": [
-          "抽出結果は gʷ′ = x を満たす．つまり，公開値 x だけから秘密指数 w′ を求める効率的な解法ができる．",
-          "The extracted value satisfies gʷ′ = x. We have obtained an efficient method to find the secret exponent w′ from public value x alone."
+          "抽出結果は gʷ′ = y を満たす．つまり，公開値 y だけから秘密指数 w′ を求める効率的な解法ができる．",
+          "The extracted value satisfies gʷ′ = y. We have obtained an efficient method to find the secret exponent w′ from public value y alone."
         ],
-        "formula": "gʷ′ = x"
+        "formula": "gʷ′ = y"
       }
     ],
     "bottom": [
