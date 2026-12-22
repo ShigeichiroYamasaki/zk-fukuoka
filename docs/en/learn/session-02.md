@@ -19,7 +19,7 @@ import GraphIsoExample from "../../.vitepress/theme/GraphIsoExample.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 2 in the syllabus](./#session-2) · [Session 2 exercises](../exercises/session-02)
 
@@ -277,6 +277,10 @@ Figure 02-2 shows the message order. The prover samples uniform randomness $r\in
 $$g^s=t\,x^c.$$
 
 This check is correct because $x=g^w$, so $g^s=g^{r+cw}=g^r(g^w)^c=t\,x^c$. The prover does not send $w$; it sends a response computed using it.
+
+This verification equation shows that an honest prover with a valid witness $w$ is accepted for every challenge $c$. This is **completeness**.
+
+Soundness needs a distinction here. Ordinary soundness means that a false proposition is unlikely to be accepted. In this setting, however, the public value $x$ is an element of the cyclic group $G$, so some exponent $w$ satisfying $x=g^w$ always exists mathematically. Authentication is about whether the prover knows such a $w$, rather than whether the proposition is true. The relevant guarantee is therefore **knowledge soundness**. A prover that merely guesses the verifier's challenge among $q$ possibilities has acceptance probability $1/q$. If a prover's acceptance probability exceeds this baseline by a non-negligible amount, an extractor can obtain a valid $w$ from its interaction. The extractor's resources and success probability depend on the size of this gap. As Section 4.1 shows, accepting responses to distinct challenges for the same $t$ determine $w$. Thus, under the assumption that discrete logarithms are hard, an efficient attacker cannot raise its acceptance probability noticeably above $1/q$. Section 3 explains knowledge soundness and the role of the extractor.
 
 <SchnorrOverview :en="true" />
 
