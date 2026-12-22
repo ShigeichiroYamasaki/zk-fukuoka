@@ -216,6 +216,21 @@ $$\Delta(X,Y)=\frac12\left(\left|\frac14-\frac12\right|+\left|\frac14-0\right|+\
 
 Here $D$'s distinguishing advantage equals the total variation distance, so this distinguisher achieves the maximum possible advantage. Even when each bit has the same marginal distribution, the **joint distribution of the whole record** differs. If this gap remains as the input grows, computational indistinguishability fails. This is why zero-knowledge compares the entire view.
 
+The same two distributions can give a different distinguishing advantage for another distinguisher. Let $D'$ output 1 only when the record is $00$. Then
+
+$$
+\Pr[D'(X)=1]=\Pr[X=00]=\frac14,\qquad
+\Pr[D'(Y)=1]=\Pr[Y=00]=\frac12.
+$$
+
+Thus, $D'$'s distinguishing advantage is
+
+$$
+\left|\Pr[D'(X)=1]-\Pr[D'(Y)=1]\right|=\left|\frac14-\frac12\right|=\frac14.
+$$
+
+The total variation distance computed above is $1/2$, which differs from $D'$'s advantage of $1/4$. For a finite record space, total variation distance is the maximum distinguishing advantage over the sets on which a distinguisher outputs 1. The earlier distinguisher $D$, which outputs 1 when the bits agree, attains this maximum of $1/2$.
+
 The indistinguishability condition concerns the distributions of the random variable $X$, representing the real verifier view, and $Y$, representing the simulator output, for the same fixed public input. Restricting a dishonest prover's power for soundness and restricting a distinguisher's power for zero-knowledge are separate axes. Being an argument does not imply computational zero-knowledge; for example, the original paper for Groth16, a proof system studied in Session 11, proves perfect zero-knowledge.
 
 #### 2.3.2 Checking the definition with graph isomorphism
