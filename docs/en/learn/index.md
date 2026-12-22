@@ -53,7 +53,7 @@ By linking Act I with Act III, the curriculum maintains a sense of purpose throu
 [Session 2 lecture](./session-02) · [Exercise](../exercises/session-02)
 
 - Define a relation $R$, public input $x$, witness $w$, and proposition $x\in L_R$. Compare the verifier's view of a real interaction with a simulator's output as random variables, and define perfect, statistical, and computational zero-knowledge according to the distinguisher's capabilities.
-- Use the graph-isomorphism protocol to compare real and simulated views. In Schnorr identification, examine how the discrete-log witness and group operations support verification and extraction by rewinding accepted responses.
+- Use the graph-isomorphism protocol to compare real and simulated views. In the Schnorr authentication protocol, examine how the discrete-log witness and group operations support verification and extraction by rewinding accepted responses.
 - Explain knowledge soundness as a property that accepted proofs of knowledge yield a valid witness. An extractor is a hypothetical device used in a security proof; distinguish its purpose from that of a simulator.
 - Use the difference between Schnorr's algebraic relation and general computation to motivate arithmetization into checkable constraints or polynomials. Discuss verification cost and succinctness when computation is delegated.
 - Organize proof systems along expressiveness and efficiency. Distinguish interaction from non-interaction, introduce the purpose of Σ protocols, and position Fiat–Shamir as a transformation from interactive to non-interactive protocols, including its limits.

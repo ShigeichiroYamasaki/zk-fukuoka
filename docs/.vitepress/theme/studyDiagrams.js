@@ -1570,8 +1570,8 @@ export const diagrams = {
       "Interactive protocol: commitment, challenge, response"
     ],
     "note": [
-      "一般的な公開コイン型の3メッセージ構造を示す．検証者はコミットメントを受け取ってからチャレンジを選ぶ．Schnorr識別プロトコルはこの形をとる．FRIは複数ラウンドのIOPであり，単純な3メッセージ・プロトコルではない．",
-      "This shows the general three-message structure of a public-coin protocol. The verifier chooses a challenge after receiving the commitment. Schnorr identification has this form. FRI is a multi-round IOP, not a simple three-message protocol."
+      "一般的な公開コイン型の3メッセージ構造を示す．検証者はコミットメントを受け取ってからチャレンジを選ぶ．Schnorr 認証プロトコルはこの形をとる．FRIは複数ラウンドのIOPであり，単純な3メッセージ・プロトコルではない．",
+      "This shows the general three-message structure of a public-coin protocol. The verifier chooses a challenge after receiving the commitment. The Schnorr authentication protocol has this form. FRI is a multi-round IOP, not a simple three-message protocol."
     ],
     "panels": [
       {

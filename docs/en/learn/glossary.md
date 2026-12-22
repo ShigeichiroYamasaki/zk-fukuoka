@@ -43,7 +43,7 @@ This page indexes key terms used in Sessions 1–4. Each definition is intention
 | Knowledge soundness | A property requiring that a prover who convinces the verifier sufficiently often can yield a valid witness to an extractor. | [Session 2](./session-02) |
 | Extractor | A hypothetical algorithm used in definitions and security proofs to output a valid witness from a prover's execution. | [Session 2](./session-02) |
 | Knowledge error | A baseline probability of acceptance that can be achieved without demonstrating knowledge of a witness. | [Session 2](./session-02) |
-| Schnorr identification protocol | An interactive protocol that checks a discrete-log relation without revealing the secret exponent. | [Session 2](./session-02) |
+| Schnorr authentication protocol | An interactive protocol that checks a discrete-log relation without revealing the secret exponent. | [Session 2](./session-02) |
 | Special soundness | The property that valid responses to distinct challenges for the same commitment allow a witness to be computed. | [Session 2](./session-02) |
 | Σ-protocol | A three-move interactive proof consisting of a commitment, a challenge, and a response. | [Session 2](./session-02) |
 | Fiat–Shamir transform | A transformation that removes verifier interaction by deriving the challenge from prior messages and a cryptographic hash function. | [Session 2](./session-02) |

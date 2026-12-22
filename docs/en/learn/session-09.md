@@ -48,7 +48,7 @@ Consider placing a proof on a blockchain. It is easier for each participant to i
 
 Schnorr uses commitment, challenge, and response. FRI also fixes tables before random challenges, but the complete protocol is a multi-round IOP rather than simply a three-message Σ-protocol. The common feature is issuing random challenges after preceding messages in a public-coin exchange.
 
-The next figure shows the basic order, which also appears in Schnorr identification. The prover first sends a commitment; only after receiving it does the verifier choose a challenge. The prover responds to that challenge, and the verifier checks the transcript.
+The next figure shows the basic order, which also appears in the Schnorr authentication protocol. The prover first sends a commitment; only after receiving it does the verifier choose a challenge. The prover responds to that challenge, and the verifier checks the transcript.
 
 <StudyDiagram id="09-1" en />
 

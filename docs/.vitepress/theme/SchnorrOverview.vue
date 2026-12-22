@@ -17,9 +17,9 @@ const events = [
 
 <template>
  <figure id="figure-02-2" class="schnorr-overview" aria-labelledby="caption-02-2">
-  <figcaption id="caption-02-2"><span>{{ en ? 'Figure' : '図' }} 02-2： </span>{{ en ? 'Schnorr identification: who sends what, and when?' : 'Schnorr識別プロトコル：誰が，何を，いつ送るか' }}</figcaption>
+  <figcaption id="caption-02-2"><span>{{ en ? 'Figure' : '図' }} 02-2： </span>{{ en ? 'Schnorr authentication protocol: who sends what, and when?' : 'Schnorr 認証プロトコル：誰が，何を，いつ送るか' }}</figcaption>
   <p class="public">{{ en ? 'Public: a value corresponding to the secret exponent. Only the prover knows the secret exponent (witness).' : '公開：秘密の指数に対応する値．秘密の指数 w（ウィットネス）は証明者だけが知っている．' }}</p>
-  <ProtocolSequenceDiagram :actors="actors" :events="events" :en="en" :aria-label="en ? 'Schnorr identification protocol sequence diagram' : 'Schnorr識別プロトコルのシーケンス図'" />
+  <ProtocolSequenceDiagram :actors="actors" :events="events" :en="en" :aria-label="en ? 'Schnorr authentication protocol sequence diagram' : 'Schnorr 認証プロトコルのシーケンス図'" />
   <p class="note">{{ en ? 'Only t, c and s cross the arrows; the secret exponent is not sent. The equations are derived in Section 4.1. Following the protocol still allows the verifier to record and analyze its view.' : '矢印で送るのは t，c，s であり，秘密の指数そのものは送らない．式の導出と性質は4.1節で詳しく扱う．正直な検証者も，自分が見た情報を記録して分析できる．' }}</p>
  </figure>
 </template>
