@@ -72,8 +72,8 @@ export const diagrams = {
           "2. Use extractor E in the reduction"
         ],
         "body": [
-          "知識の健全性の証明から，A を利用する抽出器 E と資源上の保証を得る．E は有効なウィットネスを取り出し，B へ渡す．Schnorrでは異なるチャレンジへの応答から w′ を計算する．",
-          "The knowledge-soundness proof provides extractor E and its resource bounds for using A. E obtains a valid witness and passes it to B. In Schnorr, E computes w′ from responses to different challenges."
+          "知識の健全性の証明から，定義されたアクセスを行う抽出器 E と資源上の保証を得る．Schnorrの巻き戻しでは別々の実行記録を比べる．一つの対話で検証者がチャレンジを差し替えるのではない．",
+          "Knowledge soundness provides extractor E with defined access and resource bounds. Schnorr rewinding compares records from separate runs. The verifier does not replace a challenge within one interaction."
         ],
         "formulaMath": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>2</mn></msub></mrow><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></mfrac><mspace width=\"0.3em\"/><mo>mod</mo><mspace width=\"0.3em\"/><mi>q</mi></math>"
       },
@@ -181,14 +181,14 @@ export const diagrams = {
           "Extractor E: divide two accepting equations for the same t"
         ],
         "body": [
-          "gˢ¹ = tyᶜ¹ と gˢ² = tyᶜ² → g⁽ˢ¹⁻ˢ²⁾ = y⁽ᶜ¹⁻ᶜ²⁾．\nw′ = (s₁ − s₂)(c₁ − c₂)⁻¹ mod q → gʷ′ = y．\n例：(c₁, s₁) = (2, 10)，(c₂, s₂) = (5, 8) → w′ = 3．",
-          "gˢ¹ = tyᶜ¹ and gˢ² = tyᶜ² → g⁽ˢ¹⁻ˢ²⁾ = y⁽ᶜ¹⁻ᶜ²⁾.\nw′ = (s₁ − s₂)(c₁ − c₂)⁻¹ mod q → gʷ′ = y.\nExample: (c₁, s₁) = (2, 10), (c₂, s₂) = (5, 8) → w′ = 3."
+          "別々の実行で，同じ t に対する二つの受理記録を得る．\ngˢ¹ = tyᶜ¹ と gˢ² = tyᶜ² から g⁽ˢ¹⁻ˢ²⁾ = y⁽ᶜ¹⁻ᶜ²⁾．\nw′ = (s₁ − s₂)(c₁ − c₂)⁻¹ mod q → gʷ′ = y．\n例：(c₁, s₁) = (2, 10)，(c₂, s₂) = (5, 8) → w′ = 3．",
+          "Obtain two accepting records for the same t in separate runs.\nFrom gˢ¹ = tyᶜ¹ and gˢ² = tyᶜ², derive g⁽ˢ¹⁻ˢ²⁾ = y⁽ᶜ¹⁻ᶜ²⁾.\nw′ = (s₁ − s₂)(c₁ − c₂)⁻¹ mod q → gʷ′ = y.\nExample: (c₁, s₁) = (2, 10), (c₂, s₂) = (5, 8) → w′ = 3."
         ]
       }
     ],
     "note": [
-      "指数 w, r, c, s の演算は mod q．この例の群の乗算は mod p．二つの受理記録は同じ t と異なる c を要する．小さい数は説明用であり，通常の対話で r を再利用しない．",
-      "Exponent arithmetic (w, r, c, s) is modulo q; group multiplication in this example is modulo p. Extraction requires the same t and distinct c. These small values are illustrative; never reuse r in normal interactions."
+      "指数 w, r, c, s の演算は mod q．この例の群の乗算は mod p．同じ t と異なる c の二記録は，抽出器モデルで認められた再実行から得る．通常の対話で検証者が同じ証明者にチャレンジを二度送る図ではない．",
+      "Exponent arithmetic (w, r, c, s) is modulo q; group multiplication is modulo p. The two records with the same t and distinct c come from reruns allowed by the extractor model. This does not depict a verifier sending two challenges to the prover in one normal interaction."
     ]
   },
 

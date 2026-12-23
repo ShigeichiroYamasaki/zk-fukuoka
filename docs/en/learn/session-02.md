@@ -319,7 +319,11 @@ The **discrete logarithm problem** is to find $w$ given a generator $g$ and publ
 
 Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in the contradiction proof. **The extractor $E$** is a tool supplied by knowledge soundness for the reduction. **The hardness assumption** rules out the resulting solver $B$, built from $A$ and $E$. The extractor is a hypothetical algorithm inside the security proof; the real authentication server checks the verification equation.
 
-Extractor construction depends on the proof system, but the design follows a general pattern. First specify how the extractor may access the prover. Then obtain accepting records from a prover whose acceptance probability meets the knowledge-soundness condition. If one record does not determine a witness, the extractor may save the prover's state, **rewind** it, and rerun it with a different challenge to obtain another record. It uses the records and the proof system's verification conditions to compute a witness $w'$ satisfying relation $R$. Finally, prove that the extractor's running time and success probability meet the knowledge-soundness definition. Rewinding is one possible method; not every extractor uses it.
+Separate rewinding from an ordinary authentication session. In a normal login, the verifier sends one challenge in one interaction, and the prover responds once. Replacing the challenge after receiving the response would violate that interaction's procedure.
+
+An extractor that uses rewinding is a hypothetical algorithm inside a security proof, not the deployed authentication server. If the extractor's definition grants resettable access, it can restore the execution of attacker program $P^*$ to the point before the challenge and start a separate run from the same randomness and commitment $t$. It first obtains a record $(t,c_1,s_1)$, then handles a different challenge $c_2$ in a second run. This does not alter the challenge in the middle of one conversation. The two records come from separate executions, each following the protocol's message order and challenge space.
+
+The extractor is not allowed to do anything it wants. The knowledge-soundness definition and access model specify whether it may choose a challenge or must sample one from a prescribed distribution, what state or randomness it can restore, how many times it may invoke the prover, and how those costs count toward its time bound. It does not inspect the prover's secret memory. Rewinding is one possible extraction method; not every extractor uses it.
 
 The reason the Schnorr extractor uses accepting responses to different challenges is the verification equation $g^s=t y^c$. A single record does not isolate the exponent $w$ in the public value $y=g^w$. Suppose the extractor obtains two accepting records $(t,c_1,s_1)$ and $(t,c_2,s_2)$ for the same commitment $t$, with $c_1\ne c_2$. Dividing their acceptance equations cancels the shared $t$:
 
@@ -329,7 +333,7 @@ Since $g$ has order $q$, the exponents satisfy
 
 $$s_1-s_2=(c_1-c_2)w\pmod q,\qquad w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
 
-Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The Schnorr extractor seeks two responses for the same $t$ and different challenges to connect attacker $A$ to this solver. The knowledge-soundness proof shows that rewinding or another permitted method can obtain such a pair from an attacker that accepts sufficiently often, with specified running-time and success-probability bounds. Section 4.1 derives the calculation from the protocol equations.
+Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The algebra above establishes a property of transcript pairs: two accepting records for the same $t$ and distinct challenges determine a witness. Whether the extractor can obtain both records is a separate question that the knowledge-soundness proof must answer. An attacker that guesses only one challenge will normally fail on the second challenge. The proof must show that an attacker with sufficiently high acceptance probability yields such a pair within the stated running-time and success-probability bounds. Section 4.1 derives the algebraic calculation from the protocol equations.
 <StudyDiagram id="02-3" en />
 
 ### 3.3 A replay-attack example in Schnorr authentication
@@ -358,7 +362,7 @@ $$p_{P^*}(x):=\Pr_{\rho_P,\rho_V}[A_x=1].$$
 
 This one-bit decision differs from random variable $X$ in Section 2, which represented the whole verifier view.
 
-**Experiment 2: the extractor runs the prover.** Extractor $E$ receives public input $x$ and invokes $P^*$ with the permitted access. It may emulate the verifier and choose queries or rewinds based on responses. With computational budget $T$, define its output random variable
+**Experiment 2: the extractor runs the prover.** Extractor $E$ receives public input $x$ and invokes $P^*$ with the permitted access. Here, consider a model where the extractor acts as verifier and may save and restore the execution state of $P^*$ to start a separate run, if the definition permits it. Rewinding is extra access in this extraction experiment; it is not a verifier changing the challenge within one ordinary interaction. The definition must specify how challenges are chosen and how state restoration is performed, and those costs count toward budget $T$. Define its output random variable
 
 $$W_{x,T}:=E_T^{P^*}(x)\in\{0,1\}^*\cup\{\bot\}.$$
 
@@ -395,7 +399,7 @@ to extraction time and success probability. The threshold is protocol- and defin
 
 A representative formulation bounds the expected time to obtain a valid witness by an expression such as $\operatorname{poly}(|x|)/\delta(x)$. An inverse-polynomial gap supports efficient extraction; a merely positive gap need not yield polynomial time. Other formulations constrain the success probability of a time-bounded extractor. In either case, read **acceptance probability, knowledge error, extraction probability, and running time together**. See [Bellare–Goldreich's original paper](https://www.wisdom.weizmann.ac.il/~oded/pok.html) and their [follow-up on randomized provers](https://www.wisdom.weizmann.ac.il/~oded/COL/pok-note.pdf) for precise quantifiers and randomness models.
 
-**Preview rewinding through Schnorr.** In Section 4.1's notation, the public value is $y=g^w$ and the challenge $c\in\mathbb{Z}_q$ is uniform over $q$ choices. Guess one $c$, choose a response $s$, and set $t=g^s y^{-c}$: this permits answering that challenge without using a witness. The guessing probability $1/q$ gives the knowledge-error threshold for this protocol.
+**Preview rewinding through Schnorr.** In Section 4.1's notation, the public value is $y=g^w$ and the challenge $c\in\mathbb{Z}_q$ is uniform over $q$ choices. Guess one $c$, choose a response $s$, and set $t=g^s y^{-c}$: this permits answering that challenge without using a witness. The guessing probability $1/q$ gives the knowledge-error threshold for this protocol. If the attacker is rerun from the same state with a different challenge, it will normally fail on that second challenge. The extractor does not obtain a witness automatically just by asking again.
 
 If two accepting responses to different challenges are obtained, Section 4.1's equation computes $w'$. Obtaining the second accepting response is probabilistic: one acceptance does not guarantee another.
 
@@ -409,7 +413,7 @@ It is zero for $k=1$, whereas $k\ge2$ allows an extractable pair. This calculati
 
 Section 2's simulator $S$ generates a **verifier's record** without a witness. The extractor $E$ uses prescribed access to a prover capable of causing acceptance to generate a **valid witness**. Their outputs and available access differ.
 
-Zero-knowledge protects against extra information being learned in ordinary interaction. Extraction with additional rewinding access does not by itself contradict that guarantee. If an implementation allows the verifier to force randomness reuse or reset the prover, its security in that setting needs separate analysis.
+Ordinary interaction and the reset access granted to an extractor are different models. An extractor obtaining a witness through rewinding allowed by its definition does not by itself contradict zero-knowledge. If an implementation lets a verifier reuse prover randomness or reset the prover, that creates a different threat model from ordinary interaction and needs separate security analysis.
 
 *(Session 6 develops rewinding and the forking lemma further.)*
 
@@ -464,7 +468,7 @@ $$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q$$
 
 to obtain a witness satisfying $g^{w'}=y$. The algebraic relation between group operations and exponents makes this possible. This property is called **special soundness**.
 
-This is not an instruction for an ordinary verifier to send two challenges. It describes a security proof in which an extractor rewinds the prover to obtain another response from the same $t$.
+This does not instruct an ordinary verifier to send two challenges in one login. It describes two separate runs in a security proof: a rewinding extractor restores a permitted earlier state of the prover to obtain another response for the same $t$. Each transcript follows the protocol; the reset access is an explicit capability of the extractor model.
 
 ::: details Group arithmetic and a small numerical example
 Exponent arithmetic is modulo $q$, while multiplication of group elements in this example is modulo $p$. For example, with $p=23,\ q=11,\ g=2$, the group $G=\langle2\rangle\subset\mathbb{F}_{23}^{*}$ has order 11. If $w=3$, then $y=2^3\bmod23=8$.

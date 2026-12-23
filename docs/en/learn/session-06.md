@@ -17,7 +17,7 @@ import StudyDiagram from "../../.vitepress/theme/StudyDiagram.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 14, 2026
+Last updated: December 23, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 6 in the syllabus](./#session-6) · [Session 6 exercises](../exercises/session-06)
 
@@ -292,9 +292,11 @@ Example where each false-acceptance probability is ≤1/2, the necessary indepen
 
 ### 4.1 The idea of rewinding
 
-Now consider a technique for proving knowledge extraction, separate from reducing error. **Rewinding** returns an adversary’s algorithm to an earlier state within a security proof, then reruns it with a different challenge. It does not mean an ordinary verifier can rewind an actual remote party at will.
+Now consider a technique for proving knowledge extraction, separate from reducing error. **Rewinding** means rerunning an algorithm from an earlier state permitted by the definition used in a security proof. It does not mean that an ordinary verifier changes the challenge in the middle of one interaction. Such a change would violate the protocol procedure.
 
-Recall the special soundness of the Schnorr protocol in Session 2. Responses to two distinct challenges $c_1, c_2$ allowed us to recover the witness. Rewinding obtains these two responses within a simulation: return the prover to the state with the same randomness and initial commitment, then rerun it with a different challenge.
+Recall the special soundness of Schnorr in Session 2: two accepting responses to distinct challenges $c_1,c_2$ for the same commitment $t$ determine a witness. A rewinding extractor restores the prover program $P^*$ to a permitted state just after producing $t$, then starts a separate run that handles another challenge. The first and second records come from separate executions. Within each execution, the order commitment, challenge, response remains unchanged.
+
+The additional capability is reset-and-rerun access inside the proof model. The chosen definition specifies whether the extractor may choose a challenge or must sample from a prescribed distribution, which randomness or state it can restore, and how the number of attempts and their computational cost are counted. This is not the capability of an ordinary verifier interacting with a remote party. Nor does a second accepting response appear automatically. The proof of knowledge soundness must bound the probability and cost of obtaining it.
 
 ### 4.2 The forking lemma
 
@@ -311,12 +313,12 @@ Same randomness and state up to the commitment
 
 <div class="captioned-table" id="table-06-6" role="group" aria-labelledby="table-caption-06-6">
 
-<p class="table-caption" id="table-caption-06-6"><strong>Table 06-6：Rewinding: change the challenge from the same state</strong></p>
+<p class="table-caption" id="table-caption-06-6"><strong>Table 06-6：Rewinding: two separate runs from the same state</strong></p>
 
 | Item | Explanation |
 | --- | --- |
-| Run 1 | Challenge c₁ → response s₁ |
-| Run 2 | Different c₂ → response s₂ |
+| Separate run 1 | Challenge $c_1$ → response $s_1$ |
+| Separate run 2 | Different challenge $c_2$ → response $s_2$ |
 
 </div>
 
