@@ -317,9 +317,19 @@ An **extractor** is an algorithm used inside this reduction to obtain a valid wi
 
 The **discrete logarithm problem** is to find $w$ given a generator $g$ and public value $y=g^w$. In a reduction for Schnorr authentication, give the discrete-log instance $y=g^w$ to attacker $A$ as its public input. Extractor $E$ uses $A$ through the access allowed by the definition to obtain a valid witness $w'$. Reduction algorithm $B$ outputs $w'$ as the discrete logarithm. If the extractor meets the knowledge-soundness definition's running-time and success-probability bounds, an efficient $A$ yields an efficient $B$. This contradicts the assumption that discrete logarithms cannot be solved efficiently, ruling out such an $A$.
 
-Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in the contradiction proof. **The extractor $E$** is a tool supplied by knowledge soundness for the reduction. **The hardness assumption** rules out the resulting solver $B$, built from $A$ and $E$. The extractor is a hypothetical algorithm inside the security proof; the real authentication server checks the verification equation. Its existence follows from an established knowledge-soundness result for the proof system, including the extractor's access method, running time, and success probability. Depending on the proof system, the extractor may **rewind** the prover to the same state and rerun it with a different challenge.
+Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in the contradiction proof. **The extractor $E$** is a tool supplied by knowledge soundness for the reduction. **The hardness assumption** rules out the resulting solver $B$, built from $A$ and $E$. The extractor is a hypothetical algorithm inside the security proof; the real authentication server checks the verification equation.
 
-Section 4.1 derives the equation that computes $w'$ from accepting responses to different Schnorr challenges.
+Extractor construction depends on the proof system, but the design follows a general pattern. First specify how the extractor may access the prover. Then obtain accepting records from a prover whose acceptance probability meets the knowledge-soundness condition. If one record does not determine a witness, the extractor may save the prover's state, **rewind** it, and rerun it with a different challenge to obtain another record. It uses the records and the proof system's verification conditions to compute a witness $w'$ satisfying relation $R$. Finally, prove that the extractor's running time and success probability meet the knowledge-soundness definition. Rewinding is one possible method; not every extractor uses it.
+
+The reason the Schnorr extractor uses accepting responses to different challenges is the verification equation $g^s=t y^c$. A single record does not isolate the exponent $w$ in the public value $y=g^w$. Suppose the extractor obtains two accepting records $(t,c_1,s_1)$ and $(t,c_2,s_2)$ for the same commitment $t$, with $c_1\ne c_2$. Dividing their acceptance equations cancels the shared $t$:
+
+$$g^{s_1-s_2}=y^{c_1-c_2}=g^{w(c_1-c_2)}.$$
+
+Since $g$ has order $q$, the exponents satisfy
+
+$$s_1-s_2=(c_1-c_2)w\pmod q,\qquad w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
+
+Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The Schnorr extractor seeks two responses for the same $t$ and different challenges to connect attacker $A$ to this solver. The knowledge-soundness proof shows that rewinding or another permitted method can obtain such a pair from an attacker that accepts sufficiently often, with specified running-time and success-probability bounds. Section 4.1 derives the calculation from the protocol equations.
 <StudyDiagram id="02-3" en />
 
 ### 3.3 A replay-attack example in Schnorr authentication
