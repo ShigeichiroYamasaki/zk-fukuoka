@@ -52,46 +52,46 @@ export const diagrams = {
       "Turn a hypothetical attacker into a solver for a hard problem: extraction and the security argument"
     ],
     "top": [
-      "これは安全性証明の中で組み立てる仮想的な手順．実際の認証サーバが抽出器を動かすわけではない．",
-      "This is a hypothetical construction inside a security proof. A real authentication server does not run the extractor."
+      "還元アルゴリズム B が，仮定した攻撃者 A と抽出器 E を組み合わせて困難問題を解く流れ．実際の認証サーバは抽出器を動かさない．",
+      "A reduction algorithm B combines the assumed attacker A with extractor E to solve a hard problem. A real authentication server does not run the extractor."
     ],
     "nodes": [
       {
         "title": [
-          "1. 攻撃者がいると仮定",
-          "1. Assume an attacker exists"
+          "1. 効率的な攻撃者 A を仮定",
+          "1. Assume an efficient attacker A"
         ],
         "body": [
-          "攻撃者 A は公開値 y = gʷ を入力され，チャレンジを当てるだけの基準 1/q を無視できる程度に上回って受理させる，と仮定する．",
-          "Attacker A receives public value y = gʷ and is assumed to cause acceptance noticeably more often than the 1/q challenge-guessing baseline."
+          "A は公開値 y = gʷ を受け取り，知識誤差 1/q を定義が求める幅だけ上回る確率で受理させる，と仮定する．",
+          "A receives public value y = gʷ and is assumed to achieve acceptance above the knowledge error 1/q by the gap required by the definition."
         ],
       },
       {
         "title": [
-          "2. 応答から w′ を抽出",
-          "2. Extract w′ from the responses"
+          "2. 抽出器 E を還元に使う",
+          "2. Use extractor E in the reduction"
         ],
         "body": [
-          "知識の健全性が与える抽出器 E は A を利用し，Schnorrでは同じコミットに対する異なるチャレンジの応答から w′ を計算する．",
-          "The extractor E guaranteed by knowledge soundness uses A. In Schnorr, it computes w′ from responses to different challenges for the same commitment."
+          "知識の健全性の証明から，A を利用する抽出器 E と資源上の保証を得る．E は有効なウィットネスを取り出し，B へ渡す．Schnorrでは異なるチャレンジへの応答から w′ を計算する．",
+          "The knowledge-soundness proof provides extractor E and its resource bounds for using A. E obtains a valid witness and passes it to B. In Schnorr, E computes w′ from responses to different challenges."
         ],
         "formulaMath": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>2</mn></msub></mrow><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></mfrac><mspace width=\"0.3em\"/><mo>mod</mo><mspace width=\"0.3em\"/><mi>q</mi></math>"
       },
       {
         "title": [
-          "3. 離散対数問題を解いてしまう",
-          "3. This solves the discrete logarithm problem"
+          "3. 還元 B が離散対数問題を解く",
+          "3. Reduction B solves discrete logarithm"
         ],
         "body": [
-          "抽出結果は gʷ′ = y を満たす．つまり，公開値 y だけから秘密指数 w′ を求める効率的な解法ができる．",
-          "The extracted value satisfies gʷ′ = y. We have obtained an efficient method to find the secret exponent w′ from public value y alone."
+          "B は抽出結果 w′ を出力する．gʷ′ = y なので，これは公開値 y の離散対数である．",
+          "B outputs the extracted value w′. Since gʷ′ = y, this is the discrete logarithm of public value y."
         ],
         "formula": "gʷ′ = y"
       }
     ],
     "bottom": [
-      "離散対数問題は効率よく解けない，という仮定に反する．よって，知識誤差を無視できない程度に上回る受理能力を持つ攻撃者は存在しない．\n\n循環論法ではない：抽出式はプロトコルの応答式から導く．それを仮想の攻撃者と組み合わせて困難問題の解法を作り，独立した困難性仮定と矛盾させる．",
-      "This contradicts the assumption that discrete logarithms cannot be solved efficiently. Therefore, no attacker can achieve an acceptance probability that exceeds the knowledge error by a non-negligible amount.\n\nThere is no circular reasoning: derive the extraction formula from the protocol responses, combine it with a hypothetical attacker to solve the hard problem, and obtain a contradiction with an independent hardness assumption."
+      "攻撃仮定は効率的な A の存在であり，E は知識の健全性の証明から得る．A と E を組み合わせた B は離散対数を効率よく解くため，困難性仮定と矛盾し，A の存在仮定が退けられる．\n\nE は A の成功を困難問題の解へ結び付ける還元の要である．",
+      "The attack hypothesis is the existence of efficient A, while E comes from the knowledge-soundness proof. Combining A and E gives B, which would solve discrete logarithms efficiently. This contradicts the hardness assumption and rules out the assumed A.\n\nE is the key reduction step connecting A's success to a solution of the hard problem."
     ]
   },
   "02-4": {
