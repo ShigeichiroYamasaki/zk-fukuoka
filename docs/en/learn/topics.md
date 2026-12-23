@@ -2,7 +2,7 @@
 
 88 topics extracted from the current text of Sessions 1–15, organized into 11 subject areas. Each session link opens the relevant section, so you can follow a concept from its definition to its applications and comparisons.
 
-Updated: December 19, 2026
+Updated: December 23, 2026
 
 [New to the subject? Start with prerequisites and supplementary resources.](./foundations)
 
@@ -37,7 +37,7 @@ Updated: December 19, 2026
 | Soundness; proofs versus arguments | [Session 1 §5.2](./session-01#_5-2-proof-vs-argument) / [Session 14 §1.2](./session-14#_1-2-soundness-proof-or-argument) |
 | Zero-knowledge and the simulator paradigm | [Session 2 §2.1](./session-02#_2-1-the-central-idea) / [Session 2 §2.2](./session-02#_2-2-a-formal-definition) |
 | Perfect, statistical and computational zero-knowledge; indistinguishability | [Session 2 §2.2](./session-02#_2-2-a-formal-definition) / [Session 14 §1.3](./session-14#_1-3-zero-knowledge) |
-| Honest-verifier simulation | [Session 2 §2.3](./session-02#_2-3-checking-the-intuition) |
+| Honest-verifier simulation | [Session 2 §2.4](./session-02#formal-definition-examples) |
 | Knowledge soundness, knowledge extraction and extractors | [Session 2 §3.2](./session-02#_3-2-the-concept-of-an-extractor) / [Session 2 §4.4](./session-02#general-knowledge-extraction) / [Session 14 §1.4](./session-14#_1-4-knowledge-soundness-and-extractors) |
 | Schnorr, Sigma protocols and extraction from two accepting transcripts | [Session 2 §4.1](./session-02#schnorr-witness-extraction) / [Session 6 §4.1](./session-06#_4-1-the-idea-of-rewinding) |
 | Generalizing witnesses and the motivation for arithmetization | [Session 2 §4.2](./session-02#general-computation-arithmetization) |

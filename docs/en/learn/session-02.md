@@ -19,7 +19,7 @@ import GraphIsoExample from "../../.vitepress/theme/GraphIsoExample.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 22, 2026
+Last updated: December 23, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 2 in the syllabus](./#session-2) · [Session 2 exercises](../exercises/session-02)
 
@@ -179,9 +179,7 @@ The probabilities include the randomness used to generate the record and $D$'s o
 
 An **honest verifier** follows the protocol's prescribed steps. It samples a challenge from the specified distribution and decides whether to accept using the prescribed verification equation. It may still record and analyze the messages and its own randomness. If its view can be simulated without the witness, this property is called **honest-verifier zero-knowledge (HVZK)**. It is distinguished from zero-knowledge against verifiers that deviate from the protocol. This qualifier can be used with perfect, statistical, or computational zero-knowledge.
 
-### 2.3 Example: checking the formal definition
-
-#### 2.3.1 Distinguishing two probability distributions
+### 2.3 Distinguishing probability distributions
 
 The following hypothetical two-bit records illustrate probability distributions; they are not themselves a zero-knowledge protocol.
 
@@ -229,7 +227,9 @@ $$
 
 The total variation distance computed above is $1/2$, which differs from $D'$'s advantage of $1/4$. For a finite record space, total variation distance is the maximum distinguishing advantage over the sets on which a distinguisher outputs 1. The earlier distinguisher $D$, which outputs 1 when the bits agree, attains this maximum of $1/2$.
 
-#### 2.3.2 Checking the definition with graph isomorphism
+### 2.4 Examples: checking the formal definition {#formal-definition-examples}
+
+#### 2.4.1 Checking the definition with graph isomorphism
 
 A **graph isomorphism** is a bijection between the vertices of two graphs that preserves edges and non-edges. A bijection pairs each vertex with exactly one vertex and uses every vertex in the target graph. Let $G_0,G_1$ be public, and let the secret witness be an isomorphism $\pi:G_0\to G_1$.
 
@@ -264,7 +264,7 @@ If $G_0,G_1$ are isomorphic, the prover uses secret $\pi$ to answer either chall
 
 The simulator in Figure 02-1 generates the record without witness $\pi$. When $G_0,G_1$ are isomorphic, its record has the same probability distribution as a real interaction. Thus, this example is perfect zero-knowledge for an honest verifier. A verifier that deviates from the prescribed procedure requires a separate argument.
 
-### 2.4 Checking the definition with the Schnorr authentication protocol
+#### 2.4.2 Checking the definition with the Schnorr authentication protocol
 
 Use the **Schnorr authentication protocol**, studied in detail in Section 4.1, to compare a real view with a simulator's view. Public information includes a cyclic group $G$ of prime order $q$, its generator $g$, and a public value $y=g^w$. A cyclic group is a group in which every element is a power of one element; that element $g$ is called a generator. The order $q$ is the number of elements in $G$. The set $\mathbb{Z}_q$ consists of the residue classes modulo $q$. Sampling uniformly from it means that each of its $q$ elements is chosen with probability $1/q$. Write the public input as $x=(G,q,g,y)$; then $w$ is a witness because it satisfies $y=g^w$. Here an honest prover means one that has a valid witness and follows the prescribed steps.
 
