@@ -319,6 +319,22 @@ The **discrete logarithm problem** is to find $w$ given a generator $g$ and publ
 
 Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in the contradiction proof. **The extractor $E$** is a tool supplied by knowledge soundness for the reduction. **The hardness assumption** rules out the resulting solver $B$, built from $A$ and $E$. The extractor is a hypothetical algorithm inside the security proof; the real authentication server checks the verification equation.
 
+### 3.2.1 The extractor's input and access to the prover
+
+Saying only that “the extractor uses the prover” does not specify what the extractor can observe or do. A formal definition of knowledge soundness must state the extractor's input, its access to the prover, its resource bound, and the condition for successful extraction. Different access models can give different guarantees.
+
+One example is the interactive-function oracle model of Bellare and Goldreich. Let $x$ be the public input and let $\eta$ be a prefix of the conversation so far. The notation $P_x^*[\eta]$ denotes the probability distribution of the next message sent by attacker $P^*$ at that point. The extractor $E$ receives $x$ and oracle access to this function. It queries the oracle with a prefix $\eta$ and reads a next message sampled from the specified distribution. The extractor does not receive the prover's program, private auxiliary input, private random tape, or internal memory. This model also does not grant the extractor the ability to save and restore the prover's execution state. The computation needed to form a query and read its answer counts toward the extractor's running time. In this model, each oracle invocation itself counts as one step. This is a complexity-theoretic abstraction of the oracle, not a measurement of the prover program's actual execution cost. The oracle model specifies how responses to repeated queries are sampled and correlated.
+
+The extraction guarantee can be stated as follows. Define $R(x)=\{w\mid(x,w)\in R\}$ and $L_R=\{x\mid R(x)\ne\varnothing\}$. Let $p_{P^*,V}(x)$ be the probability that the ordinary verifier $V$ accepts $P^*$, and let $\kappa(x)$ be the knowledge error. Under the access model chosen by the definition, knowledge soundness guarantees that if the acceptance probability exceeds $\kappa(x)$, the extractor can output a value in $R(x)$ within the required resource bounds. The definition must also specify the form of the guarantee, such as an extraction success probability or an expected running time.
+
+For example, in the Bellare–Goldreich formulation, after fixing relation $R$, verifier $V$, and knowledge error $\kappa$, a single extractor works for every prover. For every $x\in L_R$, if $p_{P^*,V}(x)>\kappa(x)$, the extractor uses its oracle access and outputs an element of $R(x)$ within expected time
+
+$$\frac{|x|^c}{p_{P^*,V}(x)-\kappa(x)},$$
+
+where $c$ is a fixed constant. This example requires the extractor to output a valid witness within the stated expected time. It is one precise formalization of the extractor's access and time bound, not the only definition used for every proof system.
+
+A resettable black-box model must be defined separately from this interactive-function oracle model. In a resettable model, the extractor may observe messages from $P^*$ and restore its execution to a specified conversation prefix. The definition must say whether the same private randomness is restored or fresh randomness is used, which challenges may be sent, and how reset and rerun costs are counted. This still does not give the extractor access to the prover's private memory. In the Schnorr rewinding example below, we consider a model that permits a return to the point just after commitment $t$, followed by a separate run with an allowed challenge. That capability is granted by the extractor definition; it is not an ordinary verifier's capability.
+
 Separate rewinding from an ordinary authentication session. In a normal login, the verifier sends one challenge in one interaction, and the prover responds once. Replacing the challenge after receiving the response would violate that interaction's procedure.
 
 An extractor that uses rewinding is a hypothetical algorithm inside a security proof, not the deployed authentication server. If the extractor's definition grants resettable access, it can restore the execution of attacker program $P^*$ to the point before the challenge and start a separate run from the same randomness and commitment $t$. It first obtains a record $(t,c_1,s_1)$, then handles a different challenge $c_2$ in a second run. This does not alter the challenge in the middle of one conversation. The two records come from separate executions, each following the protocol's message order and challenge space.
@@ -350,7 +366,7 @@ The extractor is a hypothetical algorithm used in the security proof; the server
 
 ### 3.4 Two experiments and their random variables
 
-Here, $P^*$ denotes a prover algorithm that need not follow the honest procedure. Fix public input $x$, its algorithm, and its private auxiliary information. This explanation assumes a model where the extractor does not receive that auxiliary information directly, but obtains responses through access to $P^*$. A formal definition for a particular protocol must specify its access model. Even with these items fixed, execution randomness remains, so outcomes may vary. Describe real interaction and extraction as separate probability experiments.
+Here, $P^*$ denotes a prover algorithm that need not follow the honest procedure. Fix public input $x$ and the prover's private auxiliary information. The extractor does not receive that auxiliary information directly. The ordinary interaction and the extraction experiment use different access rules. In the ordinary interaction, the verifier samples challenges from the prescribed probability distribution. In the extraction experiment, use the resettable access model specified in Section 3.2.1, including its rules for restoring state and choosing challenges. Those rules are part of the extraction-success and running-time analysis. Even with these items fixed, execution randomness remains, so outcomes may vary. Describe real interaction and extraction as separate probability experiments.
 
 **Experiment 1: real interaction between prover and verifier.** Independently sample their random tapes $\rho_P,\rho_V$ and run the interaction. Define the decision random variable
 
@@ -591,6 +607,8 @@ This completes Act I, purpose and motivation. In Session 3, we begin Act II by d
 [3] Goldreich, *[Foundations of Cryptography, Volume 1](https://www.wisdom.weizmann.ac.il/~oded/foc-vol1.html)*, Chapter 4 (a textbook treatment of the definition of zero-knowledge). — author’s book information, contents, and errata
 
 [4] Cook, “[The Complexity of Theorem-Proving Procedures](https://www.cs.utoronto.ca/~sacook/homepage/1971.pdf),” STOC 1971 (the Cook–Levin theorem, providing background for arithmetization in subsequent sessions). — author-hosted PDF
+
+[5] Bellare, Mihir, and Oded Goldreich. “[On Defining Proofs of Knowledge](https://cseweb.ucsd.edu/~mihir/papers/pok.pdf).” *Advances in Cryptology—CRYPTO ’92*, Lecture Notes in Computer Science 740, pp. 390–420, 1992. — Author-hosted PDF; formalizes interactive-function oracles, extractor inputs, and running time.
 
 ## Suggested classroom questions
 
