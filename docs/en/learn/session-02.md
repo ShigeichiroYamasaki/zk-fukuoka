@@ -319,6 +319,26 @@ The **discrete logarithm problem** is to find $w$ given a generator $g$ and publ
 
 Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in the contradiction proof. **The extractor $E$** is a tool supplied by knowledge soundness for the reduction. **The hardness assumption** rules out the resulting solver $B$, built from $A$ and $E$. The extractor is a hypothetical algorithm inside the security proof; the real authentication server checks the verification equation.
 
+#### Example: completeness, soundness, and zero knowledge do not guarantee witness knowledge
+
+Assume a one-way permutation $f_n:\{0,1\}^n\to\{0,1\}^n$. It is a bijection whose forward direction is efficiently computable. Thus, for every $y$, there is a unique $w$ such that $f_n(w)=y$. The cryptographic assumption is that, for a uniformly random $y$, it is computationally hard to find this $w$, called the preimage of $y$.
+
+Let the public input be $x=(b,y)$, where $b\in\{0,1\}$ and $|y|=n$, and define the witness relation by
+
+$$R_n((b,y),w)=1\quad\Longleftrightarrow\quad b=1\ \text{and}\ f_n(w)=y.$$
+
+Since $f_n$ is a permutation, the language defined by this relation is $L_{R_n}=\{(1,y):y\in\{0,1\}^n\}$. Membership is easy to decide by checking whether the bit $b$ is 1. The relation $R_n$ is also efficiently checkable by computing $f_n$. The witness, however, is a preimage satisfying $f_n(w)=y$.
+
+The prover sends no messages. The verifier accepts if $b=1$ and rejects if $b=0$. Check the properties in turn.
+
+1. **Completeness:** If $b=1$, a witness exists and the verifier always accepts.
+2. **Soundness:** If $b=0$, the input is outside the language and the verifier always rejects. No false proposition is accepted.
+3. **Zero knowledge:** The prover sends no message. The verifier's view is determined by the public input and the verifier's own randomness, so a simulator can generate exactly the same view.
+
+However, knowledge soundness with knowledge error $\kappa=0$ fails. The prover $P^*$ that sends nothing is accepted with probability 1 on every input $x=(1,y)$. If an efficient extractor could obtain a witness from this $P^*$, it would compute $w$ satisfying $f_n(w)=y$ from the public input $y$ and empty prover responses. That would efficiently find preimages of $f_n$, contradicting the one-wayness assumption. Rewinding does not help because the prover always responds with the empty message.
+
+This is an illustrative example conditional on the existence of a one-way permutation. It is not an unconditional separation of complexity classes or a recommended protocol. Ordinary soundness controls acceptance of false propositions. Knowledge soundness additionally requires that a witness satisfying $R_n$ can be extracted from a prover that causes acceptance.
+
 ### 3.2.1 The extractor's input and access to the prover
 
 Saying only that “the extractor uses the prover” does not specify what the extractor can observe or do. A formal definition of knowledge soundness must state the extractor's input, its access to the prover, its resource bound, and the condition for successful extraction. Different access models can give different guarantees.
