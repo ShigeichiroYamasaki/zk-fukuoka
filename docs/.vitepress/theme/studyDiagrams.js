@@ -45,6 +45,84 @@ export const diagrams = {
     ]
   },
   "02-3": {
+    "section": "3.2.1",
+    "type": "extractor-access",
+    "title": [
+      "抽出器が証明者にアクセスする二つのモデル",
+      "Two models of extractor access to a prover"
+    ],
+    "lead": [
+      "左は次メッセージの確率分布を問い合わせる抽象モデル．右は証明者を実行し，指定位置への巻き戻しを認めるモデルである．",
+      "Left: an abstract oracle for next-message distributions. Right: a model that runs the prover and permits rewinding to a specified point."
+    ],
+    "note": [
+      "図は二つの代表的なアクセス方式を比較する．証明者をどのように呼び出せるか，乱数や状態をどう扱うか，コストをどう数えるかは，採用する知識の健全性の定義で指定する．",
+      "The figure compares two representative access methods. The knowledge-soundness definition specifies how the prover can be queried, how randomness and state are handled, and how costs are counted."
+    ],
+    "allowedLabel": ["認められるアクセス", "Permitted access"],
+    "excludedLabel": ["渡されない情報", "Information not given"],
+    "models": [
+      {
+        "title": ["対話関数オラクルモデル", "Interactive-function oracle model"],
+        "intro": [
+          "抽出器 E は会話接頭辞を指定し，その位置で証明者が次に送るメッセージの確率分布から標本を得る．",
+          "Extractor E specifies a conversation prefix and samples the distribution of the prover's next message at that point."
+        ],
+        "actors": [
+          {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
+          {"name": ["対話関数オラクル P*", "Interactive-function oracle P*"], "short": ["オラクル", "Oracle"]}
+        ],
+        "events": [
+          {"kind": "action", "actor": 0, "label": ["公開入力 x を受け取る", "Receive public input x"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["接頭辞 η を問い合わせる", "Query prefix η"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["m を P*ₓ[η] から標本する", "Sample m from P*ₓ[η]"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["別の接頭辞 η′ を問い合わせる", "Query a different prefix η′"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["m′ を P*ₓ[η′] から標本する", "Sample m′ from P*ₓ[η′]"]}
+        ],
+        "allowed": [
+          "公開入力 x と，指定した接頭辞に対する次メッセージの標本．異なる問い合わせ文字列への応答は独立に標本される．",
+          "Public input x and a sample of the next message for each specified prefix. Responses to distinct query strings are sampled independently."
+        ],
+        "excluded": [
+          "証明者のプログラム，秘密の補助入力，内部乱数列，内部メモリ，実行状態の保存・復元．",
+          "The prover's program, private auxiliary input, private random tape, internal memory, and saving or restoring execution state."
+        ]
+      },
+      {
+        "title": ["巻き戻し可能なブラックボックスモデル", "Resettable black-box model"],
+        "intro": [
+          "この例では，証明者の実行をコミットメント t の直後に戻し，同じ状態・同じ乱数から別の実行を始めることを許す．",
+          "In this example, the prover can be restored to the point just after commitment t and run again from the same state and randomness."
+        ],
+        "actors": [
+          {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
+          {"name": ["証明者 P*", "Prover P*"], "short": ["P*", "P*"]}
+        ],
+        "events": [
+          {"kind": "action", "actor": 0, "label": ["公開入力 x で実行開始", "Start execution on public input x"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["コミットメント t", "Commitment t"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["チャレンジ c₁", "Challenge c₁"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["応答 s₁", "Response s₁"]},
+          {"kind": "action", "actor": 0, "label": ["t の直後まで状態を復元", "Restore state to just after t"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["別のチャレンジ c₂ ≠ c₁", "Different challenge c₂ ≠ c₁"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["応答 s₂", "Response s₂"]}
+        ],
+        "allowed": [
+          "定義で指定した時点までの実行状態の復元と再実行．送れるチャレンジ，乱数の再利用，回数，時間コストも定義する．",
+          "Restoring and rerunning the execution to a point specified by the definition. The definition also sets allowed challenges, randomness reuse, attempt limits, and time costs."
+        ],
+        "excluded": [
+          "証明者の秘密メモリを読むこと．巻き戻し権限は通常の検証者にはなく，抽出器モデルに明記する．",
+          "Reading the prover's private memory. Ordinary verifiers do not have rewind access; it must be stated in the extractor model."
+        ]
+      }
+    ],
+    "conclusion": [
+      "二つのモデルは証明者へのアクセス方法が異なる．どちらのモデルを使うかを明示して初めて，抽出器に何が許され，どの計算量保証が成り立つかが定まる．",
+      "The models grant different kinds of access to the prover. Stating the model determines what the extractor may do and which complexity guarantee is being claimed."
+    ]
+  },
+  "02-4": {
     "section": "3.2",
     "type": "flow",
     "title": [
@@ -94,7 +172,7 @@ export const diagrams = {
       "The attack hypothesis is the existence of efficient A, while E comes from the knowledge-soundness proof. Combining A and E gives B, which would solve discrete logarithms efficiently. This contradicts the hardness assumption and rules out the assumed A.\n\nE is the key reduction step connecting A's success to a solution of the hard problem."
     ]
   },
-  "02-4": {
+  "02-5": {
     "section": "4.4",
     "type": "flow",
     "title": [

@@ -323,23 +323,33 @@ Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in
 
 Saying only that “the extractor uses the prover” does not specify what the extractor can observe or do. A formal definition of knowledge soundness must state the extractor's input, its access to the prover, its resource bound, and the condition for successful extraction. Different access models can give different guarantees.
 
-One example is the interactive-function oracle model of Bellare and Goldreich. Let $x$ be the public input and let $\eta$ be a prefix of the conversation so far. The notation $P_x^*[\eta]$ denotes the probability distribution of the next message sent by attacker $P^*$ at that point. The extractor $E$ receives $x$ and oracle access to this function. It queries the oracle with a prefix $\eta$ and reads a next message sampled from the specified distribution. The extractor does not receive the prover's program, private auxiliary input, private random tape, or internal memory. This model also does not grant the extractor the ability to save and restore the prover's execution state. The computation needed to form a query and read its answer counts toward the extractor's running time. In this model, each oracle invocation itself counts as one step. This is a complexity-theoretic abstraction of the oracle, not a measurement of the prover program's actual execution cost. The oracle model specifies how responses to repeated queries are sampled and correlated.
+#### Interactive-function oracle model
 
-The extraction guarantee can be stated as follows. Define $R(x)=\{w\mid(x,w)\in R\}$ and $L_R=\{x\mid R(x)\ne\varnothing\}$. Let $p_{P^*,V}(x)$ be the probability that the ordinary verifier $V$ accepts $P^*$, and let $\kappa(x)$ be the knowledge error. Under the access model chosen by the definition, knowledge soundness guarantees that if the acceptance probability exceeds $\kappa(x)$, the extractor can output a value in $R(x)$ within the required resource bounds. The definition must also specify the form of the guarantee, such as an extraction success probability or an expected running time.
+Bellare and Goldreich represent a prover as an **interactive function**, rather than as an execution machine. An interactive function takes the common input and the conversation prefix so far, then returns a probability distribution for the next message. Let $x$ be the public input and $\eta$ a prefix. Then $P_x^*[\eta]$ is the distribution of the next message. Extractor $E$ specifies $\eta$ and receives one sample $m$ from that distribution. It can query another prefix to obtain a sample for that point. In the original model, responses to distinct query strings are sampled independently.
 
-For example, in the Bellare–Goldreich formulation, after fixing relation $R$, verifier $V$, and knowledge error $\kappa$, a single extractor works for every prover. For every $x\in L_R$, if $p_{P^*,V}(x)>\kappa(x)$, the extractor uses its oracle access and outputs an element of $R(x)$ within expected time
+The extractor receives the common input $x$ and answers to the prefixes it specifies. It does not receive the prover's program, private auxiliary input, private random tape, or internal memory. Nor does it receive an operation that saves the prover's execution state and retries the conversation from that state with the same randomness. Querying a conversation prefix is different from restoring a machine configuration.
+
+The extractor's running time includes forming a prefix and reading its response. An oracle invocation itself counts as one step. This is a complexity-theoretic convention for an abstract oracle, not a measurement of the prover program's actual execution cost. Bellare–Goldreich do not include the prover's computation time in the extractor's step count. The “efficient attacker” assumption in the preceding reduction example is a separate condition.
+
+The guarantee can be stated as follows. Define $R(x)=\{w\mid(x,w)\in R\}$ and $L_R=\{x\mid R(x)\ne\varnothing\}$. Let $p_{P^*,V}(x)$ be the probability that ordinary verifier $V$ accepts $P^*$, and let $\kappa(x)$ be the knowledge error. Knowledge soundness requires that, under the access model in the definition, an extractor output a value in $R(x)$ when the acceptance probability exceeds $\kappa(x)$, with the resource guarantee specified by that definition.
+
+For example, in the Bellare–Goldreich formulation, after fixing relation $R$, verifier $V$, and knowledge error $\kappa$, there is a single extractor that works for every prover. For every $x\in L_R$, if $p_{P^*,V}(x)>\kappa(x)$, the extractor uses its oracle access and outputs an element of $R(x)$ within expected time
 
 $$\frac{|x|^c}{p_{P^*,V}(x)-\kappa(x)},$$
 
-where $c$ is a fixed constant. This example requires the extractor to output a valid witness within the stated expected time. It is one precise formalization of the extractor's access and time bound, not the only definition used for every proof system.
+where $c$ is a fixed constant. This formulation requires the extractor to output a valid witness within the stated expected time. It is one precise formalization of extractor access and running time, not the only definition used for every proof system.
 
-A resettable black-box model must be defined separately from this interactive-function oracle model. In a resettable model, the extractor may observe messages from $P^*$ and restore its execution to a specified conversation prefix. The definition must say whether the same private randomness is restored or fresh randomness is used, which challenges may be sent, and how reset and rerun costs are counted. This still does not give the extractor access to the prover's private memory. In the Schnorr rewinding example below, we consider a model that permits a return to the point just after commitment $t$, followed by a separate run with an allowed challenge. That capability is granted by the extractor definition; it is not an ordinary verifier's capability.
+#### Rewindable black-box access
 
-Separate rewinding from an ordinary authentication session. In a normal login, the verifier sends one challenge in one interaction, and the prover responds once. Replacing the challenge after receiving the response would violate that interaction's procedure.
+For comparison, call **rewindable black-box access** a model in which the extractor runs prover $P^*$ through the normal message interface, observes the conversation, and can return to a specified point to make a separate run. “Black-box” means that the extractor supplies inputs and messages and observes outputs without analyzing the prover's program. The definition must specify the reset point, whether the internal state and random tape are restored or fresh randomness is used, which challenges the extractor may choose, how many runs are allowed, and how reset and rerun costs count. The extractor does not thereby gain access to private memory. Details vary across definitions and protocols, so the phrase “rewindable” alone is not a complete access specification.
 
-An extractor that uses rewinding is a hypothetical algorithm inside a security proof, not the deployed authentication server. If the extractor's definition grants resettable access, it can restore the execution of attacker program $P^*$ to the point before the challenge and start a separate run from the same randomness and commitment $t$. It first obtains a record $(t,c_1,s_1)$, then handles a different challenge $c_2$ in a second run. This does not alter the challenge in the middle of one conversation. The two records come from separate executions, each following the protocol's message order and challenge space.
+In Figure 02-3, the extractor restores the prover's state and random tape just after receiving commitment $t$, then sends a different challenge from the first run. The two records come from separate executions. This does not mean that an ordinary verifier replaces a challenge in the middle of one conversation. It is an extra operation granted to the extractor by the security definition.
 
-The extractor is not allowed to do anything it wants. The knowledge-soundness definition and access model specify whether it may choose a challenge or must sample one from a prescribed distribution, what state or randomness it can restore, how many times it may invoke the prover, and how those costs count toward its time bound. It does not inspect the prover's secret memory. Rewinding is one possible extraction method; not every extractor uses it.
+The distinction is the operation available to the extractor. With the interactive-function oracle, the extractor queries next-message distributions at prefixes. With rewindable black-box access, it may, only when explicitly permitted, restore an execution state and create a related conversation. The interactive-function oracle in Bellare–Goldreich should not be read as a machine that automatically restores the same random tape and execution state. Their paper also discusses a stricter alternative that fixes the prover's random choices as prover auxiliary input; that does not mean the extractor is directly given the random tape.
+
+<StudyDiagram id="02-3" en />
+
+In the Schnorr example below, we use a rewindable model that returns to the point just after commitment $t$ and begins a separate run from the same state and randomness. This is one specific setting. Not every extractor uses this access method.
 
 The reason the Schnorr extractor uses accepting responses to different challenges is the verification equation $g^s=t y^c$. A single record does not isolate the exponent $w$ in the public value $y=g^w$. Suppose the extractor obtains two accepting records $(t,c_1,s_1)$ and $(t,c_2,s_2)$ for the same commitment $t$, with $c_1\ne c_2$. Dividing their acceptance equations cancels the shared $t$:
 
@@ -350,7 +360,7 @@ Since $g$ has order $q$, the exponents satisfy
 $$s_1-s_2=(c_1-c_2)w\pmod q,\qquad w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
 
 Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The algebra above establishes a property of transcript pairs: two accepting records for the same $t$ and distinct challenges determine a witness. Whether the extractor can obtain both records is a separate question that the knowledge-soundness proof must answer. An attacker that guesses only one challenge will normally fail on the second challenge. The proof must show that an attacker with sufficiently high acceptance probability yields such a pair within the stated running-time and success-probability bounds. Section 4.1 derives the algebraic calculation from the protocol equations.
-<StudyDiagram id="02-3" en />
+<StudyDiagram id="02-4" en />
 
 ### 3.3 A replay-attack example in Schnorr authentication
 
@@ -530,9 +540,9 @@ Zero-knowledge and succinctness are separate properties. A system may hide the w
 
 In Section 4.1, we computed the exponent $w$ from two accepting responses to the same Schnorr commitment. This works because the response and verification equations directly connect to $w$. For a general computation, the public input and relation $R$ first specify what counts as a valid witness. The extractor does not inspect the prover's private memory; it uses the access method specified for that proof system. Here, distinguish **what the extractor must output** from **the computation representation used by the proof system**.
 
-Figure 02-4 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
+Figure 02-5 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
 
-<StudyDiagram id="02-4" en />
+<StudyDiagram id="02-5" en />
 
 For example, suppose a program takes public input $u$ and secret input $v$, then computes $y=u^2+v$. If $u,y$ are public, a witness can be the pair consisting of the secret input $v$ and intermediate value $z=u^2$. The relation $R$ checks whether
 
