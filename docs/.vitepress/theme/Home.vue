@@ -39,13 +39,13 @@ const lastUpdated = computed(() => {
   <main class="zk-home">
     <section class="share-hero">
       <h1 class="sr-only">{{ t('ZK Fukuoka ゼロ知識証明技術者になろう', 'ZK Fukuoka — Become a zero-knowledge engineer.') }}</h1>
-      <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="540" fetchpriority="high" :alt="t('ZK Fukuoka．ゼロ知識証明技術者になろう．右上に日本列島の輪郭と福岡を示すマーカーがある．福岡で数学を学び，コードを書き，仲間とつくる．', 'ZK Fukuoka. Become a zero-knowledge engineer. An outline map of Japan in the upper right marks Fukuoka. Learn the math, write the code, and build together in Fukuoka.')" />
-      <div class="hero-actions share-hero-actions">
-        <a class="button primary" href="#lesson-materials">{{ t('授業資料を見る', 'Browse lecture materials') }} ↗</a>
-        <a class="text-link" :href="link('events.html')">{{ t('今後のイベントカレンダー', 'Upcoming event calendar') }} →</a>
-        <a class="text-link" :href="link('community.html')">{{ t('コミュニティの活動記録', 'Community activity log') }} →</a>
-      </div>
+      <img class="share-hero-image" :src="withBase('/social/zk-fukuoka-' + (en ? 'en' : 'ja') + '.png')" width="1200" height="540" fetchpriority="high" :alt="t('ZK Fukuokaのブランド画像．福岡を示すピンを付けた日本地図を楕円の中に描き，その下に都市のビルとタワーを配置している．', 'ZK Fukuoka community graphic. A map of Japan with a pin marking Fukuoka sits inside an ellipse above a city skyline and tower.')" />
     </section>
+    <nav class="home-primary-nav" :aria-label="t('トップページの主要ナビゲーション', 'Main navigation')">
+      <a class="button primary" href="#lesson-materials"><span>{{ t('授業資料を見る', 'Browse lecture materials') }}</span><span aria-hidden="true">↗</span></a>
+      <a class="button" :href="link('events.html')"><span>{{ t('今後のイベントカレンダー', 'Upcoming event calendar') }}</span><span aria-hidden="true">↗</span></a>
+      <a class="button" :href="link('community.html')"><span>{{ t('コミュニティの活動記録', 'Community activity log') }}</span><span aria-hidden="true">↗</span></a>
+    </nav>
     <section class="foundation-section section-pad" aria-labelledby="foundation-title">
       <div class="section-heading">
         <div>
