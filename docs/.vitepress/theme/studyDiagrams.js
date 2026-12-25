@@ -65,8 +65,8 @@ export const diagrams = {
       {
         "title": ["対話関数オラクルモデル", "Interactive-function oracle model"],
         "intro": [
-          "抽出器 E は会話接頭辞を指定し，その位置で証明者が次に送るメッセージの確率分布から標本を得る．",
-          "Extractor E specifies a conversation prefix and samples the distribution of the prover's next message at that point."
+          "会話の接頭辞 η は，対話の開始から指定時点までに交わされたメッセージ列である．抽出器 E は η を指定し，その次に証明者が送るメッセージの確率分布から標本を得る．",
+          "A conversation prefix η is the sequence of messages exchanged from the start up to a specified point. Extractor E specifies η and samples from the distribution of the prover's next message."
         ],
         "actors": [
           {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
