@@ -319,7 +319,7 @@ The **discrete logarithm problem** is to find $w$ given a generator $g$ and publ
 
 Keep the three roles distinct. **The assumed attacker $A$** is the hypothesis in the contradiction proof. **The extractor $E$** is a tool supplied by knowledge soundness for the reduction. **The hardness assumption** rules out the resulting solver $B$, built from $A$ and $E$. The extractor is a hypothetical algorithm inside the security proof; the real authentication server checks the verification equation.
 
-#### Example: completeness, soundness, and zero knowledge do not guarantee witness knowledge
+#### Example: completeness, soundness, and zero knowledge do not imply knowledge soundness
 
 Assume a one-way permutation $f_n:\{0,1\}^n\to\{0,1\}^n$. It is a bijection whose forward direction is efficiently computable. Thus, for every $y$, there is a unique $w$ such that $f_n(w)=y$. The cryptographic assumption is that, for a uniformly random $y$, it is computationally hard to find this $w$, called the preimage of $y$.
 
