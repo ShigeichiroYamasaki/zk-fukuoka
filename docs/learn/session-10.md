@@ -16,7 +16,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月27日<br>
-最終更新日付：2026年12月14日
+最終更新日付：2026年12月25日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第10回](./#session-10) · [第10回の演習](../exercises/session-10)
 
@@ -55,7 +55,11 @@ PCP定理の記法では，$n$ は入力長，$O(\log n)$ は乱数ビット数�
 
 ### 1.2 PCP定理の内容 {#_1-2-pcp定理の主張}
 
-> **PCP定理**($\mathrm{PCP}$定理，Arora-Safra 1992，Arora-Lund-Motwani-Sudan-Szegedy 1992):$\mathrm{NP} = \mathrm{PCP}[O(\log n), O(1)]$
+**PCP定理**（Arora–Safra 1992，Arora–Lund–Motwani–Sudan–Szegedy 1992）は，次の等式を述べる．
+
+$$
+\mathrm{NP}=\mathrm{PCP}[O(\log n),O(1)]
+$$
 
 この式の二つの量は，検証者が使うランダムビット数と，証明から読むビット数を表す．任意のNP言語について，多項式長の証明を用意し，対数個のランダムビットと定数個の問い合わせで，完全性と定数の健全性誤差を満たす検査ができる．誤りをさらに小さくする際には，追加の検査のコストも数える．
 

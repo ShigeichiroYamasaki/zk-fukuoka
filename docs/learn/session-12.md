@@ -16,7 +16,7 @@ import StudyDiagram from "../.vitepress/theme/StudyDiagram.vue";
 
 **著者名：山崎重一郎**<br>
 作成日付：2026年9月27日<br>
-最終更新日付：2026年11月15日
+最終更新日付：2026年12月25日
 
 [各回の授業](./sessions) · [トピック別](./topics) · [シラバスの第12回](./#session-12) · [第12回の演習](../exercises/session-12)
 
@@ -92,9 +92,24 @@ $$F(X)=q_L(X)a(X)+q_R(X)b(X)+q_O(X)c(X)+q_M(X)a(X)b(X)+q_C(X)+\mathrm{PI}(X)$$
 
 について，**すべての $x\in H$ で $F(x)=0$** とする条件である．$F(X)$ が任意の $X$ で恒等的に0になることを要求しているのではない．
 
-公開入力の項が0の行では，$(q_L,q_R,q_O,q_M,q_C)=(0,0,-1,1,0)$ にすると $ab-c=0$，$(1,1,-1,0,0)$ にすると $a+b-c=0$ を表せる．これは各行でのセレクタの値の指定である．
+公開入力の項が0の行では，セレクタ値を次のように指定できる．
 
-評価領域の消失多項式を $Z_H(X)=\prod_{x\in H}(X-x)=X^n-1$ とすると，制約は商多項式 $T_{\mathrm{gate}}(X)$ を用いて
+$$
+\begin{aligned}
+(q_L,q_R,q_O,q_M,q_C)&=(0,0,-1,1,0) &&\Longrightarrow ab-c=0,\\
+(q_L,q_R,q_O,q_M,q_C)&=(1,1,-1,0,0) &&\Longrightarrow a+b-c=0.
+\end{aligned}
+$$
+
+これは各行でのセレクタの値の指定である．
+
+評価領域の消失多項式は
+
+$$
+Z_H(X)=\prod_{x\in H}(X-x)=X^n-1
+$$
+
+である．制約は商多項式 $T_{\mathrm{gate}}(X)$ を用いて
 
 $$F(X)=Z_H(X)T_{\mathrm{gate}}(X)$$
 

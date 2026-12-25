@@ -24,7 +24,7 @@ import CookLevinConstruction from "../.vitepress/theme/CookLevinConstruction.vue
 
 <strong>著者名：山崎重一郎</strong><br>
 作成日付：2026年9月26日<br>
-最終更新日付：2026年12月20日
+最終更新日付：2026年12月25日
 
 [各回の授業](./sessions) · [専門用語集](./glossary) · [トピック別](./topics) · [シラバスの第4回](./#session-4) · [第4回の演習](../exercises/session-04)
 
@@ -539,15 +539,15 @@ $$(a_i^T\mathbf z)(b_i^T\mathbf z)=\mathbf z^TQ_i\mathbf z$$
 最後に，$A$ の係数行を上から第1，第2，第3行の順に積み重ねる．$B$ と $C$ も同じ順で積み重ねる．これで次の三つの行列ができる．行番号が制約の番号に，列番号が $\mathbf z$ の座標に対応する．
 
 $$
-A=\begin{pmatrix}0&1&0&0&0\\0&0&1&0&0\\5&1&0&1&0\end{pmatrix}，\quad
-B=\begin{pmatrix}0&1&0&0&0\\0&1&0&0&0\\1&0&0&0&0\end{pmatrix}，\quad
+A=\begin{pmatrix}0&1&0&0&0\\0&0&1&0&0\\5&1&0&1&0\end{pmatrix},\quad
+B=\begin{pmatrix}0&1&0&0&0\\0&1&0&0&0\\1&0&0&0&0\end{pmatrix},\quad
 C=\begin{pmatrix}0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\end{pmatrix}.
 $$
 
 3行は三つの制約に対応し，5列は五つの座標に対応する．行列積は次のとおりである．
 
-$$A\mathbf z=\begin{pmatrix}x\\t\\5+x+s\end{pmatrix}，\quad
-B\mathbf z=\begin{pmatrix}x\\x\\1\end{pmatrix}，\quad
+$$A\mathbf z=\begin{pmatrix}x\\t\\5+x+s\end{pmatrix},\quad
+B\mathbf z=\begin{pmatrix}x\\x\\1\end{pmatrix},\quad
 C\mathbf z=\begin{pmatrix}t\\s\\y\end{pmatrix}$$
 
 各行は順に $x\cdot x=t$，$t\cdot x=s$，$(5+x+s)\cdot1=y$ を表す．割当の適否を比較するには，各制約の左辺と右辺の差を並べた**残差ベクトル**を使う．これは行列ではなく，制約行ごとの残差を並べたベクトルである：
@@ -631,7 +631,19 @@ $$\mathcal A(r_i)=(A\mathbf z)_i,\qquad
 
 #### 4.1.3 各行の条件を一つの整除性にまとめる
 
-R1CSの制約は，各行 $i$ で $(A\mathbf z)_i(B\mathbf z)_i=(C\mathbf z)_i$ が成り立つことを求める．そこで，残差多項式 $R(X)=\mathcal A(X)\mathcal B(X)-\mathcal C(X)$ を考える．上の対応から，$R(r_i)$ は第 $i$ 行の制約の左辺と右辺の差である．すべての制約行が満たされれば，$R(r_i)=0$ となる．因数定理により，各 $(X-r_i)$ は $R$ を整除する．評価点が互いに異なるため，これらの一次因子は互いに素である．そこで，制約点 $r_1,\ldots,r_M$ をすべて根にもつ多項式
+R1CSの制約は，各行 $i$ で次の等式が成り立つことを求める．
+
+$$
+(A\mathbf z)_i(B\mathbf z)_i=(C\mathbf z)_i
+$$
+
+そこで，残差多項式を
+
+$$
+R(X)=\mathcal A(X)\mathcal B(X)-\mathcal C(X)
+$$
+
+と置く．上の対応から，$R(r_i)$ は第 $i$ 行の制約の左辺と右辺の差である．すべての制約行が満たされれば，$R(r_i)=0$ となる．因数定理により，各 $(X-r_i)$ は $R$ を整除する．評価点が互いに異なるため，これらの一次因子は互いに素である．そこで，制約点 $r_1,\ldots,r_M$ をすべて根にもつ多項式
 
 $$Z(X)=\prod_{i=1}^{M}(X-r_i)$$
 
@@ -639,7 +651,19 @@ $$Z(X)=\prod_{i=1}^{M}(X-r_i)$$
 
 $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=H(X)Z(X)$$
 
-図 04-12は，図 04-10と同じ三つの制約行を使う．例えば，$r_1=1$ では $\mathcal A(1)=3$，$\mathcal B(1)=3$，$\mathcal C(1)=9$ であり，$3\cdot3-9=0$ が第1行の検査に対応する．同じことを三つの点で同時に表すのがQAPである．
+図 04-12は，図 04-10と同じ三つの制約行を使う．例えば，$r_1=1$ では各多項式の値が
+
+$$
+\mathcal A(1)=3,\qquad \mathcal B(1)=3,\qquad \mathcal C(1)=9
+$$
+
+となるので，第1行の残差は
+
+$$
+3\cdot3-9=0
+$$
+
+である．同じことを三つの点で同時に表すのがQAPである．
 
 <ArithmetizationQAPMap />
 
@@ -653,8 +677,8 @@ QAPの利点は，各制約点で差が0になる条件を，一つの整除性�
 
 第3節の行列を使う．係数体を $K=\mathbb F_{101}$，制約点を $r_1=1,r_2=2,r_3=3$ とする．以下の等式はすべて $K[X]$ で考える．Lagrange基底多項式は
 
-$$L_1(X)=\frac{(X-2)(X-3)}2，\quad
-L_2(X)=-(X-1)(X-3)，\quad
+$$L_1(X)=\frac{(X-2)(X-3)}2,\quad
+L_2(X)=-(X-1)(X-3),\quad
 L_3(X)=\frac{(X-1)(X-2)}2$$
 
 である．$L_i(r_k)$ は，$i=k$ なら1，それ以外なら0となる．$1/2$ は有限体での逆元51である．各列について，
@@ -666,8 +690,8 @@ $$A_j(X)=\sum_{i=1}^3 A_{ij}L_i(X)$$
 正しい割当 $\mathbf z=(1,3,9,27,35)^T$ を使う．行列積はそれぞれ $(3,9,35)^T$，$(3,3,1)^T$，$(9,27,35)^T$ である．割当を反映した多項式は，
 
 $$\begin{aligned}
-\mathcal A(X)&=\sum_{j=0}^4z_jA_j(X)=3L_1+9L_2+35L_3=10X^2+77X+17，\\
-\mathcal B(X)&=3L_1+3L_2+L_3=100X^2+3X+1，\\
+\mathcal A(X)&=\sum_{j=0}^4z_jA_j(X)=3L_1+9L_2+35L_3=10X^2+77X+17,\\
+\mathcal B(X)&=3L_1+3L_2+L_3=100X^2+3X+1,\\
 \mathcal C(X)&=9L_1+27L_2+35L_3=96X^2+33X+82.
 \end{aligned}$$
 
@@ -689,7 +713,13 @@ $$\mathcal A(X)\mathcal B(X)-\mathcal C(X)=(91X+95)Z(X)$$
 
 ### 4.4 次数上限と確率的な検査 {#qap-degree-bounds}
 
-制約数を $M\ge2$ とする．列の補間多項式と $\mathcal A,\mathcal B,\mathcal C$ の次数は $M-1$ 以下である．したがって，残差多項式 $R$ の次数は $2M-2$ 以下となる．$Z$ の次数は $M$ である．割り切れる場合，非零の商 $H$ の次数は $M-2$ 以下となる．上の $M=3$ の例では，商は一次である．零多項式もこの次数制限を満たすものとして扱う．
+制約数を $M\ge2$ とする．列の補間多項式と $\mathcal A,\mathcal B,\mathcal C$ の次数は $M-1$ 以下である．したがって，残差多項式 $R$ の次数は $2M-2$ 以下となる．$Z$ の次数は $M$ である．割り切れる場合，非零の商 $H$ の次数は $M-2$ 以下となる．この関係は
+
+$$
+\deg R\le 2M-2,\qquad \deg Z=M,\qquad \deg H\le M-2
+$$
+
+である．上の $M=3$ の例では，商は一次である．零多項式もこの次数制限を満たすものとして扱う．
 
 次数条件を満たす候補 $H$ が誤っている場合，
 
@@ -799,7 +829,13 @@ $$N_{\mathrm{tr}}(X)=(16X^3+4X+1)Z_{\mathrm{tr}}(X)$$
 
 である．したがって，遷移の商は $Q_{\mathrm{tr}}(X)=16X^3+4X+1$ となる．
 
-<strong>最終行には遷移制約を課さない．</strong> $4\cdot13=1\pmod{17}$ なので，最終行にも同じ制約を課すと，最終状態の次が初期状態へ戻ることになる．これは元のプログラムにない条件である．実際，$N_{\mathrm{tr}}(13)=3-16^2=2\ne0$ となる．消失多項式の根には，全領域ではなく，制約を課す点だけを選ぶ．
+<strong>最終行には遷移制約を課さない．</strong> この例では，次のステップに進む点が初期状態へ戻る点と一致する．
+
+$$
+4\cdot13\equiv1\pmod{17},\qquad N_{\mathrm{tr}}(13)=3-16^2\equiv2\ne0\pmod{17}
+$$
+
+最終行にも同じ制約を課すと，最終状態の次が初期状態へ戻る条件を加えることになる．これは元のプログラムにない条件である．消失多項式の根には，全領域ではなく，制約を課す点だけを選ぶ．
 
 ### 5.5 境界条件，次数上限，低次数検定との関係 {#air-quotients}
 
@@ -807,7 +843,7 @@ $$N_{\mathrm{tr}}(X)=(16X^3+4X+1)Z_{\mathrm{tr}}(X)$$
 
 初期値と最終値の条件も，第3回で扱った因数定理から
 
-$$Q_{\mathrm{in}}(X)=\frac{T(X)-3}{X-1}=16X^2+X+14，\qquad
+$$Q_{\mathrm{in}}(X)=\frac{T(X)-3}{X-1}=16X^2+X+14,\qquad
 Q_{\mathrm{out}}(X)=\frac{T(X)-16}{X-13}=16X^2+6X+6$$
 
 と表せる．分子は対応する点で0になる．そのため，どちらも多項式である．遷移制約だけでは，別の初期値から始まる計算も許してしまう．境界制約を併せて課す理由である．
