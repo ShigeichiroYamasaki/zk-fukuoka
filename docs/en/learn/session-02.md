@@ -345,9 +345,23 @@ Saying only that “the extractor uses the prover” does not specify what the e
 
 #### Interactive-function oracle model
 
-Bellare and Goldreich represent a prover as an **interactive function**, rather than as an execution machine. A **conversation prefix** is the ordered list of messages exchanged from the start of the interaction up to a specified point. For example, after the prover sends $t$ and the verifier sends challenge $c$, the prefix is $\eta=(t,c)$. It means a partial transcript, not a prefix of text. An interactive function takes the common input and this prefix, then returns a probability distribution for the next message. Let $x$ be the public input and $\eta$ a prefix. Then $P_x^*[\eta]$ is the distribution of the next message. Extractor $E$ specifies $\eta$ and receives one sample $m$ from that distribution. It can query another prefix to obtain a sample for that point. In the original model, responses to distinct query strings are sampled independently.
+Bellare and Goldreich represent the prover $P^*$ as an **interactive function**, not as a program that is actually run. Here, an oracle is a theoretical query interface through which the extractor specifies a query and receives an answer. The interactive function associates public input $x$ and the message sequence $\eta$ exchanged so far with the probability distribution $P_x^*[\eta]$ for the prover's next message. Extractor $E$ receives public input $x$ and queries the oracle with $\eta$. It then receives one sample $m$ from that distribution.
 
-The extractor receives the common input $x$ and answers to the prefixes it specifies. It does not receive the prover's program, private auxiliary input, private random tape, or internal memory. Nor does it receive an operation that saves the prover's execution state and retries the conversation from that state with the same randomness. Querying a conversation prefix is different from restoring a machine configuration.
+This $\eta$ is called a **conversation prefix**. It is the partial message sequence from the start of the conversation, not a prefix of text.
+
+For example, consider a three-message exchange in which the prover sends $t$, the verifier returns challenge $c$, and then the prover sends $s$. The first two messages form the prefix $\eta=(t,c)$. The prover's next response $s$ is sampled from $P_x^*[\eta]$.
+
+<div class="captioned-table" id="table-02-10" role="group" aria-labelledby="table-caption-02-10">
+
+<p class="table-caption" id="table-caption-02-10"><strong>Table 02-10: Querying the next message from a conversation prefix</strong></p>
+
+|Interaction so far|Prefix $\eta$|What the oracle returns|
+|---|---|---|
+|After the prover sends $t$ and the verifier returns $c$|$(t,c)$|A response $s$ sampled from distribution $P_x^*[\eta]$|
+
+</div>
+
+Specifying a different prefix gives a sample from the distribution for that prefix. In the original model, responses to distinct query strings are sampled independently. The extractor receives the public input and oracle answers, but not the prover's program, private auxiliary input, random tape, or internal memory. It does not run the prover forward and then restore it. This is an abstract model for sampling the next-message distribution after a specified conversation history, not a method for rewinding a prover.
 
 The extractor's running time includes forming a prefix and reading its response. An oracle invocation itself counts as one step. This is a complexity-theoretic convention for an abstract oracle, not a measurement of the prover program's actual execution cost. Bellare–Goldreich do not include the prover's computation time in the extractor's step count. The “efficient attacker” assumption in the preceding reduction example is a separate condition.
 

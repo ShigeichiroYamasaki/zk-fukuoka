@@ -52,8 +52,8 @@ export const diagrams = {
       "Two models of extractor access to a prover"
     ],
     "lead": [
-      "左は次メッセージの確率分布を問い合わせる抽象モデル．右は証明者を実行し，指定位置への巻き戻しを認めるモデルである．",
-      "Left: an abstract oracle for next-message distributions. Right: a model that runs the prover and permits rewinding to a specified point."
+      "左は接頭辞を指定し，確率分布に従う次の応答を受け取る抽象モデル．右は証明者を実際に実行し，指定位置への巻き戻しを認めるモデルである．",
+      "Left: an abstract model that samples a next message for a specified prefix. Right: a model that runs the prover and permits rewinding to a specified point."
     ],
     "note": [
       "図は二つの代表的なアクセス方式を比較する．証明者をどのように呼び出せるか，乱数や状態をどう扱うか，コストをどう数えるかは，採用する知識の健全性の定義で指定する．",
@@ -65,8 +65,8 @@ export const diagrams = {
       {
         "title": ["対話関数オラクルモデル", "Interactive-function oracle model"],
         "intro": [
-          "会話の接頭辞 η は，対話の開始から指定時点までに交わされたメッセージ列である．抽出器 E は η を指定し，その次に証明者が送るメッセージの確率分布から標本を得る．",
-          "A conversation prefix η is the sequence of messages exchanged from the start up to a specified point. Extractor E specifies η and samples from the distribution of the prover's next message."
+          "接頭辞 η はここまでのメッセージ列を表す．例では η=(t,c) を指定すると，オラクルはその後に証明者が送る応答 s を確率分布に従って一つ返す．",
+          "Prefix η denotes the message sequence so far. In this example, specifying η=(t,c) makes the oracle return a sample from the distribution of the prover's next response s."
         ],
         "actors": [
           {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
@@ -74,13 +74,13 @@ export const diagrams = {
         ],
         "events": [
           {"kind": "action", "actor": 0, "label": ["公開入力 x を受け取る", "Receive public input x"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["接頭辞 η を問い合わせる", "Query prefix η"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["m を P*ₓ[η] から標本する", "Sample m from P*ₓ[η]"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["別の接頭辞 η′ を問い合わせる", "Query a different prefix η′"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["m′ を P*ₓ[η′] から標本する", "Sample m′ from P*ₓ[η′]"]}
+          {"kind": "message", "from": 0, "to": 1, "label": ["接頭辞 η=(t,c) を指定", "Specify prefix η=(t,c)"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η] に従う応答 s", "Sample next response s from P*ₓ[η]"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["別の接頭辞 η′ を指定", "Specify another prefix η′"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η′] に従う応答 m′", "Sample m′ from P*ₓ[η′]"]}
         ],
         "allowed": [
-          "公開入力 x と，指定した接頭辞に対する次メッセージの標本．異なる問い合わせ文字列への応答は独立に標本される．",
+          "公開入力 x と，指定した接頭辞に続く応答を一つ受け取る．異なる問い合わせ文字列への応答は互いに独立に選ばれる．",
           "Public input x and a sample of the next message for each specified prefix. Responses to distinct query strings are sampled independently."
         ],
         "excluded": [
