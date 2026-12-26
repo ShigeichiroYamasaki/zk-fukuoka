@@ -65,8 +65,8 @@ export const diagrams = {
       {
         "title": ["対話関数オラクルモデル", "Interactive-function oracle model"],
         "intro": [
-          "接頭辞 η はここまでのメッセージ列を表す．例では η=(t,c) を指定すると，オラクルはその後に証明者が送る応答 s を確率分布に従って一つ返す．",
-          "Prefix η denotes the message sequence so far. In this example, specifying η=(t,c) makes the oracle return a sample from the distribution of the prover's next response s."
+          "空の接頭辞 ε から最初のメッセージ t を得た後，η₁=(t,c₁) と η₂=(t,c₂) を別々に指定する．どちらも同じ t を含む会話履歴への問い合わせである．",
+          "After obtaining the first message t from the empty prefix ε, the extractor separately specifies η₁=(t,c₁) and η₂=(t,c₂). Both queries use a conversation history containing the same t."
         ],
         "actors": [
           {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
@@ -74,10 +74,12 @@ export const diagrams = {
         ],
         "events": [
           {"kind": "action", "actor": 0, "label": ["公開入力 x を受け取る", "Receive public input x"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["接頭辞 η=(t,c) を指定", "Specify prefix η=(t,c)"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η] に従う応答 s", "Sample next response s from P*ₓ[η]"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["別の接頭辞 η′ を指定", "Specify another prefix η′"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η′] に従う応答 m′", "Sample m′ from P*ₓ[η′]"]}
+          {"kind": "message", "from": 0, "to": 1, "label": ["空の接頭辞 ε を指定", "Specify empty prefix ε"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["最初のメッセージ t を返す", "Return first message t"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["η₁=(t,c₁) を指定", "Specify η₁=(t,c₁)"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η₁] に従う応答 s₁", "Sample response s₁ from P*ₓ[η₁]"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["η₂=(t,c₂) を指定（c₂≠c₁）", "Specify η₂=(t,c₂), where c₂≠c₁"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η₂] に従う応答 s₂", "Sample response s₂ from P*ₓ[η₂]"]}
         ],
         "allowed": [
           "公開入力 x と，指定した接頭辞に続く応答を一つ受け取る．異なる問い合わせ文字列への応答は互いに独立に選ばれる．",
