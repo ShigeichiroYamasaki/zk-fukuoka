@@ -18,7 +18,7 @@ import Session05TheoryFigure from "../../.vitepress/theme/Session05TheoryFigure.
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 21, 2026
+Last updated: December 23, 2026
 
 [Sessions](./sessions) · [Topics](./topics) · [Session 5 in the syllabus](./#session-5) · [Session 5 exercises](../exercises/session-05)
 
