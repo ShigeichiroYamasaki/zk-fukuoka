@@ -369,7 +369,35 @@ Specifying a different prefix gives a sample from the distribution for that pref
 
 Witness extraction for Schnorr can also be described in this model. The extractor first queries for the initial message $t$. It then queries the prefixes $(t,c_1)$ and $(t,c_2)$ for distinct challenges $c_1$ and $c_2$. If the responses obtained from both queries are accepting, the common $t$ and the distinct challenges let the extractor compute the witness using the calculation below. No prover state or random tape is rewound. Two queries do not necessarily yield an accepting pair; the expected time to find one is analyzed in terms of the acceptance probability and knowledge error.
 
-This is consistent with Schnorr's **perfect honest-verifier zero-knowledge** property. Perfect zero-knowledge compares the probability distributions of the view from one ordinary interaction with an honest verifier and a simulated view generated without the witness. A knowledge extractor, in contrast, uses the oracle queries allowed by its definition to obtain responses after multiple conversation prefixes containing the same $t$. Perfect zero-knowledge does not guarantee that the simulator can reproduce the joint distribution of this entire multi-query response sequence. The extractor's queries do not rewind one ordinary interaction; they use a different access model granted by the definition. Thus perfect zero-knowledge and extractability can coexist. Whether knowledge soundness holds for a particular extractor-access model must still be proved for that model.
+The key point is this: **a simulator without the witness can reproduce the distribution of one record, but if it could also produce two responses for the same commitment, the witness could be recovered from its output.** The claim that the latter cannot be done efficiently relies on the assumption that the discrete logarithm problem is hard.
+
+First consider one record. For Schnorr's **perfect honest-verifier zero-knowledge** property, the simulator reproduces $(t,c,s)$ from one ordinary interaction. It can generate exactly the same probability distribution without knowing witness $w$. Let the public value be $y=g^w$. The simulator chooses $c$ and $s$ independently and uniformly, then sets
+
+$$t:=g^s y^{-c}.$$
+
+In a real interaction, the prover and verifier choose uniform $r,c$, then compute $t=g^r$ and $s=r+cw$. The response $s$ is uniform as well, and
+
+$$g^s y^{-c}=g^{r+cw}g^{-cw}=g^r=t.$$
+
+Thus the real one-interaction record and the simulator's record have exactly the same probability distribution.
+
+The extractor's two queries to the interactive-function oracle concern a different object. For the same first message $t$, it queries the prefixes $(t,c_1)$ and $(t,c_2)$ with distinct challenges, and obtains responses $s_1,s_2$. For an honest Schnorr prover, $s_i=r+c_iw$, so
+
+$$s_2-s_1=(c_2-c_1)w\pmod q.$$
+
+Since $c_1\ne c_2$ and $q$ is prime, the difference has an inverse, giving
+
+$$w=(s_2-s_1)(c_2-c_1)^{-1}\pmod q.$$
+
+In other words, the pair of responses contains enough information to recover witness $w$. If an efficient simulator without the witness could produce the same probability distribution for this two-query record, one could compute $w$ from its output and solve the discrete logarithm problem efficiently. Under the assumption that discrete logarithms are hard, such an efficient simulator is therefore not expected. This is a computational claim under a hardness assumption, not an unconditional statement that generating the distribution is impossible.
+
+The reason the one-record construction does not immediately extend to two records can be seen algebraically. For one record, the simulator chooses $(c,s)$ and defines $t=g^s y^{-c}$. For two records, however, both challenges must use the same $t$. If the simulator defines $t_1=g^{s_1}y^{-c_1}$ and $t_2=g^{s_2}y^{-c_2}$, then making them the same commitment requires
+
+$$t_1=t_2\quad\Longleftrightarrow\quad g^{s_2-s_1}=y^{c_2-c_1}.$$
+
+Because $y=g^w$, this is exactly the condition $(c_2-c_1)w=s_2-s_1\pmod q$. In other words, responses for two challenges must be tied to one commitment in a way that encodes witness $w$. If one can efficiently satisfy this condition, the preceding equation recovers $w$. The ability to simulate a single record does not by itself provide a way to meet this additional condition.
+
+There is no contradiction. Perfect zero-knowledge requires simulation of one ordinary interaction with an honest verifier. The knowledge extractor uses multiple queries to the interactive-function oracle, as separately permitted by the knowledge-soundness definition. The ability to simulate one interaction does not imply the ability to simulate the joint responses to two challenges with the same commitment. Extractability for a particular access model must be proved separately for that model.
 
 The extractor's running time includes forming a prefix and reading its response. An oracle invocation itself counts as one step. This is a complexity-theoretic convention for an abstract oracle, not a measurement of the prover program's actual execution cost. Bellare–Goldreich do not include the prover's computation time in the extractor's step count. The “efficient attacker” assumption in the preceding reduction example is a separate condition.
 
