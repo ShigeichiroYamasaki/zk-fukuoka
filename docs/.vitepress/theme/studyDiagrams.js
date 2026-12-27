@@ -46,6 +46,29 @@ export const diagrams = {
   },
   "02-3": {
     "section": "3.2.1",
+    "type": "oracle-structure",
+    "title": [
+      "構成図：抽出器と対話関数オラクル",
+      "Structure: extractor and interactive-function oracle"
+    ],
+    "structure": {
+      "title": ["証明者の振る舞いを確率分布として表す", "Representing the prover's behavior as a probability distribution"],
+      "proverTitle": ["証明者 P*", "Prover P*"],
+      "proverBody": ["公開入力 x とメッセージのプレフィックス η に応じて，次のメッセージの確率分布を定める．", "For public input x and message prefix η, its behavior determines a probability distribution for the next message."],
+      "abstraction": ["この振る舞いを対話関数オラクルとして扱う", "Treat this behavior as an interactive-function oracle"],
+      "extractorTitle": ["抽出器 E", "Extractor E"],
+      "publicInputLabel": ["公開入力", "Public input"],
+      "prefixLabel": ["メッセージのプレフィックス", "Message prefix"],
+      "queryLabel": ["問い合わせ", "Query"],
+      "responseLabel": ["応答", "Response"],
+      "oracleTitle": ["対話関数オラクル P*", "Interactive-function oracle for P*"],
+      "oracleBody": ["(x, η) に対応する次メッセージの確率分布を使う．", "Uses the next-message probability distribution associated with (x, η)."],
+      "distributionLabel": ["次のメッセージの確率分布", "Next-message probability distribution"],
+      "note": ["抽出器は公開入力 x とプレフィックス η を指定する．オラクルは分布 P*ₓ[η] からメッセージ m を一つ返す．抽出器に証明者のプログラム，内部乱数列，内部状態は渡されない．", "The extractor specifies public input x and prefix η. The oracle returns one message m sampled from P*ₓ[η]. The prover's program, private random tape, and internal state are not given to the extractor."]
+    }
+  },
+  "02-4": {
+    "section": "3.2.1",
     "type": "extractor-access",
     "title": [
       "抽出器が証明者にアクセスする二つのモデル",
@@ -124,7 +147,7 @@ export const diagrams = {
       "The models grant different kinds of access to the prover. Stating the model determines what the extractor may do and which complexity guarantee is being claimed."
     ]
   },
-  "02-4": {
+  "02-5": {
     "section": "3.2",
     "type": "flow",
     "title": [
@@ -174,7 +197,7 @@ export const diagrams = {
       "The attack hypothesis is the existence of efficient A, while E comes from the knowledge-soundness proof. Combining A and E gives B, which would solve discrete logarithms efficiently. This contradicts the hardness assumption and rules out the assumed A.\n\nE is the key reduction step connecting A's success to a solution of the hard problem."
     ]
   },
-  "02-5": {
+  "02-6": {
     "section": "4.4",
     "type": "flow",
     "title": [

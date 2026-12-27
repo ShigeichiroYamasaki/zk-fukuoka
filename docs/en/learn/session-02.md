@@ -347,6 +347,10 @@ Saying only that “the extractor uses the prover” does not specify what the e
 
 Bellare and Goldreich represent the prover $P^*$ as an **interactive function**, not as a program that is actually run. Here, an oracle is a theoretical query interface through which the extractor specifies a query and receives an answer. The interactive function associates public input $x$ and the message sequence $\eta$ exchanged so far with the probability distribution $P_x^*[\eta]$ for the prover's next message. Extractor $E$ receives public input $x$ and queries the oracle with $\eta$. It then receives one sample $m$ from that distribution.
 
+Figure 02-3 first lays out the relationship among the prover, extractor, interactive-function oracle, and probability distribution.
+
+<StudyDiagram id="02-3" en />
+
 This $\eta$ is called a **conversation prefix**. It is the partial message sequence from the start of the conversation, not a prefix of text.
 
 For example, consider a three-message exchange in which the prover sends $t$, the verifier returns challenge $c$, and then the prover sends $s$. The first two messages form the prefix $\eta=(t,c)$. The prover's next response $s$ is sampled from $P_x^*[\eta]$.
@@ -381,11 +385,11 @@ where $c$ is a fixed constant. This formulation requires the extractor to output
 
 For comparison, call **rewindable black-box access** a model in which the extractor runs prover $P^*$ through the normal message interface, observes the conversation, and can return to a specified point to make a separate run. “Black-box” means that the extractor supplies inputs and messages and observes outputs without analyzing the prover's program. The definition must specify the reset point, whether the internal state and random tape are restored or fresh randomness is used, which challenges the extractor may choose, how many runs are allowed, and how reset and rerun costs count. The extractor does not thereby gain access to private memory. Details vary across definitions and protocols, so the phrase “rewindable” alone is not a complete access specification.
 
-In Figure 02-3, the extractor restores the prover's state and random tape just after receiving commitment $t$, then sends a different challenge from the first run. The two records come from separate executions. This does not mean that an ordinary verifier replaces a challenge in the middle of one conversation. It is an extra operation granted to the extractor by the security definition.
+In Figure 02-4, the extractor restores the prover's state and random tape just after receiving commitment $t$, then sends a different challenge from the first run. The two records come from separate executions. This does not mean that an ordinary verifier replaces a challenge in the middle of one conversation. It is an extra operation granted to the extractor by the security definition.
 
 The distinction is the operation available to the extractor. With the interactive-function oracle, the extractor queries next-message distributions at prefixes. With rewindable black-box access, it may, only when explicitly permitted, restore an execution state and create a related conversation. The interactive-function oracle in Bellare–Goldreich should not be read as a machine that automatically restores the same random tape and execution state. Their paper also discusses a stricter alternative that fixes the prover's random choices as prover auxiliary input; that does not mean the extractor is directly given the random tape.
 
-<StudyDiagram id="02-3" en />
+<StudyDiagram id="02-4" en />
 
 The Schnorr diagram below uses the rewindable model: it returns to the point just after commitment $t$ and begins a separate run from the same state and randomness. This choice illustrates the rewind operation; it does not mean that Schnorr extraction is impossible in the interactive-function oracle model.
 
@@ -398,7 +402,7 @@ Since $g$ has order $q$, the exponents satisfy
 $$s_1-s_2=(c_1-c_2)w\pmod q,\qquad w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
 
 Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The algebra above establishes a property of transcript pairs: two accepting records for the same $t$ and distinct challenges determine a witness. Whether the extractor can obtain both records is a separate question that the knowledge-soundness proof must answer. An attacker that guesses only one challenge will normally fail on the second challenge. The proof must show that an attacker with sufficiently high acceptance probability yields such a pair within the stated running-time and success-probability bounds. Section 4.1 derives the algebraic calculation from the protocol equations.
-<StudyDiagram id="02-4" en />
+<StudyDiagram id="02-5" en />
 
 ### 3.3 A replay-attack example in Schnorr authentication
 
@@ -578,9 +582,9 @@ Zero-knowledge and succinctness are separate properties. A system may hide the w
 
 In Section 4.1, we computed the exponent $w$ from two accepting responses to the same Schnorr commitment. This works because the response and verification equations directly connect to $w$. For a general computation, the public input and relation $R$ first specify what counts as a valid witness. The extractor does not inspect the prover's private memory; it uses the access method specified for that proof system. Here, distinguish **what the extractor must output** from **the computation representation used by the proof system**.
 
-Figure 02-5 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
+Figure 02-6 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
 
-<StudyDiagram id="02-5" en />
+<StudyDiagram id="02-6" en />
 
 For example, suppose a program takes public input $u$ and secret input $v$, then computes $y=u^2+v$. If $u,y$ are public, a witness can be the pair consisting of the secret input $v$ and intermediate value $z=u^2$. The relation $R$ checks whether
 
