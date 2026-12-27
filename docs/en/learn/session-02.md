@@ -19,7 +19,7 @@ import GraphIsoExample from "../../.vitepress/theme/GraphIsoExample.vue";
 
 **Author: Shigeichiro Yamasaki (山崎重一郎)**<br>
 Created: September 26, 2026<br>
-Last updated: December 26, 2026
+Last updated: December 27, 2026
 
 [Session index](./sessions) · [Glossary](./glossary) · [Topic index](./topics) · [Session 2 in the syllabus](./#session-2) · [Session 2 exercises](../exercises/session-02)
 
@@ -657,6 +657,8 @@ This completes Act I, purpose and motivation. In Session 3, we begin Act II by d
 [4] Cook, “[The Complexity of Theorem-Proving Procedures](https://www.cs.utoronto.ca/~sacook/homepage/1971.pdf),” STOC 1971 (the Cook–Levin theorem, providing background for arithmetization in subsequent sessions). — author-hosted PDF
 
 [5] Bellare, Mihir, and Oded Goldreich. “[On Defining Proofs of Knowledge](https://cseweb.ucsd.edu/~mihir/papers/pok.pdf).” *Advances in Cryptology—CRYPTO ’92*, Lecture Notes in Computer Science 740, pp. 390–420, 1992. — Author-hosted PDF; formalizes interactive-function oracles, extractor inputs, and running time.
+
+[6] Thaler, Justin. *[Proofs, Arguments, and Zero-Knowledge](https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.html).* Draft manuscript, 2022, §§ 12.2.2–12.2.3 ([public PDF](https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf)). — Explains Schnorr's Σ-protocol, special soundness, and perfect honest-verifier zero-knowledge. It is not a source for the Bellare–Goldreich interactive-function oracle definition.
 
 ## Suggested classroom questions
 

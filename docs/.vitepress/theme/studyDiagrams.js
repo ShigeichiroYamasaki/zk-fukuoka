@@ -52,7 +52,7 @@ export const diagrams = {
       "Two models of extractor access to a prover"
     ],
     "lead": [
-      "左は接頭辞を指定し，確率分布に従う次の応答を受け取る抽象モデル．右は証明者を実際に実行し，指定位置への巻き戻しを認めるモデルである．",
+      "左はプレフィックスを指定し，確率分布に従う次の応答を受け取る抽象モデル．右は証明者を実際に実行し，指定位置への巻き戻しを認めるモデルである．",
       "Left: an abstract model that samples a next message for a specified prefix. Right: a model that runs the prover and permits rewinding to a specified point."
     ],
     "note": [
@@ -65,7 +65,7 @@ export const diagrams = {
       {
         "title": ["対話関数オラクルモデル", "Interactive-function oracle model"],
         "intro": [
-          "空の接頭辞 ε から最初のメッセージ t を得た後，η₁=(t,c₁) と η₂=(t,c₂) を別々に指定する．どちらも同じ t を含む会話履歴への問い合わせである．",
+          "空のプレフィックス ε から最初のメッセージ t を得た後，η₁=(t,c₁) と η₂=(t,c₂) を別々に指定する．どちらも同じ t を含む会話履歴への問い合わせである．",
           "After obtaining the first message t from the empty prefix ε, the extractor separately specifies η₁=(t,c₁) and η₂=(t,c₂). Both queries use a conversation history containing the same t."
         ],
         "actors": [
@@ -74,7 +74,7 @@ export const diagrams = {
         ],
         "events": [
           {"kind": "action", "actor": 0, "label": ["公開入力 x を受け取る", "Receive public input x"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["空の接頭辞 ε を指定", "Specify empty prefix ε"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["空のプレフィックス ε を指定", "Specify empty prefix ε"]},
           {"kind": "message", "from": 1, "to": 0, "label": ["最初のメッセージ t を返す", "Return first message t"]},
           {"kind": "message", "from": 0, "to": 1, "label": ["η₁=(t,c₁) を指定", "Specify η₁=(t,c₁)"]},
           {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η₁] に従う応答 s₁", "Sample response s₁ from P*ₓ[η₁]"]},
@@ -82,7 +82,7 @@ export const diagrams = {
           {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η₂] に従う応答 s₂", "Sample response s₂ from P*ₓ[η₂]"]}
         ],
         "allowed": [
-          "公開入力 x と，指定した接頭辞に続く応答を一つ受け取る．異なる問い合わせ文字列への応答は互いに独立に選ばれる．",
+          "公開入力 x と，指定したプレフィックスに続く応答を一つ受け取る．異なる問い合わせ文字列への応答は互いに独立に選ばれる．",
           "Public input x and a sample of the next message for each specified prefix. Responses to distinct query strings are sampled independently."
         ],
         "excluded": [
