@@ -303,13 +303,27 @@ The simulator is not replacing the prover in a live interaction. It chooses $c$ 
 
 ### 3.1 What knowledge soundness means
 
-Ordinary **soundness** bounds the probability that a verifier accepts a false proposition. When the proposition is true, soundness alone does not tell us whether **the prover responding now has a witness satisfying it**. Knowledge soundness addresses this question.
+#### First, distinguish acceptance from having a witness
 
-For a fixed public input $x$, let $p_{P^*,V}(x)$ be the probability that prover $P^*$ is accepted by verifier $V$. There is no general theorem saying that a witness logically follows just because the acceptance probability exceeds a threshold. Knowledge soundness is an additional property required of the protocol. Its definition gives a conditional guarantee: if a prover $P^*$ has an acceptance probability satisfying the stated condition, an extractor $E$ with the access permitted by the definition outputs a valid witness. The extracted value need not be the exact value the prover used internally. It must satisfy the relation with the public input, namely $(x,w')\in R$.
+Ordinary **soundness** bounds the probability that a verifier accepts a false proposition. When the proposition is true, however, acceptance alone does not show that the prover has a witness. Acceptance is a record that one interaction passed. It is not the witness itself.
 
-This threshold is the **knowledge error**, written $\kappa(x)$. It is the boundary at which the definition starts requiring extraction, not a universal constant shared by all protocols. In the graph-isomorphism protocol, it is $1/2$, the chance of guessing a random one-bit challenge; in Schnorr it is $1/q$, the chance of guessing the challenge. A positive gap $\delta(x)=p_{P^*,V}(x)-\kappa(x)$ does not by itself prove that efficient extraction is possible. A knowledge-soundness proof must construct the extractor and establish its running-time and success-probability bounds as functions of this gap. In the Bellare–Goldreich formulation introduced later, expected running time is bounded roughly by $\operatorname{poly}(|x|)/\delta(x)$. Thus an inverse-polynomial gap yields a polynomial-time bound, while a merely positive gap may not.
+The next question is whether we can **compute a witness satisfying relation $R$ with the public input from the prover's interaction**. An algorithm that performs this computation is called an **extractor**. Knowledge soundness links a prover's ability to cause acceptance with the extractor's ability to output a valid witness. The output need not be the same value the prover held internally. It must satisfy $(x,w')\in R$.
 
-Whether this conditional guarantee actually holds is proved separately using the protocol's concrete structure. In Schnorr, two accepting responses to distinct challenges that share the same initial message determine the witness through the difference of the responses. The knowledge-soundness proof uses how far the acceptance probability exceeds $1/q$ to bound the cost for an extractor to obtain such a pair. Only after this extractor construction and probability analysis are established does the acceptance condition yield an extraction guarantee.
+#### See how extraction works in Schnorr
+
+In the Schnorr authentication protocol from Section 2.4, the verifier chooses one challenge at random from $q$ possibilities. Even without a witness, a prover can guess one challenge and prepare a response that works for that challenge. This strategy is accepted with probability $1/q$. A single accepting record therefore does not show that the prover used a witness.
+
+By contrast, if we obtain two accepting responses $s_1,s_2$ to distinct challenges $c_1,c_2$ for the same initial message $t$, the response equations let us compute
+
+$$w=(s_2-s_1)(c_2-c_1)^{-1}\pmod q.$$
+
+The extractor's goal is not merely to observe one accepting record. It uses the access allowed by the definition to obtain a pair of responses like this. But the numerical fact that the acceptance probability exceeds $1/q$ does not automatically produce such a pair. To prove knowledge soundness for Schnorr, one must bound the probability and cost of finding the pair from the excess acceptance probability.
+
+#### The formal definition
+
+Fix a true public input $x\in L_R$. Let $p_{P^*,V}(x)$ be the probability, over the randomness used in the interaction between prover $P^*$ and verifier $V$, that $P^*$ is accepted. The **knowledge error** $\kappa(x)$ is the threshold at which the definition starts requiring extraction. It is protocol-specific, not a universal constant. Formally, for each efficient prover $P^*$ covered by the definition, if $p_{P^*,V}(x)>\kappa(x)$, knowledge soundness requires an extractor with the access permitted by the definition to output a witness satisfying relation $R$, with specified success probability and resource bounds.
+
+This condition is not a theorem derived from the acceptance probability alone. To establish that a particular protocol has knowledge soundness, we construct the extractor and prove how the excess acceptance probability determines its success probability and running time. Section 3.2.1 specifies the extractor's access, and Section 3.5 gives the quantitative relationship between acceptance probability and extraction cost.
 
 ### 3.2 How an extractor expresses this guarantee
 
