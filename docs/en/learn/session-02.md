@@ -466,7 +466,7 @@ The extractor is a hypothetical algorithm used in the security proof; the server
 
 ### 3.4 Two experiments and their random variables
 
-Here, $P^*$ denotes a prover algorithm that need not follow the honest procedure. Fix public input $x$ and the prover's private auxiliary information. The extractor does not receive that auxiliary information directly. The ordinary interaction and the extraction experiment use different access rules. In the ordinary interaction, the verifier samples challenges from the prescribed probability distribution. In the extraction experiment, use the resettable access model specified in Section 3.2.1, including its rules for restoring state and choosing challenges. Those rules are part of the extraction-success and running-time analysis. Even with these items fixed, execution randomness remains, so outcomes may vary. Describe real interaction and extraction as separate probability experiments.
+Here, $P^*$ denotes a prover algorithm that need not follow the honest procedure. Fix public input $x$ and the prover's private auxiliary information. The extractor does not receive that auxiliary information directly. The ordinary interaction and the extraction experiment use different access rules. In the ordinary interaction, the verifier samples challenges from the prescribed probability distribution. In the extraction experiment, use the rewindable black-box access model specified in Section 3.2.1, including its rules for restoring state and choosing challenges. Those rules are part of the extraction-success and running-time analysis. Even with these items fixed, execution randomness remains, so outcomes may vary. Describe real interaction and extraction as separate probability experiments.
 
 **Experiment 1: real interaction between prover and verifier.** Independently sample their random tapes $\rho_P,\rho_V$ and run the interaction. Define the decision random variable
 
@@ -529,7 +529,7 @@ It is zero for $k=1$, whereas $k\ge2$ allows an extractable pair. This calculati
 
 Section 2's simulator $S$ generates a **verifier's record** without a witness. The extractor $E$ uses prescribed access to a prover capable of causing acceptance to generate a **valid witness**. Their outputs and available access differ.
 
-Ordinary interaction and the reset access granted to an extractor are different models. An extractor obtaining a witness through rewinding allowed by its definition does not by itself contradict zero-knowledge. If an implementation lets a verifier reuse prover randomness or reset the prover, that creates a different threat model from ordinary interaction and needs separate security analysis.
+Ordinary interaction and **rewindable black-box access** granted to an extractor are different models. The access model specifies which operations the extractor is allowed to perform. Rewinding is an operation within that model: return the prover's execution to a specified point and run it again with a different challenge. Depending on the definition, “reset access” can mean restarting from the initial state, which differs from rewinding to a point inside an execution. Section 3.2.1 defines access that permits a return to a specified point, so this note calls it rewindable black-box access. An extractor obtaining a witness through rewinding allowed by its definition does not by itself contradict zero-knowledge. If an implementation lets a verifier reuse prover randomness or reset the prover, that creates a different threat model from ordinary interaction and needs separate security analysis.
 
 *(Session 6 develops rewinding and the forking lemma further.)*
 
@@ -584,7 +584,7 @@ $$w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q$$
 
 to obtain a witness satisfying $g^{w'}=y$. The algebraic relation between group operations and exponents makes this possible. This property is called **special soundness**.
 
-This does not instruct an ordinary verifier to send two challenges in one login. It describes two separate runs in a security proof: a rewinding extractor restores a permitted earlier state of the prover to obtain another response for the same $t$. Each transcript follows the protocol; the reset access is an explicit capability of the extractor model.
+This does not instruct an ordinary verifier to send two challenges in one login. It describes two separate runs in a security proof: a rewinding extractor restores a permitted earlier state of the prover to obtain another response for the same $t$. Each transcript follows the protocol; rewinding is an explicit capability of the extractor model.
 
 ::: details Group arithmetic and a small numerical example
 Exponent arithmetic is modulo $q$, while multiplication of group elements in this example is modulo $p$. For example, with $p=23,\ q=11,\ g=2$, the group $G=\langle2\rangle\subset\mathbb{F}_{23}^{*}$ has order 11. If $w=3$, then $y=2^3\bmod23=8$.
