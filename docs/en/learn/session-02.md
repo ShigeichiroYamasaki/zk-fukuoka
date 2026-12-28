@@ -313,11 +313,11 @@ The next question is whether we can **compute a witness satisfying relation $R$ 
 
 In the Schnorr authentication protocol from Section 2.4, the verifier chooses one challenge at random from $q$ possibilities. Even without a witness, a prover can guess one challenge and prepare a response that works for that challenge. This strategy is accepted with probability $1/q$. A single accepting record therefore does not show that the prover used a witness.
 
-By contrast, if we obtain two accepting responses $s_1,s_2$ to distinct challenges $c_1,c_2$ for the same initial message $t$, the response equations let us compute
+By contrast, if we obtain two accepting responses $s_1,s_2$ to distinct challenges $c_1,c_2$ for the same commitment $t$—the first message the prover sends, before receiving a challenge—the response equations let us compute
 
 $$w=(s_2-s_1)(c_2-c_1)^{-1}\pmod q.$$
 
-The extractor's goal is not merely to observe one accepting record. It uses the access allowed by the definition to obtain a pair of responses like this. But the numerical fact that the acceptance probability exceeds $1/q$ does not automatically produce such a pair. To prove knowledge soundness for Schnorr, one must bound the probability and cost of finding the pair from the excess acceptance probability.
+Here, “first message” describes the order of the interaction, while “commitment” describes the role of the value $t$. Both terms refer to the same value. The extractor's goal is not merely to observe one accepting record. It uses the access allowed by the definition to obtain a pair of responses like this. But the numerical fact that the acceptance probability exceeds $1/q$ does not automatically produce such a pair. To prove knowledge soundness for Schnorr, one must bound the probability and cost of finding the pair from the excess acceptance probability.
 
 #### The formal definition
 
@@ -387,7 +387,7 @@ For example, consider a three-message exchange in which the prover sends $t$, th
 
 Specifying a different prefix gives a sample from the distribution for that prefix. In the original model, responses to distinct query strings are sampled independently. The extractor receives the public input and oracle answers, but not the prover's program, private auxiliary input, random tape, or internal memory. It does not run the prover forward and then restore it. This is an abstract model for sampling the next-message distribution after a specified conversation history, not a method for rewinding a prover.
 
-Witness extraction for Schnorr can also be described in this model. The extractor first queries for the initial message $t$. It then queries the prefixes $(t,c_1)$ and $(t,c_2)$ for distinct challenges $c_1$ and $c_2$. If the responses obtained from both queries are accepting, the common $t$ and the distinct challenges let the extractor compute the witness using the calculation below. No prover state or random tape is rewound. Two queries do not necessarily yield an accepting pair; the expected time to find one is analyzed in terms of the acceptance probability and knowledge error.
+Witness extraction for Schnorr can also be described in this model. The extractor first queries for the prover's initial message, the commitment $t$. It then queries the prefixes $(t,c_1)$ and $(t,c_2)$ for distinct challenges $c_1$ and $c_2$. If the responses obtained from both queries are accepting, the common $t$ and the distinct challenges let the extractor compute the witness using the calculation below. No prover state or random tape is rewound. Two queries do not necessarily yield an accepting pair; the expected time to find one is analyzed in terms of the acceptance probability and knowledge error.
 
 The key point is this: **a simulator without the witness can reproduce the distribution of one record, but if it could also produce two responses for the same commitment, the witness could be recovered from its output.** The claim that the latter cannot be done efficiently relies on the assumption that the discrete logarithm problem is hard.
 
