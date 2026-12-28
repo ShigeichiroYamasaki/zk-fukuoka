@@ -335,7 +335,11 @@ The prover sends no messages. The verifier accepts if $b=1$ and rejects if $b=0$
 2. **Soundness:** If $b=0$, the input is outside the language and the verifier always rejects. No false proposition is accepted.
 3. **Zero knowledge:** The prover sends no message. The verifier's view is determined by the public input and the verifier's own randomness, so a simulator can generate exactly the same view.
 
-However, knowledge soundness with knowledge error $\kappa=0$ fails. The prover $P^*$ that sends nothing is accepted with probability 1 on every input $x=(1,y)$. If an efficient extractor could obtain a witness from this $P^*$, it would compute $w$ satisfying $f_n(w)=y$ from the public input $y$ and empty prover responses. That would efficiently find preimages of $f_n$, contradicting the one-wayness assumption. Rewinding does not help because the prover always responds with the empty message.
+This argument does not begin, as a standard security reduction often does, by assuming that an attacker exists. We explicitly define a prover $P^*$ that sends no messages. It is accepted with probability 1 on every input $x=(1,y)$.
+
+Now suppose the protocol had knowledge soundness with knowledge error $\kappa=0$. By the definition of knowledge soundness, there would have to be an efficient extractor $E$ that obtains a witness from this $P^*$. Given a uniformly random $y$, an inverter $B$ sets $x=(1,y)$ and runs $E$. Whenever $E$ queries $P^*$, $B$ returns the empty response. The witness $w$ output by $E$ satisfies $f_n(w)=y$, so $B$ efficiently computes a preimage of $f_n$. This contradicts the one-wayness assumption.
+
+Therefore, assuming a one-way permutation exists, this protocol cannot have the extractor required for knowledge soundness. The assumption in this contradiction is not that an attacker exists, but that an extractor satisfying the knowledge-soundness definition exists. The prover $P^*$ is explicitly constructed to test that guarantee. Rewinding gives the extractor no additional information because every response is empty.
 
 This is an illustrative example conditional on the existence of a one-way permutation. It is not an unconditional separation of complexity classes or a recommended protocol. Ordinary soundness controls acceptance of false propositions. Knowledge soundness additionally requires that a witness satisfying $R_n$ can be extracted from a prover that causes acceptance.
 
