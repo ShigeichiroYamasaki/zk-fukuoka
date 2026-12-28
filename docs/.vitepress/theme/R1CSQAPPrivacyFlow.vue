@@ -29,9 +29,9 @@ const t = (ja, en) => props.en ? en : ja;
       <span class="lifeline verifier-line" aria-hidden="true"></span>
 
       <div class="event internal prover-action">
-        <span class="step">1</span>
+        <span class="execution-spec" aria-hidden="true"></span>
         <div class="action-card">
-          <b>{{ t('証明者が値を割り当てる', 'The prover assigns values') }}</b>
+          <b><span class="actor-prefix">P</span> {{ t('証明者が値を割り当てる', 'The prover assigns values') }}</b>
           <span>{{ t('R1CSが定めた変数の順序に従い，証明者が完全な割当ベクトルを作る．', 'Following the variable order specified by R1CS, the prover forms the complete assignment vector.') }}</span>
           <span class="math">z = (1, x, w)</span>
           <span class="witness">{{ t('w：秘密入力と計算途中の補助値（証明者の内部に保持）', 'w: private inputs and intermediate auxiliary values (kept inside the prover)') }}</span>
@@ -39,9 +39,9 @@ const t = (ja, en) => props.en ? en : ja;
       </div>
 
       <div class="event internal prover-action">
-        <span class="step">2</span>
+        <span class="execution-spec" aria-hidden="true"></span>
         <div class="action-card">
-          <b>{{ t('証明者がR1CSの制約をQAPにまとめる', 'The prover combines R1CS constraints into QAP') }}</b>
+          <b><span class="actor-prefix">P</span> {{ t('証明者がR1CSの制約をQAPにまとめる', 'The prover combines R1CS constraints into QAP') }}</b>
           <span>{{ t('zを使って全制約行を満たすことを表す多項式を作る．制約が成り立つと，残差多項式は消失多項式で整除される．', 'Using z, form polynomials representing all constraint rows. When the constraints hold, the residual polynomial is divisible by the vanishing polynomial.') }}</span>
           <span class="math equation">𝒜<sub>z</sub>(X)ℬ<sub>z</sub>(X) − 𝒞<sub>z</sub>(X) = H(X)Z(X)</span>
           <span class="small-note">{{ t('H(X)は商多項式，Z(X)は制約点の消失多項式である．', 'H(X) is the quotient polynomial; Z(X) is the vanishing polynomial of the constraint points.') }}</span>
@@ -49,18 +49,17 @@ const t = (ja, en) => props.en ? en : ja;
       </div>
 
       <div class="event message">
-        <span class="step">3</span>
         <div class="message-label">
-          <b>{{ t('証明者から検証者へ：ゼロ知識証明 π を送る', 'Prover to verifier: send zero-knowledge proof π') }}</b>
+          <b>{{ t('P → V：ゼロ知識証明 π を送る', 'P → V: send zero-knowledge proof π') }}</b>
           <span>{{ t('z，w，多項式そのものは送らない', 'Do not send z, w, or the polynomials themselves') }}</span>
         </div>
         <span class="arrow" aria-hidden="true"></span>
       </div>
 
       <div class="event internal verifier-action">
-        <span class="step">4</span>
+        <span class="execution-spec" aria-hidden="true"></span>
         <div class="action-card">
-          <b>{{ t('検証者が公開情報と証明を検査する', 'The verifier checks the public information and proof') }}</b>
+          <b><span class="actor-prefix">V</span> {{ t('検証者が公開情報と証明を検査する', 'The verifier checks the public information and proof') }}</b>
           <span class="math">Verify(vk, x, π)</span>
           <span>{{ t('検証者はQAP多項式や割当ベクトルを受け取らない．Groth16などの証明方式では，整除性に対応する関係を符号化した検証式でπを検査する．', 'The verifier receives neither the QAP polynomials nor the assignment vector. In systems such as Groth16, the verifier checks π using a verification equation that encodes the divisibility relation.') }}</span>
         </div>
@@ -93,11 +92,12 @@ figcaption strong{font-size:16px}
 .lifeline{position:absolute;z-index:-1;top:0;bottom:0;width:2px;background:var(--rq-line)}
 .prover-line{left:25%}.verifier-line{left:75%}
 .event{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0;padding:8px 0}
-.step{position:absolute;z-index:1;top:10px;left:0;display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--rq-accent);border-radius:50%;background:var(--rq-bg);color:var(--rq-accent);font:700 12px/1 ui-monospace,monospace}
+.event.internal{padding-top:50px}.execution-spec{position:absolute;z-index:1;top:8px;width:18px;height:36px;box-sizing:border-box;border:2px solid var(--rq-accent);border-radius:2px;background:var(--rq-card);transform:translateX(-50%)}.prover-action .execution-spec{left:25%}.verifier-action .execution-spec{left:75%}
 .action-card{display:grid;gap:5px;min-width:0;padding:10px 11px;border:1px solid var(--rq-line);border-radius:9px;background:var(--rq-card);font-size:14px;line-height:1.6}
 .action-card b{color:var(--rq-accent)}
-.prover-action .action-card{grid-column:1;margin-left:25px}
-.verifier-action .action-card{grid-column:2;margin-right:0}
+.actor-prefix{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;background:var(--rq-bg);color:var(--rq-accent);font-weight:800}
+.prover-action .action-card{grid-column:1}
+.verifier-action .action-card{grid-column:2}
 .math{font-family:var(--zk-math-font-family,"Cambria Math","STIX Two Math","Latin Modern Math",serif);font-style:italic;overflow-wrap:anywhere}
 .action-card>.math{font-size:17px;text-align:center}
 .action-card>.equation{font-size:18px}
@@ -112,6 +112,6 @@ figcaption strong{font-size:16px}
 .result{display:grid;gap:3px;margin-top:8px;padding:10px 12px;border-left:4px solid var(--rq-accent);border-radius:6px;background:var(--rq-card);font-size:14px;line-height:1.6}
 .result strong{color:var(--rq-accent)}
 .note{margin:10px 0 0;font-size:13px;line-height:1.65}
-@media(max-width:560px){.r1cs-qap-sequence{padding:12px;font-size:14px}.public-context{font-size:13px}.actor{min-width:0;padding:6px 9px;font-size:14px}.timeline{padding-left:22px}.lifeline{left:9px;width:2px}.prover-line,.verifier-line{display:none}.event{grid-template-columns:1fr;gap:8px}.action-card,.prover-action .action-card,.verifier-action .action-card{grid-column:1;margin:0}.step{left:-22px;width:20px;height:20px}.action-card{padding:8px;font-size:13px}.action-card>.equation{font-size:15px}.action-card>.math{font-size:15px}.witness{font-size:12px}.small-note{font-size:11px}.message{min-height:104px;padding-left:0}.message-label{max-width:92%;font-size:13px}.message-label span{font-size:12px}.arrow{top:76px;left:0;right:0}.result{font-size:13px}.note{font-size:12px}}
+@media(max-width:560px){.r1cs-qap-sequence{padding:12px;font-size:14px}.public-context{font-size:13px}.actor{min-width:0;padding:6px 9px;font-size:14px}.timeline{padding-left:22px}.lifeline{left:9px;width:2px}.prover-line,.verifier-line{display:none}.event{grid-template-columns:1fr;gap:8px}.event.internal{padding-top:46px}.execution-spec,.prover-action .execution-spec,.verifier-action .execution-spec{left:10px;width:16px;height:32px}.action-card,.prover-action .action-card,.verifier-action .action-card{grid-column:1;margin:0}.action-card{padding:8px;font-size:13px}.action-card>.equation{font-size:15px}.action-card>.math{font-size:15px}.witness{font-size:12px}.small-note{font-size:11px}.message{min-height:104px;padding-left:0}.message-label{max-width:92%;font-size:13px}.message-label span{font-size:12px}.arrow{top:76px;left:0;right:0}.result{font-size:13px}.note{font-size:12px}}
 @media(max-width:390px){.action-card{font-size:12px}.event{gap:5px}.action-card>.equation{font-size:13px}.public-context{overflow-wrap:anywhere}}
 </style>

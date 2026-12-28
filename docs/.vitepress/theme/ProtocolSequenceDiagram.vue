@@ -34,14 +34,22 @@ const arrowStyle = event => {
           <span v-for="(_, index) in actors" :key="index" :style="{ left: lanePosition(index) }" />
         </div>
         <div v-for="(event, index) in events" :key="index" class="ps-event">
-          <div class="ps-event-label">
-            <span class="ps-actor-prefix">{{ actorShort(actors[event.kind === 'action' ? event.actor : event.from]) }}</span>
-            <span>{{ tx(event.label) }}</span>
-            <small v-if="event.detail">{{ tx(event.detail) }}</small>
-          </div>
-          <div class="ps-track" aria-hidden="true">
-            <span v-if="event.kind === 'message'" class="ps-arrow" :class="event.from < event.to ? 'ps-arrow-right' : 'ps-arrow-left'" :style="arrowStyle(event)" />
-            <span v-else class="ps-self" :style="{ left: lanePosition(event.actor) }">↶</span>
+          <template v-if="event.kind === 'message'">
+            <div class="ps-event-label">
+              <span class="ps-actor-prefix">{{ actorShort(actors[event.from]) }}</span>
+              <span>{{ tx(event.label) }}</span>
+              <small v-if="event.detail">{{ tx(event.detail) }}</small>
+            </div>
+            <div class="ps-track" aria-hidden="true">
+              <span class="ps-arrow" :class="event.from < event.to ? 'ps-arrow-right' : 'ps-arrow-left'" :style="arrowStyle(event)" />
+            </div>
+          </template>
+          <div v-else class="ps-action-grid" :style="{ '--ps-lane-count': actors.length }">
+            <div class="ps-action-lane" :style="{ gridColumn: event.actor + 1 }">
+              <span class="ps-execution-spec" aria-hidden="true"></span>
+              <p class="ps-action-text"><b class="ps-actor-prefix">{{ actorShort(actors[event.actor]) }}</b> {{ tx(event.label) }}</p>
+              <small v-if="event.detail" class="ps-action-detail">{{ tx(event.detail) }}</small>
+            </div>
           </div>
         </div>
       </div>
@@ -58,12 +66,18 @@ const arrowStyle = event => {
             <span aria-hidden="true">{{ event.from < event.to ? '→' : '←' }}</span>
             <strong>{{ actorShort(actors[event.from < event.to ? event.to : event.from]) }}</strong>
           </div>
-          <div v-else class="ps-mobile-route ps-mobile-action">
-            <strong>{{ actorShort(actors[event.actor]) }}</strong>
-            <span>{{ en ? 'acts' : '内部処理' }}</span>
+          <div v-else class="ps-mobile-internal">
+            <div class="ps-mobile-action-owner">
+              <strong>{{ actorName(actors[event.actor]) }}</strong>
+              <span class="ps-mobile-execution-spec" aria-hidden="true"></span>
+            </div>
+            <p><b class="ps-mobile-actor-prefix">{{ actorShort(actors[event.actor]) }}</b> {{ tx(event.label) }}</p>
+            <small v-if="event.detail">{{ tx(event.detail) }}</small>
           </div>
-          <p><b class="ps-mobile-actor-prefix">{{ actorShort(actors[event.kind === 'action' ? event.actor : event.from]) }}</b> {{ tx(event.label) }}</p>
-          <small v-if="event.detail">{{ tx(event.detail) }}</small>
+          <template v-if="event.kind === 'message'">
+            <p><b class="ps-mobile-actor-prefix">{{ actorShort(actors[event.from]) }}</b> {{ tx(event.label) }}</p>
+            <small v-if="event.detail">{{ tx(event.detail) }}</small>
+          </template>
         </li>
       </ol>
     </div>
@@ -89,7 +103,7 @@ const arrowStyle = event => {
 .ps-arrow:after{position:absolute;top:-6px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;content:""}
 .ps-arrow-right:after{right:-1px;border-left:9px solid var(--ps-accent)}
 .ps-arrow-left:after{left:-1px;border-right:9px solid var(--ps-accent)}
-.ps-self{position:absolute;top:0;transform:translateX(-50%);padding:1px 8px;color:var(--ps-accent);font-size:22px;line-height:1}
+.ps-action-grid{display:grid;grid-template-columns:repeat(var(--ps-lane-count),minmax(0,1fr));padding:8px 0 10px}.ps-action-lane{display:grid;justify-items:center;align-content:start;min-width:0;padding:0 8px}.ps-execution-spec{display:block;width:18px;height:38px;box-sizing:border-box;border:2px solid var(--ps-accent);border-radius:2px;background:var(--ps-card)}.ps-action-text{max-width:100%;margin:5px 0 0;padding:3px 8px;border-radius:6px;background:var(--ps-card);text-align:center;line-height:1.5;overflow-wrap:anywhere}.ps-action-detail{max-width:100%;margin-top:3px;color:var(--vp-c-text-2);text-align:center;overflow-wrap:anywhere}
 .ps-mobile{display:none}
 @media(max-width:640px){
  .ps-desktop{display:none}.ps-mobile{display:block}
@@ -99,7 +113,7 @@ const arrowStyle = event => {
  .ps-mobile li{min-width:0;padding:9px 10px;border:1px solid var(--vp-c-divider);border-radius:8px;background:var(--vp-c-bg);line-height:1.55;overflow-wrap:anywhere}
  .ps-mobile-route{display:flex;align-items:center;justify-content:center;gap:8px;min-height:28px;color:var(--vp-c-brand-1)}
  .ps-mobile-route strong{padding:2px 6px;border:1px solid var(--vp-c-divider);border-radius:5px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);font-size:12px}
- .ps-mobile-route span{font-weight:800;font-size:17px}.ps-mobile-action span{font-size:11px;color:var(--vp-c-text-2)}
+ .ps-mobile-route span{font-weight:800;font-size:17px}.ps-mobile-internal{display:grid;justify-items:center}.ps-mobile-action-owner{display:grid;justify-items:center;gap:4px}.ps-mobile-action-owner>strong{font-size:12px}.ps-mobile-execution-spec{display:block;width:15px;height:30px;box-sizing:border-box;border:2px solid var(--vp-c-brand-1);border-radius:2px;background:var(--vp-c-bg)}
  .ps-mobile li p{margin:5px 0 0;font-size:13px}.ps-mobile-actor-prefix{display:inline-block;margin-right:4px;padding:0 5px;border-radius:4px;background:var(--vp-c-bg-soft);color:var(--vp-c-brand-1)}
  .ps-mobile li>small{display:block;margin-top:4px;color:var(--vp-c-text-2)}
 }

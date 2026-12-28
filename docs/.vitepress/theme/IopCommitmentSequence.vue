@@ -20,46 +20,46 @@ const t = (ja, en) => props.en ? en : ja;
       <span class="lifeline verifier-line" aria-hidden="true"></span>
 
       <div class="message to-right">
-        <p><b>1</b> · {{ t('拡大評価領域上のトレース表を固定する C', 'Commit to the trace table over the extended domain: C') }}<sub>T</sub></p>
+        <p><b>P</b> · {{ t('拡大評価領域上のトレース表を固定する C', 'Commit to the trace table over the extended domain: C') }}<sub>T</sub></p>
         <span class="arrow" aria-hidden="true"></span>
       </div>
 
       <div class="message to-left">
-        <p><b>2</b> · {{ t('制約をまとめるランダム係数 ρ を送る', 'Send random coefficients ρ for combining constraints') }}</p>
+        <p><b>V</b> · {{ t('制約をまとめるランダム係数 ρ を送る', 'Send random coefficients ρ for combining constraints') }}</p>
         <span class="arrow" aria-hidden="true"></span>
       </div>
 
       <div class="message to-right">
-        <p><b>3</b> · {{ t('合成多項式 Q', 'Commit to the composition polynomial Q') }}<sub>comp</sub>{{ t(' の拡大評価表を固定する C', ' evaluation table over the extended domain: C') }}<sub>Q</sub></p>
+        <p><b>P</b> · {{ t('合成多項式 Q', 'Commit to the composition polynomial Q') }}<sub>comp</sub>{{ t(' の拡大評価表を固定する C', ' evaluation table over the extended domain: C') }}<sub>Q</sub></p>
         <span class="arrow" aria-hidden="true"></span>
       </div>
 
       <div class="fri-loop">
         <p class="loop-title">{{ t('FRIの各フォールディング反復', 'Repeat for each FRI folding round') }}</p>
         <div class="message to-left">
-          <p><b>4</b> · {{ t('ランダムなフォールディング係数 β', 'Random folding challenge β') }}<sub>i</sub></p>
+          <p><b>V</b> · {{ t('ランダムなフォールディング係数 β', 'Random folding challenge β') }}<sub>i</sub></p>
           <span class="arrow" aria-hidden="true"></span>
         </div>
         <div class="message to-right">
-          <p><b>5</b> · {{ t('次の折り畳み表を固定する C', 'Commit to the next folded table: C') }}<sub>i+1</sub></p>
+          <p><b>P</b> · {{ t('次の折り畳み表を固定する C', 'Commit to the next folded table: C') }}<sub>i+1</sub></p>
           <span class="arrow" aria-hidden="true"></span>
         </div>
       </div>
 
       <div class="message to-left">
-        <p><b>6</b> · {{ t('制約検査点 ξ', 'Constraint-check points ξ') }}<sub>j</sub> {{ t('∈ D', '∈ D') }}<sub>ext</sub>∖D；FRI {{ t('照会点 η', 'query points η') }}<sub>j</sub> ∈ D<sub>ext</sub></p>
+        <p><b>V</b> · {{ t('制約検査点 ξ', 'Constraint-check points ξ') }}<sub>j</sub> {{ t('∈ D', '∈ D') }}<sub>ext</sub>∖D；FRI {{ t('照会点 η', 'query points η') }}<sub>j</sub> ∈ D<sub>ext</sub></p>
         <span class="arrow" aria-hidden="true"></span>
       </div>
 
       <div class="message to-right">
-        <p><b>7</b> · {{ t('指定位置の値，Merkle認証パス，FRIの最終応答', 'Queried values, Merkle authentication paths, and final FRI response') }}</p>
+        <p><b>P</b> · {{ t('指定位置の値，Merkle認証パス，FRIの最終応答', 'Queried values, Merkle authentication paths, and final FRI response') }}</p>
         <span class="arrow" aria-hidden="true"></span>
       </div>
-    </div>
-
-    <div class="verification">
-      <strong>{{ t('検証者が確かめること', 'Verifier checks') }}</strong>
-      <span>{{ t('開示値が固定した表に属すること，制約との整合性，評価表が次数上限以下の多項式に近いこと', 'Openings match the committed tables, satisfy the constraints, and are close to a polynomial within the degree bound') }}</span>
+      <div class="verification internal-verification">
+        <span class="execution-spec" aria-hidden="true"></span>
+        <strong><b>V</b> · {{ t('検証者が確かめること', 'Verifier checks') }}</strong>
+        <span>{{ t('開示値が固定した表に属すること，制約との整合性，評価表が次数上限以下の多項式に近いこと', 'Openings match the committed tables, satisfy the constraints, and are close to a polynomial within the degree bound') }}</span>
+      </div>
     </div>
 
     <p class="note">{{ t('これは対話型IOPの概念図である．実際のFRIでは各反復の内部にも応答があるため，ここでは詳細を省略した．非対話型の構成では，Fiat–Shamir変換が直前までの対話記録からチャレンジを導く．', 'This is a conceptual IOP sequence. Each FRI round has additional messages, omitted here. In a non-interactive construction, the Fiat–Shamir transform derives challenges from the preceding transcript.') }}</p>
@@ -86,8 +86,7 @@ figcaption strong{font-size:16px}
 .to-left .arrow::after{left:-1px;border-right:8px solid var(--seq-accent)}
 .fri-loop{position:relative;margin:2px 5% 6px;padding:24px 0 0;border:1px dashed var(--seq-line);border-radius:10px}
 .loop-title{position:absolute;top:-12px;left:50%;max-width:90%;margin:0;padding:2px 8px;transform:translateX(-50%);background:var(--seq-bg);color:var(--seq-ink);font-size:14px;font-weight:650;text-align:center}
-.verification{display:grid;gap:4px;margin-top:7px;padding:10px 12px;border-left:4px solid var(--seq-accent);border-radius:6px;background:var(--seq-card)}
-.verification strong{color:var(--seq-accent)}
+.verification{display:grid;gap:4px}.internal-verification{position:relative;grid-template-columns:1fr 1fr;margin-top:0;padding:50px 0 8px}.internal-verification .execution-spec{position:absolute;top:7px;left:75%;width:18px;height:36px;box-sizing:border-box;transform:translateX(-50%);border:2px solid var(--seq-accent);border-radius:2px;background:var(--seq-card)}.internal-verification strong,.internal-verification>span:last-child{grid-column:2;justify-self:center;max-width:100%;padding:3px 8px;background:var(--seq-bg);text-align:center;overflow-wrap:anywhere}.internal-verification strong{color:var(--seq-accent)}
 .note{margin:10px 0 0;font-size:14px;line-height:1.6}
-@media(max-width:520px){.iop-sequence{padding:12px;font-size:14px}.actor{min-width:0;padding:6px 10px;font-size:14px}.message{min-height:78px;padding-bottom:27px}.message p{max-width:100%;font-size:14px}.fri-loop{margin-right:2%;margin-left:2%}.loop-title{font-size:13px}.verification{padding:9px}.note{font-size:13px}}
+@media(max-width:520px){.iop-sequence{padding:12px;font-size:14px}.actor{min-width:0;padding:6px 10px;font-size:14px}.message{min-height:78px;padding-bottom:27px}.message p{max-width:100%;font-size:14px}.fri-loop{margin-right:2%;margin-left:2%}.loop-title{font-size:13px}.internal-verification{grid-template-columns:1fr;padding-top:44px}.internal-verification .execution-spec{left:50%;height:30px}.internal-verification strong,.internal-verification>span:last-child{grid-column:1}.note{font-size:13px}}
 </style>
