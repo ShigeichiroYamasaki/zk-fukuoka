@@ -274,7 +274,7 @@ $$g^s=t\,y^c.$$
 
 This check is correct because $y=g^w$, so $g^s=g^{r+cw}=g^r(g^w)^c=t\,y^c$. The prover does not send $w$; it sends a response computed using it.
 
-This verification equation shows that a prover who has a valid witness $w$ and follows the prescribed steps is accepted for every challenge $c$. This is **completeness**. Next, compare the verifier's view $X=(t,c,s)$ with a simulated view $Y$ generated without the witness to check zero-knowledge.
+This verification equation shows that a prover who has a valid witness $w$ and follows the prescribed steps is accepted for every challenge $c$. This is **completeness**. In the simple replay attack that resends an old record $(t,c,s)$, acceptance occurs only when the verifier's new, uniformly chosen challenge matches the recorded $c$, so the success probability is $1/q$. This evaluates only that replay attack; it is not a security proof against all attacks. Next, compare the verifier's view $X=(t,c,s)$ with a simulated view $Y$ generated without the witness to check zero-knowledge.
 
 <SchnorrOverview :en="true" />
 
@@ -323,7 +323,7 @@ Here, “first message” describes the order of the interaction, while “commi
 
 Fix a true public input $x\in L_R$. Let $p_{P^*,V}(x)$ be the probability, over the randomness used in the interaction between prover $P^*$ and verifier $V$, that $P^*$ is accepted. The **knowledge error** $\kappa(x)$ is the threshold at which the definition starts requiring extraction. It is protocol-specific, not a universal constant. Formally, for each efficient prover $P^*$ covered by the definition, if $p_{P^*,V}(x)>\kappa(x)$, knowledge soundness requires an extractor with the access permitted by the definition to output a witness satisfying relation $R$, with specified success probability and resource bounds.
 
-This condition is not a theorem derived from the acceptance probability alone. To establish that a particular protocol has knowledge soundness, we construct the extractor and prove how the excess acceptance probability determines its success probability and running time. Section 3.2.1 specifies the extractor's access, and Section 3.5 gives the quantitative relationship between acceptance probability and extraction cost.
+This condition is not a theorem derived from the acceptance probability alone. To establish that a particular protocol has knowledge soundness, we construct the extractor and prove how the excess acceptance probability determines its success probability and running time. Section 3.2.1 specifies the extractor's access, and Section 3.4 gives the quantitative relationship between acceptance probability and extraction cost.
 
 ### 3.2 How an extractor expresses this guarantee
 
@@ -450,21 +450,12 @@ Since $g$ has order $q$, the exponents satisfy
 $$s_1-s_2=(c_1-c_2)w\pmod q,\qquad w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
 
 Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The algebra above establishes a property of transcript pairs: two accepting records for the same $t$ and distinct challenges determine a witness. Whether the extractor can obtain both records is a separate question that the knowledge-soundness proof must answer. An attacker that guesses only one challenge will normally fail on the second challenge. The proof must show that an attacker with sufficiently high acceptance probability yields such a pair within the stated running-time and success-probability bounds. Section 4.1 derives the algebraic calculation from the protocol equations.
-<StudyDiagram id="02-5" en />
 
-### 3.3 A replay-attack example in Schnorr authentication
-
-Recall the authentication flow and consider the success probability of replaying an old communication record.
-
-1. **What is registered:** The user has a secret exponent $w$ and registers the public value $y=g^w$. The server uses $y$ to check the user; it never receives $w$. Here, $w$ is the witness.
-2. **What happens at login:** After receiving commitment $t$, the server chooses a random challenge $c$ from $q$ possibilities. The user returns response $s$, and the server checks $g^s=t\,y^c$. If the equation holds, it accepts the interaction.
-3. **An attacker who only replays an old record:** Replaying an old transcript $(t,c,s)$ succeeds only if the new challenge matches the recorded $c$. Since there are $q$ possible challenges, this particular replay attack succeeds with probability $1/q$. It is one simple attack example, not by itself a security proof against all attackers.
-
-The extractor is a hypothetical algorithm used in the security proof; the server does not run it during an actual login. The server only checks the verification equation. The distinction between acceptance and extraction probabilities, and the role of rewinding, are developed in the following note.
+This extraction can be used in a security reduction for the discrete logarithm problem. Reduction algorithm $B$ gives the problem instance $y=g^w$ to attacker $A$ as its public input. Assume that $A$'s acceptance probability exceeds the knowledge error by the gap required by the definition. The extractor $E$ supplied by the knowledge-soundness argument then obtains witness $w'$ within the access model and resource bounds stated in the definition. Algorithm $B$ checks that $g^{w'}=y$ and outputs $w'$ as the discrete logarithm. Thus, if such an efficient $A$ existed, it would yield an efficient $B$, contradicting the discrete-log hardness assumption. Here $A$ is the attacker assumed for contradiction, $E$ is obtained from the knowledge-soundness proof, and $B$ is the reduction constructed to solve the hard problem. An actual authentication server does not run $E$.
 
 ::: details Formal note: random variables, knowledge error, and the Schnorr example
 
-### 3.4 Two experiments and their random variables
+### 3.3 Two experiments and their random variables
 
 Here, $P^*$ denotes a prover algorithm that need not follow the honest procedure. Fix public input $x$ and the prover's private auxiliary information. The extractor does not receive that auxiliary information directly. The ordinary interaction and the extraction experiment use different access rules. In the ordinary interaction, the verifier samples challenges from the prescribed probability distribution. In the extraction experiment, use the rewindable black-box access model specified in Section 3.2.1, including its rules for restoring state and choosing challenges. Those rules are part of the extraction-success and running-time analysis. Even with these items fixed, execution randomness remains, so outcomes may vary. Describe real interaction and extraction as separate probability experiments.
 
@@ -505,7 +496,7 @@ The extractor must output some $w'$ with $(x,w')\in R$. It need not recover the 
 
 These are separate experiments: do not assume $p_{P^*}(x)=e_{P^*}(x,T)$. Nor is $e_{P^*}(x,T)$ the probability of learning a secret by eavesdropping on one accepting transcript. Knowledge soundness connects **the ability to cause acceptance with extraction under specified access and computational resources**.
 
-### 3.5 Knowledge error and extraction time
+### 3.4 Knowledge error and extraction time
 
 Should one lucky acceptance already count as knowledge? A **knowledge error $\kappa(x)$** supplies a threshold. When $p_{P^*}(x)>\kappa(x)$, relate the gap
 
@@ -525,7 +516,7 @@ $$\frac{k(k-1)}{q^2}.$$
 
 It is zero for $k=1$, whereas $k\ge2$ allows an extractable pair. This calculation concerns one fixed state. A guarantee for general randomized provers also requires analyzing runtime and resampling initial states. This is why acceptance and extraction are treated with different random variables.
 
-### 3.6 How this differs from simulation
+### 3.5 How this differs from simulation
 
 Section 2's simulator $S$ generates a **verifier's record** without a witness. The extractor $E$ uses prescribed access to a prover capable of causing acceptance to generate a **valid witness**. Their outputs and available access differ.
 
@@ -630,9 +621,9 @@ Zero-knowledge and succinctness are separate properties. A system may hide the w
 
 In Section 4.1, we computed the exponent $w$ from two accepting responses to the same Schnorr commitment. This works because the response and verification equations directly connect to $w$. For a general computation, the public input and relation $R$ first specify what counts as a valid witness. The extractor does not inspect the prover's private memory; it uses the access method specified for that proof system. Here, distinguish **what the extractor must output** from **the computation representation used by the proof system**.
 
-Figure 02-6 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
+Figure 02-5 separates these two questions: “What is the witness?” and “How does this proof system extract it?”
 
-<StudyDiagram id="02-6" en />
+<StudyDiagram id="02-5" en />
 
 For example, suppose a program takes public input $u$ and secret input $v$, then computes $y=u^2+v$. If $u,y$ are public, a witness can be the pair consisting of the secret input $v$ and intermediate value $z=u^2$. The relation $R$ checks whether
 

@@ -148,56 +148,6 @@ export const diagrams = {
     ]
   },
   "02-5": {
-    "section": "3.2",
-    "type": "flow",
-    "title": [
-      "仮想の攻撃者から困難問題の解法を作る：抽出と安全性の論理",
-      "Turn a hypothetical attacker into a solver for a hard problem: extraction and the security argument"
-    ],
-    "top": [
-      "還元アルゴリズム B が，仮定した攻撃者 A と抽出器 E を組み合わせて困難問題を解く流れ．実際の認証サーバは抽出器を動かさない．",
-      "A reduction algorithm B combines the assumed attacker A with extractor E to solve a hard problem. A real authentication server does not run the extractor."
-    ],
-    "nodes": [
-      {
-        "title": [
-          "1. 効率的な攻撃者 A を仮定",
-          "1. Assume an efficient attacker A"
-        ],
-        "body": [
-          "A は公開値 y = gʷ を受け取り，知識誤差 1/q を定義が求める幅だけ上回る確率で受理させる，と仮定する．",
-          "A receives public value y = gʷ and is assumed to achieve acceptance above the knowledge error 1/q by the gap required by the definition."
-        ],
-      },
-      {
-        "title": [
-          "2. 抽出器 E を還元に使う",
-          "2. Use extractor E in the reduction"
-        ],
-        "body": [
-          "知識の健全性の証明から，定義されたアクセスを行う抽出器 E と資源上の保証を得る．Schnorrの巻き戻しでは別々の実行記録を比べる．一つの対話で検証者がチャレンジを差し替えるのではない．",
-          "Knowledge soundness provides extractor E with defined access and resource bounds. Schnorr rewinding compares records from separate runs. The verifier does not replace a challenge within one interaction."
-        ],
-        "formulaMath": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>−</mo><msub><mi>s</mi><mn>2</mn></msub></mrow><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>−</mo><msub><mi>c</mi><mn>2</mn></msub></mrow></mfrac><mspace width=\"0.3em\"/><mo>mod</mo><mspace width=\"0.3em\"/><mi>q</mi></math>"
-      },
-      {
-        "title": [
-          "3. 還元 B が離散対数問題を解く",
-          "3. Reduction B solves discrete logarithm"
-        ],
-        "body": [
-          "B は抽出結果 w′ を出力する．gʷ′ = y なので，これは公開値 y の離散対数である．",
-          "B outputs the extracted value w′. Since gʷ′ = y, this is the discrete logarithm of public value y."
-        ],
-        "formula": "gʷ′ = y"
-      }
-    ],
-    "bottom": [
-      "攻撃仮定は効率的な A の存在であり，E は知識の健全性の証明から得る．A と E を組み合わせた B は離散対数を効率よく解くため，困難性仮定と矛盾し，A の存在仮定が退けられる．\n\nE は A の成功を困難問題の解へ結び付ける還元の要である．",
-      "The attack hypothesis is the existence of efficient A, while E comes from the knowledge-soundness proof. Combining A and E gives B, which would solve discrete logarithms efficiently. This contradicts the hardness assumption and rules out the assumed A.\n\nE is the key reduction step connecting A's success to a solution of the hard problem."
-    ]
-  },
-  "02-6": {
     "section": "4.4",
     "type": "flow",
     "title": [
