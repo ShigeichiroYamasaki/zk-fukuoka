@@ -92,17 +92,17 @@ export const diagrams = {
           "After obtaining the first message t from the empty prefix ε, the extractor separately specifies η₁=(t,c₁) and η₂=(t,c₂). Both queries use a conversation history containing the same t."
         ],
         "actors": [
-          {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
-          {"name": ["対話関数オラクル P*", "Interactive-function oracle P*"], "short": ["オラクル", "Oracle"]}
+          {"name": ["証明者 P* の対話関数オラクル", "Interactive-function oracle for prover P*"], "short": ["P*", "P*"]},
+          {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]}
         ],
         "events": [
-          {"kind": "action", "actor": 0, "label": ["公開入力 x を受け取る", "Receive public input x"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["空のプレフィックス ε を指定", "Specify empty prefix ε"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["最初のメッセージ t を返す", "Return first message t"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["η₁=(t,c₁) を指定", "Specify η₁=(t,c₁)"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η₁] に従う応答 s₁", "Sample response s₁ from P*ₓ[η₁]"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["η₂=(t,c₂) を指定（c₂≠c₁）", "Specify η₂=(t,c₂), where c₂≠c₁"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["分布 P*ₓ[η₂] に従う応答 s₂", "Sample response s₂ from P*ₓ[η₂]"]}
+          {"kind": "action", "actor": 1, "label": ["公開入力 x を受け取る", "Receive public input x"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["空のプレフィックス ε を指定", "Specify empty prefix ε"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["最初のメッセージ t を返す", "Return first message t"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["η₁=(t,c₁) を指定", "Specify η₁=(t,c₁)"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["分布 P*ₓ[η₁] に従う応答 s₁", "Sample response s₁ from P*ₓ[η₁]"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["η₂=(t,c₂) を指定（c₂≠c₁）", "Specify η₂=(t,c₂), where c₂≠c₁"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["分布 P*ₓ[η₂] に従う応答 s₂", "Sample response s₂ from P*ₓ[η₂]"]}
         ],
         "allowed": [
           "公開入力 x と，指定したプレフィックスに続く応答を一つ受け取る．異なる問い合わせ文字列への応答は互いに独立に選ばれる．",
@@ -120,17 +120,17 @@ export const diagrams = {
           "In this example, the prover can be restored to the point just after commitment t and run again from the same state and randomness."
         ],
         "actors": [
-          {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]},
-          {"name": ["証明者 P*", "Prover P*"], "short": ["P*", "P*"]}
+          {"name": ["証明者 P*", "Prover P*"], "short": ["P*", "P*"]},
+          {"name": ["抽出器 E", "Extractor E"], "short": ["E", "E"]}
         ],
         "events": [
-          {"kind": "action", "actor": 0, "label": ["公開入力 x で実行開始", "Start execution on public input x"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["コミットメント t", "Commitment t"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["チャレンジ c₁", "Challenge c₁"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["応答 s₁", "Response s₁"]},
-          {"kind": "action", "actor": 0, "label": ["t の直後まで状態を復元", "Restore state to just after t"]},
-          {"kind": "message", "from": 0, "to": 1, "label": ["別のチャレンジ c₂ ≠ c₁", "Different challenge c₂ ≠ c₁"]},
-          {"kind": "message", "from": 1, "to": 0, "label": ["応答 s₂", "Response s₂"]}
+          {"kind": "action", "actor": 1, "label": ["公開入力 x で実行開始", "Start execution on public input x"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["コミットメント t", "Commitment t"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["チャレンジ c₁", "Challenge c₁"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["応答 s₁", "Response s₁"]},
+          {"kind": "action", "actor": 1, "label": ["t の直後まで状態を復元", "Restore state to just after t"]},
+          {"kind": "message", "from": 1, "to": 0, "label": ["別のチャレンジ c₂ ≠ c₁", "Different challenge c₂ ≠ c₁"]},
+          {"kind": "message", "from": 0, "to": 1, "label": ["応答 s₂", "Response s₂"]}
         ],
         "allowed": [
           "定義で指定した時点までの実行状態の復元と再実行．送れるチャレンジ，乱数の再利用，回数，時間コストも定義する．",

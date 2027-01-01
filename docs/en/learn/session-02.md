@@ -359,100 +359,82 @@ Therefore, assuming a one-way permutation exists, this protocol cannot have the 
 
 This is an illustrative example conditional on the existence of a one-way permutation. It is not an unconditional separation of complexity classes or a recommended protocol. Ordinary soundness controls acceptance of false propositions. Knowledge soundness additionally requires that a witness satisfying $R_n$ can be extracted from a prover that causes acceptance.
 
-### 3.2.1 The extractor's input and access to the prover
+### 3.2.1 Specify the extractor's input and access to the prover
 
-Saying only that “the extractor uses the prover” does not specify what the extractor can observe or do. A formal definition of knowledge soundness must state the extractor's input, its access to the prover, its resource bound, and the condition for successful extraction. Different access models can give different guarantees.
+We must specify how an extractor accesses a prover. State what input it receives and which operations it may perform. Also define its running time and extraction-success condition.
 
 #### Interactive-function oracle model
 
-Bellare and Goldreich represent the prover $P^*$ as an **interactive function**, not as a program that is actually run. Here, an oracle is a theoretical query interface through which the extractor specifies a query and receives an answer. The interactive function associates public input $x$ and the message sequence $\eta$ exchanged so far with the probability distribution $P_x^*[\eta]$ for the prover's next message. Extractor $E$ receives public input $x$ and queries the oracle with $\eta$. It then receives one sample $m$ from that distribution.
+Bellare and Goldreich represent the behavior of prover $P^*$ as an **interactive function**. This is not a program that runs the prover. It maps public input $x$ and a message prefix $\eta$ to the probability distribution $P_x^*[\eta]$ of the prover's next message.
 
-Figure 02-3 first lays out the relationship among the prover, extractor, interactive-function oracle, and probability distribution.
+An **oracle** is a theoretical interface that answers queries. Extractor $E$ receives public input $x$. It then queries the oracle with a prefix $\eta$. The oracle returns one message $m$ according to $P_x^*[\eta]$.
+
+Figure 02-3 shows the relationship among the prover's behavior, the oracle, and the extractor.
 
 <StudyDiagram id="02-3" en />
 
-This $\eta$ is called a **conversation prefix**. It is the partial message sequence from the start of the conversation, not a prefix of text.
-
-For example, consider a three-message exchange in which the prover sends $t$, the verifier returns challenge $c$, and then the prover sends $s$. The first two messages form the prefix $\eta=(t,c)$. The prover's next response $s$ is sampled from $P_x^*[\eta]$.
+Here, $\eta$ is a **prefix**. It is the sequence of messages from the start of the interaction up to a given point. For example, after the prover sends $t$ and the verifier returns challenge $c$, the prefix is $\eta=(t,c)$. The oracle then returns one response $s$ according to distribution $P_x^*[\eta]$.
 
 <div class="captioned-table" id="table-02-10" role="group" aria-labelledby="table-caption-02-10">
 
-<p class="table-caption" id="table-caption-02-10"><strong>Table 02-10: Querying the next message from a conversation prefix</strong></p>
+<p class="table-caption" id="table-caption-02-10"><strong>Table 02-10: Querying the next message from a prefix</strong></p>
 
 |Interaction so far|Prefix $\eta$|What the oracle returns|
 |---|---|---|
-|After the prover sends $t$ and the verifier returns $c$|$(t,c)$|A response $s$ sampled from distribution $P_x^*[\eta]$|
+|After the prover sends $t$ and the verifier returns $c$|$(t,c)$|A response $s$ from distribution $P_x^*[\eta]$|
 
 </div>
 
-Specifying a different prefix gives a sample from the distribution for that prefix. In the original model, responses to distinct query strings are sampled independently. The extractor receives the public input and oracle answers, but not the prover's program, private auxiliary input, random tape, or internal memory. It does not run the prover forward and then restore it. This is an abstract model for sampling the next-message distribution after a specified conversation history, not a method for rewinding a prover.
+A different prefix gives a message from its corresponding distribution. In the Bellare–Goldreich model, answers to distinct queries are chosen independently.
 
-Witness extraction for Schnorr can also be described in this model. The extractor first queries for the prover's initial message, the commitment $t$. It then queries the prefixes $(t,c_1)$ and $(t,c_2)$ for distinct challenges $c_1$ and $c_2$. If the responses obtained from both queries are accepting, the common $t$ and the distinct challenges let the extractor compute the witness using the calculation below. No prover state or random tape is rewound. Two queries do not necessarily yield an accepting pair; the expected time to find one is analyzed in terms of the acceptance probability and knowledge error.
+The extractor receives the public input and oracle answers. It does not receive the prover's program, private auxiliary input, random tape, or internal memory. It does not run the prover and rewind it. This is an abstract model for obtaining the next message after a specified prefix.
 
-The key point is this: **a simulator without the witness can reproduce the distribution of one record, but if it could also produce two responses for the same commitment, the witness could be recovered from its output.** The claim that the latter cannot be done efficiently relies on the assumption that the discrete logarithm problem is hard.
+Consider Schnorr extraction in this model. The extractor first queries the empty prefix and receives the first message $t$. It then queries the prefixes $(t,c_1)$ and $(t,c_2)$ for distinct challenges $c_1,c_2$. Let the responses be $s_1,s_2$. If both responses are accepted, the extractor can compute the witness from their common $t$:
 
-First consider one record. For Schnorr's **perfect honest-verifier zero-knowledge** property, the simulator reproduces $(t,c,s)$ from one ordinary interaction. It can generate exactly the same probability distribution without knowing witness $w$. Let the public value be $y=g^w$. The simulator chooses $c$ and $s$ independently and uniformly, then sets
+$$s_2-s_1=(c_2-c_1)w\pmod q,\qquad
+w=(s_2-s_1)(c_2-c_1)^{-1}\pmod q.$$
 
-$$t:=g^s y^{-c}.$$
+Two queries do not necessarily produce two accepting responses. The knowledge-soundness proof must bound the probability and time needed to obtain such a pair from a prover with sufficiently high acceptance probability.
 
-In a real interaction, the prover and verifier choose uniform $r,c$, then compute $t=g^r$ and $s=r+cw$. The response $s$ is uniform as well, and
+#### How this differs from a simulated record
 
-$$g^s y^{-c}=g^{r+cw}g^{-cw}=g^r=t.$$
+For perfect zero-knowledge, a simulator reproduces one ordinary interaction record $(t,c,s)$. Let the public value be $y=g^w$. Without knowing $w$, the simulator chooses $c,s$ uniformly and sets
 
-Thus the real one-interaction record and the simulator's record have exactly the same probability distribution.
+$$t=g^s y^{-c}.$$
 
-The extractor's two queries to the interactive-function oracle concern a different object. For the same first message $t$, it queries the prefixes $(t,c_1)$ and $(t,c_2)$ with distinct challenges, and obtains responses $s_1,s_2$. For an honest Schnorr prover, $s_i=r+c_iw$, so
+This gives the same probability distribution as one real interaction.
 
-$$s_2-s_1=(c_2-c_1)w\pmod q.$$
+In a real interaction, choose uniform $r,c$, then set $t=g^r$ and $s=r+cw$. For any fixed $c$, $s$ is also uniform. Moreover, $g^s y^{-c}=g^{r+cw}g^{-cw}=g^r=t$. Thus the two records have the same probability distribution.
 
-Since $c_1\ne c_2$ and $q$ is prime, the difference has an inverse, giving
-
-$$w=(s_2-s_1)(c_2-c_1)^{-1}\pmod q.$$
-
-In other words, the pair of responses contains enough information to recover witness $w$. If an efficient simulator without the witness could produce the same probability distribution for this two-query record, one could compute $w$ from its output and solve the discrete logarithm problem efficiently. Under the assumption that discrete logarithms are hard, such an efficient simulator is therefore not expected. This is a computational claim under a hardness assumption, not an unconditional statement that generating the distribution is impossible.
-
-The reason the one-record construction does not immediately extend to two records can be seen algebraically. For one record, the simulator chooses $(c,s)$ and defines $t=g^s y^{-c}$. For two records, however, both challenges must use the same $t$. If the simulator defines $t_1=g^{s_1}y^{-c_1}$ and $t_2=g^{s_2}y^{-c_2}$, then making them the same commitment requires
-
-$$t_1=t_2\quad\Longleftrightarrow\quad g^{s_2-s_1}=y^{c_2-c_1}.$$
-
-Because $y=g^w$, this is exactly the condition $(c_2-c_1)w=s_2-s_1\pmod q$. In other words, responses for two challenges must be tied to one commitment in a way that encodes witness $w$. If one can efficiently satisfy this condition, the preceding equation recovers $w$. The ability to simulate a single record does not by itself provide a way to meet this additional condition.
-
-There is no contradiction. Perfect zero-knowledge requires simulation of one ordinary interaction with an honest verifier. The knowledge extractor uses multiple queries to the interactive-function oracle, as separately permitted by the knowledge-soundness definition. The ability to simulate one interaction does not imply the ability to simulate the joint responses to two challenges with the same commitment. Extractability for a particular access model must be proved separately for that model.
-
-The extractor's running time includes forming a prefix and reading its response. An oracle invocation itself counts as one step. This is a complexity-theoretic convention for an abstract oracle, not a measurement of the prover program's actual execution cost. Bellare–Goldreich do not include the prover's computation time in the extractor's step count. The “efficient attacker” assumption in the preceding reduction example is a separate condition.
-
-The guarantee can be stated as follows. Define $R(x)=\{w\mid(x,w)\in R\}$ and $L_R=\{x\mid R(x)\ne\varnothing\}$. Let $p_{P^*,V}(x)$ be the probability that ordinary verifier $V$ accepts $P^*$, and let $\kappa(x)$ be the knowledge error. Knowledge soundness requires that, under the access model in the definition, an extractor output a value in $R(x)$ when the acceptance probability exceeds $\kappa(x)$, with the resource guarantee specified by that definition.
-
-For example, in the Bellare–Goldreich formulation, after fixing relation $R$, verifier $V$, and knowledge error $\kappa$, there is a single extractor that works for every prover. For every $x\in L_R$, if $p_{P^*,V}(x)>\kappa(x)$, the extractor uses its oracle access and outputs an element of $R(x)$ within expected time
-
-$$\frac{|x|^c}{p_{P^*,V}(x)-\kappa(x)},$$
-
-where $c$ is a fixed constant. This formulation requires the extractor to output a valid witness within the stated expected time. It is one precise formalization of extractor access and running time, not the only definition used for every proof system.
+An extractor seeks something different from one record. It seeks two responses to distinct challenges for the same $t$. Those responses determine $w$. Therefore, the ability to simulate one record does not imply the ability to simulate both responses jointly. If an efficient simulator without the witness could generate the same joint distribution, its output would solve the discrete logarithm problem. This claim relies on the assumption that discrete logarithms are hard. There is no contradiction because the two properties concern different records.
 
 #### Rewindable black-box access
 
-For comparison, call **rewindable black-box access** a model in which the extractor runs prover $P^*$ through the normal message interface, observes the conversation, and can return to a specified point to make a separate run. “Black-box” means that the extractor supplies inputs and messages and observes outputs without analyzing the prover's program. The definition must specify the reset point, whether the internal state and random tape are restored or fresh randomness is used, which challenges the extractor may choose, how many runs are allowed, and how reset and rerun costs count. The extractor does not thereby gain access to private memory. Details vary across definitions and protocols, so the phrase “rewindable” alone is not a complete access specification.
+In another access model, the extractor runs prover $P^*$ through its normal message interface and observes the messages. When the definition permits it, the extractor can return to a specified point and start a separate run. This is called **rewindable black-box access**.
 
-In Figure 02-4, the extractor restores the prover's state and random tape just after receiving commitment $t$, then sends a different challenge from the first run. The two records come from separate executions. This does not mean that an ordinary verifier replaces a challenge in the middle of one conversation. It is an extra operation granted to the extractor by the security definition.
+The extractor does not analyze the prover's program or read its private memory. The definition specifies the rewind point, whether state and randomness are restored, which challenges may be sent, and how many runs are allowed. It also specifies the cost of rewinding and rerunning.
 
-The distinction is the operation available to the extractor. With the interactive-function oracle, the extractor queries next-message distributions at prefixes. With rewindable black-box access, it may, only when explicitly permitted, restore an execution state and create a related conversation. The interactive-function oracle in Bellare–Goldreich should not be read as a machine that automatically restores the same random tape and execution state. Their paper also discusses a stricter alternative that fixes the prover's random choices as prover auxiliary input; that does not mean the extractor is directly given the random tape.
+Figure 02-4 shows one example. The extractor returns to the point just after commitment $t$ and reruns the prover from the same state and randomness with a different challenge. The two responses come from separate executions. An ordinary verifier does not replace a challenge in the middle of one interaction.
+
+An interactive-function oracle returns next-message responses for specified prefixes. A rewindable black box runs the prover and creates a separate interaction after returning to a specified point. These are different access models. Do not interpret the Bellare–Goldreich oracle as a machine that restores the same random tape or execution state.
 
 <StudyDiagram id="02-4" en />
 
-The Schnorr diagram below uses the rewindable model: it returns to the point just after commitment $t$ and begins a separate run from the same state and randomness. This choice illustrates the rewind operation; it does not mean that Schnorr extraction is impossible in the interactive-function oracle model.
+#### How running time is counted
 
-The reason the Schnorr extractor uses accepting responses to different challenges is the verification equation $g^s=t y^c$. A single record does not isolate the exponent $w$ in the public value $y=g^w$. Suppose the extractor obtains two accepting records $(t,c_1,s_1)$ and $(t,c_2,s_2)$ for the same commitment $t$, with $c_1\ne c_2$. Dividing their acceptance equations cancels the shared $t$:
+After specifying the access model, we must also specify how to count running time. In the Bellare–Goldreich interactive-function oracle model, forming a prefix and reading the response count toward the extractor's computation. One oracle query counts as one step. This is a convention for an abstract model, not a measurement of the prover program's actual execution cost. Their definition excludes the prover's running time from the extractor's step count. This is separate from the running time of the “efficient attacker” assumed in a reduction proof.
 
-$$g^{s_1-s_2}=y^{c_1-c_2}=g^{w(c_1-c_2)}.$$
+The extraction guarantee in this formulation is as follows. Let $R(x)=\{w\mid(x,w)\in R\}$ and $L_R=\{x\mid R(x)\ne\varnothing\}$. Let $p_{P^*,V}(x)$ be the probability that ordinary verifier $V$ accepts prover $P^*$. Let $\kappa(x)$ be the knowledge error.
 
-Since $g$ has order $q$, the exponents satisfy
+In the Bellare–Goldreich definition, fix relation $R$, verifier $V$, and knowledge error $\kappa$. One extractor must then work for every prover. For each $x\in L_R$, if $p_{P^*,V}(x)>\kappa(x)$, the extractor outputs an element of $R(x)$ within the following expected number of steps:
 
-$$s_1-s_2=(c_1-c_2)w\pmod q,\qquad w'=(s_1-s_2)(c_1-c_2)^{-1}\pmod q.$$
+$$
+\frac{|x|^c}{p_{P^*,V}(x)-\kappa(x)}
+$$
 
-Since $q$ is prime and $c_1\ne c_2$, the inverse $(c_1-c_2)^{-1}$ exists, so the extractor can compute $w'$. This value satisfies $g^{w'}=y$ and therefore solves the discrete logarithm problem. The algebra above establishes a property of transcript pairs: two accepting records for the same $t$ and distinct challenges determine a witness. Whether the extractor can obtain both records is a separate question that the knowledge-soundness proof must answer. An attacker that guesses only one challenge will normally fail on the second challenge. The proof must show that an attacker with sufficiently high acceptance probability yields such a pair within the stated running-time and success-probability bounds. Section 4.1 derives the algebraic calculation from the protocol equations.
+Here $c$ is a fixed constant. This definition gives an upper bound on expected running time and requires the output to be a valid witness. It is one formalization of extractor input and resources, not the only definition for every proof system.
 
-This extraction can be used in a security reduction for the discrete logarithm problem. Reduction algorithm $B$ gives the problem instance $y=g^w$ to attacker $A$ as its public input. Assume that $A$'s acceptance probability exceeds the knowledge error by the gap required by the definition. The extractor $E$ supplied by the knowledge-soundness argument then obtains witness $w'$ within the access model and resource bounds stated in the definition. Algorithm $B$ checks that $g^{w'}=y$ and outputs $w'$ as the discrete logarithm. Thus, if such an efficient $A$ existed, it would yield an efficient $B$, contradicting the discrete-log hardness assumption. Here $A$ is the attacker assumed for contradiction, $E$ is obtained from the knowledge-soundness proof, and $B$ is the reduction constructed to solve the hard problem. An actual authentication server does not run $E$.
-
+The calculation that extracts a witness from two accepting Schnorr responses is also reviewed in Section 4.1. Whether the extractor uses an interactive-function oracle or rewindable black-box access, the proof must bound the probability and cost of obtaining an accepting pair under that access model.
 ::: details Formal note: random variables, knowledge error, and the Schnorr example
 
 ### 3.3 Two experiments and their random variables
