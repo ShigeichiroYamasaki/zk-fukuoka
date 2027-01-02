@@ -361,7 +361,7 @@ This is an illustrative example conditional on the existence of a one-way permut
 
 ### 3.2.1 Specify the extractor's input and access to the prover
 
-The difference is whether the extractor queries a response distribution or runs and rewinds the prover. In the interactive-function oracle model, it specifies public input $x$ and prefix $\eta$, then receives the next message sampled from probability distribution $P^*_x[\eta]$. It does not save or restore an execution state. With rewindable black-box access, the extractor runs prover $P^*$. When the definition permits it, the extractor restores the state to a specified point and reruns with a different challenge.
+There are two extractor access models. They are the interactive-function oracle model and rewindable black-box access. In the interactive-function oracle model, the extractor specifies public input $x$ and prefix $\eta$, then receives the next message sampled from probability distribution $P^*_x[\eta]$. It does not save or restore an execution state. With rewindable black-box access, the extractor runs prover $P^*$. When the definition permits it, the extractor restores the state to a specified point and reruns with a different challenge.
 
 For either model, the definition must state the extractor's input, permitted operations, running time, and extraction-success condition.
 
