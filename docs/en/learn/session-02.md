@@ -418,7 +418,7 @@ The extractor does not analyze the prover's program or read its private memory. 
 
 Figure 02-4 shows one example. The extractor returns to the point just after commitment $t$ and reruns the prover from the same state and randomness with a different challenge. The two responses come from separate executions. An ordinary verifier does not replace a challenge in the middle of one interaction.
 
-Therefore, do not interpret the Bellare–Goldreich oracle as a machine that restores the same random tape or execution state.
+It is natural that the two methods look alike. In the Schnorr example, both collect responses $s_1,s_2$ to different challenges for the same commitment $t$. The witness-extraction calculation is also the same. The difference is how the two responses are obtained. In the interactive-function oracle model, responses to distinct prefixes are sampled independently from their respective distributions. In the rewind shown in Figure 02-4, the state and randomness just after $t$ are restored, and the prover is run again. The two models therefore need not assign the same probability to a pair $(s_1,s_2)$. When reading a knowledge-soundness definition, check which access model it permits.
 
 <StudyDiagram id="02-4" en />
 
