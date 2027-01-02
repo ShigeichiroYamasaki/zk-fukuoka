@@ -361,7 +361,9 @@ This is an illustrative example conditional on the existence of a one-way permut
 
 ### 3.2.1 Specify the extractor's input and access to the prover
 
-We must specify how an extractor accesses a prover. State what input it receives and which operations it may perform. Also define its running time and extraction-success condition.
+The difference is whether the extractor queries a response distribution or runs and rewinds the prover. In the interactive-function oracle model, it specifies public input $x$ and prefix $\eta$, then receives the next message sampled from probability distribution $P^*_x[\eta]$. It does not save or restore an execution state. With rewindable black-box access, the extractor runs prover $P^*$. When the definition permits it, the extractor restores the state to a specified point and reruns with a different challenge.
+
+For either model, the definition must state the extractor's input, permitted operations, running time, and extraction-success condition.
 
 #### Interactive-function oracle model
 
@@ -416,7 +418,7 @@ The extractor does not analyze the prover's program or read its private memory. 
 
 Figure 02-4 shows one example. The extractor returns to the point just after commitment $t$ and reruns the prover from the same state and randomness with a different challenge. The two responses come from separate executions. An ordinary verifier does not replace a challenge in the middle of one interaction.
 
-An interactive-function oracle returns next-message responses for specified prefixes. A rewindable black box runs the prover and creates a separate interaction after returning to a specified point. These are different access models. Do not interpret the Bellare–Goldreich oracle as a machine that restores the same random tape or execution state.
+Therefore, do not interpret the Bellare–Goldreich oracle as a machine that restores the same random tape or execution state.
 
 <StudyDiagram id="02-4" en />
 
